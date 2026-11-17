@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+python3 - "$1" <<'PY'
+import re
+import sys
+from pathlib import Path
+message = Path(sys.argv[1]).read_text()
+patterns = (
+    r'(?im)^co-authored-by:.*(?:claude|anthropic|openai|codex|chatgpt|copilot)',
+    r'(?i)(?:generated|committed|written|created)\s+(?:with|by)\s+(?:claude|anthropic|openai|codex|chatgpt|copilot)',
+)
+if any(re.search(pattern, message) for pattern in patterns):
+    raise SystemExit('Use a plain project commit message without AI attribution.')
+PY

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "contract_sha256": "a9fb42b1473153bc565d910e50e3216ca83ef2af675e596fb379727942ba9867",
+  "contract_blocks_match": true,
+  "sources": [
+    {
+      "kind": "owner_reference",
+      "source_path": "RushHour_1_Game_Plan.docx",
+      "repository_copy": "docs/reference/originals/RushHour_1_Game_Plan.docx",
+      "sha256": "ab0bea654cb32253f1cb322e6473db3723010492cb54646a5805486cfd4a71ee",
+      "instruction_status": "reference_only"
+    },
+    {
+      "kind": "owner_reference",
+      "source_path": "RushHour_2_Game_Brain_Build_Prompt.docx",
+      "repository_copy": "docs/reference/originals/RushHour_2_Game_Brain_Build_Prompt.docx",
+      "sha256": "24d13c00ff0ee4df286ade1c0f06b943d29f43b181e7b0f0a016414db6e2d2fb",
+      "instruction_status": "reference_only"
+    },
+    {
+      "kind": "owner_reference",
+      "source_path": "RushHour_3_UI_Build_Prompt.docx",
+      "repository_copy": "docs/reference/originals/RushHour_3_UI_Build_Prompt.docx",
+      "sha256": "39426123c41d80aff787503908095c90f1d8d45249e99436261592415072fd05",
+      "instruction_status": "reference_only"
+    },
+    {
+      "kind": "asset_license",
+      "pack": "kenney_food-kit",
+      "source_path": "kenney_food-kit/License.txt",
+      "repository_copy": "docs/licenses/kenney-food-kit.txt",
+      "sha256": "32a081c2035dd4db47d850c83244da048165f0e53d71c076b76c1afc0590bc7f",
+      "license": "CC0-1.0",
+      "version": "2.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "verification": "supplied_license_file",
+      "checked_on": "2026-11-16"
+    },
+    {
+      "kind": "asset_license",
+      "pack": "kenney_furniture-kit",
+      "source_path": "kenney_furniture-kit/License.txt",
+      "repository_copy": "docs/licenses/kenney-furniture-kit.txt",
+      "sha256": "bc0de1a0742cb490f9ed4bae0bd284286ebb27e23149b9917c7d8c0d590b8b29",
+      "license": "CC0-1.0",
+      "version": "2.0",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "verification": "supplied_license_file",
+      "checked_on": "2026-11-16"
+    },
+    {
+      "kind": "asset_license",
+      "pack": "kenney_mini-characters",
+      "source_path": "kenney_mini-characters/License.txt",
+      "repository_copy": "docs/licenses/kenney-mini-characters.txt",
+      "sha256": "92aba6c40f4d09ea7c637c50b36147946632e5ade3c0296ca78be1effcd81661",
+      "license": "CC0-1.0",
+      "version": "2.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "verification": "supplied_license_file",
+      "checked_on": "2026-11-16"
+    }
+  ]
+}

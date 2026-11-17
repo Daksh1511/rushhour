@@ -1,0 +1,38 @@
+# RushHour verification record
+
+Separate foundation checks from app acceptance. A passing repository check does not prove the game works on a phone.
+
+## Foundation checks
+
+| Check | Current evidence |
+| --- | --- |
+| Source interface agreement | Both Word interface blocks match; frozen SHA-256 recorded |
+| Asset source audit | Full source files and all 383 GLBs hashed; repeat inventory check passed |
+| Animation metadata | 20 rigged models with 32 named clips each; playback not tested |
+| License preservation | Three original notices copied byte-for-byte; hashes recorded |
+| Change coverage guard | Test rejects a staged file absent from a staged record |
+| Staged versus working log | Test rejects a log entry that was edited but not staged |
+| Contract mutation guard | Test rejects an extra byte in the frozen interface |
+| Log result validation | Test rejects an unsupported result label |
+| Commit attribution | Plain commit accepted; AI co-author trailer rejected |
+| Happy path guard | Complete staged fixture accepted |
+| Skill copies | All three Codex/Claude copies match |
+
+Reproduce guard tests with `python3 -m unittest discover -s tools/tests -v`. Source inventory checks require the original packs; ordinary clone validation does not. The change record stores final command results and any temporary tool/dependency setup.
+
+## iOS acceptance checklist
+
+All items below are **not run** at T00:
+
+- T01 real GLB loading, materials and animation clips on a physical iPhone.
+- Small and large portrait safe-area layouts, keyboard and bottom sheets.
+- VoiceOver and large text through the whole campaign.
+- Reduce Motion with identical information and choices.
+- All authored choice paths terminate and replay identically.
+- Duplicate choice taps cannot apply an outcome twice.
+- Local save/resume at each phase; interrupted write and corrupt save handling.
+- Offline launch and play; no account or voice dependency.
+- Ten-minute completed 3D scene performance and repeated background/resume.
+- Replay/history preservation and explicit data deletion behavior.
+
+For each device run record build/commit, device, OS, reproduction steps, expected/observed result and evidence path. Keep large recordings outside Git unless intentionally versioned; link their retained location in the change record. Do not check these items merely because an implementation or test script exists.

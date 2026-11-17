@@ -1,0 +1,4598 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/advocado-half.glb",
+      "bytes": 11240,
+      "sha256": "d7f405407a6592677c3d38f2e0b23334727c30902178a22e6c54f993b68b1c3b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/apple-half.glb",
+      "bytes": 10948,
+      "sha256": "3de1f55449761d8dd80444acfe0f941a179c10a69c8727086473b569787fd120",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/apple.glb",
+      "bytes": 14376,
+      "sha256": "2a80ab65d5bc2cb4f2bca1e8176cbb591849a288596d4b2e76e411338761a526",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/avocado.glb",
+      "bytes": 6076,
+      "sha256": "bce429e7259d7b48ce8e6b9a5744f649392001a9241130bccee1e1baa9c6eb3f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bacon-raw.glb",
+      "bytes": 5708,
+      "sha256": "89b389bc0318d0243d83097dea5258828933ef9cd99323d4f618b84e9bfb521d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bacon.glb",
+      "bytes": 5696,
+      "sha256": "4b31e93d9bf20616edeab9bc7fe1e840fa0d8c53beaf81d303c70cd03d7d5c27",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bag-flat.glb",
+      "bytes": 11280,
+      "sha256": "97d736b7a0cb00b1b9da5d7e548182ef6e0cef27b979b07ee69d153d4ecf9cd9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bag.glb",
+      "bytes": 6408,
+      "sha256": "17803bb1e467d5cfd5ca9479a206870e60d160548c884b07ea294f1265334a06",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/banana.glb",
+      "bytes": 12348,
+      "sha256": "67c90aa8bef35b8886d6b67c0c4c3249556e28176c893d451b95cd83a156908c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/barrel.glb",
+      "bytes": 26812,
+      "sha256": "da46fd63ab9d1f1a57ea0ef022c8ecea6d9651810975e1f4723b0047b1ffee4d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/beet.glb",
+      "bytes": 10372,
+      "sha256": "72a6fa01c97fd23503f5276b4b3ac9698d7f0617abade486c026c4c1a52eccb3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bottle-ketchup.glb",
+      "bytes": 9620,
+      "sha256": "26b0cd52d36be6c432ba7862cc817f39e5ce74482013a3ac3ba6a6d4730489be",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bottle-musterd.glb",
+      "bytes": 9620,
+      "sha256": "02ce8a5c40b7f08ba330f803cae395f796f38fea550962fc349e9a29227374d0",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bottle-oil.glb",
+      "bytes": 10500,
+      "sha256": "a87a7a6146be0996b17aca3ccd011cfe0d045593db03f89829f88b6228b49d57",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bowl-broth.glb",
+      "bytes": 16628,
+      "sha256": "4729503b0eb8522925a81279bb58f30e13d1c2309e1a9498ef08e801c279b962",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bowl-cereal.glb",
+      "bytes": 12468,
+      "sha256": "5b0fb4c50a4ef915f6136275714361ab7f46f4d865365d10439101f089bf693f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bowl-soup.glb",
+      "bytes": 11188,
+      "sha256": "0ff11d6a54ed9b0592ff24e02ca1dd4d12f47762dd7f571e985b48f3d1467e58",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bowl.glb",
+      "bytes": 6340,
+      "sha256": "92463570dced6e0898cdc11c218c477efa9b1693d6d3c0e661b67119f294ca7b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bread.glb",
+      "bytes": 9468,
+      "sha256": "9bd9db117db654cf1157439d1257a8fc5915ea77a94fb876a5056522b9e49f46",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/broccoli.glb",
+      "bytes": 20452,
+      "sha256": "ea4f789cf8ca924eba1f031d88e7984ff4705acdfb23977a1211cea9c77f2a41",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/burger-cheese-double.glb",
+      "bytes": 44420,
+      "sha256": "d82a5ac064d8c4afa696aea945c94ab6f74b419f589703f902b01c1cc0fdd757",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/burger-cheese.glb",
+      "bytes": 25900,
+      "sha256": "1797e8031017d9d8ebdad93103f59e8ad56482b58665dcb2c6376172f997ef5b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/burger-double.glb",
+      "bytes": 55692,
+      "sha256": "93ef8149094cb26a46ce8d05c0550c13ed68648b1978a8c3dfdac7f0b2b5dbe2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/burger.glb",
+      "bytes": 34536,
+      "sha256": "b982f15d980ef49f3aa295fda03b1926b0b9a29d3d000d139e111d734474c99b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cabbage.glb",
+      "bytes": 15360,
+      "sha256": "6ec1db20d0d1900ed72ff66cb836fe0b0b6bcf63387fb0ff1c15ff80b7647a5c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cake-birthday.glb",
+      "bytes": 115324,
+      "sha256": "3102379c244fa77cdd4818c316037f576f3fb172d28f161ae9e8deead55dac69",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cake-slicer.glb",
+      "bytes": 5060,
+      "sha256": "c9641789e6f0dc6836a5e0788f33a7639f07076fe5c282f7d781d64d6466ed45",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cake.glb",
+      "bytes": 72884,
+      "sha256": "9594766d701142c4f5ab1d36cc40957667cd966281757e887de4d40557e63e09",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/can-open.glb",
+      "bytes": 18428,
+      "sha256": "f07109945d70980bb195682e1f4b3e80338f4add6c7f4d059e0491cd487d6662",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/can-small.glb",
+      "bytes": 15964,
+      "sha256": "c11f0d9b1f4a40b9178009aefd62be64c6de1d9afd06619a1286967151629f24",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/can.glb",
+      "bytes": 13708,
+      "sha256": "f3ee6aad23adb6251adbc988652dff430abc781506759a53a8cc7aca6a87db48",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/candy-bar-wrapper.glb",
+      "bytes": 6120,
+      "sha256": "e3ab321ae95ee32f51f2997283fab26cb4d20d85bed346762d8d7bcfdb7eda4b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/candy-bar.glb",
+      "bytes": 7504,
+      "sha256": "dbccb7d60b6deda5474728110517314002423fa7bd386c3b6370448b5d199158",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/carrot.glb",
+      "bytes": 16364,
+      "sha256": "621949f7fb7947a810a3f6adca7d6166c8f7ef5a1016737cd0d245d12d60ab4e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/carton-small.glb",
+      "bytes": 8352,
+      "sha256": "ade4d3dd7a31147a33bacd921d1b5380d78a5b2049faaf8f926099e1dc729fd8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/carton.glb",
+      "bytes": 9352,
+      "sha256": "b63a5081c6edbda7ba8172e6a776f222e781f886a011a887789b2fde42095d04",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cauliflower.glb",
+      "bytes": 16592,
+      "sha256": "3667f655936f1ad4de753d9b4e2123beb8723fb89b87a7500b462ea31e63f20a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/celery-stick.glb",
+      "bytes": 5964,
+      "sha256": "ddfd088ef8df52c197e2c57d34b7e2058b14402f2aa0011a720978c0d457ad71",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cheese-cut.glb",
+      "bytes": 13456,
+      "sha256": "3937390f5d3cf21434844d7aab87a9c9d1ce75a38e71177959ca5cbdc7a4db14",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cheese-slicer.glb",
+      "bytes": 5496,
+      "sha256": "e1fba08cf61d7ff9329df850b54701e17caec50ee8a45a920f0e900e4f7481bb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cheese.glb",
+      "bytes": 60976,
+      "sha256": "092c9326a27fc51edfaa0353c411875993ac109ee5e8923b681cc39fbb6312d1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cherries.glb",
+      "bytes": 13516,
+      "sha256": "16ddcbc58691bbd95c68a13b0f1e4e5d4059befd3c8b5b7b9b6b6b4ef81690df",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/chinese.glb",
+      "bytes": 19384,
+      "sha256": "6aa08a486ba711b7565062b691d286d16b3916cc01574a4fcb8287d7369e0396",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/chocolate-wrapper.glb",
+      "bytes": 11720,
+      "sha256": "9b64d2baccce76f9567dba15780d59d4378631acc200437e074b0498592cc3c7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/chocolate.glb",
+      "bytes": 12652,
+      "sha256": "40087c3e876830cfcc0a2fbd47f97d3727a4bef450689834f49d971406e4e80e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/chopstic-decorative.glb",
+      "bytes": 5416,
+      "sha256": "3e1d1d03838c9616c688d413d095ad0aa9a48388bf53d15e6e14b205817ba7f8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/chopstick.glb",
+      "bytes": 3008,
+      "sha256": "4cc0380c714daf7a7996d9c5591983a92609c9771ca544089e962ef338788a59",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cocktail.glb",
+      "bytes": 14128,
+      "sha256": "8072ba57658b428f0f33f4cbce7821d91af6c5da0d2ed78956ff9fa3e349519e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/coconut-half.glb",
+      "bytes": 8308,
+      "sha256": "d72e860192b27e3f3634b388d885a7a07afadb16b4233c783e2b68ef94702684",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/coconut.glb",
+      "bytes": 8984,
+      "sha256": "83b11a829c26c75068db48f4f89dd2e7143a076d00d181630975c73d5608c6c5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cookie-chocolate.glb",
+      "bytes": 12344,
+      "sha256": "bf7894020a6d0d0acd120a69d96a9088b226f5d557b7d7a3441e9fc8169d2fe6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cookie.glb",
+      "bytes": 7532,
+      "sha256": "7fa0d30c679f9abc9b884ab10509817d9f0ac813dbb1b36041f05118ca50a68a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cooking-fork.glb",
+      "bytes": 4872,
+      "sha256": "ca4e6250c1ae655833f456e4f4288cdb9954ad19a0ce4becd3eed882676d2a04",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cooking-knife-chopping.glb",
+      "bytes": 7796,
+      "sha256": "f569999df71d6b4f6c604aae58ec9b74f3c5fc15bb51385e684fc20230d6f630",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cooking-knife.glb",
+      "bytes": 5380,
+      "sha256": "4bec734243cb3e8fa636e17a4ef27828bdaecfc8ac23bd847b9b86f6945cb4d2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cooking-spatula.glb",
+      "bytes": 6144,
+      "sha256": "9c005637bf86f99719dfeff9fba5bcf2d436aa1143b747b167d37811c3679f59",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cooking-spoon.glb",
+      "bytes": 6796,
+      "sha256": "113270dd61d3a45929f8ed7ead0d16d6c129aab1131e108dd9304a28a51053a4",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/corn-dog.glb",
+      "bytes": 9152,
+      "sha256": "c7d58988b08d120385eb3a3d322e05e014aa1229729a7c3fed76b3784548df35",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/corn.glb",
+      "bytes": 14284,
+      "sha256": "81c5b7734ec740980d792eeebb39fe06bcbe8e098c625fe2311a5cea0dff8b7a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/croissant.glb",
+      "bytes": 14352,
+      "sha256": "f2f8ee64d7850b262a6af2492cd042fa8eb6506cde49d439360ad1a3df48fe9e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cup-coffee.glb",
+      "bytes": 7872,
+      "sha256": "d74652ad1821bc5dedf1b2e1deb4e0ca0c498aa73880e7df5b91e5e729af6f81",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cup-saucer.glb",
+      "bytes": 7848,
+      "sha256": "0e8ff3b8e938739b0800a17a37f9a61ee5314ed74c6cb609a4defb5bd800ce59",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cup-tea.glb",
+      "bytes": 9780,
+      "sha256": "c2d60aeca48197b75ddb9f1ba145bd5e9c9e66e720b8ab67947f0b2a49ee1edd",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cup.glb",
+      "bytes": 8008,
+      "sha256": "f9d6786fe9836f16ebb10cc1cb5a8ea8d512c7ae6cfa22394af653e5a5b05f09",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cupcake.glb",
+      "bytes": 22724,
+      "sha256": "84b2681793445607b846023f0314abe74f70a65ee51c999df4322348934fb2ce",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cutting-board-japanese.glb",
+      "bytes": 9864,
+      "sha256": "109f169c92c83869defb3e20108c26908d853927f373f39cac20dc37a1d9db5f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cutting-board-round.glb",
+      "bytes": 12608,
+      "sha256": "43c52f55faa71123e97f51310b77140798a5fb4bffd9ad196cf5f636a3800d09",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/cutting-board.glb",
+      "bytes": 10652,
+      "sha256": "067f8a9331d16c65487a748747de2cddab2a77826f23bd7379e4f5da186c78ea",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/dim-sum.glb",
+      "bytes": 7180,
+      "sha256": "ca9df635aea7e553de8b61ed40a8fa314c0e9769caa210d740ad75a21a4c5c80",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/donut-chocolate.glb",
+      "bytes": 12568,
+      "sha256": "857b6c73117598668db118378f6c801df9bb378af7292ff0b2ba919a4faa396c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/donut-sprinkles.glb",
+      "bytes": 20008,
+      "sha256": "f45946b7e81221e9d45fdfab45ee89eeb095ff0d7fb6a3ad9988919cf587d3b7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/donut.glb",
+      "bytes": 11360,
+      "sha256": "7dcd094f063efb215b2e1740c426f5b899776ce63e223ce1b1377af6c7d9ef2f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/egg-cooked.glb",
+      "bytes": 6752,
+      "sha256": "f33c84a8126b947b06f6433bb55e508aaa6e1c9ec2ee3c401251d5acf7456bf7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/egg-cup.glb",
+      "bytes": 6992,
+      "sha256": "bf43b9f0677c4bca2833d71b087a95dbf2e77753bc01b07c66cee7275bf0dc50",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/egg-half.glb",
+      "bytes": 8256,
+      "sha256": "953a877bd500987b1ba010a5b367a5089acad2cfd3a6623b04cac68987700560",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/egg.glb",
+      "bytes": 6044,
+      "sha256": "32e20b7ed798e42e3f121bc39813cd557fe1606f6e6a943478f1fd02c8cfbec3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/eggplant.glb",
+      "bytes": 13416,
+      "sha256": "79bcfd8f2368e6dfe5809f193d28bdef382da3b11a29a465ff364e3ef90a6f2e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/fish-bones.glb",
+      "bytes": 34068,
+      "sha256": "4059c97a1a1b12408a94e74104de88cc7ca0b93de8b29e9904214746a519d6ba",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/fish.glb",
+      "bytes": 31672,
+      "sha256": "5bb8109f83f7ec4609427c6d6de76572c4fc4d055dfc16d47f2c397290c0e29d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/frappe.glb",
+      "bytes": 22548,
+      "sha256": "4e5aafa4bff86fff9e4b5e5ef747cc93edfaa7d50c02f33e3b45480e68017d1b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/fries-empty.glb",
+      "bytes": 11376,
+      "sha256": "5cdc941c5da4bdb69a3d4152d4f7bab5c47dd02bd43960c2ded0640cc46b84f3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/fries.glb",
+      "bytes": 59228,
+      "sha256": "fa172a6333404a473db7b98a6c9a2b74adab1e1181d92bcd39625b89df55d377",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/frikandel-speciaal.glb",
+      "bytes": 25532,
+      "sha256": "fd1bcb89ddf4fafc8a105dee54130714cdf3748e8c0275b34735aa66ca88d4d3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/frying-pan-lid.glb",
+      "bytes": 13856,
+      "sha256": "0ef3b50b783fdd86fb75f141b194c70d8d98a7f97dd7fd00c5c31b643b3d7af2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/frying-pan.glb",
+      "bytes": 19216,
+      "sha256": "66cd36e3361d47f068cd1fc06df422b550058adde2017f306ed93dad7c3d2b9f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ginger-bread-cutter.glb",
+      "bytes": 11972,
+      "sha256": "50610b28d92f27099db0b41168f681190bf0827e2d49f5bb944b12371d05abb8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ginger-bread.glb",
+      "bytes": 7756,
+      "sha256": "6dfd0da43d778029b3d9d317bdda07fa4a9c2716ed3d54bd4cd98417f6140c7f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/glass-wine.glb",
+      "bytes": 23984,
+      "sha256": "7021e2a701419b48fcfba5a1344f12049d84fd6e68fc9e54fbe051ae522a23bb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/glass.glb",
+      "bytes": 4216,
+      "sha256": "acc1dcb7fa436fefd2bbb0ac6eef1e54c04ea543b051e2a3a9c26bf36c253e78",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/grapes.glb",
+      "bytes": 58992,
+      "sha256": "4ea095cc74bbea4215b4e1a35a95af0b6997b9290091a2babc480ad6840ea5b2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/honey.glb",
+      "bytes": 14888,
+      "sha256": "7a28a642f074e22c0a570789655fda0d7bd33727159ab23831ac7d22bf258a94",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/hot-dog-raw.glb",
+      "bytes": 9568,
+      "sha256": "388eb584cb204053c48c27ce3f36f6d0a3b5caa8e5e31a5d001c6f32a4ccb041",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/hot-dog.glb",
+      "bytes": 27700,
+      "sha256": "9248794c75184c195d495d93281a756e850a0f299e9734ac2bd88aa900d720d6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ice-cream-cne.glb",
+      "bytes": 5460,
+      "sha256": "13500e2c169ecf113ff525a9d414bbf034e2103962da9b8195128ff960194b6c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ice-cream-cup.glb",
+      "bytes": 7796,
+      "sha256": "615544b8be8d413ec307cc9d542ec45ec826519f2ba8e133a6817fb3d5d3a298",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ice-cream-scoop-chocolate.glb",
+      "bytes": 9016,
+      "sha256": "875c88628bb286744d7c17540fdff00fca0bfff7254a42326b32ec2bb9ffecd7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ice-cream-scoop-mint.glb",
+      "bytes": 7256,
+      "sha256": "3b2f31984185c667ee680c99c6db521d90cec6ca80d00d420ec4c77a2f2bd18d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/ice-cream.glb",
+      "bytes": 10124,
+      "sha256": "6258b20c40102ec4e86679e39a0618e1a025f302bf7bc8fdc618ebdd520cf83e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/knife-block.glb",
+      "bytes": 20204,
+      "sha256": "cef03be799fed3befbd09f44d883ea9b1c050f9dcb00fa1e5b9cd924a4c8517e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/leek.glb",
+      "bytes": 16648,
+      "sha256": "28aa881c1a71ebe7e480b24ccd215d7ffdfe16ba6fb2959e3132c1f761d8fe92",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/lemon-half.glb",
+      "bytes": 10280,
+      "sha256": "9d4b8dac8b7c0abd5180ef14d74361d8e77d7678e28c4c442ec68b21c35fd207",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/lemon.glb",
+      "bytes": 11924,
+      "sha256": "ed9e6234f54752c01e471ffe0167806431ed7d405983fff10804cd83c63209c0",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/loaf-baguette.glb",
+      "bytes": 12824,
+      "sha256": "c969ea026154653edc7062f1884ff2448a68fa0ec121012cfb1b4435eb2db1cf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/loaf-round.glb",
+      "bytes": 11112,
+      "sha256": "1c77ddba72374a869f165da16217a8e965a82dec61d911396002e1a61a2fe90e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/loaf.glb",
+      "bytes": 9464,
+      "sha256": "d2e490046b919e8b793b1f479b9b3ee941c8fb9e657163d073223f2a39c5f563",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/lollypop.glb",
+      "bytes": 8544,
+      "sha256": "b7bc189eca2aedcfe24445de9ec01a2fd4812caafcbe2f718b6b7f10e031a1a3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/maki-roe.glb",
+      "bytes": 6568,
+      "sha256": "24ee96711ae6ae68f94fc3d78268c0e10a66e8757b60a733d7b3624e4f1d0acb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/maki-salmon.glb",
+      "bytes": 6004,
+      "sha256": "aaf9e30eada4b6daa483c29ed6db0060b9e05c891a63d8a62671b66bb16535a5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/maki-vegetable.glb",
+      "bytes": 6108,
+      "sha256": "1594d0e3d2502dadf4a1e4a318aadb89f697ebd988f97bf7101451e97e5fec2c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-cooked.glb",
+      "bytes": 10540,
+      "sha256": "704fc34f56f3ce18c12383e3be8938c4b7da1843365b1e12b68b3529e06bf8ed",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-patty.glb",
+      "bytes": 9092,
+      "sha256": "7f4e82eed617530fa0ff583f27aa68f19632124fd0160c81354680d928f662e3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-raw.glb",
+      "bytes": 9936,
+      "sha256": "4d57460c350190a59c14cb666ac462d3d46a706af59460b4ea37d02c858668eb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-ribs.glb",
+      "bytes": 14364,
+      "sha256": "64469de217d3536c879d00c4dea773c169912503de03e516e29b6a0c9ca0341e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-sausage.glb",
+      "bytes": 47096,
+      "sha256": "5476fa020781ec57c9d260e40da71383dedb63e5bca6355568f2a9388d52a7ff",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/meat-tenderizer.glb",
+      "bytes": 31372,
+      "sha256": "d1c1a517a9ad79a15adf9621d914b43893a75197c0e56b3b4fdb8faa09118c48",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mincemeat-pie.glb",
+      "bytes": 12700,
+      "sha256": "b3685d53cdaca2d6110fe5569fdcf45a6d9e18c17e025f28c8477eada0af2a94",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mortar-pestle.glb",
+      "bytes": 7232,
+      "sha256": "ecdbff18acbdc41d7094635e15eabfd182a73ce0397633f0290865d007b9985c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mortar.glb",
+      "bytes": 10200,
+      "sha256": "6dc054320c94a5dd01bb0f6b7cfb11d5352b54a6a1b7cfe00777b95a2970b067",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/muffin.glb",
+      "bytes": 10252,
+      "sha256": "396184e9d82e79582858569d68ba5d05640838bc514e952556b9ee044a0e7f87",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mug.glb",
+      "bytes": 20236,
+      "sha256": "5215ef74dbbc3a1c0ecf8d0937adde745bbcbd65d8facd228d9f3371991da435",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mushroom-half.glb",
+      "bytes": 7024,
+      "sha256": "24d1aceddf6ce7575718401d86d5469519458982b3f3869fa787fc4aaaecb7be",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mushroom.glb",
+      "bytes": 8440,
+      "sha256": "9ba28f47de26738f31083e590180aba99568f4399de0ec271924f0b278bac997",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mussel-open.glb",
+      "bytes": 10216,
+      "sha256": "9b4467fc4fdc5faa4b38336278384ff7362fb2f8388c4037f9e2cf54604d68ad",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/mussel.glb",
+      "bytes": 5328,
+      "sha256": "e56a342f632bbee435a3cd09befe0ba871f865694133b1a769081b9e5c4c7c9b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/onion-half.glb",
+      "bytes": 9084,
+      "sha256": "38fed5df667dcd6d47573dddb2f5f5f5399fd0c6c352fca92a96ccfc818f26d8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/onion.glb",
+      "bytes": 8356,
+      "sha256": "fffc1da48e9dceaa6a3527d913d75f8e5169e75f27c944e4977be4959c247f39",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/orange.glb",
+      "bytes": 13088,
+      "sha256": "a85c498e77fcab7da23386699d5af5cda1bcdf2c068b83b9db2fa2da48a06a30",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pan-stew.glb",
+      "bytes": 28316,
+      "sha256": "9846804ff7b4f39f902a365a6a898814b347b65fdf9a395695758fc308545b39",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pan.glb",
+      "bytes": 19956,
+      "sha256": "71abfe3ec45a852b51d8bced9afb997b796996a5ef6cd4beae4d489eea93895c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pancakes.glb",
+      "bytes": 42592,
+      "sha256": "75550fb0eae1169ce4f59b054b0bbaa3de3be67765cd457a7e3e99488e93546e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/paprika-slice.glb",
+      "bytes": 8988,
+      "sha256": "aa3f8d8e9b3a751e0e73de3c778afc0bdeaad45c62f6fd1d149ddb8472e19324",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/paprika.glb",
+      "bytes": 15124,
+      "sha256": "7f98fa7f5a55331629706f4fc6b5b476ea32f26cab6cd25b944891fd30064f13",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/peanut-butter.glb",
+      "bytes": 17408,
+      "sha256": "3d1e37e7179dbd7d017ebd331270d9453b7882013fb543999f3034003c2f41d9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pear-half.glb",
+      "bytes": 11336,
+      "sha256": "d119b3e586c664b3ed4e23dee6ce71ec24f461a9f388915ed14f9a952421cc73",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pear.glb",
+      "bytes": 15556,
+      "sha256": "436e8fdb9dc42100ab0135fc29e68f8609d5b3c5ac7d14062ed9aadfaef4d11f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pepper-mill.glb",
+      "bytes": 25664,
+      "sha256": "7baa2a20d157cebf6a5be3a30550fb47bf2166523b824ba3c2130a1867ec3e3c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pepper.glb",
+      "bytes": 12928,
+      "sha256": "1c603e1ba2317992c16cdcf011074d6db3dc304089f7c6d2390daf2d6d49257f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pie.glb",
+      "bytes": 22420,
+      "sha256": "f071e07f0751727aa5e6e05bd513b57e11af1e91acaf41cd7b1cb43b05de1c79",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pineapple.glb",
+      "bytes": 20248,
+      "sha256": "dfa3b656350273eeddb92fd6a8bf6b90b3bae63b3285880eb66c8835e9c86b91",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pizza-box.glb",
+      "bytes": 8788,
+      "sha256": "6762e9233d74f720486630eb043e7f65cf0f437c6ac77f8b037b7bed2c4ddd23",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pizza-cutter.glb",
+      "bytes": 8584,
+      "sha256": "eb8501836d67ac68e51b89ecfa2df61f80e1e13bba16d619176d8d3be829f495",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pizza.glb",
+      "bytes": 106780,
+      "sha256": "e98eda0a63421bc4e86f063ebd096a21e50254b169ddbba945d2473b59390951",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate-broken.glb",
+      "bytes": 33220,
+      "sha256": "e2ea6a7d9fb93c3f3a5a23aa8ead465a0503b18606facc2f0995e309c642ed03",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate-deep.glb",
+      "bytes": 7944,
+      "sha256": "d9ace0385057e84115be1d7da082340b4563ffd6a4bb6693489e4e193eda9bb3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate-dinner.glb",
+      "bytes": 27908,
+      "sha256": "f6085c9caae201e0d2f0e6ea816ba3ed38e22df0eb08b10c0b9356b0212ad18f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate-rectangle.glb",
+      "bytes": 6756,
+      "sha256": "fec4575a75106d7397c807296069034f65f7c50317c4177b5e03df84e969c8e8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate-sauerkraut.glb",
+      "bytes": 64728,
+      "sha256": "b5506f2bddb0fc401929ebad1ddd21a205d018b4af3918bd2175ec2e09c2a1bc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate.glb",
+      "bytes": 8480,
+      "sha256": "4c1de567b854264b2a9407ec221d33dfd13c7fc18563ea1f33cb8abe3a3d11be",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/popsicle-chocolate.glb",
+      "bytes": 11796,
+      "sha256": "9a45167a87be0d60f12719f1f95c1a19dd44ba9bb849f1e5c76c45d99c8bf1d6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/popsicle-stick.glb",
+      "bytes": 4768,
+      "sha256": "0866c4dda26e1f481231fea1d4681b88f20d1d4933cfb57d2661fc3ea951572e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/popsicle.glb",
+      "bytes": 8116,
+      "sha256": "c599de8f09da9251563c660d5d2e41719e1654ea662b2a33f0da98d9501d6dff",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pot-lid.glb",
+      "bytes": 10992,
+      "sha256": "2112cbeda4068862391b02a22932c33ce669a1ec79522e65061f281a0dbf3cf4",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pot-stew-lid.glb",
+      "bytes": 15824,
+      "sha256": "0e9491fb90a53298eb8594e90649c81a541988654597f06cbbfd2e65f4209fbf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pot-stew.glb",
+      "bytes": 29560,
+      "sha256": "311ba282a85bd722b5093f512579a168e3da949617600196b60d782c11afd6b8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pot.glb",
+      "bytes": 18900,
+      "sha256": "ba84c5ebd769849b7cb0365adf1f6044680e024ba29e0bc1bec93d54100f72b3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pudding.glb",
+      "bytes": 6612,
+      "sha256": "c7a6b5f20d18d8b0540d914accd8d1cced02210d53901ad38d79d6661f71396c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pumpkin-basic.glb",
+      "bytes": 8484,
+      "sha256": "a6148a344c2dcf9e464ebb870f7107ae5b611c6ba9bb2254e363fafdfbbc2ec9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pumpkin.glb",
+      "bytes": 20436,
+      "sha256": "57f1667bfd266afd5eb650e81a7d207078f5d76cbd1a17351bf7503794f69592",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/radish.glb",
+      "bytes": 16456,
+      "sha256": "9cad692ec80a03d726a9ff7e284e99407ebc91e54102ebbadebcbcdcbca922e3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/rice-ball.glb",
+      "bytes": 6200,
+      "sha256": "1c68253d36c0705da38a63226521be1f949bd9ce4b7ff8f8529878cd0aae6e08",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/rollingPin.glb",
+      "bytes": 14304,
+      "sha256": "5be3027c6764a3d09f18113ab5e4714d875f77dfc832a22ab7b42df90643ceed",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/salad.glb",
+      "bytes": 17200,
+      "sha256": "efed57fb8b4263057e27137daf92171879f71a12036d18de58b357ccbac25aa6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sandwich.glb",
+      "bytes": 19724,
+      "sha256": "eba221f9fc24bdaad73467e58ce9c09ec4134baeec01f178e7bb3e87ce3b941e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sausage-half.glb",
+      "bytes": 8852,
+      "sha256": "cf296464799fbbf1e9bb3d30c400d5df337707aa6cfa44a90a0a4a3a50cbb1c8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sausage.glb",
+      "bytes": 9556,
+      "sha256": "a1fd85c3a6b91f52776051d1ab694130491c765cd34596229f139104cc9b9396",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/shaker-pepper.glb",
+      "bytes": 9300,
+      "sha256": "8be03953e4a667ecb21756ce4b58603766296efd36544ea69b50925d207a03b1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/shaker-salt.glb",
+      "bytes": 11792,
+      "sha256": "038d06e0e64aa8f5c0cfe70456ba09e4d49069c112b6807b214a62ab77ce41c1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/skewer-vegetables.glb",
+      "bytes": 22604,
+      "sha256": "943cddcbddca0446f202b0331626d8b46b6126444dcb26d138ef13288b0c3905",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/skewer.glb",
+      "bytes": 16544,
+      "sha256": "48427061cfbd066fa21d1dffc8a0fda0110062a1a43c816d4049adc0e17abed7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soda-bottle.glb",
+      "bytes": 11324,
+      "sha256": "879a49cec70fed49244256c9250e72fdf27dcdc5d2dbb093c9ac9c9a08170f4d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soda-can-crushed.glb",
+      "bytes": 21304,
+      "sha256": "6c052d69d4ec25083f05619bd48086d1666b0ddc9ddec5f6859fcd1f847be554",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soda-can.glb",
+      "bytes": 16384,
+      "sha256": "4ae68cbd532e69353ae1392e95bb57afa7cb2acc98f3bb46dc5a017c765c89fe",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soda-glass.glb",
+      "bytes": 12888,
+      "sha256": "2dc3d8f401d0df4ce0693af5528157e8c263f0e7707e362bb35d23e404ce7dba",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soda.glb",
+      "bytes": 12356,
+      "sha256": "a3682c8cd208872fff480865bccc83a454bd4bd0ee7aed4e3a928d36a6283250",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/soy.glb",
+      "bytes": 5144,
+      "sha256": "00539c5b52b0d21888b3164bfcd6a3c60d3384fb1e3c0668708cc8334b115b98",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/steamer.glb",
+      "bytes": 45700,
+      "sha256": "a3611b750830f39a93e4657b3e53052b6b921897b0da27af9b1346e0bb615d9b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/strawberry.glb",
+      "bytes": 16620,
+      "sha256": "685828642a92681b474c29abbd9cabe98c7bcade62cc50da57ec6658a5b7e8f7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/styrofoam-dinner.glb",
+      "bytes": 24448,
+      "sha256": "8aea06883ec0075b9220e35aab1d9a2faf9364f87fee3493609697371685a182",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/styrofoam.glb",
+      "bytes": 11980,
+      "sha256": "c200d274835a9fdeef0aaa39224199b7abbcb374fb87e3cd41605153d5c1c474",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sub.glb",
+      "bytes": 58388,
+      "sha256": "a927b74fa21cafd9828c9fa11b3b5072f5c887035dc992ef2feac26b44c960f1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sundae.glb",
+      "bytes": 26416,
+      "sha256": "3c2aee04e5a74225a4566dca7cfa80b97ef87673d3fdcd40703d06de80b68797",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sushi-egg.glb",
+      "bytes": 7644,
+      "sha256": "aa0a51a5e5b826e6712f256eabaf391f6c4f59db7c321567373be0fc3cc6a478",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/sushi-salmon.glb",
+      "bytes": 8852,
+      "sha256": "c68c1364b8a1caba3c57c40ed68b767464c637e10c5e1e4c9428a69ab7819013",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/taco.glb",
+      "bytes": 17476,
+      "sha256": "1fdbf0df44c90c04d82d9e88f3b6f4d95932e34af2cc90c34683ff8e43cfa4f9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/tajine-lid.glb",
+      "bytes": 13796,
+      "sha256": "74d722c9aadc73e804ea63d4ccc6556a36697e2ce5393adcb7b03a273901cd67",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/tajine.glb",
+      "bytes": 15644,
+      "sha256": "9afde098ea8798a78c6d4d44c00f43739dff4de354825b78eef4a2d52fb2399f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/tomato-slice.glb",
+      "bytes": 12348,
+      "sha256": "fd9329c4fb881710e2d3029b703db9ad77151faafad5f2029913252275055ab1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/tomato.glb",
+      "bytes": 14084,
+      "sha256": "c2179712b2fd4f5832f79f09f7188c4bc92f05798229d0e58264e1ca2558f4cc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/turkey.glb",
+      "bytes": 37192,
+      "sha256": "7d5edab26f512fdc8a5be1e31023b559b0755fcebff06ef766842e0dd356dbf5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/utensil-fork.glb",
+      "bytes": 4816,
+      "sha256": "9b470b64539caaa7f233171a7bda4555eee7688672efab8e1522cbfbae40c7b5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/utensil-knife.glb",
+      "bytes": 3492,
+      "sha256": "a8478aa01fa5113bba0cd39fdf9c1de3436d4b6c5a6dbc4a826e7fed958badc7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/utensil-spoon.glb",
+      "bytes": 6128,
+      "sha256": "dbb39cce42ceaad607f80a3ee0b25a6f7d8f5feec3688f0c66fb585f4621e5f5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/waffle.glb",
+      "bytes": 47924,
+      "sha256": "0d59883f629013b3e4c89dc4818755b4aaa968beaa8c8ec2a2e2bcbf9f52585b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/watermelon.glb",
+      "bytes": 93884,
+      "sha256": "5992fa8ea001949b01a5e2b035693b885146c575f740e5c4505532c4e7e6f1ba",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/whipped-cream.glb",
+      "bytes": 4916,
+      "sha256": "a15dff0a68a0d4d5780a41a14da09ef4d69976a00b092d5866e1ae5af4a3915f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/whisk.glb",
+      "bytes": 10264,
+      "sha256": "4f165ee6affd4718255b36dc36d55282f926fe4801a9c87dbc8a7fbc1e6fe856",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/whole-ham.glb",
+      "bytes": 11752,
+      "sha256": "a96903e780992a8036b4e98353999e8a527c493ddc2e3963bc070403ab273b6a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/wholer-ham.glb",
+      "bytes": 12916,
+      "sha256": "7372f78703994aa80bec526c89b54ec205881b1a9fa7cb4674d68e3f2589e641",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/wine-red.glb",
+      "bytes": 14200,
+      "sha256": "b86653d8c62c58e3935234d8af7256a6b3d141ec6008c275a473cc850ff3ac17",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/wine-white.glb",
+      "bytes": 13524,
+      "sha256": "9a29e14f47bb2d036d7602161229396796c1abc8c30533a4c791f797de331cb6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathroomCabinet.glb",
+      "bytes": 7216,
+      "sha256": "9db540227acaaedbbadc6a085f4a00460b73944e608afaad4770e53238a3b7f8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathroomCabinetDrawer.glb",
+      "bytes": 34744,
+      "sha256": "f32d09c6dab20fe823d238310f75ce81f24e893a91c2078b12efd3f7fe6c6b10",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathroomMirror.glb",
+      "bytes": 6792,
+      "sha256": "940b986894101ea59b50541554b6dc608a22b133057975849259009012984175",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathroomSink.glb",
+      "bytes": 22536,
+      "sha256": "39d4f19608cab7e0fed52303b2c689f5f51fae1bad9b6913cb53d838875e797e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathroomSinkSquare.glb",
+      "bytes": 15108,
+      "sha256": "360853c822f268e7267c62ef20cf646f170a13d76254cc0804a1d397a4a3ea67",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bathtub.glb",
+      "bytes": 35500,
+      "sha256": "54c405c7035aab63dc41e709dc3c50fc5bcfbc4cddc91ffc54188075a6d25d01",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bear.glb",
+      "bytes": 11884,
+      "sha256": "fd87c08f81dcd652b1f7f61afae9d1f040fa1322ac4ddda6f543ed423b954aed",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bedBunk.glb",
+      "bytes": 40784,
+      "sha256": "a3eccbc4a04340dd84878d959e15eede76f517fb8d4de6862ca46877c88d764e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bedDouble.glb",
+      "bytes": 23368,
+      "sha256": "c49b33e7d797d2ba1111895587dba7ff63b17a712eb9b4ceeb40a598f73e476c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bedSingle.glb",
+      "bytes": 18636,
+      "sha256": "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bench.glb",
+      "bytes": 10756,
+      "sha256": "ba05a6d23a5a5a44da016757632070e47ff7587ce10e2f6d6d52328b4cf5489b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/benchCushion.glb",
+      "bytes": 12500,
+      "sha256": "5186ad938f8b9eff255361fd1fdc48a81f08c318161cde27c93753ab95a2d354",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/benchCushionLow.glb",
+      "bytes": 10268,
+      "sha256": "d1fac209eae2ea7393beefa4932dacb54d500e8f9932a1b17d2a842527df1b2c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bookcaseClosed.glb",
+      "bytes": 23132,
+      "sha256": "9d210448de5e1179541da895450bbc7a39f4cd673d677654cd6b134e4ea0e047",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bookcaseClosedDoors.glb",
+      "bytes": 22644,
+      "sha256": "ff33f535acdb1825c0e958a293642b39665adcae0b1317b650e83d2bb687f4e2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bookcaseClosedWide.glb",
+      "bytes": 23140,
+      "sha256": "55b9903e9646dc407ed5237a1c41c1f0a14f9edc22e3392bdb9a4804d846af6a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bookcaseOpen.glb",
+      "bytes": 18020,
+      "sha256": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/bookcaseOpenLow.glb",
+      "bytes": 11520,
+      "sha256": "6d4d625faf977a2dbf155f1313cd32c6310e463114a1cd4c08cb9f80a5fb1d75",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/books.glb",
+      "bytes": 6864,
+      "sha256": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cabinetBed.glb",
+      "bytes": 7496,
+      "sha256": "b651fafb9e2c8e4adcb8cad3d10dc94404b46fe039b26e66b2c9020df4e5301d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cabinetBedDrawer.glb",
+      "bytes": 16088,
+      "sha256": "e3dfd2e120af3d4d29b66509e317452cd15bd3f57ac8945575462c582adc6de8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cabinetBedDrawerTable.glb",
+      "bytes": 12200,
+      "sha256": "fec6271639df5aff9f8ac75d6679385eab2abb7c8d2f51abeba3ed689ddb6f0d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cabinetTelevision.glb",
+      "bytes": 10524,
+      "sha256": "811719593d676ff76f7b5904d52c845ce0396af2bc9a6a2636c4818ead320b99",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cabinetTelevisionDoors.glb",
+      "bytes": 16876,
+      "sha256": "8959347bfe26b1ac7e44c476f05789466bb84bcd2ad8b0fb40286005399bfcfc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cardboardBoxClosed.glb",
+      "bytes": 5400,
+      "sha256": "4af079dca52960912764574950f0549ff2ae1224b3db1528718629473a2d5d81",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/cardboardBoxOpen.glb",
+      "bytes": 5404,
+      "sha256": "960da412564774c75e7b32f9af0100895e1edb877fc1e70dd34ee2422a2196d4",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/ceilingFan.glb",
+      "bytes": 15284,
+      "sha256": "5fdf7b3c4328875462c9887c6b1f2fad08126ea42e758cf86534639b9ea72044",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chair.glb",
+      "bytes": 10756,
+      "sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chairCushion.glb",
+      "bytes": 12588,
+      "sha256": "33544228984857f2cb502b58452fed72157335f9b1caf29e96da5c9094c53fdc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chairDesk.glb",
+      "bytes": 39016,
+      "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chairModernCushion.glb",
+      "bytes": 7376,
+      "sha256": "245132697e633e907e2b48c86d56f6c8543604a3440a055d1c71c06ce11d2858",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chairModernFrameCushion.glb",
+      "bytes": 18592,
+      "sha256": "fd3351b077cafbd54224e20fa7a3a1b4a4304019cf44c25a6e7709ad71b852b8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/chairRounded.glb",
+      "bytes": 17156,
+      "sha256": "53f4933ec547179c499f04dbda1231cf44b83ec82c7f4ab981cdf680aee5c973",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/coatRack.glb",
+      "bytes": 9948,
+      "sha256": "0f56540d57367ea6fea6b9aedf305d4fc58abeec8ff3b039dbff44360d819c76",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/coatRackStanding.glb",
+      "bytes": 13288,
+      "sha256": "d8231c22dab63ceb9fc8678f6c8ceafc62afa8726b51a73b4ce349043d3cdc91",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/computerKeyboard.glb",
+      "bytes": 3476,
+      "sha256": "9d9135789de2120e9f41ce3f0a56dd1b15f40adcc7888739bb842a2d820da322",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/computerMouse.glb",
+      "bytes": 5868,
+      "sha256": "d3ad1a923f0f7707ef367bb969eb94c9076e211c98c830ba52e133fadc5cdfc0",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/computerScreen.glb",
+      "bytes": 6404,
+      "sha256": "5942cbad29a2d2b956619569926e81d50a4174403d592fece6556e57632dc643",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/desk.glb",
+      "bytes": 15048,
+      "sha256": "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/deskCorner.glb",
+      "bytes": 17984,
+      "sha256": "a6a77ba0083d5ecd34ad50f738867b03ed7b7f469429bb1acc78f423bcc3f034",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/doorway.glb",
+      "bytes": 14532,
+      "sha256": "08983e299822140d580eb55d4b4e4e4552c37bb6e88571e41d2b7b5d2eef987e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/doorwayFront.glb",
+      "bytes": 13016,
+      "sha256": "b5b8e4c14ee1f2ffa10ef5c69badc995ae6fbcc868abac240221c61b8c593b0e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/doorwayOpen.glb",
+      "bytes": 3256,
+      "sha256": "cf05e165ea26dbbeaab4dc6296c143ef5f5a001e2ab5af9cd4fd65739408317e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/dryer.glb",
+      "bytes": 17760,
+      "sha256": "d8b727612fdfc141c0b56360f75b897f1b71d3420c8c0942b5ec626bd3c8303c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/floorCorner.glb",
+      "bytes": 2524,
+      "sha256": "7a3ed4473bd7dc71a7fac74a77c548412ed01caf9fd21be605bc8bbda824f8ff",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/floorCornerRound.glb",
+      "bytes": 5168,
+      "sha256": "d9d5392ecff520a263dd7e5b77e733da125f866002311ea65572731d90fb8990",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/floorFull.glb",
+      "bytes": 2260,
+      "sha256": "99fc5df646d8dc605d6fe35001fe5b15bb7b269cc5c65f4f7793fbc76ff3d822",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/floorHalf.glb",
+      "bytes": 2264,
+      "sha256": "8cf16d67b8185f6c28f957458da92a337f0949d2e127df9a50b53ea5e8894673",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/hoodLarge.glb",
+      "bytes": 4652,
+      "sha256": "e9b60fa02bba74d99103e8ba9d7ca99fbd99299bc57c4f5f84b2add2a6a3afcc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/hoodModern.glb",
+      "bytes": 3968,
+      "sha256": "f5ac7dbadd1d98813c48315e56fa6ab2e8783870b1fb7be30825177bbf2b2afe",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenBar.glb",
+      "bytes": 6004,
+      "sha256": "792c3d31e60c8a8d8c7a28cf7d1efe004c5a601adc1b163a8799dde32c1b559d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenBarEnd.glb",
+      "bytes": 11084,
+      "sha256": "410c6d83defe4ed248a8ec32f81553b56c8b610372d02ecf0e547e3f52cdc0a1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenBlender.glb",
+      "bytes": 18728,
+      "sha256": "f471defb5b2b1cf3b949a1a8aaef0a8b727afe662b0815068cf4e963325a3c1f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinet.glb",
+      "bytes": 10444,
+      "sha256": "7238c57778935ae25db5e57e9f7af3ba7068c71b005ff7cfbff3b6f3b1a13200",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetCornerInner.glb",
+      "bytes": 5184,
+      "sha256": "8d1b69e63048424a0559d1e5c77427fab9021def7dea74cf1c4d3d8ce16e6e69",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetCornerRound.glb",
+      "bytes": 13656,
+      "sha256": "333ab73202cb87b76d4ff94939038dcaf315eda55285bdbeba20d255da488e97",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetDrawer.glb",
+      "bytes": 15384,
+      "sha256": "6f784807e3cadb15b4d2d3db726d93357ea5e6c4f2b6e4c9c064048a2d1d9cfc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetUpper.glb",
+      "bytes": 8168,
+      "sha256": "8f2496feed85a745ffb6e554075b8450d647f8f68b01d6a010fcac1510fc173a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetUpperCorner.glb",
+      "bytes": 13712,
+      "sha256": "b23551ff585b5b804cf3ec0fe046b7bc1e84a387021e3cdb01c93add56444e8d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetUpperDouble.glb",
+      "bytes": 18184,
+      "sha256": "7b2abd976f2e8f1727d6ba23490aaf5fe18db9c5ac66e729ef6fe8de835c039e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCabinetUpperLow.glb",
+      "bytes": 7216,
+      "sha256": "c25293d38ad3d4338142f5bfb6832a2f7e8a069a552fc4a6730231b1b382d33e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenCoffeeMachine.glb",
+      "bytes": 13332,
+      "sha256": "063f582c6fa0f00a9f24e3393dac2295491c4becdaf5513c893ab1a2826b6ec3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenFridge.glb",
+      "bytes": 20116,
+      "sha256": "8af4f4bbb1b5525ad8226e97926a5af60fa8fb20a3cb74dbda5328a9d320dbab",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenFridgeBuiltIn.glb",
+      "bytes": 22616,
+      "sha256": "eedcfbca0a9e565424d941b8cf82ddc0c3c4dfc63911a420bfae058e9a18044c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenFridgeLarge.glb",
+      "bytes": 30632,
+      "sha256": "5851cc59c7e12f6f34a01a2ea93d5b9540be4078c1b703f517239fcede98fb32",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenFridgeSmall.glb",
+      "bytes": 12988,
+      "sha256": "35dab7f63711623be321bfd82072f4ab29fe8006aac9371c6e6b78df2e02f5ed",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenMicrowave.glb",
+      "bytes": 11248,
+      "sha256": "dd6a6c919f4bebc6e2080fe419262cf97a0d6461ead3f3998aa3c9edf4d2bd27",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenSink.glb",
+      "bytes": 23480,
+      "sha256": "7b9610277d71f00dcf1bba49cf4d98d77ce5177e84bf76c7da2f8893e542f743",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenStove.glb",
+      "bytes": 54324,
+      "sha256": "3239edb36295dfca9530a9b9a6ad0aff98ce62e7cf8d13ca2a5a1a6b2a904656",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/kitchenStoveElectric.glb",
+      "bytes": 18604,
+      "sha256": "cf646b960d7dfed1fac27898ff6de1f0671cfa33beecbed06ead7d0684517392",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampRoundFloor.glb",
+      "bytes": 6600,
+      "sha256": "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampRoundTable.glb",
+      "bytes": 6604,
+      "sha256": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampSquareCeiling.glb",
+      "bytes": 5628,
+      "sha256": "57066be51583d83ae60071e8179af275189cb2911ecb9fc24953bb930c8bf118",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampSquareFloor.glb",
+      "bytes": 5624,
+      "sha256": "6466993748d8e184de9ec5b6b0af613867c50c0ce320d1898b1db9e4c27c2561",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampSquareTable.glb",
+      "bytes": 5624,
+      "sha256": "70ec9211af336b1ef3b4da32590b8737b4facf219348c22e6533a1e898cdb13d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/lampWall.glb",
+      "bytes": 4828,
+      "sha256": "a9679ecd3be05731846f22ade97c37069598ca7a06dd9319f50230e63a1ea83c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/laptop.glb",
+      "bytes": 5540,
+      "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeChair.glb",
+      "bytes": 9648,
+      "sha256": "ddfe6bc4b3451bca61666d7b614552d6ed2a03d82fc76244b72ae3155874dc6c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeChairRelax.glb",
+      "bytes": 13904,
+      "sha256": "def698179e44de6cd17f4cfc2730273da54dd25458a29b079fbf4468abe5d98e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeDesignChair.glb",
+      "bytes": 9136,
+      "sha256": "f0766a7d5698974b711adac18a2108f0e74e3a036fa4e4e0ccf91195b0ee5abf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeDesignSofa.glb",
+      "bytes": 9128,
+      "sha256": "b4f4e6850118e409da301df678228c703b6ac02e94fbb9dbde61543af817fa53",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeDesignSofaCorner.glb",
+      "bytes": 13744,
+      "sha256": "fe665d07d53fdc6bc96e9fed453874ba4202b008194e1e24100b067081c62be1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeSofa.glb",
+      "bytes": 9644,
+      "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeSofaCorner.glb",
+      "bytes": 13412,
+      "sha256": "bbdd91791e621ac71321eaf38a2432c53279792ef946707f23b216123bd52655",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeSofaLong.glb",
+      "bytes": 13112,
+      "sha256": "452df1c862f97781615e2c1c832913b48cf6c6f011d3260dc023ff3f117cc9d1",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/loungeSofaOttoman.glb",
+      "bytes": 6960,
+      "sha256": "79087654136d7d69653fdc3b52a02d7833fe13e6a0a56b8dcdf652c611dbd959",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/paneling.glb",
+      "bytes": 3960,
+      "sha256": "69234bb71f54b0241ef6b78c3c7aa8aa855aae745475645f9adec4895296a96c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/pillow.glb",
+      "bytes": 5044,
+      "sha256": "6fae7c190d0b676ef3efd35e5178cef21dffb5c80e1257d8b537ad424da0e5f6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/pillowBlue.glb",
+      "bytes": 5056,
+      "sha256": "8326e018c09cb00c19c2c9b745f521cd7eba1169b755322b04f88440dbfef319",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/pillowBlueLong.glb",
+      "bytes": 5088,
+      "sha256": "b643f81a863595071b7907d3d0dcf5b1b0e3bb6ad8521db37778b2242ba46bbc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/pillowLong.glb",
+      "bytes": 5072,
+      "sha256": "d8490ae920413fd04c85a2164ef384d67a1ca257f761dec1cc7f06fa2c027283",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/plantSmall1.glb",
+      "bytes": 8224,
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/plantSmall2.glb",
+      "bytes": 12996,
+      "sha256": "d7c8ff42c66dd4f9238a73570549813d1ca6c5f6f661d7af9cb764c4fce314b9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/plantSmall3.glb",
+      "bytes": 8424,
+      "sha256": "1aa38b1b22bd19fa4f9f3abd8c4cbf50da2d6fa721cf1f9aa4d80bb89b1bef94",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/pottedPlant.glb",
+      "bytes": 7576,
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/radio.glb",
+      "bytes": 25020,
+      "sha256": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/rugDoormat.glb",
+      "bytes": 13812,
+      "sha256": "bd888e41853342cdc0d34d3f09b99cedc50a144f47b514943b65cdb9a2cfd802",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/rugRectangle.glb",
+      "bytes": 3188,
+      "sha256": "a989d2d59c04e3071e0c90388b113a9a8f339ce1814ef984c51cb6dcd7c8e0eb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/rugRound.glb",
+      "bytes": 10164,
+      "sha256": "c4cdc8f51ed2dbfb853b147521ed40e995307392fd3b19045b2203ea50f376db",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/rugRounded.glb",
+      "bytes": 10876,
+      "sha256": "2ef5cc634bb1060a1a5774cfcaf6e11c235791c99d6b59da5fdbc09edfb95a68",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/rugSquare.glb",
+      "bytes": 3180,
+      "sha256": "18a63634e9bbdde0b309c008f4cd41df8455f7f2ffdb8fe8985fdf8c2cd06b3d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/shower.glb",
+      "bytes": 52020,
+      "sha256": "25c1cebad681fe369dc04839a8f08f5da2ccbd99b3a70aa83fe2e4d1590c6951",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/showerRound.glb",
+      "bytes": 72048,
+      "sha256": "1723208eaba3fb215089e02c8cdd3d7201d0980ad0c7b275319eb539f6094bfb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/sideTable.glb",
+      "bytes": 8800,
+      "sha256": "8227810584f7d37582e4e9ec821c56f1dc54b99c88a8dc74242ea3b7402bc472",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/sideTableDrawers.glb",
+      "bytes": 19072,
+      "sha256": "911145653c11b103b2c2e84f3d019205d1886186015c3b52aceddc3801ae8fdf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/speaker.glb",
+      "bytes": 15744,
+      "sha256": "78230b9fb382a937cb19e4bf7556ee9402d33ac80b1baaee2d2eb89493cfa1fc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/speakerSmall.glb",
+      "bytes": 15244,
+      "sha256": "34db09984703282822f3f57fc9a31bfdfa6a8f6bf8251893d0c907e7ee6601b2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stairs.glb",
+      "bytes": 21616,
+      "sha256": "b442f997583e417fcb32ec89470ecc441b0556f416d3afe00e3f18c806e556a0",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stairsCorner.glb",
+      "bytes": 21576,
+      "sha256": "250d3c51e10fa250c30954b8a3d6bb0d011362be34ba85a50f5bebdd4184e0dc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stairsOpen.glb",
+      "bytes": 39924,
+      "sha256": "cbfe1dc9fd66f1375f9c79ccff7069923655238fdf49c7c366653d17632453a5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stairsOpenSingle.glb",
+      "bytes": 24600,
+      "sha256": "97172c18eff61b844cfa871da32b6c639230adf20901188f378926861e7610de",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stoolBar.glb",
+      "bytes": 11816,
+      "sha256": "a86167a9f92401a61fec7e509ad089ecc552d0f299743add3aeb919acb24e341",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/stoolBarSquare.glb",
+      "bytes": 9784,
+      "sha256": "a7e1099d64eb35416d4d8c9b16921ef12ae7c1c1e6fff5ea75f3ae19cc934a8b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/table.glb",
+      "bytes": 8196,
+      "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCloth.glb",
+      "bytes": 9920,
+      "sha256": "64de52b5c4370724c29feefd68a65b157c55c88592e2096987bbce007ae80bcb",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCoffee.glb",
+      "bytes": 8256,
+      "sha256": "e38bea760fbd514efbb75528d09b4752c91af44677bbb97e6d4386c263525179",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCoffeeGlass.glb",
+      "bytes": 9428,
+      "sha256": "05bf257a086a540b3b79b0c1c7dae35b036ed4d520686aed74ea94ea701c447e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCoffeeGlassSquare.glb",
+      "bytes": 9448,
+      "sha256": "e4a7ebef6ad0dbafee629df78b0edd88433a1059c4dd5fb3d70304ba2f71b945",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCoffeeSquare.glb",
+      "bytes": 8276,
+      "sha256": "bcc81d8919a3af9141c9c93b4520106dd0a90a7144346cd87928014018aac816",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCross.glb",
+      "bytes": 12140,
+      "sha256": "f0d83392aff5df82f6c9585cadff694643dbd30a4ff2b8bb01a00a7a161338a3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableCrossCloth.glb",
+      "bytes": 13852,
+      "sha256": "3c16b86cdf9a9a82b80b97611030a1da2ed2e9e977ac76457e09a1547b0cebbc",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableGlass.glb",
+      "bytes": 9848,
+      "sha256": "a5ed516d18b51cf5db3cc78f1403451f853a81db45510543d3ed56c1dd9c412b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/tableRound.glb",
+      "bytes": 6444,
+      "sha256": "f8daea9124a542a00b7bdacfddac82dc468573d43e44d7b54dd6316e9695754b",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/televisionAntenna.glb",
+      "bytes": 4500,
+      "sha256": "00eea4123b3efc7f8050fd3eaac0a83de3053c9e6cead18dc739260a429b2bb7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/televisionModern.glb",
+      "bytes": 6368,
+      "sha256": "d89519ad0a5f28b5b0dccb0d83209dccf610cda959578238dd21bbf9e219cfc6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/televisionVintage.glb",
+      "bytes": 19392,
+      "sha256": "eb144cc8fb1e7f761e3665226e4266c8868679421d21d6548f24d2abad7c67cf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/toaster.glb",
+      "bytes": 14924,
+      "sha256": "38c1fb7b122be9997758c8ee855d87f28014cf282f24d66d39f4e8d8b236d2af",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/toilet.glb",
+      "bytes": 18112,
+      "sha256": "16165cfd03c56c2cb443b800570810a22ef770f65e7a468f6761d9dc14eaaeae",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/toiletSquare.glb",
+      "bytes": 17548,
+      "sha256": "f241e26a22b0d9512d8455f3e868124f8032710c83c5265a546c19c67ecdd4b9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/trashcan.glb",
+      "bytes": 6452,
+      "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wall.glb",
+      "bytes": 3340,
+      "sha256": "69273d5d623bddfce41d12d4e5eeb5621ea04f1edcbd8f35c00a60c2fd3258b7",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallCorner.glb",
+      "bytes": 4460,
+      "sha256": "0e6521caee1f9282784c52e0f651084e49f575b091ad97bf25540b8049757aef",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallCornerRond.glb",
+      "bytes": 10448,
+      "sha256": "33e87dd846335dca5fce8a0e242225bb97d4a7b47c3ae84df33ba97fe1da33bf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallDoorway.glb",
+      "bytes": 6444,
+      "sha256": "a55be1da05aa80c74749d0c38bd093fa5e2b1eaf21cbc9a7c3a0e6fbcfbe38e2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallDoorwayWide.glb",
+      "bytes": 6468,
+      "sha256": "877af5b239f31f12027e3cec92aa26e97d511e1ae8673a8e3d7d13302d33edf3",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallHalf.glb",
+      "bytes": 3348,
+      "sha256": "24db9f126891b48b443dcfa9f80d79e4321c8780aede83fb6d8f384b3d4eb35f",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallWindow.glb",
+      "bytes": 10744,
+      "sha256": "166a10fddb8a78d942bc2791186913f7015dfee8501d20efd7a7b8f196fc5c3e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/wallWindowSlide.glb",
+      "bytes": 14564,
+      "sha256": "33e51d7ee74f13de318e419b0ebfb31fe7f6e9fd37050f13aa9347641b49376a",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/washer.glb",
+      "bytes": 48104,
+      "sha256": "0c9704df1817d2699b72305b96cde097c9558bacabaef2fd5ab1ff4c03b81abf",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_furniture-kit",
+      "source_path": "Models/GLTF format/washerDryerStacked.glb",
+      "bytes": 64060,
+      "sha256": "efcc2155ef170092dc2602a98179380de3442c2500998a6ca37cc5554d275676",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": []
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-cane-blind.glb",
+      "bytes": 6152,
+      "sha256": "467885ce06f5950116a334c450bdf22432af38ba5c228ac53c96a0473ce50891",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-cane-low-vision.glb",
+      "bytes": 6548,
+      "sha256": "37dfabbcfc579af3ca037e20a8e7147123ab05ff8ded6eb854f795046cebd12c",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-cane.glb",
+      "bytes": 8508,
+      "sha256": "ffa93809757f8ab1d405ca20286113e3d9406c01d5c36e96c780e8a635f7c84d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-crutch.glb",
+      "bytes": 16004,
+      "sha256": "eed99a91760cd2d050ee37618155425c58354953cedf0fc28def2ed72e8561b6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-defibrillator-green.glb",
+      "bytes": 10284,
+      "sha256": "b971802ad1714a3396f0ba5f539fb3a4eaa4f56257a63aa1501a8fa9d8acaae6",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-defibrillator-red.glb",
+      "bytes": 10280,
+      "sha256": "cd8f98e31f55d3080c558721c53019a0e5f9115f56d6736a6406b0835bbb13a2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-glasses.glb",
+      "bytes": 5896,
+      "sha256": "03beacebbdefe0e3e3871361a54807ac276d22bff76bab5ef1a69daef2f2b97d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-mask.glb",
+      "bytes": 15804,
+      "sha256": "494ec612fe07c85de7409bbcb849a286cec49e0046480fbf0661c945015d6c78",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid-sunglasses.glb",
+      "bytes": 6308,
+      "sha256": "991687dd158f7380b7cff367bcccb5396dd7e584242ed8c7d24081bee43359d9",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/aid_hearing.glb",
+      "bytes": 6300,
+      "sha256": "c0f92120c9d1c782177e7fa25a82ac6b5454716033cbe4c5f575edf05ed75d31",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-alien.glb",
+      "bytes": 273272,
+      "sha256": "c95efdc214cb6f43ae0a80ec9b2c39f1e92e8775314f3211be778c6f252cb08b",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-a.glb",
+      "bytes": 269200,
+      "sha256": "10e4f70e4279913b4f78134c9eeb699a11091cd4b452ecccf9d2b27b32206320",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-b.glb",
+      "bytes": 249988,
+      "sha256": "3a0e6c3e431ae9d2016c2c9a91ec3abe8bb45243016a5cae80cbde0b61f8f2a9",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-c.glb",
+      "bytes": 249904,
+      "sha256": "163ed5cb5b130177a64724efd9cf4f681fd73d7072f4f9b83ed584307dad870a",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-d.glb",
+      "bytes": 255988,
+      "sha256": "788767a12ed89cea1c6b2617be1a9b7ddd999e9ed283baaac7cddfbe69720ccf",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-e.glb",
+      "bytes": 245116,
+      "sha256": "265a52129eb18106c16aa25863ef691c97eb959a19b43f63857df933f6439b58",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-f.glb",
+      "bytes": 256600,
+      "sha256": "67ec9b7d30a59f292dbd9a864cc4ef118f98b156203f2285addb1ab6997f9106",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-knight.glb",
+      "bytes": 258268,
+      "sha256": "c596aef8085dc839f244e9500a2ec15f5f40d258bf74cdeabf2f6b2119f8035b",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-a.glb",
+      "bytes": 245232,
+      "sha256": "c1cba637e1d946822df07385fabf9d1bc55255ce19e0e8f7124d767e03987126",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-b.glb",
+      "bytes": 238300,
+      "sha256": "81464391ab3291bc78d23c33d5a5313cfab43469285a8e1f02b974aecbd4f943",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-c.glb",
+      "bytes": 259876,
+      "sha256": "6bb3b1ac8b196fd005dd5cb73621cd88d8a44d1f0f92fcf0c03f3b47ac9b9a74",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-d.glb",
+      "bytes": 243700,
+      "sha256": "bded80fb516310186bf151b040696295395043b520a77d09533e20445dd4c02a",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-e.glb",
+      "bytes": 235644,
+      "sha256": "7b67dbd3b1873a8182e78b1764db008496e4c3b871db59f45ed224852c238fd4",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-f.glb",
+      "bytes": 247520,
+      "sha256": "83fa60802557199778ab606e5ee3b2da2140ef35839ac4fb557ef95dbac9c5d4",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-g.glb",
+      "bytes": 263036,
+      "sha256": "14e4b60c26a330b8dcd52f1e5a36ba124869600f9fa94075fbc6a4665f6f6525",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-raider.glb",
+      "bytes": 264756,
+      "sha256": "00db0d50e4da865d95c7fd9caad9a49277f8809423f5d318387caa1dce7861d4",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-robot.glb",
+      "bytes": 264540,
+      "sha256": "ce2e1622c975d6e1901702b3bed070bc184c37a02eb9c819c976fd8ced359936",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-soldier.glb",
+      "bytes": 281620,
+      "sha256": "5efff735e893f2fb03ef2863140a74cd40e3305ead1a609924738aee51e9b1ad",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-worker.glb",
+      "bytes": 260236,
+      "sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-zombie.glb",
+      "bytes": 239680,
+      "sha256": "f13105173ed2e10abbb83e9935f015cfae8ca0caa125e6444992e9d866ee6b68",
+      "rigged": true,
+      "animations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/item-luggage-upright.glb",
+      "bytes": 12808,
+      "sha256": "09af18a3c1fcd544dc074aeb07d6b029b4881814dae28e715ac81cc3a16c8dd5",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/item-luggage.glb",
+      "bytes": 8896,
+      "sha256": "52a43232de521a4131ca0ae2d6956962d55b72e768470834ba5982801557dcca",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/shield-rectangle.glb",
+      "bytes": 13300,
+      "sha256": "ff8cc1d280c8fa04e44e4f404d1e71bbef1a8e866ce39abf9becbe5c46795389",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/shield-round.glb",
+      "bytes": 15576,
+      "sha256": "dda06a4c532a12521a3cc22b7e3a07982f4c981fdd3db7de64c61a6bd4ac583e",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/weapon-arrow.glb",
+      "bytes": 7296,
+      "sha256": "58788069d823cd9509700d4fd58c2c6b74baf1968855582a80505e016d7a6be2",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/weapon-bow.glb",
+      "bytes": 8704,
+      "sha256": "aafc921de06ad9314ce27efc03302c26d28caa72a70a84ce627dded3b3e44b94",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/weapon-shooter.glb",
+      "bytes": 14064,
+      "sha256": "1f54a5739c298bc6a7f284ae425f60ca910176018c84036ad1a8433cbe419652",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/weapon-spear.glb",
+      "bytes": 7296,
+      "sha256": "2576c07d71b86f59c579824cc4592c2988a63be767ef6e3f71c66dbea2a6a615",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/weapon-sword.glb",
+      "bytes": 9356,
+      "sha256": "490b15c0f8faa75f1db44bbd4f11c1d2e3b359c93d278fcc9cd9f82b85e10421",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/wheelchair-deluxe.glb",
+      "bytes": 60572,
+      "sha256": "d1750f49eea94c181ba9d4de174ce1b13ac1a1cfeecfd54b8557f23e51a764b8",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/wheelchair-power-deluxe.glb",
+      "bytes": 90496,
+      "sha256": "df5d5abb7bd70e677fd6158a1d842b018da0c743b3afb84b36361df8c87b9d3d",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/wheelchair-power.glb",
+      "bytes": 76648,
+      "sha256": "bb0dae8c2b35f13ecd3ba589caaee4af88b29935125dddf5a92dbe394fb31005",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    },
+    {
+      "pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/wheelchair.glb",
+      "bytes": 56660,
+      "sha256": "661506d6a6c26d6114fd67ca4c832246e76ab0078180539d26e11d1d617c2f31",
+      "rigged": false,
+      "animations": [],
+      "external_dependencies": [
+        "Textures/colormap.png"
+      ]
+    }
+  ]
+}

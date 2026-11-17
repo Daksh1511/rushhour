@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "used": [],
+  "planned": [
+    {
+      "name": "expo",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "iOS development/build"
+    },
+    {
+      "name": "react",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "UI"
+    },
+    {
+      "name": "react-native",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "Native controls"
+    },
+    {
+      "name": "expo-router",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "Navigation"
+    },
+    {
+      "name": "three",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "3D rendering"
+    },
+    {
+      "name": "@react-three/fiber",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "React Native 3D binding"
+    },
+    {
+      "name": "expo-gl",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "Graphics context"
+    },
+    {
+      "name": "expo-asset",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "Asset loading"
+    },
+    {
+      "name": "expo-file-system",
+      "version": null,
+      "license_status": "verify_at_install",
+      "purpose": "Local saves"
+    }
+  ]
+}

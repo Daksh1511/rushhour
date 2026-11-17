@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "behavior": "waiting",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "idle",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "loop",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "walking",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "walk",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "loop",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "seated",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "sit",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "loop",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "carrying",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "holding-both",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "inspect",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "happy",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "emote-yes",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "one-shot",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "annoyed",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "emote-no",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "one-shot",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "dialogue",
+      "source_pack": "kenney_mini-characters",
+      "source_clip": "interact-right",
+      "candidate_models": [
+        "character-female-a.glb",
+        "character-male-a.glb",
+        "character-worker.glb"
+      ],
+      "loop_mode": "inspect",
+      "status": "planned",
+      "runtime_used": false,
+      "derived_clip": false,
+      "output_path": null,
+      "playback_settings": null,
+      "verification": "named clip exists in source; visual and lifecycle tests pending"
+    }
+  ]
+}

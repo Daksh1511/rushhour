@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.glb binary
+*.png binary
+*.docx binary
+docs/licenses/* -text -whitespace
+src/contract/rushhour-contract.ts -text -whitespace
