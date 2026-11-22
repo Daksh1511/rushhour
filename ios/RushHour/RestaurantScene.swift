@@ -1,0 +1,236 @@
+import SwiftUI
+import RealityKit
+import Combine
+
+enum PreviewMotion: String, CaseIterable, Identifiable {
+    case idle, walk, sit
+    var id: String { rawValue }
+    var title: String { switch self { case .idle: "Idle"; case .walk: "Walk"; case .sit: "Sit" } }
+}
+
+@MainActor
+final class RestaurantScene: ObservableObject {
+    @Published private(set) var ready = false
+    @Published private(set) var errorMessage: String?
+    @Published private(set) var mode: PreviewMotion = .idle
+    @Published private(set) var actorCount = 1
+    @Published private(set) var userPaused = false
+    @Published private(set) var fps = 0
+    @Published private(set) var meshCount = 0
+    @Published private(set) var clipSummary = "Loading"
+
+    private weak var view: ARView?
+    private var root = AnchorEntity(world: .zero)
+    private var actors = Entity()
+    private var templates: [String: Entity] = [:]
+    private var controllers: [AnimationPlaybackController] = []
+    private var subscription: Cancellable?
+    private var loading: Task<Void, Never>?
+    private var isLoading = false
+    private var active = true
+    private var reducedMotion = false
+    private var elapsed: Float = 0
+    private var statsTime: Double = 0
+    private var statsFrames = 0
+
+    func attach(to view: ARView) {
+        self.view = view
+        view.environment.background = .color(UIColor(red: 0.94, green: 0.87, blue: 0.75, alpha: 1))
+        loading = Task { await reload() }
+    }
+
+    func detach() {
+        loading?.cancel()
+        subscription?.cancel()
+        subscription = nil
+        controllers.forEach { $0.stop() }
+        controllers.removeAll()
+        view?.scene.anchors.removeAll()
+        templates.removeAll()
+        actors = Entity()
+        view = nil
+    }
+
+    func reload() async {
+        guard let view, !isLoading else { return }
+        isLoading = true
+        defer { isLoading = false }
+        ready = false
+        errorMessage = nil
+        subscription?.cancel()
+        controllers.forEach { $0.stop() }
+        controllers.removeAll()
+        view.scene.anchors.removeAll()
+        root = AnchorEntity(world: .zero)
+        actors = Entity()
+        elapsed = 0
+        statsTime = 0
+        statsFrames = 0
+        do {
+            if templates.isEmpty {
+                for name in ["worker-idle", "worker-walk", "worker-sit", "table", "chair", "counter", "plant"] {
+                    try Task.checkCancellation()
+                    guard let url = Bundle.main.url(forResource: name, withExtension: "usdz", subdirectory: "Models") else {
+                        throw CocoaError(.fileNoSuchFile)
+                    }
+                    templates[name] = try await Entity(contentsOf: url)
+                }
+            }
+            try Task.checkCancellation()
+            for motion in PreviewMotion.allCases {
+                guard let entity = templates["worker-\(motion.rawValue)"], !entity.availableAnimations.isEmpty else {
+                    throw SceneLoadError.missingAnimation(motion.rawValue)
+                }
+            }
+            createRoom()
+            root.addChild(actors)
+            view.scene.addAnchor(root)
+            rebuildActors()
+            clipSummary = PreviewMotion.allCases.map { "\($0.rawValue) ✓" }.joined(separator: " · ")
+            subscription = view.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+                self?.tick(event.deltaTime)
+            }
+            ready = true
+            print("RUSHHOUR_SCENE_READY clips=idle,walk,sit actors=\(actorCount) parts=\(meshCount)")
+        } catch is CancellationError {
+            templates.removeAll()
+            return
+        } catch {
+            templates.removeAll()
+            errorMessage = error.localizedDescription
+            print("RUSHHOUR_SCENE_ERROR \(error)")
+        }
+    }
+
+    func setMode(_ mode: PreviewMotion) { self.mode = mode; rebuildActors() }
+    func setActorCount(_ count: Int) { actorCount = count == 6 ? 6 : 1; rebuildActors() }
+    func togglePause() { userPaused.toggle(); updatePlayback() }
+    func setActive(_ active: Bool) { self.active = active; updatePlayback() }
+    func setReducedMotion(_ value: Bool) { reducedMotion = value; updatePlayback() }
+
+    private func updatePlayback() {
+        for controller in controllers {
+            if userPaused || !active || reducedMotion { controller.pause() } else { controller.resume() }
+        }
+    }
+
+    private func rebuildActors() {
+        guard let template = templates["worker-\(mode.rawValue)"] else { return }
+        controllers.forEach { $0.stop() }
+        controllers.removeAll()
+        actors.children.removeAll()
+        elapsed = 0
+        for index in 0..<actorCount {
+            let pivot = Entity()
+            let character = template.clone(recursive: true)
+            normalize(character, height: 0.95)
+            pivot.addChild(character)
+            let row = index / 3
+            let column = index % 3
+            pivot.position = actorCount == 1 ? [0, 0, 0.9] : [Float(column-1) * 0.85, 0, Float(row) * 0.85 + 0.25]
+            if mode == .sit {
+                let chair = templates["chair"]!.clone(recursive: true)
+                normalize(chair, height: 0.65)
+                chair.position = [0, 0, -0.08]
+                pivot.addChild(chair)
+            }
+            actors.addChild(pivot)
+            for animation in character.availableAnimations {
+                controllers.append(character.playAnimation(animation.repeat(), transitionDuration: 0.15))
+            }
+        }
+        meshCount = countModels(root)
+        updatePlayback()
+        print("RUSHHOUR_ACTORS mode=\(mode.rawValue) count=\(actorCount) controllers=\(controllers.count)")
+    }
+
+    private func tick(_ delta: TimeInterval) {
+        guard active else { return }
+        statsTime += delta
+        statsFrames += 1
+        if statsTime >= 1 {
+            fps = Int((Double(statsFrames) / statsTime).rounded())
+            statsFrames = 0
+            statsTime = 0
+        }
+        guard !userPaused, !reducedMotion, mode == .walk else { return }
+        elapsed += Float(min(delta, 0.1))
+        for (index, actor) in actors.children.enumerated() {
+            let phase = (elapsed * 0.45 + Float(index) * 0.35).truncatingRemainder(dividingBy: 4)
+            let forward = phase < 2
+            actor.position.x = forward ? phase - 1 : 3 - phase
+            actor.position.z = 0.4 + Float(index) * 0.28
+            actor.orientation = simd_quatf(angle: forward ? .pi/2 : -.pi/2, axis: [0,1,0])
+        }
+    }
+
+    private func createRoom() {
+        let camera = PerspectiveCamera()
+        camera.camera.fieldOfViewInDegrees = 35
+        camera.look(at: [0, 0.3, 0], from: [4.8, 5.8, 7.6], relativeTo: nil)
+        root.addChild(camera)
+        let light = DirectionalLight()
+        light.light.intensity = 2400
+        light.look(at: .zero, from: [2, 6, 4], relativeTo: nil)
+        root.addChild(light)
+        let fill = PointLight()
+        fill.light.intensity = 650
+        fill.position = [-2, 3, 2]
+        root.addChild(fill)
+        box(size: [4.5, 0.12, 4], position: [0,-0.06,0], color: UIColor(red: 0.83, green: 0.67, blue: 0.46, alpha: 1))
+        box(size: [4.5, 1.2, 0.12], position: [0,0.6,-2], color: UIColor(red: 0.96, green: 0.91, blue: 0.8, alpha: 1))
+        box(size: [0.12, 1.2, 4], position: [-2.25,0.6,0], color: UIColor(red: 0.87, green: 0.81, blue: 0.67, alpha: 1))
+        for x in -3...3 {
+            box(size: [0.015, 0.003, 3.9], position: [Float(x)*0.6,0.002,0], color: UIColor(white: 0.4, alpha: 1))
+        }
+        place("table", height: 0.68, at: [-0.8,0,-0.15])
+        place("table", height: 0.68, at: [0.9,0,-0.35])
+        place("chair", height: 0.65, at: [-1.3,0,0.1])
+        place("chair", height: 0.65, at: [1.4,0,-0.1])
+        place("counter", height: 0.85, at: [0.2,0,-1.5])
+        place("plant", height: 0.9, at: [-1.8,0,-1.6])
+        box(size: [0.8,0.42,0.035], position: [-0.6,0.83,-1.92], color: UIColor(red: 0.26, green: 0.39, blue: 0.3, alpha: 1))
+    }
+
+    private func normalize(_ entity: Entity, height: Float) {
+        let bounds = entity.visualBounds(relativeTo: entity)
+        let scale = height / max(bounds.extents.y, 0.001)
+        entity.scale = SIMD3(repeating: scale)
+        entity.position.y = -bounds.min.y * scale
+    }
+
+    private func place(_ name: String, height: Float, at position: SIMD3<Float>) {
+        guard let source = templates[name] else { return }
+        let instance = source.clone(recursive: true)
+        normalize(instance, height: height)
+        instance.position += position
+        root.addChild(instance)
+    }
+
+    private func box(size: SIMD3<Float>, position: SIMD3<Float>, color: UIColor) {
+        let entity = ModelEntity(mesh: .generateBox(size: size), materials: [SimpleMaterial(color: color, roughness: 0.9, isMetallic: false)])
+        entity.position = position
+        root.addChild(entity)
+    }
+
+    private func countModels(_ entity: Entity) -> Int {
+        (entity.components[ModelComponent.self] == nil ? 0 : 1) + entity.children.reduce(0) { $0 + countModels($1) }
+    }
+}
+
+private enum SceneLoadError: LocalizedError {
+    case missingAnimation(String)
+    var errorDescription: String? { switch self { case .missingAnimation(let name): "The \(name) animation is missing from the bundled model." } }
+}
+
+struct RestaurantSceneView: UIViewRepresentable {
+    let controller: RestaurantScene
+    func makeUIView(context: Context) -> ARView {
+        let view = ARView(frame: .zero, cameraMode: .nonAR, automaticallyConfigureSession: false)
+        controller.attach(to: view)
+        return view
+    }
+    func updateUIView(_ uiView: ARView, context: Context) { }
+    static func dismantleUIView(_ uiView: ARView, coordinator: RestaurantScene) { coordinator.detach() }
+    func makeCoordinator() -> RestaurantScene { controller }
+}

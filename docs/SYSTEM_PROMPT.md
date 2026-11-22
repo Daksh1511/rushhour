@@ -15,8 +15,10 @@ identical game results. It uses guest play and local saves. Do not add voice,
 accounts, cloud services, additional scenarios or the production game brain.
 
 Keep native UI, 3D presentation, game state and persistence separate. The
-teammate's future engine enters through src/engine/index.ts. Preserve the
-shared contract and document integration gaps. Animation never determines
+app is native SwiftUI and RealityKit, opened in ios/RushHour.xcodeproj.
+The future engine enters through a Swift adapter boundary. Preserve the
+TypeScript reference contract; agree on JSON bridging or a native package
+with the teammate before integration. Document integration gaps. Animation never determines
 money, score, event choice or story outcome.
 
 Work on one bounded task. Use its economical OpenAI or Claude option. Do not

@@ -4,7 +4,7 @@ The public interface in `src/contract/rushhour-contract.ts` is extracted from bo
 
 ## Prototype boundary
 
-The temporary adapter implements the interface using one scenario and authored transitions. It supports catalog lookup, create, forecast, planning, plan submission, advance, available adjustments, decision resolution, review continuation, result, summary, restart and serialization. Unsupported but syntactically valid inputs return a defined error rather than silently selecting another option.
+Following the November 17 native Swift decision, a Swift protocol will mirror the interface semantics using one scenario and authored transitions. It supports catalog lookup, create, forecast, planning, plan submission, advance, available adjustments, decision resolution, review continuation, result, summary, restart and serialization. Unsupported but syntactically valid inputs return a defined error rather than silently selecting another option.
 
 The UI takes options from the adapter catalog. In this version it exposes one challenge/situation and only supported presets. `MonthlyPlan` remains the public input type. A typed presentation mapping identifies the allowed authored presets; detailed numerical consequences remain inside the adapter/content layer.
 
@@ -14,9 +14,9 @@ Share tests for shapes, phases, purity, error handling, stable replay, restart a
 
 ## Teammate handoff
 
-Request the engine package/version, exported interface hash, supported catalog, pure interface tests, fixture saves, save migration policy and documented event identifiers. Import it through `src/engine/index.ts` after its own tests pass. Map unknown event IDs to a generic speaker/gesture so new content does not crash the scene.
+Request the engine package/version, exported interface hash, supported catalog, pure interface tests, fixture saves, save migration policy and documented event identifiers. Select it through the planned Swift engine factory after its own tests pass. A TypeScript package must first supply a pure JavaScript bundle and a tested JavaScriptCore/JSON command adapter, or the teammate must provide a native Swift package. Agree on this delivery format before T12; no bridge is implemented in T01. Map unknown event IDs to a generic speaker/gesture so new content does not crash the scene.
 
-A matching TypeScript interface is necessary but not sufficient. Test phase behavior, catalog meanings, numeric units, error semantics, scene slot mapping, save versions and deterministic replay. The prototype's private state cannot be assumed compatible with the production engine's private state.
+The frozen TypeScript file is a reference, not compiled into the iOS app. A matching interface is necessary but not sufficient. Test phase behavior, catalog meanings, numeric units, error semantics, scene slot mapping, save versions and deterministic replay. The prototype's private state cannot be assumed compatible with the production engine's private state.
 
 ## Known gaps to discuss
 

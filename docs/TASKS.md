@@ -27,9 +27,9 @@ Deliver the approved scope, source differences, task matrix, assistant instructi
 
 ## T01 Prove 3D on iOS
 
-Use `experiment/T01-native-3d`. Scaffold a current stable Expo/TypeScript app in a temporary directory, then merge selected files into the existing root. Pin compatible Expo, React Native, React, React Three Fiber, Three.js and Expo GL versions in the lockfile; follow their current official compatibility instructions. Add the smallest scene: one floor, table, chair and animated character.
+Use `experiment/T01-native-3d`. The owner selected native Swift on November 17. Create `ios/RushHour.xcodeproj` with SwiftUI and RealityKit, a shared scheme and bundled USDZ files. Keep conversions outside the build and preserve selected GLB sources and texture dependencies. Record Xcode/SDK versions. Add the smallest scene: one floor, table, chair and animated character.
 
-Verify `idle`, `walk` and `sit`, GLB loading, material colors, independent character skeleton clones, fixed camera, safe areas, background transparency or a background plane, foreground depth, pause/resume and teardown. Test on a real iPhone: a simulator screenshot is insufficient for the GL gate. Record device, OS, build method, frame rate, sustained memory behavior and failures. Provisional target: stable 30 FPS with six actors, no crashes over ten minutes or repeated background/resume. Tune after measuring, not by inventing numbers.
+Verify `idle`, `walk` and `sit`, converted USDZ loading, material colors, independent character skeleton clones, fixed camera, safe areas, background transparency or a background plane, foreground depth, pause/resume and teardown. Test on a real iPhone: a simulator screenshot is insufficient for the physical-performance gate. Record device, OS, build method, frame rate, sustained memory behavior and failures. Provisional target: stable 30 FPS with six actors, no crashes over ten minutes or repeated background/resume. Tune after measuring, not by inventing numbers.
 
 Exit: a short video and reproducible iOS build, documented versions, source assets identified, and a clear pass/fail. If a device is not yet available, other independent UI work may continue, but do not mark native 3D verified. No manual app initialization is required from the owner now; ask only if device trust, signing, or account access actually needs their action.
 
@@ -39,15 +39,15 @@ Design welcome, service and dialogue/planning states on a small and large portra
 
 ## T03 Build the app shell
 
-Create welcome, scenario introduction, forecast, plan, service, review, results, history and settings routes. Use one component system only; the original Reusables proposal may be used if compatible. Prefer a small styled native component set over adding several kits. Add loading, empty, disabled and error states. Force portrait and light appearance initially; document that choice. Add a typed engine service boundary and scene error fallback. Verify route transitions, back behavior and safe-area layout on iOS.
+Create welcome, scenario introduction, forecast, plan, service, review, results, history and settings routes. Use a small SwiftUI component set and NavigationStack; the original React/Reusables proposal is superseded. Add loading, empty, disabled and error states. Force portrait and light appearance initially; document that choice. Add a typed engine service boundary and scene error fallback. Verify route transitions, back behavior and safe-area layout on iOS.
 
 ## T04 Prepare the actual assets
 
-Select two customer variants and one worker, a small furniture set and six food props. Copy only needed GLBs and any referenced dependencies into the app. Use stable asset IDs. Mark every file as candidate, imported, used, modified or retired. Hash source and output, preserve licenses, and record units, scale, camera, pivot, textures and conversions. Reuse actual clip names from inventory. Verify palette textures and assets load without the parent source folders. Do not fabricate an eating/talking clip.
+Select two customer variants and one worker, a small furniture set and six food props. Preserve selected GLBs and referenced dependencies under `assets/native-source`, and bundle only their registered USDZ derivatives into the app. Use stable asset IDs. Mark every file as candidate, imported, used, modified or retired. Hash source and output, preserve licenses, and record units, scale, camera, pivot, textures and conversions. Reuse actual clip names from inventory. Verify palette textures and assets load without the parent source folders. Do not fabricate an eating/talking clip.
 
 ## T05 Implement the scripted adapter
 
-Implement `RushHourEngine` behind `src/engine/index.ts` with authored transitions, not a restaurant simulation. Support one catalog situation and the existing lifecycle, validation/error codes, snapshots, decisions, restart and serialization. Keep unknown engine-private state untouched by the UI. Stable event IDs connect story events to presentation cues.
+Implement a Swift `RushHourEngine` protocol behind one engine-factory selection point with authored transitions, not a restaurant simulation. Support one catalog situation and the existing lifecycle, validation/error codes, snapshots, decisions, restart and serialization. Keep unknown engine-private state untouched by the UI. Stable event IDs connect story events to presentation cues.
 
 Create golden replays for at least three complete answer sequences. Verify same input sequence gives the same canonical result, each available choice is handled, altered choices yield defined differences, invalid calls return an error without mutation, and save/resume preserves the next decision. Different seeds do not change this prototype's scripted outcome; explain why “new version” is not offered yet. Do not import production balancing formulas to fill gaps.
 
@@ -67,7 +67,7 @@ Add reusable paths and animation states: arrive, wait, walk to seat, sit, receiv
 
 ## T09 Persist and replay
 
-Use local versioned JSON, a serialized write queue, a temporary file and verified replace/rename behavior for the selected Expo API. Save after accepted state changes and the current presentation checkpoint. Keep a last-known-good backup. Handle corrupt or unsupported saves without overwriting them. Resume an unanswered decision; do not apply a confirmed choice twice. Store completed runs before reset, preserve history, and require confirmation only for user-triggered destructive data deletion.
+Use local versioned JSON, a serialized write queue, a temporary file and verified atomic-write/replace behavior using Foundation file APIs. Save after accepted state changes and the current presentation checkpoint. Keep a last-known-good backup. Handle corrupt or unsupported saves without overwriting them. Resume an unanswered decision; do not apply a confirmed choice twice. Store completed runs before reset, preserve history, and require confirmation only for user-triggered destructive data deletion.
 
 Exit: kill/relaunch at each transition, interrupt a write, background/resume, retry an identical answer sequence, and inspect history. Tests must distinguish unavailable storage from invalid game state.
 
@@ -81,4 +81,4 @@ Provide verified build/install steps, screenshots, a full month recording, test 
 
 ## T12 Integrate the teammate brain later
 
-Obtain the package, exact contract hash, fixture saves and shared contract tests. Run engine-interface checks against both adapters, isolate true simulation tests for the production engine, then switch the configured adapter. Test all current screens and representative saves. Preserve scripted saves with an explicit migration or parallel save namespace; do not feed incompatible internal state into the new engine. Record any contract changes as coordinated versioned decisions. This task does not authorize building the production brain ourselves.
+Obtain the package, exact contract hash, fixture saves and shared contract tests. Agree on a native Swift package or a JavaScriptCore/JSON bridge for a pure JavaScript build; Swift cannot directly import TypeScript. Test bridge errors, numeric encoding and serialization before wiring screens. Run engine-interface checks against both adapters, isolate true simulation tests for the production engine, then switch the configured adapter. Test all current screens and representative saves. Preserve scripted saves with an explicit migration or parallel save namespace; do not feed incompatible internal state into the new engine. Record any contract changes as coordinated versioned decisions. This task does not authorize building the production brain ourselves.

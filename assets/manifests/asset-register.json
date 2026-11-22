@@ -97,14 +97,25 @@
       "source_path": "Models/GLTF format/tableRound.glb",
       "source_sha256": "f8daea9124a542a00b7bdacfddac82dc468573d43e44d7b54dd6316e9695754b",
       "license": "CC0-1.0",
-      "status": "candidate",
-      "runtime_used": false,
-      "output_path": null,
-      "output_sha256": null,
-      "purpose": "T01 3D experiment and initial restaurant selection",
-      "modifications": [],
-      "conversion_tool": null,
-      "verification": "GLB metadata inspected; native rendering not tested"
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/Models/table.usdz",
+      "output_sha256": "363360113136b19f7e0ea230a3b978a9b9711b1aee306b583f0eac946406a20e",
+      "purpose": "T01 native RealityKit restaurant preview",
+      "modifications": [
+        "GLB converted to USDZ; character clips selected without keyframe editing; external texture packaged"
+      ],
+      "conversion_tool": "Apple USD Tools 0.25.2; tools/convert_native_assets.py",
+      "verification": "USD compliance and hashes passed; visible in iOS 27.2 simulator. Physical device pending.",
+      "source_copy": "assets/native-source/kenney_furniture-kit/Models/GLTF format/tableRound.glb",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "license_notice": "docs/licenses/kenney-furniture-kit.txt",
+      "derivatives": [
+        "table"
+      ],
+      "derivative_manifest": "assets/manifests/native-assets.json",
+      "runtime_settings": "docs/ARCHITECTURE.md",
+      "change_record": "docs/changes/2026-11-18-001.json"
     },
     {
       "id": "furniture-kit--table",
@@ -127,14 +138,25 @@
       "source_path": "Models/GLTF format/chair.glb",
       "source_sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
       "license": "CC0-1.0",
-      "status": "candidate",
-      "runtime_used": false,
-      "output_path": null,
-      "output_sha256": null,
-      "purpose": "T01 3D experiment and initial restaurant selection",
-      "modifications": [],
-      "conversion_tool": null,
-      "verification": "GLB metadata inspected; native rendering not tested"
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/Models/chair.usdz",
+      "output_sha256": "c7d3921b1d64d3747632ae9aa84553f33f339d398af18078085ef76fc69aa572",
+      "purpose": "T01 native RealityKit restaurant preview",
+      "modifications": [
+        "GLB converted to USDZ; character clips selected without keyframe editing; external texture packaged"
+      ],
+      "conversion_tool": "Apple USD Tools 0.25.2; tools/convert_native_assets.py",
+      "verification": "USD compliance and hashes passed; visible in iOS 27.2 simulator. Physical device pending.",
+      "source_copy": "assets/native-source/kenney_furniture-kit/Models/GLTF format/chair.glb",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "license_notice": "docs/licenses/kenney-furniture-kit.txt",
+      "derivatives": [
+        "chair"
+      ],
+      "derivative_manifest": "assets/manifests/native-assets.json",
+      "runtime_settings": "docs/ARCHITECTURE.md",
+      "change_record": "docs/changes/2026-11-18-001.json"
     },
     {
       "id": "furniture-kit--kitchenBar",
@@ -142,14 +164,25 @@
       "source_path": "Models/GLTF format/kitchenBar.glb",
       "source_sha256": "792c3d31e60c8a8d8c7a28cf7d1efe004c5a601adc1b163a8799dde32c1b559d",
       "license": "CC0-1.0",
-      "status": "candidate",
-      "runtime_used": false,
-      "output_path": null,
-      "output_sha256": null,
-      "purpose": "T01 3D experiment and initial restaurant selection",
-      "modifications": [],
-      "conversion_tool": null,
-      "verification": "GLB metadata inspected; native rendering not tested"
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/Models/counter.usdz",
+      "output_sha256": "3985eb7293a5e8b08e9d2528fec4e7f85826967452ba38c9c409bf1fd526e4b6",
+      "purpose": "T01 native RealityKit restaurant preview",
+      "modifications": [
+        "GLB converted to USDZ; character clips selected without keyframe editing; external texture packaged"
+      ],
+      "conversion_tool": "Apple USD Tools 0.25.2; tools/convert_native_assets.py",
+      "verification": "USD compliance and hashes passed; visible in iOS 27.2 simulator. Physical device pending.",
+      "source_copy": "assets/native-source/kenney_furniture-kit/Models/GLTF format/kitchenBar.glb",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "license_notice": "docs/licenses/kenney-furniture-kit.txt",
+      "derivatives": [
+        "counter"
+      ],
+      "derivative_manifest": "assets/manifests/native-assets.json",
+      "runtime_settings": "docs/ARCHITECTURE.md",
+      "change_record": "docs/changes/2026-11-18-001.json"
     },
     {
       "id": "furniture-kit--kitchenStove",
@@ -187,14 +220,25 @@
       "source_path": "Models/GLTF format/pottedPlant.glb",
       "source_sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
       "license": "CC0-1.0",
-      "status": "candidate",
-      "runtime_used": false,
-      "output_path": null,
-      "output_sha256": null,
-      "purpose": "T01 3D experiment and initial restaurant selection",
-      "modifications": [],
-      "conversion_tool": null,
-      "verification": "GLB metadata inspected; native rendering not tested"
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/Models/plant.usdz",
+      "output_sha256": "94599e65bcd47492c3da9abd0b1c01155e663efae0e1b4d1c554b5af96cd191a",
+      "purpose": "T01 native RealityKit restaurant preview",
+      "modifications": [
+        "GLB converted to USDZ; character clips selected without keyframe editing; external texture packaged"
+      ],
+      "conversion_tool": "Apple USD Tools 0.25.2; tools/convert_native_assets.py",
+      "verification": "USD compliance and hashes passed; visible in iOS 27.2 simulator. Physical device pending.",
+      "source_copy": "assets/native-source/kenney_furniture-kit/Models/GLTF format/pottedPlant.glb",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "license_notice": "docs/licenses/kenney-furniture-kit.txt",
+      "derivatives": [
+        "plant"
+      ],
+      "derivative_manifest": "assets/manifests/native-assets.json",
+      "runtime_settings": "docs/ARCHITECTURE.md",
+      "change_record": "docs/changes/2026-11-18-001.json"
     },
     {
       "id": "mini-characters--character-female-a",
@@ -232,14 +276,27 @@
       "source_path": "Models/GLB format/character-worker.glb",
       "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
       "license": "CC0-1.0",
-      "status": "candidate",
-      "runtime_used": false,
-      "output_path": null,
-      "output_sha256": null,
-      "purpose": "T01 3D experiment and initial restaurant selection",
-      "modifications": [],
-      "conversion_tool": null,
-      "verification": "GLB metadata inspected; native rendering not tested"
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/Models/worker-idle.usdz",
+      "output_sha256": "ec56c731143eed70ad724ad2f9dfb086227f803addeb9dd8d2e6115d30d2e88a",
+      "purpose": "T01 native RealityKit restaurant preview",
+      "modifications": [
+        "GLB converted to USDZ; character clips selected without keyframe editing; external texture packaged"
+      ],
+      "conversion_tool": "Apple USD Tools 0.25.2; tools/convert_native_assets.py",
+      "verification": "USD compliance and hashes passed; visible in iOS 27.2 simulator. Physical device pending.",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "derivatives": [
+        "worker-idle",
+        "worker-walk",
+        "worker-sit"
+      ],
+      "derivative_manifest": "assets/manifests/native-assets.json",
+      "runtime_settings": "docs/ARCHITECTURE.md",
+      "change_record": "docs/changes/2026-11-18-001.json"
     }
   ]
 }

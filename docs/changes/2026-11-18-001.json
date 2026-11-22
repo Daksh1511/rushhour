@@ -1,0 +1,400 @@
+{
+  "id": "2026-11-18-001",
+  "date": "2026-11-18",
+  "task": "T01 native Xcode restaurant preview",
+  "goal": "Open APP/ios/RushHour.xcodeproj and build/run the genuine 3D preview without initialization",
+  "summary": "Implementation and simulator work on November 17; final provenance and checkpoint on November 18. Owner explicitly chose native Swift after the original Expo candidate. No production engine or campaign implemented.",
+  "checks": [
+    {
+      "check": "xcodebuild simulator Debug",
+      "result": "passed",
+      "notes": "Initial compile failed on nonexistent ARView.isPaused; removed property and retained controller/frame pause. Build passed afterward."
+    },
+    {
+      "check": "Standalone project build with normal simulator signing",
+      "result": "passed",
+      "notes": "Copied only ios/ into /tmp/rushhour-standalone-check; build succeeded without CODE_SIGNING_ALLOWED override."
+    },
+    {
+      "check": "USD compliance",
+      "result": "passed",
+      "notes": "Seven packages validated with Apple usdchecker 0.25.2."
+    },
+    {
+      "check": "Native hashes and USDZ zip integrity",
+      "result": "passed",
+      "command": "python3 tools/convert_native_assets.py --check"
+    },
+    {
+      "check": "Source inventory",
+      "result": "passed",
+      "command": "python3 tools/asset_inventory.py --check"
+    },
+    {
+      "check": "Foundation guards",
+      "result": "passed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/tests -v",
+      "count": 6
+    },
+    {
+      "check": "Simulator UI",
+      "result": "passed",
+      "notes": "Textured room; Idle/Walk/Sit selection; one/six toggle; pause/resume; reload; one Home-screen round trip observed."
+    },
+    {
+      "check": "Physical-device FPS/memory; VoiceOver; Dynamic Type; Reduce Motion behavior; fault injection; repeated teardown",
+      "result": "not_run",
+      "notes": "These gates remain open; no inference from simulator samples."
+    }
+  ],
+  "outcome": "Simulator deliverable passed; physical iPhone performance and full accessibility/recovery gates remain open.",
+  "next_action": "T02 portrait composition; keep T01 physical gate pending until a phone is connected.",
+  "attempts": [
+    {
+      "action": "Expo package metadata/scaffolding",
+      "result": "blocked",
+      "reason": "Download approval declined; no Expo app installed. Owner subsequently selected native Swift."
+    },
+    {
+      "action": "Direct GLB packaging / initial texture references",
+      "result": "failed",
+      "reason": "Apple packaging required USD conversion and resolved external texture paths; corrected in repeatable converter."
+    },
+    {
+      "action": "First native build",
+      "result": "failed",
+      "reason": "ARView has no isPaused property; removed unsupported call and retained animation-controller and frame-update pause."
+    },
+    {
+      "action": "Corrected native build and standalone build",
+      "result": "passed"
+    },
+    {
+      "action": "Blender investigation",
+      "result": "not_run",
+      "reason": "Blender 5.2.1 installed with approval but not used for asset conversion or build."
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "change": "Replace Expo import boundary with native Xcode and Swift adapter rules",
+      "why": "Follow the owner\u2019s native workflow selection",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Add open/build/run steps, current preview state and native file map",
+      "why": "Make the project usable directly in Xcode",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Record worker idle/walk/sit playback, conversion and simulator verification",
+      "why": "Trace selected clips and honest lifecycle limits",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Mark five selected sources as runtime-used and link derivatives and scale notes",
+      "why": "Do not label unused candidates as shipped",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Register Apple frameworks, fonts/symbols and authoring tools; supersede uninstalled Expo list",
+      "why": "Retain actual dependency and license provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/native-assets.json",
+      "change": "Register seven USDZ derivatives with source/texture/output hashes and tool metadata",
+      "why": "Trace every native model to preserved licensed sources",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_furniture-kit/Models/GLTF format/chair.glb",
+      "change": "Preserve exact selected Models/GLTF format/chair.glb source GLB",
+      "why": "Keep conversion inputs available without parent packs",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_furniture-kit/Models/GLTF format/kitchenBar.glb",
+      "change": "Preserve exact selected Models/GLTF format/kitchenBar.glb source GLB",
+      "why": "Keep conversion inputs available without parent packs",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_furniture-kit/Models/GLTF format/pottedPlant.glb",
+      "change": "Preserve exact selected Models/GLTF format/pottedPlant.glb source GLB",
+      "why": "Keep conversion inputs available without parent packs",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_furniture-kit/Models/GLTF format/tableRound.glb",
+      "change": "Preserve exact selected Models/GLTF format/tableRound.glb source GLB",
+      "why": "Keep conversion inputs available without parent packs",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+      "change": "Preserve exact external worker palette texture",
+      "why": "Prevent missing materials in converted character models",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
+      "change": "Preserve exact selected Models/GLB format/character-worker.glb source GLB",
+      "why": "Keep conversion inputs available without parent packs",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Source copy and texture SHA-256 checked; registered in native-assets.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/AI_WORKFLOW.md",
+      "change": "Align provider comparison wording with SwiftUI/RealityKit",
+      "why": "Keep token-saving guidance relevant without inventing provider superiority",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Replace candidate stack with implemented SwiftUI/RealityKit layout, lifecycle and future Swift boundaries",
+      "why": "Keep code ownership clear after switching platforms",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ASSET_PIPELINE.md",
+      "change": "Document native conversion, runtime-used clips, source preservation and scale references",
+      "why": "Make transformations repeatable and traceable",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "change": "Record dated native Swift selection, USD conversion choice and engine integration cost",
+      "why": "Preserve why the earlier Expo proposal was superseded",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe a future Swift protocol and explicit JS/JSON or Swift package handoff",
+      "why": "Avoid promising a direct TypeScript import into Swift",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record actual Kenney usage, Apple SDK notice, system symbols/fonts and unused Blender investigation",
+      "why": "Distinguish shipped resources from candidates and tools",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Add Xcode steps, environment, reproducible command and observed T01 limitations",
+      "why": "Let the owner open and run with no initialization",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Separate simulator evidence from pending full-app and physical-device checks",
+      "why": "Prevent false acceptance claims",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record native preview, remaining T01 gate and next T02 composition task",
+      "why": "Provide a concise accurate handoff",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SYSTEM_PROMPT.md",
+      "change": "Update reusable project prompt to native Xcode and explicit engine bridging",
+      "why": "Keep future assistants on the chosen stack",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Adapt rendering, shell, asset, scripted-engine, save and teammate tasks to Swift",
+      "why": "Retain ordered work and model options for the new platform",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-18-001.json",
+      "change": "Record every T01 file, failed attempts, validation and remaining gates",
+      "why": "Fulfil per-file audit and checkpoint coverage",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T01/simulator-preview.png",
+      "change": "Save actual native simulator screenshot",
+      "why": "Provide reviewable visual evidence of the rendered scene",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Actual simulator capture visually inspected; evidence hash recorded",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T01/validation.json",
+      "change": "Record build, asset, guard and manual simulator checks plus open gates",
+      "why": "Retain machine-readable QA evidence",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Content reviewed for native workflow consistency; JSON and local link checks passed before checkpoint",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/apple-xcode-sdk.rtf",
+      "change": "Copy installed Xcode/SDK license EA2002 byte-for-byte",
+      "why": "Retain applicable system-resource and toolchain notice",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Byte-identical to installed Xcode notice; hash in dependency register",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Create iPhone-only native app target, build settings, three Swift sources and Models folder resource",
+      "why": "Support opening and building directly in Xcode",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Simulator build and standalone-copy build passed; manual preview checks in docs/evidence/T01/validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/xcshareddata/xcschemes/RushHour.xcscheme",
+      "change": "Add shared RushHour build/run/archive scheme",
+      "why": "Expose the same runnable target in every clone",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Simulator build and standalone-copy build passed; manual preview checks in docs/evidence/T01/validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/chair.usdz",
+      "change": "Bundle converted chair USDZ; selected clip None",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/counter.usdz",
+      "change": "Bundle converted counter USDZ; selected clip None",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/plant.usdz",
+      "change": "Bundle converted plant USDZ; selected clip None",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/table.usdz",
+      "change": "Bundle converted table USDZ; selected clip None",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-idle.usdz",
+      "change": "Bundle converted worker-idle USDZ; selected clip idle",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-sit.usdz",
+      "change": "Bundle converted worker-sit USDZ; selected clip sit",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-walk.usdz",
+      "change": "Bundle converted worker-walk USDZ; selected clip walk",
+      "why": "Load Apple-native model data with registered source provenance",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "usdchecker, SHA-256 integrity and native simulator load passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantPreview.swift",
+      "change": "Create portrait cream/red preview, model loading/retry, clip controls, actor toggle and diagnostics",
+      "why": "Provide an inspectable native scene test",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Simulator build and standalone-copy build passed; manual preview checks in docs/evidence/T01/validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Implement async bundled models, fixed camera/room, cloned animation playback, preview paths and cleanup; fix unsupported pause API and guard reload",
+      "why": "Prove real textured 3D rendering and animation lifecycle",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Simulator build and standalone-copy build passed; manual preview checks in docs/evidence/T01/validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourApp.swift",
+      "change": "Create SwiftUI application entry and light appearance",
+      "why": "Launch the native restaurant preview",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Simulator build and standalone-copy build passed; manual preview checks in docs/evidence/T01/validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "tools/convert_native_assets.py",
+      "change": "Add repeatable single-clip USDZ conversion, texture resolution, compliance and fast integrity mode",
+      "why": "Make bundled assets reproducible without build-time conversion",
+      "goal": "Deliver a runnable, traceable native Xcode restaurant preview",
+      "verification": "Seven conversions/compliance checks succeeded; --check passed after source and output registration",
+      "result": "passed"
+    }
+  ]
+}

@@ -1,21 +1,21 @@
 # RushHour current status
 
-Updated November 16, 2026, America/Chicago.
+Updated November 18, 2026, America/Chicago. Simulator work and evidence were recorded November 17.
 
 ## Current milestone
 
-T00 planning foundation is locally complete and being published. The owner confirmed the one-restaurant 3D portrait prototype. The private repository `Daksh1511/rushhour` exists. README was first published through the connected GitHub tool; local Git is now authenticated and continues from that same history. Check Git for the final commit and remote status rather than treating this pre-commit note as proof of a push.
+T00 foundation is published. T01 now supplies a native SwiftUI + RealityKit Xcode project on `experiment/T01-native-3d`, following the owner's explicit native Swift choice. Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or package install is needed.
 
-There is no runnable iOS app yet. No iPhone performance, gameplay, save/resume or visual acceptance test has passed. The preserved contract matches the source documents. Six foundation guard tests passed; full source inventory and skill-copy consistency passed. See the current change record for additional evidence.
+The simulator build and real USDZ rendering work. Idle/Walk/Sit controls, one/six characters, pause/resume, reload and a Home-screen return were observed. Seven converted assets passed USD compliance and hash checks. See [native build evidence](NATIVE_BUILD.md). This is a 3D scene preview, not the four-month playable game. No game engine or local save is implemented.
 
 ## Next task
 
-T01: prove one animated Kenney character and furniture render correctly in a portrait iOS development build. Use GPT-6.1 Sol (high) or Claude Sonnet 5.5 if available. Work in `experiment/T01-native-3d`. Read T01, architecture and asset pipeline only; do not load all source documents.
+T02: refine portrait restaurant composition, proportions, lighting and design tokens for welcome, service and dialogue. Use the economical options in the task matrix and only the current context. Physical-device performance remains an open T01 gate; do not claim simulator FPS proves a phone target. T03 native screen navigation follows T02.
 
-## Defaults and later decisions
+## Working decisions
 
-- Initial scenario: `sta_weekend`, Weekend chaos. Palette remains warm cream/red.
-- Camera: fixed, elevated three-quarter view. Image backdrop is optional; foreground depth must work.
-- Daily checkpoint: active at 9 PM America/Chicago; automation ID `rushhour-daily-git-checkpoint`. A daily run checks completed changes and pushes; it does not start features. The scheduler uses its app-selected model; a prompt recommendation does not force a cheaper model.
-- Physical device, minimum supported iOS and signing/distribution route are not yet confirmed. Resolve when T01 reaches device installation, not by blocking the plan.
-- Teammate production engine has not arrived. Keep its integration separate from the scripted prototype.
+- Native SwiftUI/RealityKit supersedes Expo. Preserve the TypeScript contract; teammate integration needs a Swift package or explicit JavaScript/JSON adapter later.
+- One `sta_weekend` scenario, October–January, deterministic authored outcomes, guest/local save, warm cream/red and fixed elevated camera.
+- iPhone portrait, deployment target iOS 18. Tested Xcode 27.2 / iOS 27.2 simulator only. No personal signing team in Git.
+- Private remote: `Daksh1511/rushhour`. Verify actual commit/push status from Git; this note is not proof of a push.
+- Daily checkpoint remains active at 9 PM America/Chicago (`rushhour-daily-git-checkpoint`). It does not start features or merge to main. Scheduling does not guarantee a cheaper model.

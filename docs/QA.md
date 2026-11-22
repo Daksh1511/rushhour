@@ -8,7 +8,7 @@ Separate foundation checks from app acceptance. A passing repository check does 
 | --- | --- |
 | Source interface agreement | Both Word interface blocks match; frozen SHA-256 recorded |
 | Asset source audit | Full source files and all 383 GLBs hashed; repeat inventory check passed |
-| Animation metadata | 20 rigged models with 32 named clips each; playback not tested |
+| Animation metadata | 20 rigged models with 32 named clips each; worker idle/walk/sit loaded in native simulator during T01; other clips untested |
 | License preservation | Three original notices copied byte-for-byte; hashes recorded |
 | Change coverage guard | Test rejects a staged file absent from a staged record |
 | Staged versus working log | Test rejects a log entry that was edited but not staged |
@@ -22,9 +22,9 @@ Reproduce guard tests with `python3 -m unittest discover -s tools/tests -v`. Sou
 
 ## iOS acceptance checklist
 
-All items below are **not run** at T00:
+T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:
 
-- T01 real GLB loading, materials and animation clips on a physical iPhone.
+- T01 converted USDZ loading, materials and animation clips on a physical iPhone.
 - Small and large portrait safe-area layouts, keyboard and bottom sheets.
 - VoiceOver and large text through the whole campaign.
 - Reduce Motion with identical information and choices.
