@@ -13,7 +13,9 @@ The former Expo/React Native proposal is superseded. The frozen TypeScript inter
 | Area | Location | Responsibility |
 | --- | --- | --- |
 | App entry | `ios/RushHour/RushHourApp.swift` | SwiftUI lifecycle and light appearance |
-| Preview UI | `ios/RushHour/RestaurantPreview.swift` | Portrait controls, loading/retry, animation selection and diagnostics |
+| Preview UI | `ios/RushHour/RestaurantPreview.swift` | Welcome/service/decision composition, sample replies, loading/retry and diagnostic sheet |
+| Theme | `ios/RushHour/RushHourTheme.swift` | Palette, layout constants, primary button and eyebrow; exported in `docs/design/tokens.json` |
+| UI checks | `ios/RushHourUITests/CompositionTests.swift` | Preview journey, both sample replies and largest-text reachability with screenshots |
 | Renderer | `ios/RushHour/RestaurantScene.swift` | Async bundled model loading, fixed room, independent character clones, playback controllers, paths, scene lifecycle |
 | Runtime art | `ios/RushHour/Models/` | Seven self-contained USDZ files, no parent-folder references |
 | Source art | `assets/native-source/` | Exact selected GLBs and external texture for later conversion |
@@ -21,9 +23,9 @@ The former Expo/React Native proposal is superseded. The frozen TypeScript inter
 | Planned engine | `ios/RushHour/Engine/` | Swift protocol, one factory selection point, scripted adapter now; teammate adapter later |
 | Planned content | `ios/RushHour/Content/` | Versioned scenario data, dialogue, stable event IDs and presentation cues |
 | Planned services | `ios/RushHour/Services/` | Serialized campaign commands and versioned local saves |
-| Planned design system | `ios/RushHour/Components/`, `Theme/` | Reusable accessible SwiftUI controls and tokens |
+| Planned component expansion | `ios/RushHour/Components/`, `Theme/` | Expand the existing RushHourTheme and controls as real screens need them |
 
-Only the first six rows exist in T01. Do not create empty implementations to imply the campaign is complete.
+Rows marked Planned do not exist yet. The three preview states use local view state, not an engine or campaign router. Do not create empty implementations to imply the campaign is complete.
 
 ```mermaid
 flowchart TD
@@ -40,18 +42,18 @@ flowchart TD
 
 Only accepted adapter commands advance the campaign. Renderer time controls decorative movement; it never computes money, selects story outcomes or commits a choice. Prevent overlapping advance calls and double submissions. Preserve engine-private state unchanged inside a documented versioned save envelope. Store presentation cursor metadata separately within that envelope so resume cannot repeat a confirmed choice.
 
-In T01, the main-actor scene controller owns all entities, playback controllers and the SceneEvents.Update subscription. Mode changes stop prior controllers before rebuilding characters. Reload removes anchors and subscriptions before rebuilding. Concurrent reloads are guarded. Detach cancels loading and clears references. Inactive scenes pause playback and skip movement updates; Reduce Motion also freezes decorative movement. Whole-app lifecycle and memory profiling remain QA work.
+In T01, the main-actor scene controller owns all entities, playback controllers and the SceneEvents.Update subscription. Mode changes stop prior controllers before rebuilding characters. Reload removes anchors and subscriptions before rebuilding. Concurrent reloads are guarded. Detach cancels loading and clears references. Inactive scenes pause playback and skip movement updates; Reduce Motion also freezes decorative movement. T02 independently pauses playback and path time while the decision composition is open. Welcome selects idle and service selects walk. This presentation state never calculates a game outcome. Whole-app lifecycle and memory profiling remain QA work.
 
 ## Rendering and animation
 
 USDZ files each contain one selected source clip. RealityKit may expose multiple animation resources for separate model parts; play the resources on the cloned character together. Models are loaded once, then cloned recursively. UI diagnostics refresh once per second rather than publishing every rendered frame. The reported FPS is the scene update rate, not an Instruments GPU benchmark.
 
-The current room uses 3D floor/walls, two tables, chairs, counter, plant and a simple green board. It has no image backdrop or generated art. The camera has a fixed 35-degree field of view, looks at `[0, 0.3, 0]` from `[4.8, 5.8, 7.6]`, and does not rotate. Models normalize by visual bounds; worker height 0.95, tables 0.68, chairs 0.65, counter 0.85 and plant 0.9 scene units. USD Y-up/meters metadata is preserved. T02 refines proportions, lighting and framing; T08 replaces the simple preview paths with seat-aware choreography.
+The current room uses original checker tiles, walls, window, door, awning, menu board and table mats, with Kenney tables, chairs, counters and plant. No bitmap backdrop or generated art is used. The fixed 35-degree camera looks at `[0, 0.3, 0]` from `[4.8, 6.2, 8.4]`. Models normalize by visual bounds, center on X/Z and ground on Y. Heights in scene units: worker 0.95, tables 0.60, dining chairs 0.75, counters 0.70, plant 0.83; the Sit diagnostic chair remains 0.65. USD Y-up/meters metadata is preserved. [Composition and zones](design/PORTRAIT_COMPOSITION.md) document the room. T08 replaces the simple preview paths with seat-aware choreography.
 
 If a backdrop is introduced later, match its camera, floor and lighting and retain 3D foreground objects for depth. A flat image alone cannot correctly occlude actors.
 
 ## Errors, access and dependencies
 
-Missing models or animations produce a readable retry state rather than a silent blank scene. The preview uses native buttons, text and toggle labels. VoiceOver, large text and Reduce Motion device QA are still pending. Campaign information must remain understandable without motion or color.
+Missing models or animations produce a readable retry state rather than a silent blank scene. The preview uses native buttons, text and toggle labels. T02 checks largest-text layout and interaction in the three preview states on two simulator sizes. Full-campaign accessibility, VoiceOver and Reduce Motion device QA are still pending. Campaign information must remain understandable without motion or color.
 
 No third-party runtime software is installed. Apple SDK frameworks, fonts and symbols are recorded in the dependency register; Kenney assets retain their original notices. Optional macOS USD authoring tools are outside the Xcode build. New dependencies require recorded purpose, version, license source and validation before use.

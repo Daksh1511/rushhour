@@ -52,26 +52,35 @@
     {
       "name": "Apple system typography",
       "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
-      "purpose": "System and rounded system fonts selected through SwiftUI",
+      "purpose": "System/rounded system fonts with Dynamic Type; original letter-R brand treatment and Sam initial, neither a copied logo nor a font binary",
       "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
       "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
       "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
       "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
       "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
       "modifications": "none",
-      "checked_on": "2026-11-18"
+      "checked_on": "2026-11-23"
     },
     {
       "name": "SF Symbols",
       "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
-      "purpose": "fork.knife, sparkle, pause.fill, play.fill used in UI controls; no app-icon or logo use",
+      "purpose": "sparkle (room caption), pause.fill and circle.fill (room status); system controls supply their own standard adornments; no logo or app-icon use",
       "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
       "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
       "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
       "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
       "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
       "modifications": "none",
-      "checked_on": "2026-11-18"
+      "checked_on": "2026-11-23",
+      "explicit_symbols": [
+        "sparkle",
+        "pause.fill",
+        "circle.fill"
+      ],
+      "removed_in_T02": [
+        "fork.knife",
+        "play.fill"
+      ]
     }
   ],
   "superseded": [
@@ -175,6 +184,19 @@
       "name": "Blender",
       "version": "5.2.1",
       "purpose": "Installed during conversion investigation; not used for outputs or build",
+      "runtime_used": false
+    },
+    {
+      "name": "XCTest / XCUITest",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Simulator interaction tests, screenshots and frame attachments; test target only",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-23",
       "runtime_used": false
     }
   ]

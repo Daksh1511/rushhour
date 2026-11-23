@@ -35,6 +35,8 @@ Exit: a short video and reproducible iOS build, documented versions, source asse
 
 ## T02 Establish the portrait composition
 
+Implemented on `feature/T02-portrait-composition`: [composition reference](design/PORTRAIT_COMPOSITION.md), [tokens](design/tokens.json), and [simulator evidence](evidence/T02/validation.json). This is a visual/interaction checkpoint; the campaign is still planned.
+
 Design welcome, service and dialogue/planning states on a small and large portrait viewport. Choose the camera and map entrance, queue, tables, kitchen and pickup. Keep a persistent UI region clear of faces and moving actors. Export design tokens and a composition reference with exact safe areas. Verify readable text at large accessibility sizes and recognizable character scale. Do not use flat screenshots to claim the interactive scene is built.
 
 ## T03 Build the app shell

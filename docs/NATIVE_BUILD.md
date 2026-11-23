@@ -12,9 +12,9 @@ For a physical iPhone later, select the RushHour target, **Signing & Capabilitie
 
 ## What this checkpoint does
 
-The native SwiftUI screen shows a real RealityKit restaurant with Kenney furniture and a textured worker. Try **Idle**, **Walk**, **Sit**, pause/resume and **A busier restaurant** for six characters. Scroll to **Scene check** to inspect loaded clips, model count and update FPS, or reload the scene.
+The native SwiftUI preview opens on a welcome screen. Tap **Step inside**, then **Hear Sam’s request**, and choose either reply to see distinct sample dialogue. The real 3D room uses Kenney furniture and an animated textured worker. **Preview** opens a sheet with Idle / Walk / Sit, one/six characters, pause/resume, scene diagnostics and reload.
 
-This is a scene experiment. Onboarding, monthly decisions, campaign results and local saves are not implemented yet. The construction worker is a clip/texture test asset; staff/customer art selection and restaurant polish follow in T02/T04. Six actors use simple preview paths and can overlap; collision-free service choreography belongs to T08. Sit loads its original clip, but final chair/contact alignment remains polish work.
+This is a design preview. The dialogue does not score or save choices; onboarding, monthly campaign decisions, results and local saves are not implemented yet. The construction worker remains a clip/texture test asset; staff/customer selection follows in T04. Six actors use simple preview paths and can overlap; collision-free service choreography belongs to T08. Sit loads its original clip, but final chair/contact alignment remains polish work.
 
 ## Environment and reproducible build
 
@@ -29,7 +29,11 @@ xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour \
 python3 tools/convert_native_assets.py --check
 ```
 
-Use a simulator installed on your Mac if that named device is unavailable. No Xcode test target exists yet; the current evidence is compile, asset integrity and manual simulator behavior, not a claim of campaign unit tests.
+Use a simulator installed on your Mac if that named device is unavailable. The shared scheme includes `RushHourUITests`. In Xcode, **Command-U** runs the two UI checks on the selected simulator. From `APP`, change the build command's final `build` to `test` to run them from the terminal. The tests walk through both sample replies, wait for real models, check actions at the largest Dynamic Type size, and save screenshots/frame attachments. They are preview interaction tests, not campaign tests.
+
+## T02 portrait checks
+
+Final test results, device sizes, frame measurements and screenshot hashes are in [validation.json](evidence/T02/validation.json). See [welcome](evidence/T02/iphone-17e-welcome.png), [service](evidence/T02/iphone-17e-service.png), [decision choices](evidence/T02/iphone-17e-decision-choices.png) and [largest text](evidence/T02/iphone-17e-welcome-largest-text.png). The original T01 evidence below remains historical. T02 keeps all seven USDZ files unchanged and adds no external runtime dependency.
 
 ## Asset authoring, optional
 

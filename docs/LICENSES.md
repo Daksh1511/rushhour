@@ -1,6 +1,6 @@
 # RushHour third party licenses
 
-This register distinguishes inspected source material from resources actually included in the app. Updated November 18, 2026. The native preview bundles selected Kenney derivatives and uses Apple system APIs. No third-party runtime software packages are installed.
+This register distinguishes inspected source material from resources actually included in the app. Updated November 23, 2026 (session date). The native preview bundles selected Kenney derivatives and uses Apple system APIs. No third-party runtime software packages are installed.
 
 | Resource | Version from supplied license | License stated in supplied file | Preserved notice | State |
 | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Discovery sources: [Food Kit](https://kenney.nl/assets/food-kit), [Furniture Kit
 
 ## Software and other media
 
-`assets/manifests/dependencies.json` records the Apple frameworks, system typography, four SF Symbols and authoring tools used in T01. The former Expo package list is retained as superseded and not installed. Before installing or copying a library/component, record its exact version or revision, purpose, upstream license location, license text/notice, modifications and date checked. No Reusables code has been copied; its original proposal was superseded by native SwiftUI.
+`assets/manifests/dependencies.json` records the Apple frameworks, system typography, system symbols, test tooling and authoring tools used by the current native preview. The former Expo package list is retained as superseded and not installed. Before installing or copying a library/component, record its exact version or revision, purpose, upstream license location, license text/notice, modifications and date checked. No Reusables code has been copied; its original proposal was superseded by native SwiftUI.
 
 Do not claim a planned library has been audited, or infer that its documentation license is its code license. Audit transitive notices from the locked install before distribution. Sound, music, generated backdrops and new animation edits each need their own records when added.
 
@@ -24,8 +24,8 @@ The owner's Word documents are private project references, not third-party runti
 
 ## Native preview resources
 
-Selected GLB sources and the external `colormap.png` are copied unchanged under `assets/native-source`. Seven converted USDZ packages are bundled under `ios/RushHour/Models`; [the native manifest](../assets/manifests/native-assets.json) records their source/output hashes, palette dependency, selected clip, tool version and compliance result. No food props, sound, custom font, generated image or new keyframe animation are bundled yet. Floor, walls, board, path movement and UI shapes are original project code in RestaurantScene/RestaurantPreview.
+Selected GLB sources and the external `colormap.png` are copied unchanged under `assets/native-source`. Seven converted USDZ packages are bundled under `ios/RushHour/Models`; [the native manifest](../assets/manifests/native-assets.json) records their source/output hashes, palette dependency, selected clip, tool version and compliance result. No food props, sound, custom font, generated image or new keyframe animation are bundled yet. Checker tiles, floor/walls, door/window, awning, menu board, mats, path movement, UI shapes and letter-R treatment are original project code. Their sources and hashes are recorded separately from the unchanged Kenney derivatives.
 
-The installed Xcode license is preserved byte-for-byte as [Apple Xcode and SDK agreement](licenses/apple-xcode-sdk.rtf), license ID EA2002 (GM); its hash is in the dependency register. System symbols `fork.knife`, `sparkle`, `pause.fill` and `play.fill` are requested through SwiftUI inside the iOS UI, not exported as artwork or used as an app icon/logo. System fonts are accessed through native font APIs. These are Apple system resources, not CC0 assets. [Apple's published agreement](https://www.apple.com/legal/sla/docs/xcode.pdf) is the upstream reference; the local copy identifies the installed toolchain's notice.
+The installed Xcode license is preserved byte-for-byte as [Apple Xcode and SDK agreement](licenses/apple-xcode-sdk.rtf), license ID EA2002 (GM); its hash is in the dependency register. Current explicit system symbols are `sparkle`, `pause.fill` and `circle.fill`, requested through SwiftUI inside the iOS UI. T01’s `fork.knife` and `play.fill` were removed in T02; prior use remains in Git history. No system symbol is exported as artwork or used as an app icon/logo. The brand is a typographic letter R. XCTest is used only in the test runner, not the app. System fonts are accessed through native font APIs. These are Apple system resources, not CC0 assets. [Apple's published agreement](https://www.apple.com/legal/sla/docs/xcode.pdf) is the upstream reference; the local copy identifies the installed toolchain's notice.
 
 Blender was installed during investigation but was not used to generate these files. It is not shipped and is not required to open or build this project.

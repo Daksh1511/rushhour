@@ -1,8 +1,8 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. It works as a guest with local saves. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The planned first version uses guest play and local saves. The production game brain will be supplied separately.
 
-**Current state:** native SwiftUI + RealityKit restaurant preview. It builds and runs in the iPhone simulator with bundled Kenney models and Idle / Walk / Sit controls. The campaign, engine adapter and local saves are later tasks. Physical-iPhone performance is not yet verified.
+**Current state:** native SwiftUI + RealityKit portrait preview with welcome, animated service, and a two-choice dialogue. The restaurant has a checker floor, entrance, dining tables and pickup counter. Open **Preview** for Idle / Walk / Sit and scene controls. The campaign, engine adapter and local saves are later tasks. Physical-iPhone performance is not yet verified.
 
 ## Open and run in Xcode
 
@@ -14,7 +14,7 @@ No project initialization, package installation or asset conversion is needed. T
 
 ## Start here
 
-- Product and visual direction: [Game plan](docs/GAME_PLAN.md)
+- Product and visual direction: [Game plan](docs/GAME_PLAN.md), [portrait composition and tokens](docs/design/PORTRAIT_COMPOSITION.md)
 - Ordered tasks, acceptance checks, and two model options per task: [Task plan](docs/TASKS.md)
 - Current handoff and next task: [Status](docs/STATUS.md)
 - Code boundaries and future brain integration: [Architecture](docs/ARCHITECTURE.md)
@@ -46,7 +46,8 @@ APP/
   tools/                     repeatable audits and checks
   .githooks/                 local change coverage and commit-message checks
   ios/RushHour.xcodeproj/    open this in Xcode
-  ios/RushHour/             SwiftUI screen, RealityKit controller, Models/
+  ios/RushHour/             SwiftUI preview, theme, RealityKit controller, Models/
+  ios/RushHourUITests/      interactive preview and largest-text checks
   assets/native-source/    selected original GLBs and textures for conversion
 ```
 

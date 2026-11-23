@@ -29,6 +29,7 @@ final class RestaurantScene: ObservableObject {
     private var isLoading = false
     private var active = true
     private var reducedMotion = false
+    private var presentationPaused = false
     private var elapsed: Float = 0
     private var statsTime: Double = 0
     private var statsFrames = 0
@@ -106,11 +107,12 @@ final class RestaurantScene: ObservableObject {
     func setActorCount(_ count: Int) { actorCount = count == 6 ? 6 : 1; rebuildActors() }
     func togglePause() { userPaused.toggle(); updatePlayback() }
     func setActive(_ active: Bool) { self.active = active; updatePlayback() }
+    func setPresentationPaused(_ value: Bool) { presentationPaused = value; updatePlayback() }
     func setReducedMotion(_ value: Bool) { reducedMotion = value; updatePlayback() }
 
     private func updatePlayback() {
         for controller in controllers {
-            if userPaused || !active || reducedMotion { controller.pause() } else { controller.resume() }
+            if userPaused || !active || reducedMotion || presentationPaused { controller.pause() } else { controller.resume() }
         }
     }
 
@@ -153,7 +155,7 @@ final class RestaurantScene: ObservableObject {
             statsFrames = 0
             statsTime = 0
         }
-        guard !userPaused, !reducedMotion, mode == .walk else { return }
+        guard !userPaused, !reducedMotion, !presentationPaused, mode == .walk else { return }
         elapsed += Float(min(delta, 0.1))
         for (index, actor) in actors.children.enumerated() {
             let phase = (elapsed * 0.45 + Float(index) * 0.35).truncatingRemainder(dividingBy: 4)
@@ -167,36 +169,68 @@ final class RestaurantScene: ObservableObject {
     private func createRoom() {
         let camera = PerspectiveCamera()
         camera.camera.fieldOfViewInDegrees = 35
-        camera.look(at: [0, 0.3, 0], from: [4.8, 5.8, 7.6], relativeTo: nil)
+        camera.look(at: [0, 0.3, 0], from: [4.8, 6.2, 8.4], relativeTo: nil)
         root.addChild(camera)
         let light = DirectionalLight()
-        light.light.intensity = 2400
+        light.light.intensity = 1400
         light.look(at: .zero, from: [2, 6, 4], relativeTo: nil)
         root.addChild(light)
         let fill = PointLight()
-        fill.light.intensity = 650
+        fill.light.intensity = 400
         fill.position = [-2, 3, 2]
         root.addChild(fill)
-        box(size: [4.5, 0.12, 4], position: [0,-0.06,0], color: UIColor(red: 0.83, green: 0.67, blue: 0.46, alpha: 1))
-        box(size: [4.5, 1.2, 0.12], position: [0,0.6,-2], color: UIColor(red: 0.96, green: 0.91, blue: 0.8, alpha: 1))
-        box(size: [0.12, 1.2, 4], position: [-2.25,0.6,0], color: UIColor(red: 0.87, green: 0.81, blue: 0.67, alpha: 1))
-        for x in -3...3 {
-            box(size: [0.015, 0.003, 3.9], position: [Float(x)*0.6,0.002,0], color: UIColor(white: 0.4, alpha: 1))
+        let cream = UIColor(red: 0.93, green: 0.86, blue: 0.73, alpha: 1)
+        let red = UIColor(red: 0.64, green: 0.18, blue: 0.12, alpha: 1)
+        let sage = UIColor(red: 0.32, green: 0.43, blue: 0.32, alpha: 1)
+        let wood = UIColor(red: 0.48, green: 0.31, blue: 0.20, alpha: 1)
+        box(size: [4.5, 0.15, 4], position: [0,-0.08,0], color: wood)
+        // Original project geometry: tiled floor, window, door, menu and pickup ledge.
+        for row in 0..<8 {
+            for column in 0..<9 {
+                let tint = (row + column).isMultiple(of: 2) ? cream : UIColor(red: 0.79, green: 0.72, blue: 0.60, alpha: 1)
+                box(size: [0.495, 0.015, 0.495], position: [-2 + Float(column)*0.5, 0.005, -1.75 + Float(row)*0.5], color: tint)
+            }
         }
-        place("table", height: 0.68, at: [-0.8,0,-0.15])
-        place("table", height: 0.68, at: [0.9,0,-0.35])
-        place("chair", height: 0.65, at: [-1.3,0,0.1])
-        place("chair", height: 0.65, at: [1.4,0,-0.1])
-        place("counter", height: 0.85, at: [0.2,0,-1.5])
-        place("plant", height: 0.9, at: [-1.8,0,-1.6])
-        box(size: [0.8,0.42,0.035], position: [-0.6,0.83,-1.92], color: UIColor(red: 0.26, green: 0.39, blue: 0.3, alpha: 1))
+        box(size: [4.5, 1.5, 0.12], position: [0,0.75,-2], color: cream)
+        box(size: [0.12, 1.5, 4], position: [-2.25,0.75,0], color: cream)
+        box(size: [4.5,0.38,0.04], position: [0,0.2,-1.92], color: sage)
+        box(size: [0.04,0.38,4], position: [-2.17,0.2,0], color: sage)
+        // Entrance is left/front; walking area remains clear between door and pickup.
+        box(size: [0.06,1.23,0.74], position: [-2.14,0.63,0.95], color: wood)
+        box(size: [0.07,0.62,0.56], position: [-2.09,0.83,0.95], color: UIColor(red: 0.60, green: 0.76, blue: 0.73, alpha: 1))
+        box(size: [0.13,0.05,0.05], position: [-2.02,0.5,0.67], color: cream)
+        box(size: [0.95,0.02,0.68], position: [-1.55,0.025,0.95], color: red)
+        box(size: [0.07,0.70,1.12], position: [-2.14,1.02,-0.65], color: wood)
+        box(size: [0.08,0.58,1.0], position: [-2.09,1.02,-0.65], color: UIColor(red: 0.60, green: 0.76, blue: 0.73, alpha: 1))
+        box(size: [0.09,0.60,0.035], position: [-2.03,1.02,-0.65], color: cream)
+        box(size: [0.09,0.035,1.0], position: [-2.03,1.02,-0.65], color: cream)
+        // Back-of-house counter and striped awning establish the restaurant silhouette.
+        place("counter", height: 0.70, at: [0.50,0,-1.5])
+        place("counter", height: 0.70, at: [1.23,0,-1.5])
+        for index in 0..<8 {
+            box(size: [0.24,0.07,0.55], position: [0.04 + Float(index)*0.24,1.45,-1.72], color: index.isMultiple(of: 2) ? red : cream)
+        }
+        box(size: [1.9,0.16,0.05], position: [0.88,1.36,-1.43], color: red)
+        box(size: [0.75,0.52,0.04], position: [-1.1,1.0,-1.91], color: wood)
+        box(size: [0.65,0.42,0.05], position: [-1.1,1.0,-1.87], color: sage)
+        for line in 0..<3 {
+            box(size: [0.42 - Float(line)*0.05,0.018,0.012], position: [-1.1,1.1 - Float(line)*0.09,-1.83], color: cream)
+        }
+        place("table", height: 0.60, at: [-0.6,0,-0.15])
+        place("table", height: 0.60, at: [1.05,0,0.15])
+        place("chair", height: 0.75, at: [-0.6,0,-0.78])
+        place("chair", height: 0.75, at: [1.05,0,-0.48])
+        place("plant", height: 0.83, at: [-1.8,0,-1.6])
+        box(size: [0.30,0.035,0.24], position: [-0.6,0.61,-0.15], color: red)
+        box(size: [0.30,0.035,0.24], position: [1.05,0.61,0.15], color: red)
+
     }
 
     private func normalize(_ entity: Entity, height: Float) {
         let bounds = entity.visualBounds(relativeTo: entity)
         let scale = height / max(bounds.extents.y, 0.001)
         entity.scale = SIMD3(repeating: scale)
-        entity.position.y = -bounds.min.y * scale
+        entity.position = [-bounds.center.x * scale, -bounds.min.y * scale, -bounds.center.z * scale]
     }
 
     private func place(_ name: String, height: Float, at position: SIMD3<Float>) {

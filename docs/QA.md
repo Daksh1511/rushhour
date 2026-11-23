@@ -20,12 +20,16 @@ Separate foundation checks from app acceptance. A passing repository check does 
 
 Reproduce guard tests with `python3 -m unittest discover -s tools/tests -v`. Source inventory checks require the original packs; ordinary clone validation does not. The change record stores final command results and any temporary tool/dependency setup.
 
+## T02 preview evidence
+
+The UI target checks welcome → service → decision, both sample replies, real scene readiness, and reachable primary actions at accessibility XXXL. Screenshot review caught a cramped masthead after the first passing interaction run; stacking the brand/Preview control fixed it. [The final record](evidence/T02/validation.json) identifies tested devices, results, exact captured frames, limitations and source hashes. Physical-device behavior and campaign acceptance remain separate.
+
 ## iOS acceptance checklist
 
 T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:
 
 - T01 converted USDZ loading, materials and animation clips on a physical iPhone.
-- Small and large portrait safe-area layouts, keyboard and bottom sheets.
+- Full-campaign small/large safe-area layouts, keyboard and bottom sheets. T02 preview screens have their own limited simulator checks.
 - VoiceOver and large text through the whole campaign.
 - Reduce Motion with identical information and choices.
 - All authored choice paths terminate and replay identically.

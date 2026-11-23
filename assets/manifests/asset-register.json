@@ -114,8 +114,10 @@
         "table"
       ],
       "derivative_manifest": "assets/manifests/native-assets.json",
-      "runtime_settings": "docs/ARCHITECTURE.md",
-      "change_record": "docs/changes/2026-11-18-001.json"
+      "runtime_settings": "docs/design/tokens.json; docs/ARCHITECTURE.md (diagnostic Sit chair exception)",
+      "change_record": "docs/changes/2026-11-18-001.json",
+      "runtime_transform": "Center visual bounds X/Z; ground Y; scale to specified height; original USDZ bytes unchanged",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json"
     },
     {
       "id": "furniture-kit--table",
@@ -155,8 +157,10 @@
         "chair"
       ],
       "derivative_manifest": "assets/manifests/native-assets.json",
-      "runtime_settings": "docs/ARCHITECTURE.md",
-      "change_record": "docs/changes/2026-11-18-001.json"
+      "runtime_settings": "docs/design/tokens.json; docs/ARCHITECTURE.md (diagnostic Sit chair exception)",
+      "change_record": "docs/changes/2026-11-18-001.json",
+      "runtime_transform": "Center visual bounds X/Z; ground Y; scale to specified height; original USDZ bytes unchanged",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json"
     },
     {
       "id": "furniture-kit--kitchenBar",
@@ -181,8 +185,10 @@
         "counter"
       ],
       "derivative_manifest": "assets/manifests/native-assets.json",
-      "runtime_settings": "docs/ARCHITECTURE.md",
-      "change_record": "docs/changes/2026-11-18-001.json"
+      "runtime_settings": "docs/design/tokens.json; docs/ARCHITECTURE.md (diagnostic Sit chair exception)",
+      "change_record": "docs/changes/2026-11-18-001.json",
+      "runtime_transform": "Center visual bounds X/Z; ground Y; scale to specified height; original USDZ bytes unchanged",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json"
     },
     {
       "id": "furniture-kit--kitchenStove",
@@ -237,8 +243,10 @@
         "plant"
       ],
       "derivative_manifest": "assets/manifests/native-assets.json",
-      "runtime_settings": "docs/ARCHITECTURE.md",
-      "change_record": "docs/changes/2026-11-18-001.json"
+      "runtime_settings": "docs/design/tokens.json; docs/ARCHITECTURE.md (diagnostic Sit chair exception)",
+      "change_record": "docs/changes/2026-11-18-001.json",
+      "runtime_transform": "Center visual bounds X/Z; ground Y; scale to specified height; original USDZ bytes unchanged",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json"
     },
     {
       "id": "mini-characters--character-female-a",
@@ -295,8 +303,48 @@
         "worker-sit"
       ],
       "derivative_manifest": "assets/manifests/native-assets.json",
-      "runtime_settings": "docs/ARCHITECTURE.md",
-      "change_record": "docs/changes/2026-11-18-001.json"
+      "runtime_settings": "docs/design/tokens.json; docs/ARCHITECTURE.md (diagnostic Sit chair exception)",
+      "change_record": "docs/changes/2026-11-18-001.json",
+      "runtime_transform": "Center visual bounds X/Z; ground Y; scale to specified height; original USDZ bytes unchanged",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json"
+    },
+    {
+      "id": "rushhour--restaurant-geometry",
+      "pack": "original-project",
+      "source_path": "ios/RushHour/RestaurantScene.swift",
+      "source_sha256": "a5266a618bfa72bef57b7e14daabe9c011471add4df5ff38bc4064eb5b96491c",
+      "license": "Original project work; no public open-source license selected",
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/RestaurantScene.swift",
+      "output_sha256": "a5266a618bfa72bef57b7e14daabe9c011471add4df5ff38bc4064eb5b96491c",
+      "purpose": "Original procedural floor, checker tiles, walls/trim, window, door/handle, entrance mat, awning, menu lines and table mats",
+      "modifications": [
+        "Created/updated for T02 using native primitives; no third-party artwork copied"
+      ],
+      "conversion_tool": null,
+      "verification": "Compiled and reviewed in simulator; evidence in docs/evidence/T02",
+      "runtime_settings": "docs/design/tokens.json",
+      "change_record": "docs/changes/2026-11-23-001.json"
+    },
+    {
+      "id": "rushhour--interface-shapes",
+      "pack": "original-project",
+      "source_path": "ios/RushHour/RestaurantPreview.swift",
+      "source_sha256": "37b4391b44af3e9454de63b2f93b12216727f55ce87a2f9af3134fe3b558d46a",
+      "license": "Original project work; no public open-source license selected",
+      "status": "used",
+      "runtime_used": true,
+      "output_path": "ios/RushHour/RestaurantPreview.swift",
+      "output_sha256": "37b4391b44af3e9454de63b2f93b12216727f55ce87a2f9af3134fe3b558d46a",
+      "purpose": "Original rounded cards, typographic R mark and Sam initial; system fonts/symbols separately registered",
+      "modifications": [
+        "Created/updated for T02 using native primitives; no third-party artwork copied"
+      ],
+      "conversion_tool": null,
+      "verification": "Compiled and reviewed in simulator; evidence in docs/evidence/T02",
+      "runtime_settings": "docs/design/tokens.json",
+      "change_record": "docs/changes/2026-11-23-001.json"
     }
   ]
 }
