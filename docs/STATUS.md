@@ -1,22 +1,22 @@
 # RushHour current status
 
-Updated November 23, 2026, America/Chicago.
+Updated November 24, 2026, America/Chicago.
 
 ## Current milestone
 
-T03 adds the native app shell: welcome → scenario → forecast → planning → service → decision → review → results, plus History and Settings. Native Back preserves the current preview selection; starting another preview clears it. History is honestly empty because previews are not saved. Settings controls decorative movement for the current launch and includes asset credits.
+T04 replaces the construction-worker preview with Sam and two customer variants, adds six food/serving props, and keeps the four existing furniture models. Nineteen registered USDZ files are bundled. Three old worker packages are retired; source art, license notices and prior output history remain preserved. See [asset selection](ASSET_SELECTION.md) and [test evidence](evidence/T04/validation.json).
 
-`CampaignDataSource` and `AppServices` provide a typed presentation-data boundary with one factory. The sample provider has no financial calculation, production engine, complete October–January campaign or persistence. See [navigation guide](NAVIGATION.md) and [test evidence](evidence/T03/validation.json). The TypeScript reference is unchanged.
+T03 navigation remains available: welcome → scenario → forecast → planning → service → decision → review → results, with History/Settings. This is still one sample October walkthrough with no calculated season results or local saves. The typed presentation provider is not the complete engine interface.
 
-Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, and Run. No initialization or package install is needed. Command-U runs UI checks. Xcode 27.2 / iOS 27.2 simulators are tested; iOS 18 is the minimum target. Physical-device performance remains unverified.
+Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization, packages or conversion step. Debug Settings → Open design preview exposes cast/clip checks. iOS 18 minimum; Xcode 27.2 / iOS 27.2 simulator tested. Physical-device performance is still pending.
 
 ## Next task
 
-T04: curate final staff/customer art and food props, preserving conversion and license records. T05 then supplies the deterministic scripted adapter; T06/T07 connect the four-month content/screens, and T09 adds local saves. Do not mark the app shell as a complete playable season.
+T05: implement the deterministic scripted adapter behind the presentation boundary, preserving the frozen contract. T06/T07 connect complete October–January content/screens; T08 supplies final service choreography; T09 adds local saves. Do not treat decorative motion or prototype UI selections as financial calculations.
 
 ## Working decisions
 
-- SwiftUI/RealityKit; one restaurant, one staffing scenario, portrait/light appearance, warm cream/red and fixed camera.
-- Guest play; no voice, accounts, cloud service or runtime package dependencies.
-- Active task branch: `feature/T03-app-navigation`; private remote `Daksh1511/rushhour`. Verify commit/push state from Git.
-- Daily checkpoint at 9 PM America/Chicago remains a safeguard for completed changes; no automatic feature work or main merge.
+- SwiftUI/RealityKit, one restaurant/staffing scenario, portrait/light appearance, warm cream/red, fixed camera.
+- Guest play; no voice, account/cloud services or runtime package dependencies.
+- Active task branch: `feature/T04-restaurant-assets`; private remote `Daksh1511/rushhour`. Verify publication using Git.
+- Daily 9 PM America/Chicago checkpoint remains a safeguard for completed changes, with no automatic main merge.

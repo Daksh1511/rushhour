@@ -244,13 +244,16 @@ struct RestaurantPreview: View {
                 Section("Animation check") {
                     Picker("Movement", selection: Binding(get: { scene.mode }, set: { scene.setMode($0) })) {
                         ForEach(PreviewMotion.allCases) { Text($0.title).tag($0) }
-                    }
-                    Toggle("Six characters", isOn: Binding(get: { scene.actorCount == 6 }, set: { scene.setActorCount($0 ? 6 : 1) }))
+                    }.accessibilityIdentifier("motion-picker")
+                    Toggle("Six characters", isOn: Binding(get: { scene.actorCount == 6 }, set: { scene.setActorCount($0 ? 6 : 3) })).accessibilityIdentifier("cast-toggle")
                     Button(scene.userPaused ? "Resume animation" : "Pause animation") { scene.togglePause() }
                     if composition == .decision { Text("Decision layout keeps movement paused.").font(.caption) }
                     if reduceMotion { Text("System Reduce Motion is on.").font(.caption) }
                 }.disabled(!scene.ready)
                 Section("Scene check") {
+                    Text(scene.assetSummary).accessibilityIdentifier("asset-audit")
+                    Text("\(scene.actorCount) active characters").accessibilityIdentifier("actor-audit")
+                    Text("Cast: Sam, Customer A, Customer B").accessibilityIdentifier("cast-audit")
                     Text("\(scene.fps) update FPS · \(scene.meshCount) model parts")
                     Text("Clips: \(scene.clipSummary)")
                     Button("Reload scene") { Task { await scene.reload() } }

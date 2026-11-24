@@ -2,14 +2,16 @@
   "schema_version": 1,
   "assets": [
     {
-      "id": "worker-idle",
+      "id": "sam-idle",
       "source_pack": "kenney_mini-characters",
-      "source_path": "Models/GLB format/character-worker.glb",
-      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
-      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
-      "output_path": "ios/RushHour/Models/worker-idle.usdz",
-      "output_sha256": "ec56c731143eed70ad724ad2f9dfb086227f803addeb9dd8d2e6115d30d2e88a",
+      "source_path": "Models/GLB format/character-male-d.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-d.glb",
+      "source_sha256": "bded80fb516310186bf151b040696295395043b520a77d09533e20445dd4c02a",
+      "output_path": "ios/RushHour/Models/sam-idle.usdz",
+      "output_sha256": "7a9190a8ce38600166d886c2590fb26ade405d19638254b30494c66c43df3454",
       "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
       "clip": "idle",
       "duration_seconds": 1.3333333730697632,
       "textures": [
@@ -18,23 +20,24 @@
           "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
         }
       ],
+      "display_name_changes": [],
       "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
       "tool": "macOS usdcat/usdzip",
       "tool_version": "Apple USD Tools (0.25.2)",
-      "checked_on": "2026-11-17",
-      "validation": "usdchecker passed",
-      "source_url": "https://kenney.nl/assets/mini-characters",
-      "license_notice": "docs/licenses/kenney-mini-characters.txt"
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
     },
     {
-      "id": "worker-walk",
+      "id": "sam-walk",
       "source_pack": "kenney_mini-characters",
-      "source_path": "Models/GLB format/character-worker.glb",
-      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
-      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
-      "output_path": "ios/RushHour/Models/worker-walk.usdz",
-      "output_sha256": "173bf1cb38c4d6628b626c177ae01336914e7fb880a4ee538027d3b903936629",
+      "source_path": "Models/GLB format/character-male-d.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-d.glb",
+      "source_sha256": "bded80fb516310186bf151b040696295395043b520a77d09533e20445dd4c02a",
+      "output_path": "ios/RushHour/Models/sam-walk.usdz",
+      "output_sha256": "c1546480b04881961ca82bc8c9475ca384f3cebd74654cdbd08c46f61bde94d4",
       "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
       "clip": "walk",
       "duration_seconds": 0.6666666865348816,
       "textures": [
@@ -43,23 +46,24 @@
           "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
         }
       ],
+      "display_name_changes": [],
       "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
       "tool": "macOS usdcat/usdzip",
       "tool_version": "Apple USD Tools (0.25.2)",
-      "checked_on": "2026-11-17",
-      "validation": "usdchecker passed",
-      "source_url": "https://kenney.nl/assets/mini-characters",
-      "license_notice": "docs/licenses/kenney-mini-characters.txt"
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
     },
     {
-      "id": "worker-sit",
+      "id": "sam-sit",
       "source_pack": "kenney_mini-characters",
-      "source_path": "Models/GLB format/character-worker.glb",
-      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
-      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
-      "output_path": "ios/RushHour/Models/worker-sit.usdz",
-      "output_sha256": "e3548e8bb27d5fe713cb35c48b06bb236adee4111738521999fac592d92a5cfc",
+      "source_path": "Models/GLB format/character-male-d.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-d.glb",
+      "source_sha256": "bded80fb516310186bf151b040696295395043b520a77d09533e20445dd4c02a",
+      "output_path": "ios/RushHour/Models/sam-sit.usdz",
+      "output_sha256": "33c41ef9dc8d95441d12c9d66431d1cdf65db7d4d5fbdfccf72dcb917cc24c31",
       "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
       "clip": "sit",
       "duration_seconds": 0.1666666716337204,
       "textures": [
@@ -68,13 +72,168 @@
           "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
         }
       ],
+      "display_name_changes": [],
       "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
       "tool": "macOS usdcat/usdzip",
       "tool_version": "Apple USD Tools (0.25.2)",
-      "checked_on": "2026-11-17",
-      "validation": "usdchecker passed",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-a-idle",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-a.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-female-a.glb",
+      "source_sha256": "10e4f70e4279913b4f78134c9eeb699a11091cd4b452ecccf9d2b27b32206320",
+      "output_path": "ios/RushHour/Models/customer-a-idle.usdz",
+      "output_sha256": "5ba4461ecaecae23498e1180be956cade08ca9658778197cf113810a46093b7e",
+      "license": "CC0-1.0",
       "source_url": "https://kenney.nl/assets/mini-characters",
-      "license_notice": "docs/licenses/kenney-mini-characters.txt"
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "idle",
+      "duration_seconds": 1.3333333730697632,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-a-walk",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-a.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-female-a.glb",
+      "source_sha256": "10e4f70e4279913b4f78134c9eeb699a11091cd4b452ecccf9d2b27b32206320",
+      "output_path": "ios/RushHour/Models/customer-a-walk.usdz",
+      "output_sha256": "b7d69198e8e25fcca4748941764e63d53365649ffb00fa6dea4a1f16ce9dbfac",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "walk",
+      "duration_seconds": 0.6666666865348816,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-a-sit",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-female-a.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-female-a.glb",
+      "source_sha256": "10e4f70e4279913b4f78134c9eeb699a11091cd4b452ecccf9d2b27b32206320",
+      "output_path": "ios/RushHour/Models/customer-a-sit.usdz",
+      "output_sha256": "86891052baf90fe2f0e2040ff2d2a0d897ebf720d9d46c44a662688f7ec4a1ba",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "sit",
+      "duration_seconds": 0.1666666716337204,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-b-idle",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-b.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-b.glb",
+      "source_sha256": "81464391ab3291bc78d23c33d5a5313cfab43469285a8e1f02b974aecbd4f943",
+      "output_path": "ios/RushHour/Models/customer-b-idle.usdz",
+      "output_sha256": "46068c3282b8fe1d95c97fcb9983236ae569f7f49eeb234f24a824c9bfde4465",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "idle",
+      "duration_seconds": 1.3333333730697632,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-b-walk",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-b.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-b.glb",
+      "source_sha256": "81464391ab3291bc78d23c33d5a5313cfab43469285a8e1f02b974aecbd4f943",
+      "output_path": "ios/RushHour/Models/customer-b-walk.usdz",
+      "output_sha256": "0f998bf44ff5c89fc6a63d11a23b7e0685ab87d246f07d17950c1ae9bd9139e8",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "walk",
+      "duration_seconds": 0.6666666865348816,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "customer-b-sit",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-male-b.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-b.glb",
+      "source_sha256": "81464391ab3291bc78d23c33d5a5313cfab43469285a8e1f02b974aecbd4f943",
+      "output_path": "ios/RushHour/Models/customer-b-sit.usdz",
+      "output_sha256": "1bf705135b737536b487776ba55c9561068ccf55b624f978b3120880e5627541",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "clip": "sit",
+      "duration_seconds": 0.1666666716337204,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
     },
     {
       "id": "table",
@@ -155,6 +314,276 @@
       "validation": "usdchecker passed",
       "source_url": "https://kenney.nl/assets/furniture-kit",
       "license_notice": "docs/licenses/kenney-furniture-kit.txt"
+    },
+    {
+      "id": "burger",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/burger.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/burger.glb",
+      "source_sha256": "b982f15d980ef49f3aa295fda03b1926b0b9a29d3d000d139e111d734474c99b",
+      "output_path": "ios/RushHour/Models/burger.usdz",
+      "output_sha256": "c0b8e7238d49f20fe575815bc6ebbb5ccded52c23c42a248e63c1abceb6bf953",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "fries",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/fries.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/fries.glb",
+      "source_sha256": "fa172a6333404a473db7b98a6c9a2b74adab1e1181d92bcd39625b89df55d377",
+      "output_path": "ios/RushHour/Models/fries.usdz",
+      "output_sha256": "176f77637c4b078b4bad140021a95dcccb154bf67c2d3a7c749877499c4bbb29",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [
+        {
+          "kind": "nodes",
+          "index": 0,
+          "from": "fries",
+          "to": "fries_nodes_0"
+        },
+        {
+          "kind": "nodes",
+          "index": 1,
+          "from": "fries",
+          "to": "fries_nodes_1"
+        },
+        {
+          "kind": "meshes",
+          "index": 0,
+          "from": "fries",
+          "to": "fries_meshes_0"
+        },
+        {
+          "kind": "meshes",
+          "index": 1,
+          "from": "fries",
+          "to": "fries_meshes_1"
+        }
+      ],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "pizza",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/pizza.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/pizza.glb",
+      "source_sha256": "e98eda0a63421bc4e86f063ebd096a21e50254b169ddbba945d2473b59390951",
+      "output_path": "ios/RushHour/Models/pizza.usdz",
+      "output_sha256": "7590ae0bdf583452a7da3a93c94ef3f9e64c13946287f1b099a2e1c59b2ab605",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "plate",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/plate.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/plate.glb",
+      "source_sha256": "4c1de567b854264b2a9407ec221d33dfd13c7fc18563ea1f33cb8abe3a3d11be",
+      "output_path": "ios/RushHour/Models/plate.usdz",
+      "output_sha256": "cbcc11a02ec398f16fdd31d085c2466b78b41f53144f7747a9091cb829072b31",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "bag",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/bag.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/bag.glb",
+      "source_sha256": "17803bb1e467d5cfd5ca9479a206870e60d160548c884b07ea294f1265334a06",
+      "output_path": "ios/RushHour/Models/bag.usdz",
+      "output_sha256": "71599135c9ad4bd7939adedd61527904f08de6c354a045ff6309b7a7e80d4ff7",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    },
+    {
+      "id": "frappe",
+      "source_pack": "kenney_food-kit",
+      "source_path": "Models/GLB format/frappe.glb",
+      "source_copy": "assets/native-source/kenney_food-kit/Models/GLB format/frappe.glb",
+      "source_sha256": "4e5aafa4bff86fff9e4b5e5ef747cc93edfaa7d50c02f33e3b45480e68017d1b",
+      "output_path": "ios/RushHour/Models/frappe.usdz",
+      "output_sha256": "1b93da9735892685dad87c7efff243f569b73c6c8404a723832af59d1a093375",
+      "license": "CC0-1.0",
+      "source_url": "https://kenney.nl/assets/food-kit",
+      "license_notice": "docs/licenses/kenney-food-kit.txt",
+      "clip": null,
+      "duration_seconds": null,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153"
+        }
+      ],
+      "display_name_changes": [],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-23",
+      "validation": "usdchecker passed"
+    }
+  ],
+  "retired_assets": [
+    {
+      "id": "worker-idle",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-worker.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
+      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
+      "output_path": "ios/RushHour/Models/worker-idle.usdz",
+      "output_sha256": "ec56c731143eed70ad724ad2f9dfb086227f803addeb9dd8d2e6115d30d2e88a",
+      "license": "CC0-1.0",
+      "clip": "idle",
+      "duration_seconds": 1.3333333730697632,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-17",
+      "validation": "usdchecker passed",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "status": "retired",
+      "retired_on": "2026-11-23",
+      "reason": "Replaced by the curated restaurant cast; original source retained, runtime output removed",
+      "last_active_commit": "d411d851c1cd869cd0c966d36bd8d2f6d2b09bf2"
+    },
+    {
+      "id": "worker-walk",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-worker.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
+      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
+      "output_path": "ios/RushHour/Models/worker-walk.usdz",
+      "output_sha256": "173bf1cb38c4d6628b626c177ae01336914e7fb880a4ee538027d3b903936629",
+      "license": "CC0-1.0",
+      "clip": "walk",
+      "duration_seconds": 0.6666666865348816,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-17",
+      "validation": "usdchecker passed",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "status": "retired",
+      "retired_on": "2026-11-23",
+      "reason": "Replaced by the curated restaurant cast; original source retained, runtime output removed",
+      "last_active_commit": "d411d851c1cd869cd0c966d36bd8d2f6d2b09bf2"
+    },
+    {
+      "id": "worker-sit",
+      "source_pack": "kenney_mini-characters",
+      "source_path": "Models/GLB format/character-worker.glb",
+      "source_copy": "assets/native-source/kenney_mini-characters/Models/GLB format/character-worker.glb",
+      "source_sha256": "c8e0cd7a98737f33f0a6a6c9f2575054baff3b443925b57f0451ba3268128319",
+      "output_path": "ios/RushHour/Models/worker-sit.usdz",
+      "output_sha256": "e3548e8bb27d5fe713cb35c48b06bb236adee4111738521999fac592d92a5cfc",
+      "license": "CC0-1.0",
+      "clip": "sit",
+      "duration_seconds": 0.1666666716337204,
+      "textures": [
+        {
+          "path": "assets/native-source/kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+          "sha256": "3aba07b39c13e9fa9a02cba6246fdd9d711bb15702e00e10ad84595b25452f95"
+        }
+      ],
+      "conversion": "Select clip, GLB to USDA, resolve texture paths, USDC to USDZ",
+      "tool": "macOS usdcat/usdzip",
+      "tool_version": "Apple USD Tools (0.25.2)",
+      "checked_on": "2026-11-17",
+      "validation": "usdchecker passed",
+      "source_url": "https://kenney.nl/assets/mini-characters",
+      "license_notice": "docs/licenses/kenney-mini-characters.txt",
+      "status": "retired",
+      "retired_on": "2026-11-23",
+      "reason": "Replaced by the curated restaurant cast; original source retained, runtime output removed",
+      "last_active_commit": "d411d851c1cd869cd0c966d36bd8d2f6d2b09bf2"
     }
   ]
 }

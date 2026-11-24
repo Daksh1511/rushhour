@@ -13,11 +13,12 @@ final class RestaurantScene: ObservableObject {
     @Published private(set) var ready = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var mode: PreviewMotion = .idle
-    @Published private(set) var actorCount = 1
+    @Published private(set) var actorCount = 3
     @Published private(set) var userPaused = false
     @Published private(set) var fps = 0
     @Published private(set) var meshCount = 0
     @Published private(set) var clipSummary = "Loading"
+    @Published private(set) var assetSummary = "Loading"
 
     private weak var view: ARView?
     private var root = AnchorEntity(world: .zero)
@@ -73,7 +74,7 @@ final class RestaurantScene: ObservableObject {
         do {
             if failNextLoad { failNextLoad = false; throw CocoaError(.fileReadUnknown) }
             if templates.isEmpty {
-                for name in ["worker-idle", "worker-walk", "worker-sit", "table", "chair", "counter", "plant"] {
+                for name in RestaurantAssets.requiredFiles {
                     try Task.checkCancellation()
                     guard let url = Bundle.main.url(forResource: name, withExtension: "usdz", subdirectory: "Models") else {
                         throw CocoaError(.fileNoSuchFile)
@@ -82,16 +83,20 @@ final class RestaurantScene: ObservableObject {
                 }
             }
             try Task.checkCancellation()
-            for motion in PreviewMotion.allCases {
-                guard let entity = templates["worker-\(motion.rawValue)"], !entity.availableAnimations.isEmpty else {
-                    throw SceneLoadError.missingAnimation(motion.rawValue)
+            for character in RestaurantCharacter.allCases {
+                for motion in PreviewMotion.allCases {
+                    let asset = character.asset(for: motion)
+                    guard let entity = templates[asset], !entity.availableAnimations.isEmpty else {
+                        throw SceneLoadError.missingAnimation(asset)
+                    }
                 }
             }
             createRoom()
             root.addChild(actors)
             view.scene.addAnchor(root)
             rebuildActors()
-            clipSummary = PreviewMotion.allCases.map { "\($0.rawValue) ✓" }.joined(separator: " · ")
+            clipSummary = "3 characters · idle ✓ · walk ✓ · sit ✓"
+            assetSummary = "\(templates.count) models · 3 characters · 6 food props"
             subscription = view.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
                 self?.tick(event.deltaTime)
             }
@@ -108,7 +113,7 @@ final class RestaurantScene: ObservableObject {
     }
 
     func setMode(_ mode: PreviewMotion) { self.mode = mode; rebuildActors() }
-    func setActorCount(_ count: Int) { actorCount = count == 6 ? 6 : 1; rebuildActors() }
+    func setActorCount(_ count: Int) { actorCount = count == 6 ? 6 : 3; rebuildActors() }
     func togglePause() { userPaused.toggle(); updatePlayback() }
     func setActive(_ active: Bool) { self.active = active; updatePlayback() }
     func setPresentationPaused(_ value: Bool) { presentationPaused = value; updatePlayback() }
@@ -121,19 +126,22 @@ final class RestaurantScene: ObservableObject {
     }
 
     private func rebuildActors() {
-        guard let template = templates["worker-\(mode.rawValue)"] else { return }
+        guard RestaurantCharacter.allCases.allSatisfy({ templates[$0.asset(for: mode)] != nil }) else { return }
         controllers.forEach { $0.stop() }
         controllers.removeAll()
         actors.children.removeAll()
         elapsed = 0
         for index in 0..<actorCount {
+            let role = RestaurantCharacter.allCases[index % RestaurantCharacter.allCases.count]
+            guard let template = templates[role.asset(for: mode)] else { continue }
             let pivot = Entity()
+            pivot.name = role.rawValue + "-\(index)"
             let character = template.clone(recursive: true)
             normalize(character, height: 0.95)
             pivot.addChild(character)
             let row = index / 3
             let column = index % 3
-            pivot.position = actorCount == 1 ? [0, 0, 0.9] : [Float(column-1) * 0.85, 0, Float(row) * 0.85 + 0.25]
+            pivot.position = [Float(column-1) * 0.9, 0, 0.85 + Float(row) * 0.62]
             if mode == .sit {
                 let chair = templates["chair"]!.clone(recursive: true)
                 normalize(chair, height: 0.65)
@@ -164,8 +172,12 @@ final class RestaurantScene: ObservableObject {
         for (index, actor) in actors.children.enumerated() {
             let phase = (elapsed * 0.45 + Float(index) * 0.35).truncatingRemainder(dividingBy: 4)
             let forward = phase < 2
-            actor.position.x = forward ? phase - 1 : 3 - phase
-            actor.position.z = 0.4 + Float(index) * 0.28
+            let column = index % 3
+            let row = index / 3
+            let sway: Float = forward ? phase - 1 : 3 - phase
+            // Separate short inspection lanes; full service routing belongs to T08.
+            actor.position.x = Float(column - 1) * 0.95 + sway * 0.25
+            actor.position.z = 0.95 + Float(row) * 0.65
             actor.orientation = simd_quatf(angle: forward ? .pi/2 : -.pi/2, axis: [0,1,0])
         }
     }
@@ -227,6 +239,14 @@ final class RestaurantScene: ObservableObject {
         place("plant", height: 0.83, at: [-1.8,0,-1.6])
         box(size: [0.30,0.035,0.24], position: [-0.6,0.61,-0.15], color: red)
         box(size: [0.30,0.035,0.24], position: [1.05,0.61,0.15], color: red)
+        // Food uses width-normalized footprints so thin plates keep sensible proportions.
+        let burgerPlate = placeProp("plate", width: 0.42, at: [-0.6,0.63,-0.15])
+        placeProp("burger", width: 0.25, at: [-0.6,burgerPlate + 0.003,-0.15])
+        placeProp("fries", width: 0.17, at: [-0.28,0.61,-0.24])
+        let pizzaPlate = placeProp("plate", width: 0.46, at: [1.05,0.63,0.15])
+        placeProp("pizza", width: 0.36, at: [1.05,pizzaPlate + 0.003,0.15])
+        placeProp("frappe", width: 0.14, at: [1.35,0.61,0.04])
+        placeProp("bag", width: 0.25, at: [0.50,0.70,-1.5])
 
     }
 
@@ -243,6 +263,18 @@ final class RestaurantScene: ObservableObject {
         normalize(instance, height: height)
         instance.position += position
         root.addChild(instance)
+    }
+
+    @discardableResult
+    private func placeProp(_ name: String, width: Float, at position: SIMD3<Float>) -> Float {
+        guard let source = templates[name] else { return position.y }
+        let instance = source.clone(recursive: true)
+        let bounds = instance.visualBounds(relativeTo: instance)
+        let scale = width / max(max(bounds.extents.x, bounds.extents.z), 0.001)
+        instance.scale = SIMD3(repeating: scale)
+        instance.position = position + [-bounds.center.x * scale, -bounds.min.y * scale, -bounds.center.z * scale]
+        root.addChild(instance)
+        return position.y + bounds.extents.y * scale
     }
 
     private func box(size: SIMD3<Float>, position: SIMD3<Float>, color: UIColor) {

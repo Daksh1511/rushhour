@@ -10,6 +10,12 @@ All models are bundled. No npm, CocoaPods, API key, account service or Blender s
 
 For a physical iPhone later, select the RushHour target, **Signing & Capabilities**, then your own development team. Connect and trust the phone and follow Xcode's device setup. The repository intentionally contains no personal team ID, signing certificate or provisioning profile.
 
+## T04 current cast and food
+
+The room now shows Sam in a vest/shirt, two distinct customers, burgers/fries/pizza, plates, a takeaway bag and a frappe. Four existing furniture assets are retained. Nineteen USDZ files are bundled and three old construction-worker files are retired. Xcode still needs no asset conversion or package installation.
+
+In Debug Settings → Open design preview → Preview, test Idle / Walk / Sit and three/six actors. The Scene check lists loaded assets and cast count. `AssetTests` automates these controls, pause/resume and reload. See [asset selection](ASSET_SELECTION.md) and [T04 evidence](evidence/T04/validation.json). Historical T01–T03 evidence below describes those checkpoints, not the current asset count.
+
 ## T03 app navigation
 
 The default app now opens the welcome screen. Use **Start preview** to follow scenario → forecast → plan → service → decision → review → results. Select a plan and reply to enable their continue buttons. Native Back preserves selections; a fresh Start preview clears them. History and Settings are in the welcome toolbar. Settings includes a temporary movement preference and asset credits.
@@ -20,9 +26,9 @@ This is one sample October walkthrough. Results are a layout preview, and Histor
 
 ## T02 composition checkpoint (retained design preview)
 
-The native SwiftUI preview opens on a welcome screen. Tap **Step inside**, then **Hear Sam’s request**, and choose either reply to see distinct sample dialogue. The real 3D room uses Kenney furniture and an animated textured worker. **Preview** opens a sheet with Idle / Walk / Sit, one/six characters, pause/resume, scene diagnostics and reload.
+The T02 native SwiftUI preview opened on a welcome screen. Tap **Step inside**, then **Hear Sam’s request**, and choose either reply to see distinct sample dialogue. The real 3D room uses Kenney furniture and an animated textured worker. **Preview** opens a sheet with Idle / Walk / Sit, originally one/six characters, pause/resume, scene diagnostics and reload. T04 changes the default cast to three.
 
-This is a design preview. The dialogue does not score or save choices; onboarding, monthly campaign decisions, results and local saves are not implemented yet. The construction worker remains a clip/texture test asset; staff/customer selection follows in T04. Six actors use simple preview paths and can overlap; collision-free service choreography belongs to T08. Sit loads its original clip, but final chair/contact alignment remains polish work.
+This is a design preview. The dialogue does not score or save choices; onboarding, monthly campaign decisions, results and local saves are not implemented yet. This historical design checkpoint used a construction-worker test asset; T04 replaces it with the current restaurant cast. Six actors use simple preview paths and can overlap; collision-free service choreography belongs to T08. Sit loads its original clip, but final chair/contact alignment remains polish work.
 
 ## Environment and reproducible build
 

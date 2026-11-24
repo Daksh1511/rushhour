@@ -202,7 +202,7 @@ struct AppShell: View {
             }
             StoryCard {
                 Text("Made with Kenney art").font(.headline)
-                Text("Furniture Kit and Mini Characters · CC0 1.0. Thank you, Kenney.").font(.subheadline)
+                Text("Food Kit, Furniture Kit, and Mini Characters · CC0 1.0. Thank you, Kenney.").font(.subheadline)
                 Text("Apple system typography and controls. RushHour’s room details and interface are original project work.")
                     .font(.caption).foregroundStyle(RushHourTheme.muted)
             }

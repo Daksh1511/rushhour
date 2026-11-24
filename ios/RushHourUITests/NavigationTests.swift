@@ -151,6 +151,11 @@ final class NavigationTests: XCTestCase {
     }
     @MainActor private func title(_ value: String, _ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts[value].waitForExistence(timeout: 10), value)
+        // Both outgoing and incoming actions can be accessible during a push animation.
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            app.buttons.matching(identifier: "primary-action").count <= 1
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 10), .completed)
     }
     @MainActor private func ready(_ app: XCUIApplication) {
         title("A little place.\nA big first season.", app)

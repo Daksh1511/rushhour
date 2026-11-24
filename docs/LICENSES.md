@@ -4,9 +4,9 @@ This register distinguishes inspected source material from resources actually in
 
 | Resource | Version from supplied license | License stated in supplied file | Preserved notice | State |
 | --- | --- | --- | --- | --- |
-| Kenney Food Kit | 2.0 | CC0 1.0 | [Original](licenses/kenney-food-kit.txt) | Inspected, candidate assets only |
+| Kenney Food Kit | 2.0 | CC0 1.0 | [Original](licenses/kenney-food-kit.txt) | Six source models and their palette used as USDZ derivatives |
 | Kenney Furniture Kit | 2.0 | CC0 1.0 | [Original](licenses/kenney-furniture-kit.txt) | Four source models used as USDZ derivatives |
-| Kenney Mini Characters | 2.0 | CC0 1.0 | [Original](licenses/kenney-mini-characters.txt) | Worker and palette used; idle/walk/sit derivatives |
+| Kenney Mini Characters | 2.0 | CC0 1.0 | [Original](licenses/kenney-mini-characters.txt) | Three restaurant cast models and palette used; nine idle/walk/sit derivatives; construction worker retired |
 
 The supplied notices state that commercial use is allowed and attribution is optional. Preserve those notices and include “Kenney” in the app's Credits as a project courtesy. This statement reports the supplied files; it is not a license grant for unrelated content. Original bytes and source hashes are recorded in `docs/reference/sources.json`.
 
@@ -24,10 +24,10 @@ The owner's Word documents are private project references, not third-party runti
 
 ## Native preview resources
 
-Selected GLB sources and the external `colormap.png` are copied unchanged under `assets/native-source`. Seven converted USDZ packages are bundled under `ios/RushHour/Models`; [the native manifest](../assets/manifests/native-assets.json) records their source/output hashes, palette dependency, selected clip, tool version and compliance result. No food props, sound, custom font, generated image or new keyframe animation are bundled yet. Checker tiles, floor/walls, door/window, awning, menu board, mats, path movement, UI shapes and letter-R treatment are original project code. Their sources and hashes are recorded separately from the unchanged Kenney derivatives.
+Selected GLB sources and the external `colormap.png` are copied unchanged under `assets/native-source`. Nineteen converted USDZ packages are bundled under `ios/RushHour/Models`; [the native manifest](../assets/manifests/native-assets.json) records their source/output hashes, palette dependency, selected clip, tool version and compliance result. Six Food Kit props are now bundled. No sound, custom font binary, generated image or new keyframe animation is bundled. Checker tiles, floor/walls, door/window, awning, menu board, mats, path movement, UI shapes and letter-R treatment are original project code. Their sources and hashes are recorded separately from the unchanged Kenney derivatives.
 
 The installed Xcode license is preserved byte-for-byte as [Apple Xcode and SDK agreement](licenses/apple-xcode-sdk.rtf), license ID EA2002 (GM); its hash is in the dependency register. Current explicit system symbols are `sparkle`, `pause.fill`, `circle.fill`, `clock.arrow.circlepath` (History) and `gearshape` (Settings), requested through SwiftUI inside the iOS UI. T01’s `fork.knife` and `play.fill` were removed in T02; prior use remains in Git history. No system symbol is exported as artwork or used as an app icon/logo. The brand is a typographic letter R. XCTest is used only in the test runner, not the app. System fonts are accessed through native font APIs. These are Apple system resources, not CC0 assets. [Apple's published agreement](https://www.apple.com/legal/sla/docs/xcode.pdf) is the upstream reference; the local copy identifies the installed toolchain's notice.
 
-T03 adds original SwiftUI screen/card/selection-marker code, recorded with source hashes in the asset register. Settings contains credits for the two Kenney packs actually bundled. No new model, texture, clip, font binary or third-party runtime package was imported.
+T03 adds original SwiftUI screen/card/selection-marker code, recorded with source hashes in the asset register. Settings contains credits for all three Kenney packs now bundled. T03 added no imported media; T04 adds only the registered Kenney source models, palettes and clip selections. No third-party runtime package was added.
 
 Blender was installed during investigation but was not used to generate these files. It is not shipped and is not required to open or build this project.

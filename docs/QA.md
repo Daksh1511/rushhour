@@ -28,6 +28,10 @@ The UI target checks welcome → service → decision, both sample replies, real
 
 New checks cover the complete preview route sequence, native Back, selection retention/replacement, a fresh-preview reset, disabled plans/actions, History, temporary Settings preference, content retry/empty/loading states and actual scene-loader retry. Accessibility XXXL traverses the new route sequence. [T03 evidence](evidence/T03/validation.json) records tested devices, source hashes, screenshots and any corrected failures. The T02 tests remain available through the design-preview launch argument.
 
+## T04 asset checks
+
+[Asset evidence](evidence/T04/validation.json) records three cast variants, idle/walk/sit selection, three/six clones, pause/resume, reload and real palette/prop screenshots. Four focused converter regression checks cover duplicate display-name repair, accepted registered assets, hidden/unregistered bundle files and palette corruption. The initial fries import failure is retained in the change record; the repair does not edit original geometry or keyframes.
+
 ## iOS acceptance checklist
 
 T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:

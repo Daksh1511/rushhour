@@ -1,0 +1,704 @@
+{
+  "id": "2026-11-24-001",
+  "date": "2026-11-24",
+  "task": "T04 curated restaurant cast and food imports",
+  "goal": "Use one staff character, two customers, four furniture models and six food props with real native clip playback and complete provenance",
+  "summary": "19 active USDZ files replace seven feasibility outputs: retain four furniture packages, add 15 cast/food derivatives and retire three worker packages. No production game brain, local saves, external library or source-pack edits. Navigation test synchronization was corrected after a transition-only lookup failure.",
+  "checks": [
+    {
+      "check": "Debug iPhone simulator build with bundled art only",
+      "result": "passed",
+      "notes": "Build/test staged in /tmp/rushhour-t04 without the parent source packs; no asset conversion or package install during Xcode build."
+    },
+    {
+      "check": "Curated asset UI checks",
+      "result": "passed",
+      "notes": "One AssetTests method each on iPhone 17e and iPhone 18 Pro Max: 19-model readiness, three/six actors, Idle/Walk/Sit, pause/resume and reload."
+    },
+    {
+      "check": "Navigation and composition regressions",
+      "result": "passed",
+      "notes": "Five NavigationTests methods on iPhone 17e after transition-wait correction; both unchanged CompositionTests methods passed in the initial mixed run. Nine final accepted device/method cases total, including two asset runs."
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Distinct cast, palette colors and food placement visible at both sizes; largest-text action remains reachable. Physical performance and seat contact are not inferred from screenshots."
+    },
+    {
+      "check": "Native asset integrity and conversion",
+      "result": "passed",
+      "commands": [
+        "python3 tools/convert_native_assets.py --check",
+        "python3 tools/convert_native_assets.py"
+      ],
+      "notes": "19 packages match the active manifest; 15 new outputs passed usdchecker; four furniture packages retain identical hashes and prior validation. Second conversion retained all 19 verified outputs."
+    },
+    {
+      "check": "Converter regressions",
+      "result": "passed",
+      "command": "python3 -m unittest discover -s tools/tests -p test_native_asset_checks.py -v",
+      "notes": "Four checks: duplicate display names preserve binary geometry/references; exact registration accepted; unregistered bundle asset rejected; corrupted palette rejected."
+    },
+    {
+      "check": "Original source and license inventory",
+      "result": "passed",
+      "command": "python3 tools/asset_inventory.py --check",
+      "notes": "All 13 active source models and their palette copies match original packs. Original notices remain byte-identical; selected files are repository-local."
+    },
+    {
+      "check": "Repository guards and staged file coverage",
+      "result": "passed",
+      "notes": "Foundation JSON/local links/frozen contract, 68-path staged change coverage, native assets, skill parity and diff whitespace checks passed.",
+      "commands": [
+        "python3 tools/check_project.py --staged",
+        "python3 tools/convert_native_assets.py --check",
+        "python3 tools/sync_skills.py --check",
+        "git diff --cached --check"
+      ]
+    },
+    {
+      "check": "Physical iPhone, sustained performance, full VoiceOver/Reduce Motion audit, final choreography",
+      "result": "not_run",
+      "notes": "Open gates. iOS 18 minimum was not separately exercised; simulator runtime is 27.2."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Interrupted navigation rerun on November 23",
+      "result": "not_run",
+      "failure": "The run ended before the suite completed. Journey/back/selection and largest-text methods passed, but no complete suite result was available.",
+      "resolution": "Run the full five-method navigation suite again on November 24; report only the completed run as final suite evidence.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Initial fries conversion",
+      "result": "failed",
+      "failure": "Apple USD importer emitted duplicate /fries/fries/fries prim names from repeated node/mesh display names.",
+      "resolution": "Rename four display names only in a temporary GLB derivative; preserve indices, binary buffers, original files and keyframes. Reconverted package passed usdchecker and loads in both simulators.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Initial cast toggle UI check",
+      "result": "failed",
+      "failure": "Tapping the Form row center did not change the switch; expected six actors but observed three.",
+      "resolution": "Target the actual switch at normalized x=0.9 and wait for the published actor count; both device runs pass.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Mistyped simulator destination",
+      "result": "failed",
+      "failure": "Destination C3B969B-... omitted the digit 2; Xcode could not find a matching device. No test ran.",
+      "resolution": "Use the verified C3B9692B-BEF3-4CB3-99A8-9D46A6D24271 simulator ID.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "First scoped navigation regression",
+      "result": "failed",
+      "failure": "testJourneyBackAndSelections queried a single primary-action while outgoing and incoming screens were both in the accessibility tree during a push transition. Three other checks passed.",
+      "resolution": "The test title helper waits until at most one primary action remains before querying its state; all five navigation methods pass on rerun. No app navigation behavior changed.",
+      "final_result": "passed",
+      "run_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+              "deviceName": "iPhone 17e",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 3,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1795495990.138,
+        "passedTests": 3,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1795495787.052,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x115988190>.\nSparse tree of matches:\n\u2192Application, pid: 79546, label: 'RushHour'\n  \u21b3Window (Main)\n    \u21b3Other\n      \u21b3Other\n        \u21b3Other\n          \u21b3Other\n            \u21b3Other\n              \u21b3Other\n                \u21b3Other\n                  \u21b3Other\n                  \u22c5 \u21b3Other\n                  \u22c5   \u21b3Other\n                  \u22c5     \u21b3Other\n                  \u22c5       \u21b3Button, identifier: 'primary-action', label: 'Hear Sam\u2019s request'\n                  \u21b3Other\n                    \u21b3Other\n                      \u21b3Other\n                        \u21b3Other\n                          \u21b3Other\n                            \u21b3Button, identifier: 'primary-action', label: 'Review October', Disabled",
+            "targetName": "RushHourUITests",
+            "testIdentifier": 3,
+            "testIdentifierString": "NavigationTests/testJourneyBackAndSelections()",
+            "testIdentifierURL": "test://com.apple.xcode/RushHour/RushHourUITests/NavigationTests/testJourneyBackAndSelections",
+            "testName": "testJourneyBackAndSelections()"
+          }
+        ],
+        "title": "Test - RushHour",
+        "topInsights": [],
+        "totalTestCount": 4
+      }
+    },
+    {
+      "attempt": "Walk preview screenshot review",
+      "result": "failed",
+      "failure": "Original inspection lane positions grouped the newly expanded cast too closely.",
+      "resolution": "Space actors in separate short lanes, retain independent skeleton clones and reserve final service routing for T08; small/large screenshots reviewed.",
+      "final_result": "passed"
+    }
+  ],
+  "outcome": "Curated art and controls verified on both iPhone simulator sizes; native build, integrity and converter checks pass. Physical-device performance and final service choreography remain open.",
+  "next_action": "T05 deterministic scripted adapter, then T06/T07 campaign content/screens, T08 choreography and T09 local saves",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe the current cast/food, link selection guide and retain one-click Xcode instructions",
+      "why": "Give the next contributor an accurate project entry point",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Map idle/walk/sit across Sam and both customers; retain other clips as planned",
+      "why": "Track real clip use without inventing talking/eating animation",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Mark selected art used, retire worker outputs and refresh original-project source hashes",
+      "why": "Separate current assets from candidates and historical art",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/native-assets.json",
+      "change": "Register 19 active outputs with provenance/hashes/settings and retain three retired worker records",
+      "why": "Keep every runtime derivative and retirement traceable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/Textures/colormap.png",
+      "change": "Copy original colormap.png byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/bag.glb",
+      "change": "Copy original bag.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/burger.glb",
+      "change": "Copy original burger.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/frappe.glb",
+      "change": "Copy original frappe.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/fries.glb",
+      "change": "Copy original fries.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/pizza.glb",
+      "change": "Copy original pizza.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_food-kit/Models/GLB format/plate.glb",
+      "change": "Copy original plate.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_mini-characters/Models/GLB format/character-female-a.glb",
+      "change": "Copy original character-female-a.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-b.glb",
+      "change": "Copy original character-male-b.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/native-source/kenney_mini-characters/Models/GLB format/character-male-d.glb",
+      "change": "Copy original character-male-d.glb byte-for-byte with source hash and preserved Kenney CC0 notice",
+      "why": "Make the selected source model or texture available without parent-folder dependencies",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Byte-for-byte SHA-256 comparison with supplied source packs and source inventory passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Describe runtime catalog, cast and food normalization without changing engine boundary",
+      "why": "Make the renderer structure and limits understandable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ASSET_PIPELINE.md",
+      "change": "Distinguish current 19-output selection from historical worker import and document conversion/integrity rules",
+      "why": "Prevent stale selection counts and unsupported asset claims",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ASSET_SELECTION.md",
+      "change": "Document selections, retirement, conversions, duplicate-name fix, placement, checks and open animation limits",
+      "why": "Provide a focused handoff for T08 and future art changes",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Mark all three Kenney packs used, record food palette/derivatives and worker retirement",
+      "why": "Preserve actual-use licensing and original notices",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Document current cast/controls and label historical asset checkpoints",
+      "why": "Retain direct Xcode run guidance",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Document cast/clip controls and converter regression coverage",
+      "why": "Separate asset acceptance from future choreography/performance gates",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record completed T04 asset scope, sample-only gameplay and next T05 task",
+      "why": "Keep the next chat focused on unfinished work",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link T04 deliverable/evidence without closing later campaign or device gates",
+      "why": "Track bounded task acceptance",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-24-001.json",
+      "change": "Record every changed/added/retired file, purpose, checks and corrected failures",
+      "why": "Meet per-file change history requirements; exact content remains in Git",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/design/tokens.json",
+      "change": "Record cast IDs, character height and six food footprint/stacking settings",
+      "why": "Keep transform documentation aligned with the renderer",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/large-asset-audit.png",
+      "change": "Preserve original simulator screenshot large-asset-audit with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/large-cast-idle.png",
+      "change": "Preserve original simulator screenshot large-cast-idle with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/large-cast-sit.png",
+      "change": "Preserve original simulator screenshot large-cast-sit with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/large-six-character-walk.png",
+      "change": "Preserve original simulator screenshot large-six-character-walk with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-asset-audit.png",
+      "change": "Preserve original simulator screenshot small-asset-audit with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-idle.png",
+      "change": "Preserve original simulator screenshot small-cast-idle with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-reloaded.png",
+      "change": "Preserve original simulator screenshot small-cast-reloaded with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-sit.png",
+      "change": "Preserve original simulator screenshot small-cast-sit with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-walk.png",
+      "change": "Preserve original simulator screenshot small-cast-walk with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-decision-largest-text.png",
+      "change": "Preserve original simulator screenshot small-decision-largest-text with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-home.png",
+      "change": "Preserve original simulator screenshot small-navigation-home with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-scene-error.png",
+      "change": "Preserve original simulator screenshot small-navigation-scene-error with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-settings.png",
+      "change": "Preserve original simulator screenshot small-navigation-settings with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-service.png",
+      "change": "Preserve original simulator screenshot small-service with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/small-six-character-walk.png",
+      "change": "Preserve original simulator screenshot small-six-character-walk with hash/device/test metadata",
+      "why": "Make actual rendered art and layout reviewable",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T04/validation.json",
+      "change": "Save final test summaries, screenshots, source hashes, corrected failures and open limits",
+      "why": "Retain reproducible evidence instead of unsupported pass claims",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Reviewed against actual source/manifest/test results; repository JSON/link/frozen-contract and 68-path staged coverage checks passed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register RestaurantAssets and AssetTests in the native app/test targets",
+      "why": "Keep build and tests available directly in Xcode",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add Food Kit to the actual-used Kenney credits",
+      "why": "Credit the newly bundled food assets",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/bag.usdz",
+      "change": "Add self-contained bag.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/burger.usdz",
+      "change": "Add self-contained burger.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-a-idle.usdz",
+      "change": "Add self-contained customer-a-idle.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-a-sit.usdz",
+      "change": "Add self-contained customer-a-sit.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-a-walk.usdz",
+      "change": "Add self-contained customer-a-walk.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-b-idle.usdz",
+      "change": "Add self-contained customer-b-idle.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-b-sit.usdz",
+      "change": "Add self-contained customer-b-sit.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/customer-b-walk.usdz",
+      "change": "Add self-contained customer-b-walk.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/frappe.usdz",
+      "change": "Add self-contained frappe.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/fries.usdz",
+      "change": "Add self-contained fries.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/pizza.usdz",
+      "change": "Add self-contained pizza.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/plate.usdz",
+      "change": "Add self-contained plate.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/sam-idle.usdz",
+      "change": "Add self-contained sam-idle.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/sam-sit.usdz",
+      "change": "Add self-contained sam-sit.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/sam-walk.usdz",
+      "change": "Add self-contained sam-walk.usdz converted from its registered Kenney source/clip and palette",
+      "why": "Render the selected restaurant cast or food prop in native RealityKit",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-idle.usdz",
+      "change": "Remove retired worker-idle runtime package; retain original source and prior output hash/history",
+      "why": "Replace the construction-worker test asset with the restaurant cast",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-sit.usdz",
+      "change": "Remove retired worker-sit runtime package; retain original source and prior output hash/history",
+      "why": "Replace the construction-worker test asset with the restaurant cast",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Models/worker-walk.usdz",
+      "change": "Remove retired worker-walk runtime package; retain original source and prior output hash/history",
+      "why": "Replace the construction-worker test asset with the restaurant cast",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Active/retired manifest and hashes checked; new packages passed usdchecker and simulator load/clip checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantAssets.swift",
+      "change": "Declare stable three-character IDs, nine clip names and furniture/food selection",
+      "why": "Keep renderer lookups aligned with the native asset manifest",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantPreview.swift",
+      "change": "Expose asset/cast audit, three/six toggle and accessible control IDs",
+      "why": "Make selected asset and animation checks reproducible",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Load and validate all 19 assets; instantiate three/six distinct clones; normalize food footprints, stack food on plates and spread diagnostic walking lanes",
+      "why": "Show actual restaurant art while keeping decorative motion independent of game rules",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Describe the current Sam/customer/food scene in the accessibility label",
+      "why": "Keep scene description consistent with visible content",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/AssetTests.swift",
+      "change": "Exercise load audit, modes, three/six actors, pause/resume and reload with screenshots; target the switch after failed row tap",
+      "why": "Verify actual renderer controls at both portrait sizes",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Wait for outgoing primary actions to leave the accessibility tree after route transitions",
+      "why": "Resolve the observed ambiguous-element test failure without changing app navigation",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Native Debug build; both asset-device checks, five navigation methods and two composition methods passed; screenshots reviewed",
+      "result": "passed"
+    },
+    {
+      "path": "tools/convert_native_assets.py",
+      "change": "Curate cast/food outputs, repair duplicate display names in temporary GLBs, reuse verified conversions, preserve retired output records and enforce exact active bundle registration",
+      "why": "Reproduce imports without changing originals or bundling untracked art",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Four focused Python tests and native --check passed; second conversion retained all 19 verified outputs",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/test_native_asset_checks.py",
+      "change": "Add four focused checks for name collisions, binary/reference preservation, extra outputs and palette corruption",
+      "why": "Prevent recurrence of the actual fries import failure and detect asset drift",
+      "goal": "T04 curated restaurant cast and food with reproducible provenance and native rendering",
+      "verification": "Four focused Python tests and native --check passed; second conversion retained all 19 verified outputs",
+      "result": "passed"
+    }
+  ]
+}

@@ -8,6 +8,12 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
+## T04 native asset selection
+
+`RestaurantAssets.swift` declares the current cast IDs (`sam`, `customer-a`, `customer-b`) and six food IDs. The renderer validates all nine selected character/clip combinations before reporting ready. The bundle contains 19 registered USDZ files; three worker derivatives are retired. [Selection and transforms](ASSET_SELECTION.md) document source art, pivots, palettes, conversion and motion limits.
+
+Foods normalize by footprint width and use model bounds for stacked plate/food placement. Default scenes use three characters; Debug controls expand to six independent clones. The short preview walking lanes are renderer-only inspection movement, not full service choreography.
+
 ## T03 application boundary
 
 `AppShell.swift` is the default entry view. `AppModel.swift` owns the typed navigation path, load state and temporary selections. `CampaignData.swift` defines a UI-facing `CampaignDataSource` protocol and `AppServices` selection point; `ScreenComponents.swift` supplies reusable native cards, safe-area actions and the restaurant viewport. The T02 `RestaurantPreview` is retained as a Debug design tool.
@@ -23,7 +29,7 @@ The former Expo/React Native proposal is superseded. The frozen TypeScript inter
 | Theme | `ios/RushHour/RushHourTheme.swift` | Palette, layout constants, primary button and eyebrow; exported in `docs/design/tokens.json` |
 | UI checks | `ios/RushHourUITests/CompositionTests.swift` | Preview journey, both sample replies and largest-text reachability with screenshots |
 | Renderer | `ios/RushHour/RestaurantScene.swift` | Async bundled model loading, fixed room, independent character clones, playback controllers, paths, scene lifecycle |
-| Runtime art | `ios/RushHour/Models/` | Seven self-contained USDZ files, no parent-folder references |
+| Runtime art | `ios/RushHour/Models/` | Nineteen self-contained USDZ files, no parent-folder references |
 | Source art | `assets/native-source/` | Exact selected GLBs and external texture for later conversion |
 | Engine reference | `src/contract/` | Preserved TypeScript contract and checksum |
 | Planned engine | `ios/RushHour/Engine/` | Swift protocol, one factory selection point, scripted adapter now; teammate adapter later |
@@ -54,7 +60,7 @@ In T01, the main-actor scene controller owns all entities, playback controllers 
 
 USDZ files each contain one selected source clip. RealityKit may expose multiple animation resources for separate model parts; play the resources on the cloned character together. Models are loaded once, then cloned recursively. UI diagnostics refresh once per second rather than publishing every rendered frame. The reported FPS is the scene update rate, not an Instruments GPU benchmark.
 
-The current room uses original checker tiles, walls, window, door, awning, menu board and table mats, with Kenney tables, chairs, counters and plant. No bitmap backdrop or generated art is used. The fixed 35-degree camera looks at `[0, 0.3, 0]` from `[4.8, 6.2, 8.4]`. Models normalize by visual bounds, center on X/Z and ground on Y. Heights in scene units: worker 0.95, tables 0.60, dining chairs 0.75, counters 0.70, plant 0.83; the Sit diagnostic chair remains 0.65. USD Y-up/meters metadata is preserved. [Composition and zones](design/PORTRAIT_COMPOSITION.md) document the room. T08 replaces the simple preview paths with seat-aware choreography.
+The current room uses original checker tiles, walls, window, door, awning, menu board and table mats, with Kenney tables, chairs, counters, plant and six food props. No bitmap backdrop or generated art is used. The fixed 35-degree camera looks at `[0, 0.3, 0]` from `[4.8, 6.2, 8.4]`. Models normalize by visual bounds, center on X/Z and ground on Y. Heights in scene units: each character 0.95, tables 0.60, dining chairs 0.75, counters 0.70, plant 0.83; the Sit diagnostic chair remains 0.65. USD Y-up/meters metadata is preserved. [Composition and zones](design/PORTRAIT_COMPOSITION.md) document the room. T08 replaces the simple preview paths with seat-aware choreography.
 
 If a backdrop is introduced later, match its camera, floor and lighting and retain 3D foreground objects for depth. A flat image alone cannot correctly occlude actors.
 

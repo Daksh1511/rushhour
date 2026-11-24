@@ -47,6 +47,8 @@ Create welcome, scenario introduction, forecast, plan, service, review, results,
 
 ## T04 Prepare the actual assets
 
+Implemented on `feature/T04-restaurant-assets`: [selected cast/props](ASSET_SELECTION.md), [validation](evidence/T04/validation.json). Service choreography and physical-performance gates remain separate.
+
 Select two customer variants and one worker, a small furniture set and six food props. Preserve selected GLBs and referenced dependencies under `assets/native-source`, and bundle only their registered USDZ derivatives into the app. Use stable asset IDs. Mark every file as candidate, imported, used, modified or retired. Hash source and output, preserve licenses, and record units, scale, camera, pivot, textures and conversions. Reuse actual clip names from inventory. Verify palette textures and assets load without the parent source folders. Do not fabricate an eating/talking clip.
 
 ## T05 Implement the scripted adapter

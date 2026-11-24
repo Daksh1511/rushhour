@@ -95,7 +95,7 @@ struct RestaurantCard: View {
             ZStack {
                 RestaurantSceneView(controller: scene)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Little Table, a small three dimensional restaurant with an entrance, two tables and a pickup counter.")
+                    .accessibilityLabel("Little Table, a small three dimensional restaurant with Sam, two customers, food on two tables, and a pickup counter.")
                 if scene.errorMessage != nil {
                     VStack(spacing: 12) {
                         Text("The restaurant couldn’t open").font(.headline)

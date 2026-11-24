@@ -1,0 +1,433 @@
+{
+  "task": "T04",
+  "result": "passed",
+  "date": "2026-11-24",
+  "base_commit": "d411d851c1cd869cd0c966d36bd8d2f6d2b09bf2",
+  "branch": "feature/T04-restaurant-assets",
+  "toolchain": "Xcode 27.2 (27B52), Swift 6.4.2 compiler / Swift 5 language mode, iOS 27.2 (24B8117) simulator; iOS 18 minimum not separately run",
+  "checks": [
+    {
+      "check": "Debug iPhone simulator build with bundled art only",
+      "result": "passed",
+      "notes": "Build/test staged in /tmp/rushhour-t04 without the parent source packs; no asset conversion or package install during Xcode build."
+    },
+    {
+      "check": "Curated asset UI checks",
+      "result": "passed",
+      "notes": "One AssetTests method each on iPhone 17e and iPhone 18 Pro Max: 19-model readiness, three/six actors, Idle/Walk/Sit, pause/resume and reload."
+    },
+    {
+      "check": "Navigation and composition regressions",
+      "result": "passed",
+      "notes": "Five NavigationTests methods on iPhone 17e after transition-wait correction; both unchanged CompositionTests methods passed in the initial mixed run. Nine final accepted device/method cases total, including two asset runs."
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Distinct cast, palette colors and food placement visible at both sizes; largest-text action remains reachable. Physical performance and seat contact are not inferred from screenshots."
+    },
+    {
+      "check": "Native asset integrity and conversion",
+      "result": "passed",
+      "commands": [
+        "python3 tools/convert_native_assets.py --check",
+        "python3 tools/convert_native_assets.py"
+      ],
+      "notes": "19 packages match the active manifest; 15 new outputs passed usdchecker; four furniture packages retain identical hashes and prior validation. Second conversion retained all 19 verified outputs."
+    },
+    {
+      "check": "Converter regressions",
+      "result": "passed",
+      "command": "python3 -m unittest discover -s tools/tests -p test_native_asset_checks.py -v",
+      "notes": "Four checks: duplicate display names preserve binary geometry/references; exact registration accepted; unregistered bundle asset rejected; corrupted palette rejected."
+    },
+    {
+      "check": "Original source and license inventory",
+      "result": "passed",
+      "command": "python3 tools/asset_inventory.py --check",
+      "notes": "All 13 active source models and their palette copies match original packs. Original notices remain byte-identical; selected files are repository-local."
+    },
+    {
+      "check": "Repository guards and staged file coverage",
+      "result": "passed",
+      "notes": "Foundation JSON/local links/frozen contract, 68-path staged change coverage, native assets, skill parity and diff whitespace checks passed.",
+      "commands": [
+        "python3 tools/check_project.py --staged",
+        "python3 tools/convert_native_assets.py --check",
+        "python3 tools/sync_skills.py --check",
+        "git diff --cached --check"
+      ]
+    },
+    {
+      "check": "Physical iPhone, sustained performance, full VoiceOver/Reduce Motion audit, final choreography",
+      "result": "not_run",
+      "notes": "Open gates. iOS 18 minimum was not separately exercised; simulator runtime is 27.2."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Interrupted navigation rerun on November 23",
+      "result": "not_run",
+      "failure": "The run ended before the suite completed. Journey/back/selection and largest-text methods passed, but no complete suite result was available.",
+      "resolution": "Run the full five-method navigation suite again on November 24; report only the completed run as final suite evidence.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Initial fries conversion",
+      "result": "failed",
+      "failure": "Apple USD importer emitted duplicate /fries/fries/fries prim names from repeated node/mesh display names.",
+      "resolution": "Rename four display names only in a temporary GLB derivative; preserve indices, binary buffers, original files and keyframes. Reconverted package passed usdchecker and loads in both simulators.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Initial cast toggle UI check",
+      "result": "failed",
+      "failure": "Tapping the Form row center did not change the switch; expected six actors but observed three.",
+      "resolution": "Target the actual switch at normalized x=0.9 and wait for the published actor count; both device runs pass.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "Mistyped simulator destination",
+      "result": "failed",
+      "failure": "Destination C3B969B-... omitted the digit 2; Xcode could not find a matching device. No test ran.",
+      "resolution": "Use the verified C3B9692B-BEF3-4CB3-99A8-9D46A6D24271 simulator ID.",
+      "final_result": "passed"
+    },
+    {
+      "attempt": "First scoped navigation regression",
+      "result": "failed",
+      "failure": "testJourneyBackAndSelections queried a single primary-action while outgoing and incoming screens were both in the accessibility tree during a push transition. Three other checks passed.",
+      "resolution": "The test title helper waits until at most one primary action remains before querying its state; all five navigation methods pass on rerun. No app navigation behavior changed.",
+      "final_result": "passed",
+      "run_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+              "deviceName": "iPhone 17e",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 3,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1795495990.138,
+        "passedTests": 3,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1795495787.052,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x115988190>.\nSparse tree of matches:\n\u2192Application, pid: 79546, label: 'RushHour'\n  \u21b3Window (Main)\n    \u21b3Other\n      \u21b3Other\n        \u21b3Other\n          \u21b3Other\n            \u21b3Other\n              \u21b3Other\n                \u21b3Other\n                  \u21b3Other\n                  \u22c5 \u21b3Other\n                  \u22c5   \u21b3Other\n                  \u22c5     \u21b3Other\n                  \u22c5       \u21b3Button, identifier: 'primary-action', label: 'Hear Sam\u2019s request'\n                  \u21b3Other\n                    \u21b3Other\n                      \u21b3Other\n                        \u21b3Other\n                          \u21b3Other\n                            \u21b3Button, identifier: 'primary-action', label: 'Review October', Disabled",
+            "targetName": "RushHourUITests",
+            "testIdentifier": 3,
+            "testIdentifierString": "NavigationTests/testJourneyBackAndSelections()",
+            "testIdentifierURL": "test://com.apple.xcode/RushHour/RushHourUITests/NavigationTests/testJourneyBackAndSelections",
+            "testName": "testJourneyBackAndSelections()"
+          }
+        ],
+        "title": "Test - RushHour",
+        "topInsights": [],
+        "totalTestCount": 4
+      }
+    },
+    {
+      "attempt": "Walk preview screenshot review",
+      "result": "failed",
+      "failure": "Original inspection lane positions grouped the newly expanded cast too closely.",
+      "resolution": "Space actors in separate short lanes, retain independent skeleton clones and reserve final service routing for T08; small/large screenshots reviewed.",
+      "final_result": "passed"
+    }
+  ],
+  "test_runs": [
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795495583.155,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795495502.583,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795495926.136,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795495788.176,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 5,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795560435.676,
+      "passedTests": 5,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795560245.642,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 5
+    }
+  ],
+  "composition_tests": {
+    "result": "passed",
+    "methods": [
+      "testLargestTextKeepsActionsReachable",
+      "testPreviewJourneyAndDecision"
+    ],
+    "source_run": "Initial mixed regression (summary in attempts); both composition methods passed before the navigation timing failure."
+  },
+  "accepted_device_test_cases": 9,
+  "source_sha256": {
+    "ios/RushHour/AppModel.swift": "951c739ed8fd0ba49ca7cd6ed3c43a0dc0ba1a346d9d0c120edbd979280a6414",
+    "ios/RushHour/AppShell.swift": "6a74fef54d1c1af9b4f745502c6265c413e16fd533a185f23766d80947809a59",
+    "ios/RushHour/CampaignData.swift": "bad5b6af45f624d84ff6ed5aeca85b3c3d38c70fa2aa363f660109f219397b7f",
+    "ios/RushHour/RestaurantAssets.swift": "a9bf118615a84da5c2040198d0418f0de4473b73f930844d481b7e4505f8f14a",
+    "ios/RushHour/RestaurantPreview.swift": "0892725bed18b68f91a5206f88393c227960f2dc1c277f41607155081828c3a4",
+    "ios/RushHour/RestaurantScene.swift": "6e98a090a61361d82893e1710c103650b6e686b825fc2660de4a35021e2f987f",
+    "ios/RushHour/RushHourApp.swift": "28c3173966af92c72a7199c43f74aa812dc9657623164149ae10eac868c1ae64",
+    "ios/RushHour/RushHourTheme.swift": "0f8604997e11de0c08c82d28abe8e0dd9a03d7e82714ef480de15e81a91d6ee9",
+    "ios/RushHour/ScreenComponents.swift": "27d365ca6b269752fccbd4553328c839868079cdeaa90340a5370c6e22a2058c",
+    "ios/RushHourUITests/AssetTests.swift": "d6e0bf459cdde7a1251ad58232b9334ed7b6470769068002bf822dc1142ce1eb",
+    "ios/RushHourUITests/CompositionTests.swift": "24169a9dc444652334ada6215fbf85ad2703ec3fac9a05d0df2c512418282004",
+    "ios/RushHourUITests/NavigationTests.swift": "edd9a6549be2a3ad7a2269afad0308780d37d7f1c3661ba03e098e45668de9f8",
+    "ios/RushHour.xcodeproj/project.pbxproj": "a4c4555e34def0f4f87ee6f087defcad4b1a02b7d4e9866f053cc5a8a73ea9dc",
+    "tools/convert_native_assets.py": "7c4817eaaa3a155efb2ee8f35e8cd9f58d68ce2cb5aece8722a58265a3b8d09c",
+    "tools/tests/test_native_asset_checks.py": "b1d5f8a76d410fb32a52c29a09354bece480fae151de2964c2553301fe4959c5",
+    "assets/manifests/animation-register.json": "e0ee69c5a0c3b628c08244098605d9bbcb1166a594adf5bd3a0cf2223950e780",
+    "assets/manifests/asset-register.json": "b4438521f7a6d8dcd5468a367679ff9f8259e009692c0fc5ad9256f0a01cb4fd",
+    "assets/manifests/native-assets.json": "787bca2a5e4c6c6abdbcd1cbee68dec2d57a80d40592790753fa376932a49b47"
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/T04/small-cast-reloaded.png",
+      "sha256": "634b7eef0d6e5eaa69da1c4d3f004b4ffc6bba4066d6e3dd91dacb1d393d92f4",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-reloaded_0_655B60A1-B50A-4CC5-9F1E-4834251FECA2.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-sit.png",
+      "sha256": "634b7eef0d6e5eaa69da1c4d3f004b4ffc6bba4066d6e3dd91dacb1d393d92f4",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-sit_0_B8921F5B-778A-4E4E-AC48-3034F407E8C0.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-six-character-walk.png",
+      "sha256": "ce9b4aeef17d4de8c569bf965a822d9af075da19a69df2a3b1e75bc93d660abc",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "six-character-walk_0_30D31EEF-5472-4291-A407-102F96FB83C1.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-walk.png",
+      "sha256": "eaa575cdad467aa9f8c6ccd28c556b834f0a0f44c4cc8f2d75939f3b19467073",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-walk_0_95ED2FB9-C76F-4E25-AD1B-357293C0D3FB.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-asset-audit.png",
+      "sha256": "56eee3ab8c30b7ca02c0535bc8d97dcca2db95d1f702a356a0a2866934039930",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "asset-audit_0_B166FADE-CA91-425E-ACC5-DF0E6F9DE35B.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-cast-idle.png",
+      "sha256": "dbde247a0dd151761d8431f95735ec4e2899a67418636f41ae19d7c1f13e4541",
+      "device": "iPhone 17e",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-idle_0_9CEB2733-F2C1-468E-9A73-E9A06A95B579.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/large-cast-sit.png",
+      "sha256": "4d9d6e25fda5f980748c9b3d52c61258c18a07e9cc1b0e988b9c419b108a1b06",
+      "device": "iPhone 18 Pro Max",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-sit_0_848B3A42-658F-4CE1-BD7C-D258808ED5EB.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/large-six-character-walk.png",
+      "sha256": "23e3ce76050b30fe9e7026faccc3762dddc79541dcc574387b8c08df675e35bb",
+      "device": "iPhone 18 Pro Max",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "six-character-walk_0_59874988-C85F-4C0D-962B-441C52385A5C.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/large-asset-audit.png",
+      "sha256": "1719e4781c99ea322a2146a2475b0b33f65468f40be863536b2bbb7e186fd541",
+      "device": "iPhone 18 Pro Max",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "asset-audit_0_3773288E-6BA6-4F21-9C0B-1B7DCA687D21.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/large-cast-idle.png",
+      "sha256": "8edb0d8f4a8bd07bac1d04f611e38b5008927d99d3514d4e104800e27df3605e",
+      "device": "iPhone 18 Pro Max",
+      "test": "AssetTests/testCuratedCastPropsAndClips()",
+      "attachment": "cast-idle_0_E087D9DE-E745-4449-BC08-19FF7C582663.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-decision-largest-text.png",
+      "sha256": "3edd272e79d40cb3346835f5ba3a56b89030bfd93aaa9b0963694164de1c0ebf",
+      "device": "iPhone 17e",
+      "test": "CompositionTests/testLargestTextKeepsActionsReachable()",
+      "attachment": "decision-largest-text_0_3C0C821E-C692-43C8-89DD-50F63A340569.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-service.png",
+      "sha256": "52c62ed357112fe2179a1e65f89de544de57509c24b7e92bd3ee461052beec10",
+      "device": "iPhone 17e",
+      "test": "CompositionTests/testPreviewJourneyAndDecision()",
+      "attachment": "service_0_DB609CD8-0292-4AE2-83CE-96C51E2266CD.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-settings.png",
+      "sha256": "48b1a3f987921601a6d432d42fa6db120d3691cf7dfa260507877f462e6a0e78",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-settings_0_01ACA173-F1AA-4118-B71D-135CFBA208B2.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-home.png",
+      "sha256": "a8fdfd7babf427e9d114c96f5c114c24adaaffd5de36c328867cfac5e332d91b",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-home_0_FAACA75F-4518-4A06-BCC4-99AAF45A5EBD.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    },
+    {
+      "path": "docs/evidence/T04/small-navigation-scene-error.png",
+      "sha256": "c2681aef21d4255ad446bb1319b17e389991727bbd53fb5b3ba915eece74f6d8",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testSceneErrorCanRecoverWithoutBlockingNavigation()",
+      "attachment": "navigation-scene-error_0_483712D9-9B1D-4730-A07C-C7D3C60C203A.png",
+      "review": "Reviewed for cast/props/palette/layout. Diagnostic seated contact and final routes remain T08 work."
+    }
+  ],
+  "reproduction": [
+    "Open ios/RushHour.xcodeproj; select RushHour and an iPhone simulator; Run.",
+    "Command-U runs all UI tests. AssetTests targets Debug --design-preview; default app remains the T03 sample walkthrough.",
+    "python3 tools/convert_native_assets.py --check",
+    "python3 -m unittest discover -s tools/tests -p test_native_asset_checks.py -v"
+  ],
+  "limitations": [
+    "Simulator results do not verify physical-device performance or minimum-OS behavior.",
+    "Short diagnostic walking lanes are not collision-free service choreography; seat contact still needs T08 polish.",
+    "UI remains a sample October walkthrough. Four-month authored outcomes, teammate engine integration and local saves are separate tasks.",
+    "No keyframe editing, talking/eating/lip-sync clip, sound, external font or generated bitmap is introduced."
+  ]
+}
