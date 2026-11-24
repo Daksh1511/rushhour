@@ -22,14 +22,16 @@
         "inactive": "pause",
         "reduce_motion": "pause",
         "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause"
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose"
       },
       "verification": "Loaded and selected in iOS 27.2 simulator; one/six toggle and pause/resume observed. Final chair alignment and physical performance pending.",
       "used_model": "character-worker.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
       "presentation_use": "Welcome loop; decision holds idle pose",
-      "presentation_change_record": "docs/changes/2026-11-23-001.json"
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json"
     },
     {
       "behavior": "walking",
@@ -52,14 +54,16 @@
         "inactive": "pause",
         "reduce_motion": "pause",
         "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause"
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose"
       },
       "verification": "Loaded and selected in iOS 27.2 simulator; one/six toggle and pause/resume observed. Final chair alignment and physical performance pending.",
       "used_model": "character-worker.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
       "presentation_use": "Service preview loop and simple path",
-      "presentation_change_record": "docs/changes/2026-11-23-001.json"
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json"
     },
     {
       "behavior": "seated",
@@ -82,14 +86,16 @@
         "inactive": "pause",
         "reduce_motion": "pause",
         "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause"
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose"
       },
       "verification": "Loaded and selected in iOS 27.2 simulator; one/six toggle and pause/resume observed. Final chair alignment and physical performance pending.",
       "used_model": "character-worker.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
       "presentation_use": "Preview controls only; chair contact still pending",
-      "presentation_change_record": "docs/changes/2026-11-23-001.json"
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json"
     },
     {
       "behavior": "carrying",

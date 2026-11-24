@@ -13,6 +13,8 @@ enum RushHourTheme {
     static let radius: CGFloat = 26
     static let buttonHeight: CGFloat = 52
 
+    static func appSceneHeight(accessibility: Bool) -> CGFloat { accessibility ? 230 : 280 }
+
     static func sceneHeight(width: CGFloat, accessibility: Bool) -> CGFloat {
         // Preserve a landscape camera viewport across phone sizes and text scales.
         min(width / 1.12, accessibility ? 260 : 380)

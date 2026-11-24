@@ -6,6 +6,7 @@ final class CompositionTests: XCTestCase {
     @MainActor
     func testPreviewJourneyAndDecision() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("--design-preview")
         app.launch()
         waitForRestaurant(app)
         waitForAction(app.buttons["Step inside"], in: app)
@@ -36,6 +37,7 @@ final class CompositionTests: XCTestCase {
     func testLargestTextKeepsActionsReachable() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchArguments.append("--design-preview")
         app.launch()
         waitForRestaurant(app)
         waitForAction(app.buttons["Step inside"], in: app)

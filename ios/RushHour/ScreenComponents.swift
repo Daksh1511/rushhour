@@ -1,0 +1,133 @@
+import SwiftUI
+
+struct ScreenLayout<Content: View>: View {
+    var eyebrow: String
+    var title: String
+    var subtitle: String? = nil
+    var action: String? = nil
+    var actionEnabled = true
+    var perform: () -> Void = {}
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 10) {
+                    RushHourEyebrow(text: eyebrow)
+                    Text(title).font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("screen-title")
+                    if let subtitle {
+                        Text(subtitle).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                content()
+            }.padding(.horizontal, RushHourTheme.gutter).padding(.vertical, 20)
+                .frame(maxWidth: 520).frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let action {
+                VStack(spacing: 0) {
+                    Rectangle().fill(RushHourTheme.line).frame(height: 1)
+                    Button(action, action: perform).buttonStyle(RushHourPrimaryButton())
+                        .disabled(!actionEnabled).opacity(actionEnabled ? 1 : 0.55)
+                        .accessibilityIdentifier("primary-action")
+                        .padding(.horizontal, RushHourTheme.gutter).padding(.vertical, 12).frame(maxWidth: 520)
+                }.frame(maxWidth: .infinity).background(RushHourTheme.cream)
+            }
+        }
+        .background(RushHourTheme.cream.ignoresSafeArea()).foregroundStyle(RushHourTheme.ink)
+    }
+}
+
+struct StoryCard<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14, content: content)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(20)
+            .background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
+    }
+}
+
+struct OptionCard: View {
+    let title: String
+    let detail: String
+    let selected: Bool
+    var enabled = true
+    var reason: String? = nil
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 10) {
+                    Text(selected ? "●" : "○").accessibilityHidden(true)
+                    Text(title).font(.headline)
+                }
+                Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                if let reason { Text(reason).font(.caption).foregroundStyle(RushHourTheme.muted) }
+            }.fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(18)
+                .background(selected ? RushHourTheme.cream : RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 20))
+                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(selected ? RushHourTheme.tomato : RushHourTheme.line, lineWidth: selected ? 2 : 1))
+        }.buttonStyle(.plain).disabled(!enabled)
+            .accessibilityValue(selected ? "Selected" : enabled ? "Not selected" : "Unavailable")
+            .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+struct RestaurantCard: View {
+    @StateObject private var scene: RestaurantScene
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
+    let movement: Bool
+    var serving = false
+    var paused = false
+    @State private var visible = false
+
+    init(movement: Bool, serving: Bool = false, paused: Bool = false) {
+        self.movement = movement; self.serving = serving; self.paused = paused
+        _scene = StateObject(wrappedValue: RestaurantScene(failFirstLoad: AppServices.failFirstSceneLoad))
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack {
+                RestaurantSceneView(controller: scene)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Little Table, a small three dimensional restaurant with an entrance, two tables and a pickup counter.")
+                if scene.errorMessage != nil {
+                    VStack(spacing: 12) {
+                        Text("The restaurant couldn’t open").font(.headline)
+                        Text("You can still explore the screens, or try loading the room again.").font(.subheadline)
+                        Button("Reload restaurant") { Task { await scene.reload() } }
+                            .frame(minHeight: 44)
+                    }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(RushHourTheme.paper).accessibilityIdentifier("scene-error")
+                } else if !scene.ready {
+                    ProgressView("Opening the doors…").padding().background(RushHourTheme.paper, in: Capsule())
+                }
+            }.frame(height: RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Little Table").font(.headline)
+                Text(paused ? "Service paused · take your time" : serving ? "The team is on the floor" : "One restaurant. Your story.")
+                    .font(.caption).foregroundStyle(RushHourTheme.muted)
+            }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(RushHourTheme.paper)
+                .accessibilityIdentifier("app-restaurant-caption")
+                .accessibilityValue(scene.ready ? "Ready" : scene.errorMessage == nil ? "Loading" : "Unavailable")
+        }.clipShape(RoundedRectangle(cornerRadius: RushHourTheme.radius))
+            .overlay(RoundedRectangle(cornerRadius: RushHourTheme.radius).strokeBorder(RushHourTheme.line, lineWidth: 1))
+            .onAppear { visible = true; updatePlayback() }
+            .onDisappear { visible = false; scene.setActive(false) }
+            .onChange(of: phase) { _, _ in updatePlayback() }
+            .onChange(of: reduceMotion) { _, _ in updatePlayback() }
+            .onChange(of: movement) { _, _ in updatePlayback() }
+            .onChange(of: paused) { _, _ in updatePlayback() }
+    }
+    private func updatePlayback() {
+        scene.setActive(visible && phase == .active)
+        scene.setMode(serving ? .walk : .idle)
+        scene.setReducedMotion(reduceMotion || !movement)
+        scene.setPresentationPaused(paused)
+    }
+}

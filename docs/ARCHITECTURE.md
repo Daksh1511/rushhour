@@ -8,7 +8,13 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
-## Current files and planned boundaries
+## T03 application boundary
+
+`AppShell.swift` is the default entry view. `AppModel.swift` owns the typed navigation path, load state and temporary selections. `CampaignData.swift` defines a UI-facing `CampaignDataSource` protocol and `AppServices` selection point; `ScreenComponents.swift` supplies reusable native cards, safe-area actions and the restaurant viewport. The T02 `RestaurantPreview` is retained as a Debug design tool.
+
+`CampaignDataSource` loads typed sample presentation data; it is not the full frozen `RushHourEngine` interface. T05 will add the real scripted commands/state and map their outputs at this boundary. No money, score, month advancement or private engine state is invented in views. [Navigation](NAVIGATION.md) documents the exact behavior.
+
+## T02 files and planned engine boundaries
 
 | Area | Location | Responsibility |
 | --- | --- | --- |
@@ -25,7 +31,7 @@ The former Expo/React Native proposal is superseded. The frozen TypeScript inter
 | Planned services | `ios/RushHour/Services/` | Serialized campaign commands and versioned local saves |
 | Planned component expansion | `ios/RushHour/Components/`, `Theme/` | Expand the existing RushHourTheme and controls as real screens need them |
 
-Rows marked Planned do not exist yet. The three preview states use local view state, not an engine or campaign router. Do not create empty implementations to imply the campaign is complete.
+Rows marked Planned do not exist yet. T03 adds the app router and presentation data source described above; the legacy three-state design preview still uses local view state. Do not create empty implementations to imply the campaign is complete.
 
 ```mermaid
 flowchart TD

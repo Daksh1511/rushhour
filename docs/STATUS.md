@@ -1,21 +1,22 @@
 # RushHour current status
 
-Updated November 23, 2026, America/Chicago (session date). Test artifacts retain their actual UTC timestamps.
+Updated November 23, 2026, America/Chicago.
 
 ## Current milestone
 
-T00 foundation and T01 native preview are committed and published. T02 adds a portrait design system, a more detailed 3D restaurant, and welcome → service → dialogue preview states. Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, then Run. No initialization or package install is needed.
+T03 adds the native app shell: welcome → scenario → forecast → planning → service → decision → review → results, plus History and Settings. Native Back preserves the current preview selection; starting another preview clears it. History is honestly empty because previews are not saved. Settings controls decorative movement for the current launch and includes asset credits.
 
-The T02 UI checks cover both sample replies and the largest Dynamic Type category on small and large portrait simulators. See [composition](design/PORTRAIT_COMPOSITION.md) and [test evidence](evidence/T02/validation.json) for actual outcomes. The conversation is sample presentation only: no engine, four-month campaign or local save is implemented. Physical-iPhone performance is still unverified.
+`CampaignDataSource` and `AppServices` provide a typed presentation-data boundary with one factory. The sample provider has no financial calculation, production engine, complete October–January campaign or persistence. See [navigation guide](NAVIGATION.md) and [test evidence](evidence/T03/validation.json). The TypeScript reference is unchanged.
+
+Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, and Run. No initialization or package install is needed. Command-U runs UI checks. Xcode 27.2 / iOS 27.2 simulators are tested; iOS 18 is the minimum target. Physical-device performance remains unverified.
 
 ## Next task
 
-T03: build the native screen/navigation shell using the T02 theme, with a typed engine boundary and loading/empty/error states. Keep game rules in T05 and persistence in T09. Use the economical options in the task matrix. Physical-device measurement remains an open T01 gate; simulator checks do not close it.
+T04: curate final staff/customer art and food props, preserving conversion and license records. T05 then supplies the deterministic scripted adapter; T06/T07 connect the four-month content/screens, and T09 adds local saves. Do not mark the app shell as a complete playable season.
 
 ## Working decisions
 
-- Native SwiftUI/RealityKit supersedes Expo. Preserve the TypeScript contract; teammate integration needs a Swift package or explicit JavaScript/JSON adapter later.
-- One `sta_weekend` scenario, October–January, deterministic authored outcomes, guest/local save, warm cream/red and fixed elevated camera.
-- iPhone portrait, iOS 18 minimum. Tested Xcode 27.2 / iOS 27.2 simulator only. No personal signing team in Git.
-- Active branch: `feature/T02-portrait-composition`. Private remote: `Daksh1511/rushhour`. Verify commit/push state from Git; this note is not proof of a push.
-- Daily checkpoint remains active at 9 PM America/Chicago. It checkpoints existing changes and does not start features or merge to main.
+- SwiftUI/RealityKit; one restaurant, one staffing scenario, portrait/light appearance, warm cream/red and fixed camera.
+- Guest play; no voice, accounts, cloud service or runtime package dependencies.
+- Active task branch: `feature/T03-app-navigation`; private remote `Daksh1511/rushhour`. Verify commit/push state from Git.
+- Daily checkpoint at 9 PM America/Chicago remains a safeguard for completed changes; no automatic feature work or main merge.

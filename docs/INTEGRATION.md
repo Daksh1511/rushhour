@@ -2,6 +2,12 @@
 
 The public interface in `src/contract/rushhour-contract.ts` is extracted from both supplied build documents. Their interface blocks were compared and matched. Its SHA-256 is stored beside it. Keep the file exact; do not normalize whitespace while claiming an identical hash.
 
+## T03 implemented presentation seam
+
+`ios/RushHour/CampaignData.swift` now defines main-actor `CampaignDataSource.loadPreview() async throws -> CampaignPreviewData?`. `AppServices.makeCampaignDataSource()` is the sole provider selection point. Typed screen data covers one scenario, forecast text, enabled/disabled plan presets and sample replies. `AppModel` owns temporary UI selections only.
+
+This seam does **not** claim conformance to the frozen TypeScript `RushHourEngine`. T05 still needs native command/result/state types, phase validation and a presentation mapper. T12 still needs an agreed Swift package or tested JavaScript/JSON bridge. Sample plan IDs must be explicitly mapped to `MonthlyPlan`; they are not a replacement contract. No production engine fields, serialization or private state are discarded because none is loaded in T03. The original contract bytes remain untouched.
+
 ## Prototype boundary
 
 Following the November 17 native Swift decision, a Swift protocol will mirror the interface semantics using one scenario and authored transitions. It supports catalog lookup, create, forecast, planning, plan submission, advance, available adjustments, decision resolution, review continuation, result, summary, restart and serialization. Unsupported but syntactically valid inputs return a defined error rather than silently selecting another option.

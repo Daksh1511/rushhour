@@ -4,8 +4,17 @@ import SwiftUI
 struct RushHourApp: App {
     var body: some Scene {
         WindowGroup {
-            RestaurantPreview()
-                .preferredColorScheme(.light)
+            Group {
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("--design-preview") {
+                    RestaurantPreview()
+                } else {
+                    AppShell()
+                }
+                #else
+                AppShell()
+                #endif
+            }.preferredColorScheme(.light)
         }
     }
 }

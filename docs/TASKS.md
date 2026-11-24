@@ -41,6 +41,8 @@ Design welcome, service and dialogue/planning states on a small and large portra
 
 ## T03 Build the app shell
 
+Implemented on `feature/T03-app-navigation`: [navigation and data boundary](NAVIGATION.md), [simulator evidence](evidence/T03/validation.json). Preview-only content and no persistent game state.
+
 Create welcome, scenario introduction, forecast, plan, service, review, results, history and settings routes. Use a small SwiftUI component set and NavigationStack; the original React/Reusables proposal is superseded. Add loading, empty, disabled and error states. Force portrait and light appearance initially; document that choice. Add a typed engine service boundary and scene error fallback. Verify route transitions, back behavior and safe-area layout on iOS.
 
 ## T04 Prepare the actual assets

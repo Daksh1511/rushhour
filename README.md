@@ -2,7 +2,7 @@
 
 RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The planned first version uses guest play and local saves. The production game brain will be supplied separately.
 
-**Current state:** native SwiftUI + RealityKit portrait preview with welcome, animated service, and a two-choice dialogue. The restaurant has a checker floor, entrance, dining tables and pickup counter. Open **Preview** for Idle / Walk / Sit and scene controls. The campaign, engine adapter and local saves are later tasks. Physical-iPhone performance is not yet verified.
+**Current state:** native SwiftUI + RealityKit app shell with welcome, scenario introduction, forecast, plan selection, animated service, dialogue, monthly review and season-results layouts. History and Settings are reachable from the welcome toolbar. One October preview uses sample content; it does not simulate or save a four-month season. In Debug builds, Settings → Open design preview retains the earlier animation controls. The campaign, engine adapter and local saves are later tasks. Physical-iPhone performance is not yet verified.
 
 ## Open and run in Xcode
 
@@ -46,8 +46,8 @@ APP/
   tools/                     repeatable audits and checks
   .githooks/                 local change coverage and commit-message checks
   ios/RushHour.xcodeproj/    open this in Xcode
-  ios/RushHour/             SwiftUI preview, theme, RealityKit controller, Models/
-  ios/RushHourUITests/      interactive preview and largest-text checks
+  ios/RushHour/             app shell/model, data source, shared controls, scene, Models/
+  ios/RushHourUITests/      navigation, recovery, accessibility-size and legacy preview checks
   assets/native-source/    selected original GLBs and textures for conversion
 ```
 

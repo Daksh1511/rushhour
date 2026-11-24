@@ -33,6 +33,9 @@ final class RestaurantScene: ObservableObject {
     private var elapsed: Float = 0
     private var statsTime: Double = 0
     private var statsFrames = 0
+    private var failNextLoad: Bool
+
+    init(failFirstLoad: Bool = false) { failNextLoad = failFirstLoad }
 
     func attach(to view: ARView) {
         self.view = view
@@ -68,6 +71,7 @@ final class RestaurantScene: ObservableObject {
         statsTime = 0
         statsFrames = 0
         do {
+            if failNextLoad { failNextLoad = false; throw CocoaError(.fileReadUnknown) }
             if templates.isEmpty {
                 for name in ["worker-idle", "worker-walk", "worker-sit", "table", "chair", "counter", "plant"] {
                     try Task.checkCancellation()

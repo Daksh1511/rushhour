@@ -10,7 +10,15 @@ All models are bundled. No npm, CocoaPods, API key, account service or Blender s
 
 For a physical iPhone later, select the RushHour target, **Signing & Capabilities**, then your own development team. Connect and trust the phone and follow Xcode's device setup. The repository intentionally contains no personal team ID, signing certificate or provisioning profile.
 
-## What this checkpoint does
+## T03 app navigation
+
+The default app now opens the welcome screen. Use **Start preview** to follow scenario → forecast → plan → service → decision → review → results. Select a plan and reply to enable their continue buttons. Native Back preserves selections; a fresh Start preview clears them. History and Settings are in the welcome toolbar. Settings includes a temporary movement preference and asset credits.
+
+This is one sample October walkthrough. Results are a layout preview, and History remains empty. No four-month simulation, score, or local saving is implied. Debug builds retain the earlier scene experiment under Settings → Open design preview.
+
+`RushHourUITests/NavigationTests.swift` verifies route/back behavior, selections, loading/empty/error recovery, scene retry, and largest-text navigation. The existing composition tests explicitly launch `--design-preview`. Use Command-U in Xcode or the build command below with `test` in place of `build`. Current evidence: [T03 validation](evidence/T03/validation.json); [navigation guide](NAVIGATION.md).
+
+## T02 composition checkpoint (retained design preview)
 
 The native SwiftUI preview opens on a welcome screen. Tap **Step inside**, then **Hear Sam’s request**, and choose either reply to see distinct sample dialogue. The real 3D room uses Kenney furniture and an animated textured worker. **Preview** opens a sheet with Idle / Walk / Sit, one/six characters, pause/resume, scene diagnostics and reload.
 

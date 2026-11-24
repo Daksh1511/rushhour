@@ -1,0 +1,450 @@
+{
+  "id": "2026-11-23-002",
+  "date": "2026-11-23",
+  "task": "T03 native app shell and navigation",
+  "goal": "Navigate one sample restaurant flow with correct Back/selection/recovery behavior and a typed replaceable data seam",
+  "summary": "AppShell replaces the design preview as default; sample October content is presented without production rules or saving. Existing animation controls remain available in Debug Settings. No model binaries, source packs or frozen contract were changed.",
+  "checks": [
+    {
+      "check": "Debug native simulator build",
+      "result": "passed"
+    },
+    {
+      "check": "Release native simulator build",
+      "result": "passed",
+      "notes": "Builds with Debug-only entry points and launch flags removed; no physical-device signing/distribution claim"
+    },
+    {
+      "check": "Small iPhone UI tests",
+      "result": "passed",
+      "notes": "iPhone 17e, iOS 27.2 (24B8117): five navigation/recovery/accessibility-size methods and two legacy composition methods"
+    },
+    {
+      "check": "Large iPhone UI tests",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max, iOS 27.2 (24B8117): all five navigation methods"
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Normal route/recovery screenshots and accessibility XXXL reviewed; long content scrolls while primary actions stay above the bottom inset"
+    },
+    {
+      "check": "Native model integrity",
+      "result": "passed",
+      "command": "python3 tools/convert_native_assets.py --check",
+      "notes": "Seven bundled files byte-identical to T02; no conversion or new imported assets"
+    },
+    {
+      "check": "Repository/contract/link/staged coverage and skill parity",
+      "result": "passed",
+      "commands": [
+        "python3 tools/check_project.py --staged",
+        "python3 tools/sync_skills.py --check",
+        "git diff --cached --check"
+      ]
+    },
+    {
+      "check": "Physical-device performance, full VoiceOver/Reduce Motion audit, four-month engine and persistence",
+      "result": "not_run",
+      "notes": "Remain separate planned gates"
+    }
+  ],
+  "attempts": [],
+  "outcome": "Navigation shell verified on small/large iPhone simulators; full season, persistence and physical-device gates remain open",
+  "next_action": "T04 curate final staff/customer/food assets; T05 scripted engine follows",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe the default native app shell, sample-only scope, Settings design tool and file map",
+      "why": "Provide accurate run instructions and project entry point",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Record route disappearance, temporary preference and decision pause behavior",
+      "why": "Keep decorative movement independent from game data",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Update renderer source hash and add original app-shell/component source hashes",
+      "why": "Track code-generated visuals while retaining unchanged Kenney derivatives",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Record clock.arrow.circlepath and gearshape toolbar use",
+      "why": "Track system icon provenance without adding a runtime library",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Document AppShell, AppModel, typed provider factory and shared component roles",
+      "why": "Separate navigation/presentation from future game rules",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Specify implemented data seam and missing full engine semantics/plan mapping",
+      "why": "Prevent false claims of TypeScript compatibility or a completed engine",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Register History/Settings symbols, original shell UI and displayed credits",
+      "why": "Account for every newly used UI resource",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Add current route/testing instructions and label prior T02 evidence as historical",
+      "why": "Keep one-click Xcode run/test guidance current",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NAVIGATION.md",
+      "change": "Document routes, Back/selection/reset behavior, service boundary, component lifecycles and debug fixtures",
+      "why": "Make navigation and recovery reproducible",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Record navigation, back, disabled, empty/loading/retry and large-text checks",
+      "why": "Distinguish preview checks from complete campaign acceptance",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T03 scope, typed data seam and next T04 task while retaining open gates",
+      "why": "Keep the next assistant focused on unfinished work",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link T03 deliverable and evidence without marking later campaign work complete",
+      "why": "Make task acceptance traceable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/design/tokens.json",
+      "change": "Export shared app viewport sizes and navigation safe-area behavior",
+      "why": "Keep documented tokens aligned with native controls",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-decision-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-empty-content.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-forecast.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-history.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-home.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-load-error.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-loading.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-planning-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-results.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-review.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-scene-error.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-settings.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-decision-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-empty-content.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-forecast.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-history.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-home.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-load-error.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-loading.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-planning-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-results.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-review.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-scene-error.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-settings.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T03/validation.json",
+      "change": "Preserve final device/test results, source and screenshot hashes, frame reports and limitations",
+      "why": "Make the tested app state reviewable",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Reviewed against source and test evidence; JSON, links, hashes and staged coverage checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register app shell, model, data and component sources plus navigation UI tests",
+      "why": "Keep project open/build/test ready without package setup",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Own load state, route path and validated temporary selections; preserve Back and clear a fresh run",
+      "why": "Keep navigation state consistent and out of individual screens",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add typed NavigationStack flow, History/Settings, sample selection/review/results layouts and loading/empty/error screens",
+      "why": "Deliver the T03 screen shell without campaign calculations or storage",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/CampaignData.swift",
+      "change": "Add typed presentation models, CampaignDataSource protocol, one factory and local sample/recovery fixtures",
+      "why": "Create a replaceable data seam without implementing the production brain",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Add optional first-load failure injection that exercises the existing catch/retry path",
+      "why": "Test room recovery with genuine loader failure handling; geometry and clips unchanged",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourApp.swift",
+      "change": "Make AppShell the default, retaining Debug-only legacy preview launch switch",
+      "why": "Launch the navigable app directly from Xcode",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourTheme.swift",
+      "change": "Add app scene viewport height token for regular/accessibility text",
+      "why": "Keep shared scene sizing centralized",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Add accessible screen/action/card/option components and lifecycle-aware room with retry fallback",
+      "why": "Share readable layouts and keep offscreen decorative motion paused",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/CompositionTests.swift",
+      "change": "Launch legacy tests with the explicit design-preview argument",
+      "why": "Retain T02 behavior coverage after changing default entry screen",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Exercise route order, Back, plan/reply state, reset, disabled controls, utilities, faults and largest text; attach screenshots/frames",
+      "why": "Verify the actual app shell and preserve test evidence",
+      "goal": "T03 navigable native app shell with replaceable presentation data",
+      "verification": "Native build and UI tests; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-23-002.json",
+      "change": "Record each changed file, purpose, checks, results and remaining gates",
+      "why": "Preserve the requested per-file audit trail",
+      "goal": "Trace the complete T03 checkpoint",
+      "verification": "Record schema and staged coverage guard; content differences retained in Git",
+      "result": "passed"
+    }
+  ]
+}
