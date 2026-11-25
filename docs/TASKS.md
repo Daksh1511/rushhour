@@ -53,6 +53,8 @@ Select two customer variants and one worker, a small furniture set and six food 
 
 ## T05 Implement the scripted adapter
 
+Implemented on `feature/T05-scripted-adapter`: [native adapter](SCRIPTED_ENGINE.md), [acceptance evidence](evidence/T05/validation.json). Acceptance fixtures are not final T06 content; T07 screen integration and T09 disk saves remain open.
+
 Implement a Swift `RushHourEngine` protocol behind one engine-factory selection point with authored transitions, not a restaurant simulation. Support one catalog situation and the existing lifecycle, validation/error codes, snapshots, decisions, restart and serialization. Keep unknown engine-private state untouched by the UI. Stable event IDs connect story events to presentation cues.
 
 Create golden replays for at least three complete answer sequences. Verify same input sequence gives the same canonical result, each available choice is handled, altered choices yield defined differences, invalid calls return an error without mutation, and save/resume preserves the next decision. Different seeds do not change this prototype's scripted outcome; explain why “new version” is not offered yet. Do not import production balancing formulas to fill gaps.

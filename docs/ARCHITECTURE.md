@@ -8,6 +8,10 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
+## T05 scripted engine
+
+Foundation-only `EngineTypes.swift` and `ScriptedEngine.swift` compile into the native target. `AppServices.makeEngine()` selects the implementation; the presentation preview provider is still separate until T07. State values use copy semantics, authored fixture outcomes and opaque private JSON. No render callback, wall clock, network or file I/O participates in outcomes. [Adapter guide](SCRIPTED_ENGINE.md) specifies lifecycle, save checks and integration limits.
+
 ## T04 native asset selection
 
 `RestaurantAssets.swift` declares the current cast IDs (`sam`, `customer-a`, `customer-b`) and six food IDs. The renderer validates all nine selected character/clip combinations before reporting ready. The bundle contains 19 registered USDZ files; three worker derivatives are retired. [Selection and transforms](ASSET_SELECTION.md) document source art, pivots, palettes, conversion and motion limits.

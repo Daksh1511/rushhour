@@ -1,22 +1,22 @@
 # RushHour current status
 
-Updated November 24, 2026, America/Chicago.
+Updated November 25, 2026, America/Chicago.
 
 ## Current milestone
 
-T04 replaces the construction-worker preview with Sam and two customer variants, adds six food/serving props, and keeps the four existing furniture models. Nineteen registered USDZ files are bundled. Three old worker packages are retired; source art, license notices and prior output history remain preserved. See [asset selection](ASSET_SELECTION.md) and [test evidence](evidence/T04/validation.json).
+T05 implements a native deterministic scripted adapter: four-month lifecycle, two plan presets, stable team decisions, authored results, restart, representative snapshots, and JSON save/restore with reachability validation. One factory selects the engine. See [adapter guide](SCRIPTED_ENGINE.md) and [test evidence](evidence/T05/validation.json).
 
-T03 navigation remains available: welcome → scenario → forecast → planning → service → decision → review → results, with History/Settings. This is still one sample October walkthrough with no calculated season results or local saves. The typed presentation provider is not the complete engine interface.
+The visible app still uses the T03 sample October walkthrough and T04 restaurant cast/food. The adapter is compiled into Xcode but is not yet wired to the campaign screens. No disk saves or production simulation. The frozen TypeScript reference is unchanged; native bridge differences are documented.
 
-Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization, packages or conversion step. Debug Settings → Open design preview exposes cast/clip checks. iOS 18 minimum; Xcode 27.2 / iOS 27.2 simulator tested. Physical-device performance is still pending.
+Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. No initialization, package install or asset conversion. `sh tools/check_engine.sh` runs engine acceptance checks separately from Command-U UI tests. Physical-iPhone performance remains pending.
 
 ## Next task
 
-T05: implement the deterministic scripted adapter behind the presentation boundary, preserving the frozen contract. T06/T07 connect complete October–January content/screens; T08 supplies final service choreography; T09 adds local saves. Do not treat decorative motion or prototype UI selections as financial calculations.
+T06: author the four-month scenario using the adapter fixtures as a lifecycle scaffold, versioning content changes. T07 then connects the complete campaign screens; T08 handles final service choreography; T09 adds local saves. Do not mistake fixture coverage for a finished game.
 
 ## Working decisions
 
-- SwiftUI/RealityKit, one restaurant/staffing scenario, portrait/light appearance, warm cream/red, fixed camera.
-- Guest play; no voice, account/cloud services or runtime package dependencies.
-- Active task branch: `feature/T04-restaurant-assets`; private remote `Daksh1511/rushhour`. Verify publication using Git.
-- Daily 9 PM America/Chicago checkpoint remains a safeguard for completed changes, with no automatic main merge.
+- SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, warm cream/red, fixed camera.
+- Guest play; no voice, accounts/cloud service or runtime package dependencies.
+- Active branch: `feature/T05-scripted-adapter`; private remote `Daksh1511/rushhour`. Verify publication with Git.
+- Daily checkpoint remains a safeguard for completed changes, with no automatic main merge.

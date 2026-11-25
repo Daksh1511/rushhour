@@ -41,6 +41,9 @@ protocol CampaignDataSource {
 
 @MainActor
 enum AppServices {
+    /// Single selection point for the native engine; T07 connects it to campaign screens.
+    static func makeEngine() -> any RushHourEngine { ScriptedEngine() }
+
     static func makeCampaignDataSource() -> any CampaignDataSource {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments

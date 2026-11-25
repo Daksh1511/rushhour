@@ -1,0 +1,175 @@
+{
+  "id": "2026-11-25-001",
+  "date": "2026-11-25",
+  "task": "T05 native scripted adapter",
+  "goal": "Repeatable authored outcomes behind a replaceable native protocol",
+  "summary": "Add tested Foundation-only adapter and factory to Xcode; retain existing UI preview until T07. No production simulation, disk persistence, imported assets or contract edits.",
+  "checks": [
+    {
+      "check": "Native engine acceptance",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "17261 assertions; three golden paths, all 256 full fixture paths, save/resume at every phase, stale/duplicate/unknown choices, invalid setup/plan, extreme metrics, retry, unsupported new version, seed independence, canonical JSON, corrupt/version-mismatched saves, private JSON and history retention."
+    },
+    {
+      "check": "Native Xcode Debug build",
+      "result": "passed",
+      "command": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
+      "notes": "Final two engine sources and factory compile in the iOS app. Only AppIntents metadata-skipped warning; no AppIntents dependency is used."
+    },
+    {
+      "check": "Repository integrity and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 15-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "UI campaign integration, final dialogue, on-disk persistence, real engine bridge, physical-device performance",
+      "result": "not_run",
+      "notes": "Remain T06\u2013T12 work. No new UI screenshot or UI test run is claimed for this Foundation-only addition."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial standalone type check",
+      "result": "blocked",
+      "reason": "Default compiler cache directory was outside writable folders.",
+      "resolution": "Acceptance runner now creates a temporary module cache alongside its executable; compile and run pass."
+    },
+    {
+      "attempt": "Initial acceptance-test compile",
+      "result": "failed",
+      "reason": "Throwing expressions were supplied to a nonthrowing assertion autoclosure.",
+      "resolution": "Assertion helper now accepts the evaluated Boolean; compile and all checks pass."
+    },
+    {
+      "attempt": "November 24 initial acceptance execution",
+      "result": "not_run",
+      "reason": "Completion output was unavailable after interruption.",
+      "resolution": "Executed the tests again on November 25, then reran after adding extreme-value and canonical-serialization checks; only observed final results are reported."
+    }
+  ],
+  "outcome": "17261 acceptance assertions and final native Debug build passed; final content and screen integration remain separate.",
+  "next_action": "T06 author coherent four-month content, then T07 connect campaign screens",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Link the implemented adapter and distinguish it from pending campaign screen integration",
+      "why": "Keep project entry guidance accurate",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Document Foundation-only engine and its separation from UI rendering and preview data",
+      "why": "Keep deterministic outcomes outside presentation",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe implemented native protocol/factory and Result, advance, serialization and private-state mappings",
+      "why": "Avoid claiming direct TypeScript compatibility",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Add reproducible standalone engine acceptance command and scope limits",
+      "why": "Make tests runnable without external dependencies",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SCRIPTED_ENGINE.md",
+      "change": "Document supported catalog/presets, lifecycle, explicit outcome table, save versions/replay validation and pending integration",
+      "why": "Make authored behavior and limitations reviewable",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T05 completion, preview-only UI and next T06 content task",
+      "why": "Give the next contributor a compact handoff",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link T05 implementation and acceptance evidence while preserving later task gates",
+      "why": "Track bounded task completion",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-25-001.json",
+      "change": "Record every changed file, purpose, verification and failed/corrected attempts",
+      "why": "Keep the requested fine-grained change history; exact diffs live in Git",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T05/validation.json",
+      "change": "Record final commands/results, source hashes, fixed expectations, corrected failures and remaining scope",
+      "why": "Keep claims backed by observed tests",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register both native engine source files in the app target",
+      "why": "Preserve direct Xcode Build/Run without initialization",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/CampaignData.swift",
+      "change": "Add AppServices.makeEngine while retaining the current preview provider",
+      "why": "Use one factory for engine selection; T07 later connects screens",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Add Codable contract-shaped value types, opaque JSON, errors and native RushHourEngine protocol",
+      "why": "Create the replaceable native engine boundary without modifying the frozen reference",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScriptedEngine.swift",
+      "change": "Implement pure four-month authored transitions, presets, decisions, snapshots, summaries, retry and versioned replay-validated JSON saves",
+      "why": "Provide repeatable outcomes and a future replacement point for the teammate engine",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_engine.sh",
+      "change": "Compile the native engine and acceptance harness using a temporary cache/executable and clean up afterward",
+      "why": "Provide repeatable local checks without packages or network",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineChecks.swift",
+      "change": "Add three golden replays, all 256 paths, phase round-trips, negative calls and corruption/version/private-data checks",
+      "why": "Verify actual behavior and regression risks rather than declarations",
+      "goal": "T05 deterministic native adapter with reproducible acceptance evidence",
+      "verification": "Native acceptance suite and Xcode build passed; documentation reviewed against final implementation. Repository integrity and 15-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

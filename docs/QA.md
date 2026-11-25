@@ -32,6 +32,10 @@ New checks cover the complete preview route sequence, native Back, selection ret
 
 [Asset evidence](evidence/T04/validation.json) records three cast variants, idle/walk/sit selection, three/six clones, pause/resume, reload and real palette/prop screenshots. Four focused converter regression checks cover duplicate display-name repair, accepted registered assets, hidden/unregistered bundle files and palette corruption. The initial fries import failure is retained in the change record; the repair does not edit original geometry or keyframes.
 
+## T05 adapter acceptance
+
+Run `sh tools/check_engine.sh` for three golden replays, 256 fixture paths, every-phase JSON resume, invalid input/phase checks, deterministic results and unknown private JSON retention. This compiles the same Foundation-only source as Xcode, without external packages. It does not claim final story consistency, UI wiring, on-disk saves or production engine compatibility. See [T05 evidence](evidence/T05/validation.json).
+
 ## iOS acceptance checklist
 
 T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:

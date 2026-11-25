@@ -1,0 +1,83 @@
+{
+  "task": "T05",
+  "date": "2026-11-25",
+  "result": "passed",
+  "base_commit": "be7d7301427345336807e0d7a495125ec828a3f4",
+  "branch": "feature/T05-scripted-adapter",
+  "checks": [
+    {
+      "check": "Native engine acceptance",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "17261 assertions; three golden paths, all 256 full fixture paths, save/resume at every phase, stale/duplicate/unknown choices, invalid setup/plan, extreme metrics, retry, unsupported new version, seed independence, canonical JSON, corrupt/version-mismatched saves, private JSON and history retention."
+    },
+    {
+      "check": "Native Xcode Debug build",
+      "result": "passed",
+      "command": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
+      "notes": "Final two engine sources and factory compile in the iOS app. Only AppIntents metadata-skipped warning; no AppIntents dependency is used."
+    },
+    {
+      "check": "Repository integrity and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 15-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "UI campaign integration, final dialogue, on-disk persistence, real engine bridge, physical-device performance",
+      "result": "not_run",
+      "notes": "Remain T06\u2013T12 work. No new UI screenshot or UI test run is claimed for this Foundation-only addition."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial standalone type check",
+      "result": "blocked",
+      "reason": "Default compiler cache directory was outside writable folders.",
+      "resolution": "Acceptance runner now creates a temporary module cache alongside its executable; compile and run pass."
+    },
+    {
+      "attempt": "Initial acceptance-test compile",
+      "result": "failed",
+      "reason": "Throwing expressions were supplied to a nonthrowing assertion autoclosure.",
+      "resolution": "Assertion helper now accepts the evaluated Boolean; compile and all checks pass."
+    },
+    {
+      "attempt": "November 24 initial acceptance execution",
+      "result": "not_run",
+      "reason": "Completion output was unavailable after interruption.",
+      "resolution": "Executed the tests again on November 25, then reran after adding extreme-value and canonical-serialization checks; only observed final results are reported."
+    }
+  ],
+  "source_sha256": {
+    "ios/RushHour/EngineTypes.swift": "ab0cfabc93cb397ce2fbcce8b605d1231984c860b81ea62a69e1129c4ab49e92",
+    "ios/RushHour/ScriptedEngine.swift": "49b5997120eb47e11ebf665f1acbe94033bf38d8ac8878e2eac7df7dad95a691",
+    "ios/RushHour/CampaignData.swift": "71a7947c0be0f99061e5c6829889a5aea3f3a600eceed9d573f979f0722fafc5",
+    "ios/RushHour.xcodeproj/project.pbxproj": "c14d822f41f033dc08d6ab45477776e881caad7296011d7294d099f9432480b6",
+    "tools/check_engine.sh": "0b8f3c43b154cd8c3953f8fe666e318209032bbe58193f9b0385b715a0024062",
+    "tools/tests/EngineChecks.swift": "8accb6ed47f3c146a1d15f3067ae63a5f5455a78c724cd2c96682815e39abef6"
+  },
+  "golden_paths": [
+    {
+      "path": "pickup/help every month",
+      "profit": 480,
+      "cash": 5480,
+      "reviews": 4.4,
+      "supported_team": true
+    },
+    {
+      "path": "floor/stations every month",
+      "profit": 640,
+      "cash": 5640,
+      "reviews": 4.0,
+      "supported_team": false
+    },
+    {
+      "path": "pickup/help, floor/stations, pickup/help, floor/stations",
+      "profit": 560,
+      "cash": 5560,
+      "reviews": 4.0,
+      "supported_team": true
+    }
+  ],
+  "scope": "Adapter fixtures and native compilation only. Existing October UI unchanged; no new assets, libraries or license terms."
+}
