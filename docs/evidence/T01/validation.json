@@ -1,0 +1,79 @@
+{
+  "task": "T01",
+  "tested_on": "2026-11-17",
+  "recorded_on": "2026-11-18",
+  "environment": {
+    "xcode": "27.2 (27B52)",
+    "swift": "6.4.2, Swift 5 mode",
+    "sdk_runtime": "iOS 27.2",
+    "device": "iPhone 18 Pro simulator",
+    "physical_device": null
+  },
+  "checks": [
+    {
+      "check": "xcodebuild simulator Debug",
+      "result": "passed",
+      "notes": "Initial compile failed on nonexistent ARView.isPaused; removed property and retained controller/frame pause. Build passed afterward."
+    },
+    {
+      "check": "Standalone project build with normal simulator signing",
+      "result": "passed",
+      "notes": "Copied only ios/ into /tmp/rushhour-standalone-check; build succeeded without CODE_SIGNING_ALLOWED override."
+    },
+    {
+      "check": "USD compliance",
+      "result": "passed",
+      "notes": "Seven packages validated with Apple usdchecker 0.25.2."
+    },
+    {
+      "check": "Native hashes and USDZ zip integrity",
+      "result": "passed",
+      "command": "python3 tools/convert_native_assets.py --check"
+    },
+    {
+      "check": "Source inventory",
+      "result": "passed",
+      "command": "python3 tools/asset_inventory.py --check"
+    },
+    {
+      "check": "Foundation guards",
+      "result": "passed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/tests -v",
+      "count": 6
+    },
+    {
+      "check": "Simulator UI",
+      "result": "passed",
+      "notes": "Textured room; Idle/Walk/Sit selection; one/six toggle; pause/resume; reload; one Home-screen round trip observed."
+    },
+    {
+      "check": "Physical-device FPS/memory; VoiceOver; Dynamic Type; Reduce Motion behavior; fault injection; repeated teardown",
+      "result": "not_run",
+      "notes": "These gates remain open; no inference from simulator samples."
+    }
+  ],
+  "runtime_markers": [
+    "RUSHHOUR_SCENE_READY clips=idle,walk,sit actors=1 parts=23",
+    "RUSHHOUR_ACTORS mode=idle count=1 controllers=2"
+  ],
+  "fps_samples": {
+    "steady": 60,
+    "transient_range": [
+      23,
+      57
+    ],
+    "meaning": "UI-observed scene update cadence, not a sustained GPU benchmark"
+  },
+  "evidence": {
+    "screenshot": "docs/evidence/T01/simulator-preview.png",
+    "screenshot_sha256": "c446c2763b13224718bd62a2b46f139068ff8ca6df71ac7c96d3afc625661b7c",
+    "local_video": "artifacts/local/T01-walk-simulator.mp4",
+    "video_in_git": false
+  },
+  "limitations": [
+    "Scene experiment only; no campaign or saves",
+    "Simple six-actor walking paths can overlap",
+    "Sit clip works but chair alignment needs polish",
+    "Default placeholder app icon; not a distribution build"
+  ]
+}

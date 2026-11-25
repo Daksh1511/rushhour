@@ -1,0 +1,550 @@
+{
+  "task": "T03",
+  "result": "passed",
+  "date": "2026-11-23",
+  "base_commit": "39633e31923a718f1348eaaa73775d5d3ee326f3",
+  "branch": "feature/T03-app-navigation",
+  "toolchain": "Xcode 27.2 (27B52), Swift 6.4.2 compiler / Swift 5 language mode, iOS 27.2 simulator; iOS 18 minimum not separately run",
+  "checks": [
+    {
+      "check": "Debug native simulator build",
+      "result": "passed"
+    },
+    {
+      "check": "Release native simulator build",
+      "result": "passed",
+      "notes": "Builds with Debug-only entry points and launch flags removed; no physical-device signing/distribution claim"
+    },
+    {
+      "check": "Small iPhone UI tests",
+      "result": "passed",
+      "notes": "iPhone 17e, iOS 27.2 (24B8117): five navigation/recovery/accessibility-size methods and two legacy composition methods"
+    },
+    {
+      "check": "Large iPhone UI tests",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max, iOS 27.2 (24B8117): all five navigation methods"
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Normal route/recovery screenshots and accessibility XXXL reviewed; long content scrolls while primary actions stay above the bottom inset"
+    },
+    {
+      "check": "Native model integrity",
+      "result": "passed",
+      "command": "python3 tools/convert_native_assets.py --check",
+      "notes": "Seven bundled files byte-identical to T02; no conversion or new imported assets"
+    },
+    {
+      "check": "Repository/contract/link/staged coverage and skill parity",
+      "result": "passed",
+      "commands": [
+        "python3 tools/check_project.py --staged",
+        "python3 tools/sync_skills.py --check",
+        "git diff --cached --check"
+      ]
+    },
+    {
+      "check": "Physical-device performance, full VoiceOver/Reduce Motion audit, four-month engine and persistence",
+      "result": "not_run",
+      "notes": "Remain separate planned gates"
+    }
+  ],
+  "attempts": [],
+  "test_runs": [
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 7,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795419679.168,
+      "passedTests": 7,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795419460.085,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 7
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 5,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795419977.005,
+      "passedTests": 5,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795419751.861,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 5
+    }
+  ],
+  "passed_device_test_executions": 12,
+  "source_sha256": {
+    "ios/RushHour/AppModel.swift": "951c739ed8fd0ba49ca7cd6ed3c43a0dc0ba1a346d9d0c120edbd979280a6414",
+    "ios/RushHour/AppShell.swift": "d130249e094af1c86f7bb235e508517441cdace7801360972acd28a817934d82",
+    "ios/RushHour/CampaignData.swift": "bad5b6af45f624d84ff6ed5aeca85b3c3d38c70fa2aa363f660109f219397b7f",
+    "ios/RushHour/RestaurantPreview.swift": "37b4391b44af3e9454de63b2f93b12216727f55ce87a2f9af3134fe3b558d46a",
+    "ios/RushHour/RestaurantScene.swift": "fad388054e5a06ece784b08f645d6a80ed22351bc1ca62cc6c5e609b95a3f8d8",
+    "ios/RushHour/RushHourApp.swift": "28c3173966af92c72a7199c43f74aa812dc9657623164149ae10eac868c1ae64",
+    "ios/RushHour/RushHourTheme.swift": "0f8604997e11de0c08c82d28abe8e0dd9a03d7e82714ef480de15e81a91d6ee9",
+    "ios/RushHour/ScreenComponents.swift": "16877a57276fcbfd40fc31b29695b2dedf8a3c61f5b5b59144994cceebe897d8",
+    "ios/RushHour.xcodeproj/project.pbxproj": "17cdad6cd0ea8cc58d311614b7ef37fdb5008baae368d1be2cc7d5233093c63c",
+    "ios/RushHour.xcodeproj/xcshareddata/xcschemes/RushHour.xcscheme": "0ac5c0458cab6400f23618629ad6900f56478774f74f26f3a7a5e2140ed80ac3",
+    "ios/RushHourUITests/CompositionTests.swift": "24169a9dc444652334ada6215fbf85ad2703ec3fac9a05d0df2c512418282004",
+    "ios/RushHourUITests/NavigationTests.swift": "5a05c587048ae9f05cc85c91946ea31421f645fcb3ff09ef674f4a19e068d1e5"
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/T03/iphone-17e-decision-largest-text.png",
+      "sha256": "08a8b3938127d00b6daad24cf59a49dd44bb43d12d20503f196d10a3ae39a972",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "captured_utc": "2026-11-23T07:40:25.155000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-empty-content.png",
+      "sha256": "9a798082cffe0314e3b1f062e76053b7a15b7bc9379e629f47bd3f300c68531f",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLoadFailureRetryAndEmptyState()",
+      "captured_utc": "2026-11-23T07:40:50.575000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-forecast.png",
+      "sha256": "0b5d37aa9afd7d437eaaee28d44864f1531495506f925e5187c3a1b7af13c2a6",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:06.944000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-history.png",
+      "sha256": "26e722fb92e7c3bdde6ba80af56351b9d044ed8757365dd34d50b2ad0a52ad22",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:38.354000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-home.png",
+      "sha256": "38391a607548436020a223288d6f56b92da6425e9c98643227dc24851582c9e7",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:01.112000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-load-error.png",
+      "sha256": "3dacdb5f349fccb9d19673fad70d6590409447f903dd892ea7f8a82b81a6c018",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLoadFailureRetryAndEmptyState()",
+      "captured_utc": "2026-11-23T07:40:41.030000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-loading.png",
+      "sha256": "551703608dbc685b5cebf2df5922b8799f1b334d88d7f448c42d94153c206aee",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLoadingKeepsUtilityNavigationAvailable()",
+      "captured_utc": "2026-11-23T07:41:01.136000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-planning-largest-text.png",
+      "sha256": "529f7cf802d96b3a95b6778e71c833fe2c9f1c31deb57445988f2e5e3223e485",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "captured_utc": "2026-11-23T07:40:14.948000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-results.png",
+      "sha256": "5e9d50333e7760dc30844ec7a3f0b1bb28ef0dc096f64c60972412d26724a7e9",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:32.759000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-review.png",
+      "sha256": "bd9643c0f76337fd84e7cb55f2d1e1b8782275de5b9328f43270f91d50a3e71e",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:29.908000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-scene-error.png",
+      "sha256": "0e8375c79a1652f04a469decdcc221bcc83711e4321380b61572f29a104adcf2",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testSceneErrorCanRecoverWithoutBlockingNavigation()",
+      "captured_utc": "2026-11-23T07:41:14.138000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-17e-settings.png",
+      "sha256": "185ca0236a6279976dc8bd64214a9b6bf930beffc6480f59d9c0aaca1baf4b6d",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:39:46.794000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-decision-largest-text.png",
+      "sha256": "e28ae797205e2e0577437b90fa23e06c2484d18aebc2bd28dbdb9e5243b71da1",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "captured_utc": "2026-11-23T07:45:11.765000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-empty-content.png",
+      "sha256": "0347d62428e6ed4298203c2884b4a3f55414ca166baf2466fae632b482bca517",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testLoadFailureRetryAndEmptyState()",
+      "captured_utc": "2026-11-23T07:45:47.463000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-forecast.png",
+      "sha256": "8e37e87d2f7a23511a0a506e411ac57a005af1b1189ec952471b9a47e47d5ad4",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:43:27.170000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-history.png",
+      "sha256": "1022a1e222b076a424111011b4725ea1af95d40b672085fa695a5af3389e0b02",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:44:15.019000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-home.png",
+      "sha256": "4279644226fbd407d4f592797205bfe9aa3081ecf13d3a25659fa82447fa3f5e",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:43:18.171000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-load-error.png",
+      "sha256": "7fd97838ccd5279c1b1c2b8318fe07839663eaa4c9eff8f882a25c98c8b4e5d3",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testLoadFailureRetryAndEmptyState()",
+      "captured_utc": "2026-11-23T07:45:36.536000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-loading.png",
+      "sha256": "88716e136e4e0ba85610978e74366c1d69f694e923452400c9726412eeb6165a",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testLoadingKeepsUtilityNavigationAvailable()",
+      "captured_utc": "2026-11-23T07:45:58.178000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-planning-largest-text.png",
+      "sha256": "dda3b38b269a1dcbfef3f1ecbd42cba6eb19e44a70354723fae42a069e33d368",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "captured_utc": "2026-11-23T07:44:57.725000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-results.png",
+      "sha256": "d4b72737bc9541e2c95b160d50c2c0dc5d073b160c6bd8ffc95c77a1f6396491",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:44:08.758000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-review.png",
+      "sha256": "fd76873ea34e47f2a7a216ef8e943b63373c48e33dd79c73dbe8a93fcc86135f",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:44:05.438000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-scene-error.png",
+      "sha256": "589843c55ddce2a778440e6178fce7ec990a5403e35f2d300353d6cdd86f5b46",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testSceneErrorCanRecoverWithoutBlockingNavigation()",
+      "captured_utc": "2026-11-23T07:46:11.930000+00:00"
+    },
+    {
+      "path": "docs/evidence/T03/iphone-18-pro-max-settings.png",
+      "sha256": "287a3467345d350ae5e0fa238a41563e7fcfe4ef09b974400db54a1721a7da1a",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "captured_utc": "2026-11-23T07:44:23.968000+00:00"
+    }
+  ],
+  "frame_reports": [
+    {
+      "device": "iPhone 17e",
+      "screen": "settings",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0)"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "history",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "results",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "review",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "forecast",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "home",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "decision-largest-text",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 664.6666870117188, 346.0, 133.33331298828125) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "planning-largest-text",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 664.6666870117188, 346.0, 133.33331298828125) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "empty-content",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "load-error",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "loading",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0)"
+    },
+    {
+      "device": "iPhone 17e",
+      "screen": "scene-error",
+      "points": "screen=(0.0, 0.0, 390.0, 844.0) primary=(22.0, 738.0, 346.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "settings",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0)"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "history",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "results",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "review",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "forecast",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "home",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "decision-largest-text",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 776.6666870117188, 396.0, 133.33331298828125) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "planning-largest-text",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 776.6666870117188, 396.0, 133.33331298828125) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "empty-content",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "load-error",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "loading",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0)"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "screen": "scene-error",
+      "points": "screen=(0.0, 0.0, 440.0, 956.0) primary=(22.0, 850.0, 396.0, 60.0) enabled=true"
+    }
+  ],
+  "local_result_bundles": [
+    "/tmp/rushhour-t03-first.xcresult",
+    "/tmp/rushhour-t03-large.xcresult"
+  ],
+  "commands": {
+    "small": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'platform=iOS Simulator,id=C3B9692B-BEF3-4CB3-99A8-9D46A6D24271' -derivedDataPath /tmp/rushhour-t03-build -resultBundlePath /tmp/rushhour-t03-first.xcresult -parallel-testing-enabled NO test",
+    "large": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'platform=iOS Simulator,id=3C794E08-53E6-4185-9D93-80350FF62BA4' -derivedDataPath /tmp/rushhour-t03-build -resultBundlePath /tmp/rushhour-t03-large.xcresult -parallel-testing-enabled NO -only-testing:RushHourUITests/NavigationTests test-without-building",
+    "release": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/rushhour-t03-release build"
+  },
+  "limitations": [
+    "One sample October walkthrough only; season results are a layout, not a computed ending",
+    "History intentionally empty; no local saves or permanent preferences",
+    "Typed presentation provider is not the full frozen TypeScript engine interface",
+    "Hard-hat worker remains preview art; final selection and choreography pending",
+    "No physical-device performance/memory benchmark or full accessibility audit"
+  ]
+}

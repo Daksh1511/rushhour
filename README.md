@@ -1,18 +1,28 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. It works as a guest with local saves. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The planned first version uses guest play and local saves. The production game brain will be supplied separately.
 
-**Current state:** planning and project foundation. There is no runnable iOS app yet. Start implementation with T01 in [the task plan](docs/TASKS.md); do not claim device or gameplay tests have passed before they run.
+**Current state:** native SwiftUI + RealityKit app shell with welcome, scenario introduction, forecast, plan selection, animated service, dialogue, monthly review and season-results layouts. Sam, two customers, and six food props now appear in the 3D restaurant. History and Settings are reachable from the welcome toolbar. One October preview uses sample content; it does not simulate or save a four-month season. In Debug builds, Settings → Open design preview retains the earlier animation controls. The native scripted engine adapter is implemented and tested, but screen integration, complete story content and local saves remain later tasks. Physical-iPhone performance is not yet verified.
+
+## Open and run in Xcode
+
+1. Open [ios/RushHour.xcodeproj](ios/RushHour.xcodeproj).
+2. Choose the **RushHour** scheme and an **iPhone simulator** in the top toolbar.
+3. Press **Run ▶** (Command-R). Build alone is Command-B.
+
+No project initialization, package installation or asset conversion is needed. Tested with Xcode 27.2 and the iOS 27.2 simulator; deployment target iOS 18. For a real phone, choose your team under Signing & Capabilities first. See [native build and test notes](docs/NATIVE_BUILD.md).
 
 ## Start here
 
-- Product and visual direction: [Game plan](docs/GAME_PLAN.md)
+- Product and visual direction: [Game plan](docs/GAME_PLAN.md), [portrait composition and tokens](docs/design/PORTRAIT_COMPOSITION.md)
 - Ordered tasks, acceptance checks, and two model options per task: [Task plan](docs/TASKS.md)
 - Current handoff and next task: [Status](docs/STATUS.md)
 - Code boundaries and future brain integration: [Architecture](docs/ARCHITECTURE.md)
 - Working rules for any coding assistant: [AGENTS.md](AGENTS.md)
 - Reusable project prompt: [System prompt](docs/SYSTEM_PROMPT.md)
 - Model choices and token-saving workflow: [AI workflow](docs/AI_WORKFLOW.md)
+- Native scripted adapter: [T05 guide](docs/SCRIPTED_ENGINE.md)
+- Current cast and food selection: [T04 asset guide](docs/ASSET_SELECTION.md)
 - Assets, animation mapping, and provenance: [Asset pipeline](docs/ASSET_PIPELINE.md), [licenses](docs/LICENSES.md)
 - Branches, commits, daily checkpoints: [Git workflow](docs/GIT_WORKFLOW.md)
 - Detailed file changes and test evidence: [Change records](docs/changes/README.md)
@@ -25,7 +35,7 @@ Apple/Google login, cloud sync, voice, additional restaurant skins, a full simul
 
 ## Repository layout
 
-`APP` is the repository root. It is not nested inside another `rushhour-app` folder. Lowercase `app/` will later contain Expo routes.
+`APP` is the repository root. It is not nested inside another `rushhour-app` folder. The native Xcode project is in `ios/`; no Expo project is required.
 
 ```text
 APP/
@@ -37,7 +47,10 @@ APP/
   assets/manifests/          source inventory and selected asset records
   tools/                     repeatable audits and checks
   .githooks/                 local change coverage and commit-message checks
-  app/, src/scene/, src/engine/   added by implementation tasks
+  ios/RushHour.xcodeproj/    open this in Xcode
+  ios/RushHour/             app shell/model, data source, shared controls, scene, Models/
+  ios/RushHourUITests/      navigation, recovery, accessibility-size and legacy preview checks
+  assets/native-source/    selected original GLBs and textures for conversion
 ```
 
 ## Working locally
@@ -53,7 +66,7 @@ python3 tools/sync_skills.py --check
 git config --local core.hooksPath .githooks
 ```
 
-App installation and run commands will be added after T01 selects and locks a working Expo/React Native/3D combination. Do not run an app generator over this directory: scaffold into a temporary directory, then merge intentionally without replacing these records.
+The native app uses Apple frameworks only and all runtime models are bundled. Optional asset regeneration uses `python3 tools/convert_native_assets.py` on a Mac with the required USD tools; it is not part of Xcode Build. See the native build notes for the tested command.
 
 ## Repository and ownership
 

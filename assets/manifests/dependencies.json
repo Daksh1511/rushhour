@@ -1,60 +1,205 @@
 {
   "schema_version": 1,
-  "used": [],
-  "planned": [
+  "used": [
+    {
+      "name": "SwiftUI",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Native portrait UI and app lifecycle",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-18"
+    },
+    {
+      "name": "RealityKit",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Non-AR 3D scene, USDZ loading and animation",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-18"
+    },
+    {
+      "name": "Combine",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Observable state and cancellable scene subscription",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-18"
+    },
+    {
+      "name": "UIKit and Foundation",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "ARView hosting, colors, bundled-file access and errors",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-18"
+    },
+    {
+      "name": "Apple system typography",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "System/rounded system fonts with Dynamic Type; original letter-R brand treatment and Sam initial, neither a copied logo nor a font binary",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-23"
+    },
+    {
+      "name": "SF Symbols",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "sparkle (room caption), pause.fill and circle.fill (room status); system controls supply their own standard adornments; no logo or app-icon use; clock.arrow.circlepath (History), gearshape (Settings) in native toolbar",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-23",
+      "explicit_symbols": [
+        "sparkle",
+        "pause.fill",
+        "circle.fill",
+        "clock.arrow.circlepath",
+        "gearshape"
+      ],
+      "removed_in_T02": [
+        "fork.knife",
+        "play.fill"
+      ]
+    }
+  ],
+  "superseded": [
     {
       "name": "expo",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "iOS development/build"
+      "purpose": "iOS development/build",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "react",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "UI"
+      "purpose": "UI",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "react-native",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "Native controls"
+      "purpose": "Native controls",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "expo-router",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "Navigation"
+      "purpose": "Navigation",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "three",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "3D rendering"
+      "purpose": "3D rendering",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "@react-three/fiber",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "React Native 3D binding"
+      "purpose": "React Native 3D binding",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "expo-gl",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "Graphics context"
+      "purpose": "Graphics context",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "expo-asset",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "Asset loading"
+      "purpose": "Asset loading",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
     },
     {
       "name": "expo-file-system",
       "version": null,
       "license_status": "verify_at_install",
-      "purpose": "Local saves"
+      "purpose": "Local saves",
+      "status": "not_installed",
+      "reason": "Owner selected native Swift on November 17, 2026"
+    }
+  ],
+  "planned": [],
+  "authoring_tools": [
+    {
+      "name": "Xcode",
+      "version": "27.2 (27B52)",
+      "purpose": "Build and simulator testing",
+      "license_notice": "docs/licenses/apple-xcode-sdk.rtf"
+    },
+    {
+      "name": "Swift compiler",
+      "version": "6.4.2; project language mode Swift 5",
+      "purpose": "Native source compilation"
+    },
+    {
+      "name": "Apple USD Tools",
+      "version": "0.25.2",
+      "purpose": "Optional offline model conversion/compliance; not a build dependency"
+    },
+    {
+      "name": "Python",
+      "version": "3.14.7",
+      "purpose": "Local manifests, inventory and conversion orchestration; not bundled"
+    },
+    {
+      "name": "Blender",
+      "version": "5.2.1",
+      "purpose": "Installed during conversion investigation; not used for outputs or build",
+      "runtime_used": false
+    },
+    {
+      "name": "XCTest / XCUITest",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Simulator interaction tests, screenshots and frame attachments; test target only",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-23",
+      "runtime_used": false
     }
   ]
 }

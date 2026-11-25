@@ -6,60 +6,141 @@
       "source_pack": "kenney_mini-characters",
       "source_clip": "idle",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "loop",
-      "status": "planned",
-      "runtime_used": false,
-      "derived_clip": false,
-      "output_path": null,
-      "playback_settings": null,
-      "verification": "named clip exists in source; visual and lifecycle tests pending"
+      "status": "used",
+      "runtime_used": true,
+      "derived_clip": true,
+      "output_path": "ios/RushHour/Models/sam-idle.usdz",
+      "playback_settings": {
+        "loop": "repeat",
+        "speed": 1,
+        "transition_seconds": 0.15,
+        "inactive": "pause",
+        "reduce_motion": "pause",
+        "mode_change": "stop old playback, clone selected template",
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+      },
+      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "used_model": "character-male-d.glb",
+      "modifications": "Single source clip selected for USDZ; keyframes unchanged",
+      "provenance": "assets/manifests/native-assets.json",
+      "presentation_use": "Welcome loop; decision holds idle pose",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json",
+      "used_models": [
+        "character-male-d.glb",
+        "character-female-a.glb",
+        "character-male-b.glb"
+      ],
+      "output_paths": [
+        "ios/RushHour/Models/sam-idle.usdz",
+        "ios/RushHour/Models/customer-a-idle.usdz",
+        "ios/RushHour/Models/customer-b-idle.usdz"
+      ],
+      "asset_change_record": "docs/changes/2026-11-24-001.json"
     },
     {
       "behavior": "walking",
       "source_pack": "kenney_mini-characters",
       "source_clip": "walk",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "loop",
-      "status": "planned",
-      "runtime_used": false,
-      "derived_clip": false,
-      "output_path": null,
-      "playback_settings": null,
-      "verification": "named clip exists in source; visual and lifecycle tests pending"
+      "status": "used",
+      "runtime_used": true,
+      "derived_clip": true,
+      "output_path": "ios/RushHour/Models/sam-walk.usdz",
+      "playback_settings": {
+        "loop": "repeat",
+        "speed": 1,
+        "transition_seconds": 0.15,
+        "inactive": "pause",
+        "reduce_motion": "pause",
+        "mode_change": "stop old playback, clone selected template",
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+      },
+      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "used_model": "character-male-d.glb",
+      "modifications": "Single source clip selected for USDZ; keyframes unchanged",
+      "provenance": "assets/manifests/native-assets.json",
+      "presentation_use": "Service preview loop and simple path",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json",
+      "used_models": [
+        "character-male-d.glb",
+        "character-female-a.glb",
+        "character-male-b.glb"
+      ],
+      "output_paths": [
+        "ios/RushHour/Models/sam-walk.usdz",
+        "ios/RushHour/Models/customer-a-walk.usdz",
+        "ios/RushHour/Models/customer-b-walk.usdz"
+      ],
+      "asset_change_record": "docs/changes/2026-11-24-001.json"
     },
     {
       "behavior": "seated",
       "source_pack": "kenney_mini-characters",
       "source_clip": "sit",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "loop",
-      "status": "planned",
-      "runtime_used": false,
-      "derived_clip": false,
-      "output_path": null,
-      "playback_settings": null,
-      "verification": "named clip exists in source; visual and lifecycle tests pending"
+      "status": "used",
+      "runtime_used": true,
+      "derived_clip": true,
+      "output_path": "ios/RushHour/Models/sam-sit.usdz",
+      "playback_settings": {
+        "loop": "repeat",
+        "speed": 1,
+        "transition_seconds": 0.15,
+        "inactive": "pause",
+        "reduce_motion": "pause",
+        "mode_change": "stop old playback, clone selected template",
+        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
+        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+      },
+      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "used_model": "character-male-d.glb",
+      "modifications": "Single source clip selected for USDZ; keyframes unchanged",
+      "provenance": "assets/manifests/native-assets.json",
+      "presentation_use": "Preview controls only; chair contact still pending",
+      "presentation_change_record": "docs/changes/2026-11-23-001.json",
+      "navigation_change_record": "docs/changes/2026-11-23-002.json",
+      "used_models": [
+        "character-male-d.glb",
+        "character-female-a.glb",
+        "character-male-b.glb"
+      ],
+      "output_paths": [
+        "ios/RushHour/Models/sam-sit.usdz",
+        "ios/RushHour/Models/customer-a-sit.usdz",
+        "ios/RushHour/Models/customer-b-sit.usdz"
+      ],
+      "asset_change_record": "docs/changes/2026-11-24-001.json"
     },
     {
       "behavior": "carrying",
       "source_pack": "kenney_mini-characters",
       "source_clip": "holding-both",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "inspect",
       "status": "planned",
@@ -74,9 +155,9 @@
       "source_pack": "kenney_mini-characters",
       "source_clip": "emote-yes",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "one-shot",
       "status": "planned",
@@ -91,9 +172,9 @@
       "source_pack": "kenney_mini-characters",
       "source_clip": "emote-no",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "one-shot",
       "status": "planned",
@@ -108,9 +189,9 @@
       "source_pack": "kenney_mini-characters",
       "source_clip": "interact-right",
       "candidate_models": [
+        "character-male-d.glb",
         "character-female-a.glb",
-        "character-male-a.glb",
-        "character-worker.glb"
+        "character-male-b.glb"
       ],
       "loop_mode": "inspect",
       "status": "planned",

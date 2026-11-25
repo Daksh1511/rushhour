@@ -1,0 +1,323 @@
+{
+  "id": "2026-11-23-001",
+  "date": "2026-11-23",
+  "task": "T02 portrait composition",
+  "goal": "Deliver three readable native portrait compositions around the actual 3D room, ready to extend in T03",
+  "summary": "Refined restaurant and native visual system; added interactive welcome/service/dialogue preview and sample replies, accessible layout and XCTest evidence. Session date follows client context; evidence preserves actual test UTC timestamps. T01 checkpoint 578f5c0 was committed/pushed before this task.",
+  "checks": [
+    {
+      "check": "Final native UI checks",
+      "result": "passed",
+      "notes": "Two tests on each of two portrait simulator sizes; details and attempts in docs/evidence/T02/validation.json"
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Normal welcome/service/dialogue and largest-text captures on small/large simulators; initial cramped masthead corrected"
+    },
+    {
+      "check": "Seven native asset hashes and ZIP integrity",
+      "result": "passed",
+      "command": "python3 tools/convert_native_assets.py --check"
+    },
+    {
+      "check": "Repository JSON, frozen contract, links, skill parity and staged change coverage",
+      "result": "passed",
+      "commands": [
+        "python3 tools/check_project.py --staged",
+        "python3 tools/sync_skills.py --check",
+        "git diff --cached --check"
+      ]
+    },
+    {
+      "check": "Physical-device performance, VoiceOver, full campaign, saves",
+      "result": "not_run",
+      "notes": "Outside this composition checkpoint; no implementation or acceptance implied"
+    }
+  ],
+  "attempts": [
+    {
+      "action": "Initial preview interaction tests",
+      "result": "passed",
+      "notes": "Visual inspection then caught cramped largest-text masthead despite tappable controls; layout corrected"
+    },
+    {
+      "action": "Small-screen launch synchronization",
+      "result": "failed",
+      "notes": "Model loading completed before the primary action became hittable during foreground transition. Added bounded foreground/action wait and failure screenshot, without scrolling or weakening frame assertions."
+    },
+    {
+      "action": "Unconditional status-bar frame capture",
+      "result": "failed",
+      "notes": "Status bar not exposed in app hierarchy; test recorder failed. Added existence guard; reran affected checks."
+    }
+  ],
+  "outcome": "T02 composition accepted for simulator preview; physical-device and full-campaign gates remain open",
+  "next_action": "T03 native app shell/navigation and typed engine boundary; keep production brain deferred",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe interactive portrait preview, correct planned saves wording, link design and tests",
+      "why": "Give the owner and next assistant an accurate entry point",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Map welcome/service/decision uses and independent presentation pause",
+      "why": "Keep reused clip behavior explicit; no new keyframes",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Compared with source usage and retained manifests; seven native derivatives pass unchanged hash/integrity checks; JSON parsed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Record runtime transforms and original room/UI geometry source hashes",
+      "why": "Distinguish original project art from unchanged CC0 derivatives",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Compared with source usage and retained manifests; seven native derivatives pass unchanged hash/integrity checks; JSON parsed",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Record XCTest, current symbols, removed symbols and typography treatment",
+      "why": "Track all system resources without adding runtime packages",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Compared with source usage and retained manifests; seven native derivatives pass unchanged hash/integrity checks; JSON parsed",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Map theme/tests and preview state, separate presentation pause, update camera/scales/origin handling",
+      "why": "Keep renderer and future engine boundaries clear",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ASSET_PIPELINE.md",
+      "change": "Record unchanged USDZ files and new runtime transforms/original geometry",
+      "why": "Track provenance without duplicating assets",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Update current symbols, original geometry and test-tool use; retain original notices",
+      "why": "Keep resource usage and license categories accurate",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Document preview flow and Command-U UI checks; preserve historical T01 evidence",
+      "why": "Let the owner open, run and test directly in Xcode",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Record limited T02 simulator coverage and initial visual defect",
+      "why": "Avoid treating interaction tests as full app acceptance",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T02 scope and move next task to T03; retain physical-device gate",
+      "why": "Keep handoff concise and current",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link completed T02 composition, tokens and evidence",
+      "why": "Make task completion reviewable without changing later scope",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/design/PORTRAIT_COMPOSITION.md",
+      "change": "Document three layouts, room zones, safe-area rules and accessibility behavior",
+      "why": "Provide a concrete composition reference for later screens",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/design/tokens.json",
+      "change": "Export palette, contrast calculations, layout values, camera and world zones",
+      "why": "Make the native visual system reproducible",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-decision-choices.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-decision-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-decision-top.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-service.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-welcome-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-17e-welcome.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-decision-choices.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-decision-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-decision-top.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-service.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-welcome-largest-text.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/iphone-18-pro-max-welcome.png",
+      "change": "Preserve actual simulator screenshot",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Exported from XCTest result attachments and visually inspected; SHA-256 in validation.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T02/validation.json",
+      "change": "Preserve test results, frame measurements, source/screenshot hashes and limitations",
+      "why": "Make T02 visual and interaction acceptance auditable",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Reviewed against implemented source and final evidence; repository JSON/link/change-record checks",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register theme source and UI test target with app dependency",
+      "why": "Build and test entirely in Xcode without initialization",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/xcshareddata/xcschemes/RushHour.xcscheme",
+      "change": "Add shared TestAction for RushHourUITests",
+      "why": "Enable Command-U and reproducible CLI checks",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantPreview.swift",
+      "change": "Replace diagnostic-first screen with welcome/service/decision compositions and sample replies; move controls into sheet; stack accessible masthead",
+      "why": "Establish playable-looking portrait UI while preserving preview controls",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Build checker floor, window/door, trim, awning/menu/mats; refine light/camera/model heights; center X/Z bounds; pause decisions",
+      "why": "Make the small restaurant recognizable and keep scene motion separate from choices",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourTheme.swift",
+      "change": "Add palette, adaptive scene sizing, growing primary button and eyebrow",
+      "why": "Share readable native design tokens across composition states",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/CompositionTests.swift",
+      "change": "Add both-reply journey and largest-text checks with scene-ready wait, screenshots and safe frame capture",
+      "why": "Verify interactive layouts and preserve evidence; guard absent status bar and wait for foreground action after test failures",
+      "goal": "T02 portrait restaurant composition with reproducible records",
+      "verification": "Native compilation and final two UI checks on each of iPhone 17e and iPhone 18 Pro Max simulators; visual review of exported screenshots",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-23-001.json",
+      "change": "Record each changed file, validation, corrected failures, remaining gates and goal",
+      "why": "Meet per-file audit requirement without repeating whole diffs",
+      "goal": "Make the checkpoint traceable",
+      "verification": "Schema and staged coverage guard; exact content changes retained in Git",
+      "result": "passed"
+    }
+  ]
+}

@@ -1,21 +1,22 @@
 # RushHour current status
 
-Updated November 16, 2026, America/Chicago.
+Updated November 25, 2026, America/Chicago.
 
 ## Current milestone
 
-T00 planning foundation is locally complete and being published. The owner confirmed the one-restaurant 3D portrait prototype. The private repository `Daksh1511/rushhour` exists. README was first published through the connected GitHub tool; local Git is now authenticated and continues from that same history. Check Git for the final commit and remote status rather than treating this pre-commit note as proof of a push.
+T05 implements a native deterministic scripted adapter: four-month lifecycle, two plan presets, stable team decisions, authored results, restart, representative snapshots, and JSON save/restore with reachability validation. One factory selects the engine. See [adapter guide](SCRIPTED_ENGINE.md) and [test evidence](evidence/T05/validation.json).
 
-There is no runnable iOS app yet. No iPhone performance, gameplay, save/resume or visual acceptance test has passed. The preserved contract matches the source documents. Six foundation guard tests passed; full source inventory and skill-copy consistency passed. See the current change record for additional evidence.
+The visible app still uses the T03 sample October walkthrough and T04 restaurant cast/food. The adapter is compiled into Xcode but is not yet wired to the campaign screens. No disk saves or production simulation. The frozen TypeScript reference is unchanged; native bridge differences are documented.
+
+Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. No initialization, package install or asset conversion. `sh tools/check_engine.sh` runs engine acceptance checks separately from Command-U UI tests. Physical-iPhone performance remains pending.
 
 ## Next task
 
-T01: prove one animated Kenney character and furniture render correctly in a portrait iOS development build. Use GPT-6.1 Sol (high) or Claude Sonnet 5.5 if available. Work in `experiment/T01-native-3d`. Read T01, architecture and asset pipeline only; do not load all source documents.
+T06: author the four-month scenario using the adapter fixtures as a lifecycle scaffold, versioning content changes. T07 then connects the complete campaign screens; T08 handles final service choreography; T09 adds local saves. Do not mistake fixture coverage for a finished game.
 
-## Defaults and later decisions
+## Working decisions
 
-- Initial scenario: `sta_weekend`, Weekend chaos. Palette remains warm cream/red.
-- Camera: fixed, elevated three-quarter view. Image backdrop is optional; foreground depth must work.
-- Daily checkpoint: active at 9 PM America/Chicago; automation ID `rushhour-daily-git-checkpoint`. A daily run checks completed changes and pushes; it does not start features. The scheduler uses its app-selected model; a prompt recommendation does not force a cheaper model.
-- Physical device, minimum supported iOS and signing/distribution route are not yet confirmed. Resolve when T01 reaches device installation, not by blocking the plan.
-- Teammate production engine has not arrived. Keep its integration separate from the scripted prototype.
+- SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, warm cream/red, fixed camera.
+- Guest play; no voice, accounts/cloud service or runtime package dependencies.
+- Active branch: `feature/T05-scripted-adapter`; private remote `Daksh1511/rushhour`. Verify publication with Git.
+- Daily checkpoint remains a safeguard for completed changes, with no automatic main merge.

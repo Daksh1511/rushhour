@@ -1,53 +1,75 @@
 # RushHour application architecture
 
-Keep three systems separate: the scripted game state, the 3D presentation, and native app controls. This lets a teammate replace game rules without rebuilding the screens or character animation.
+Keep scripted game state, 3D presentation and native app controls separate so the teammate can replace game rules without rebuilding screens or animations.
 
-## Candidate stack
+## Selected native stack
 
-Use Expo with React Native, TypeScript strict mode and Expo Router; evaluate native React Three Fiber, Expo GL and Three.js in T01. React Three Fiber documents React Native imports and GLB support through Expo GL/Asset, and warns that simulator graphics can differ from a physical iPhone. Package compatibility and physical rendering remain experimental until T01 passes. [Official installation guidance](https://r3f.docs.pmnd.rs/getting-started/installation).
+The owner selected native Swift on November 17, 2026. The app is SwiftUI plus RealityKit, using a non-AR ARView with a fixed perspective camera. Open `ios/RushHour.xcodeproj`. The shared RushHour scheme builds without npm, CocoaPods, Swift packages or asset conversion. Deployment target is iOS 18; Xcode 27.2 and iOS 27.2 simulator are the tested environment. Physical-device performance remains pending.
 
-Use a small state container for campaign state and separate transient presentation flags. Start without an account backend, network service or runtime language model. Save plain JSON locally. Prefer existing native accessibility controls for decisions rather than making all input occur inside a 3D canvas.
+The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
-## Boundaries
+## T05 scripted engine
+
+Foundation-only `EngineTypes.swift` and `ScriptedEngine.swift` compile into the native target. `AppServices.makeEngine()` selects the implementation; the presentation preview provider is still separate until T07. State values use copy semantics, authored fixture outcomes and opaque private JSON. No render callback, wall clock, network or file I/O participates in outcomes. [Adapter guide](SCRIPTED_ENGINE.md) specifies lifecycle, save checks and integration limits.
+
+## T04 native asset selection
+
+`RestaurantAssets.swift` declares the current cast IDs (`sam`, `customer-a`, `customer-b`) and six food IDs. The renderer validates all nine selected character/clip combinations before reporting ready. The bundle contains 19 registered USDZ files; three worker derivatives are retired. [Selection and transforms](ASSET_SELECTION.md) document source art, pivots, palettes, conversion and motion limits.
+
+Foods normalize by footprint width and use model bounds for stacked plate/food placement. Default scenes use three characters; Debug controls expand to six independent clones. The short preview walking lanes are renderer-only inspection movement, not full service choreography.
+
+## T03 application boundary
+
+`AppShell.swift` is the default entry view. `AppModel.swift` owns the typed navigation path, load state and temporary selections. `CampaignData.swift` defines a UI-facing `CampaignDataSource` protocol and `AppServices` selection point; `ScreenComponents.swift` supplies reusable native cards, safe-area actions and the restaurant viewport. The T02 `RestaurantPreview` is retained as a Debug design tool.
+
+`CampaignDataSource` loads typed sample presentation data; it is not the full frozen `RushHourEngine` interface. T05 will add the real scripted commands/state and map their outputs at this boundary. No money, score, month advancement or private engine state is invented in views. [Navigation](NAVIGATION.md) documents the exact behavior.
+
+## T02 files and planned engine boundaries
+
+| Area | Location | Responsibility |
+| --- | --- | --- |
+| App entry | `ios/RushHour/RushHourApp.swift` | SwiftUI lifecycle and light appearance |
+| Preview UI | `ios/RushHour/RestaurantPreview.swift` | Welcome/service/decision composition, sample replies, loading/retry and diagnostic sheet |
+| Theme | `ios/RushHour/RushHourTheme.swift` | Palette, layout constants, primary button and eyebrow; exported in `docs/design/tokens.json` |
+| UI checks | `ios/RushHourUITests/CompositionTests.swift` | Preview journey, both sample replies and largest-text reachability with screenshots |
+| Renderer | `ios/RushHour/RestaurantScene.swift` | Async bundled model loading, fixed room, independent character clones, playback controllers, paths, scene lifecycle |
+| Runtime art | `ios/RushHour/Models/` | Nineteen self-contained USDZ files, no parent-folder references |
+| Source art | `assets/native-source/` | Exact selected GLBs and external texture for later conversion |
+| Engine reference | `src/contract/` | Preserved TypeScript contract and checksum |
+| Planned engine | `ios/RushHour/Engine/` | Swift protocol, one factory selection point, scripted adapter now; teammate adapter later |
+| Planned content | `ios/RushHour/Content/` | Versioned scenario data, dialogue, stable event IDs and presentation cues |
+| Planned services | `ios/RushHour/Services/` | Serialized campaign commands and versioned local saves |
+| Planned component expansion | `ios/RushHour/Components/`, `Theme/` | Expand the existing RushHourTheme and controls as real screens need them |
+
+Rows marked Planned do not exist yet. T03 adds the app router and presentation data source described above; the legacy three-state design preview still uses local view state. Do not create empty implementations to imply the campaign is complete.
 
 ```mermaid
 flowchart TD
-  UI[Native screens and controls] --> Service[Campaign service and engine index]
-  Service --> Adapter[Scripted engine now or teammate engine later]
-  Adapter --> State[CampaignState and SceneSnapshot]
+  UI[SwiftUI screens] --> Service[Campaign service]
+  Service --> Adapter[Swift engine protocol and selected adapter]
+  Adapter --> State[Campaign state and scene snapshot]
   State --> UI
-  State --> Scene[Scene controller and 3D renderer]
+  State --> Scene[RealityKit scene controller]
   Cues[Presentation cues by stable event ID] --> Scene
-  Service --> Save[Versioned local save service]
+  Service --> Save[Versioned local JSON save service]
 ```
-
-- `src/contract/`: supplied public TypeScript interface and checksum; no screen-specific fields.
-- `src/engine/index.ts`: sole selection point for `scripted` or `real` implementation.
-- `src/engine/scripted/`: pure state transitions, authored outcomes, phase validation and save interpretation.
-- `src/content/`: versioned scenario beats, dialogue and presentation cues. Numeric consequences are consumed only by the engine adapter.
-- `src/services/campaign.ts`: serializes player commands, stores accepted engine state, and requests saves.
-- `src/services/saves.ts`: storage I/O, queueing, backup, error handling and migration boundaries.
-- `src/scene/`: camera, actor pool, rig cloning, paths, animation mixer and scene lifecycle. It consumes state and emits no financial or story outcomes.
-- `src/components/`, `src/theme/`, lowercase `app/`: accessible native views and routes.
-
-These paths are planned unless already present. Do not add empty implementations that pretend a task is complete.
 
 ## Game clock and presentation clock
 
-Commands advance the game only through the adapter. The renderer plays a presentation beat and reports that it finished; the campaign service decides whether to offer Continue or advance to the next checkpoint. Prevent overlapping advance calls and double decision submission. Pause on major dialogue, app backgrounding and relevant overlays. Dispose mixers, listeners and GPU resources when the scene ends.
+Only accepted adapter commands advance the campaign. Renderer time controls decorative movement; it never computes money, selects story outcomes or commits a choice. Prevent overlapping advance calls and double submissions. Preserve engine-private state unchanged inside a documented versioned save envelope. Store presentation cursor metadata separately within that envelope so resume cannot repeat a confirmed choice.
 
-Record stable presentation checkpoints separately from engine-private data. `CampaignState.internal` belongs to the selected engine and is passed through unchanged. Where the UI needs a resume cursor, store it in a separate versioned UI save record keyed to campaign/run, or a documented outer application envelope containing the untouched engine SaveFile. Atomic updates must keep those records consistent.
+In T01, the main-actor scene controller owns all entities, playback controllers and the SceneEvents.Update subscription. Mode changes stop prior controllers before rebuilding characters. Reload removes anchors and subscriptions before rebuilding. Concurrent reloads are guarded. Detach cancels loading and clears references. Inactive scenes pause playback and skip movement updates; Reduce Motion also freezes decorative movement. T02 independently pauses playback and path time while the decision composition is open. Welcome selects idle and service selects walk. This presentation state never calculates a game outcome. Whole-app lifecycle and memory profiling remain QA work.
 
-## Rendering composition
+## Rendering and animation
 
-A static background cannot occlude a 3D actor correctly by itself. Use 3D foreground tables and counters, or explicit tested occlusion geometry, where a character moves behind objects. Align the ground, orthographic camera and backdrop. Bake lighting into the background only after locking the camera. Do not combine moving camera perspective with a flat baked room.
+USDZ files each contain one selected source clip. RealityKit may expose multiple animation resources for separate model parts; play the resources on the cloned character together. Models are loaded once, then cloned recursively. UI diagnostics refresh once per second rather than publishing every rendered frame. The reported FPS is the scene update rate, not an Instruments GPU benchmark.
 
-Imported character instances need separate skinned skeletons and animation mixers. Share immutable geometry/materials only when safe. Keep motion in renderer-managed frame callbacks or mixer updates; avoid per-frame React state updates. Begin with six actors, then measure before increasing counts.
+The current room uses original checker tiles, walls, window, door, awning, menu board and table mats, with Kenney tables, chairs, counters, plant and six food props. No bitmap backdrop or generated art is used. The fixed 35-degree camera looks at `[0, 0.3, 0]` from `[4.8, 6.2, 8.4]`. Models normalize by visual bounds, center on X/Z and ground on Y. Heights in scene units: each character 0.95, tables 0.60, dining chairs 0.75, counters 0.70, plant 0.83; the Sit diagnostic chair remains 0.65. USD Y-up/meters metadata is preserved. [Composition and zones](design/PORTRAIT_COMPOSITION.md) document the room. T08 replaces the simple preview paths with seat-aware choreography.
 
-## Error and accessibility behavior
+If a backdrop is introduced later, match its camera, floor and lighting and retain 3D foreground objects for depth. A flat image alone cannot correctly occlude actors.
 
-Show a static restaurant view and a readable retry message if a model fails to load; preserve campaign state. Never claim the static fallback satisfies 3D QA. Native text conveys queues, outcomes and speaker dialogue. Reduce Motion replaces decorative paths with brief transitions while leaving choices and information intact.
+## Errors, access and dependencies
 
-## Dependency discipline
+Missing models or animations produce a readable retry state rather than a silent blank scene. The preview uses native buttons, text and toggle labels. T02 checks largest-text layout and interaction in the three preview states on two simulator sizes. Full-campaign accessibility, VoiceOver and Reduce Motion device QA are still pending. Campaign information must remain understandable without motion or color.
 
-T01 selects compatible versions and commits the lockfile. Each addition includes version, upstream license source, copied notice if required and purpose in `docs/LICENSES.md` or its machine-readable register. The current list is planned software, not an installed or license-cleared dependency list. No paid assets, API billing or new subscriptions are necessary for the foundation.
+No third-party runtime software is installed. Apple SDK frameworks, fonts and symbols are recorded in the dependency register; Kenney assets retain their original notices. Optional macOS USD authoring tools are outside the Xcode build. New dependencies require recorded purpose, version, license source and validation before use.

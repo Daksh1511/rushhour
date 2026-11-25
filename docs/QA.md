@@ -8,7 +8,7 @@ Separate foundation checks from app acceptance. A passing repository check does 
 | --- | --- |
 | Source interface agreement | Both Word interface blocks match; frozen SHA-256 recorded |
 | Asset source audit | Full source files and all 383 GLBs hashed; repeat inventory check passed |
-| Animation metadata | 20 rigged models with 32 named clips each; playback not tested |
+| Animation metadata | 20 rigged models with 32 named clips each; worker idle/walk/sit loaded in native simulator during T01; other clips untested |
 | License preservation | Three original notices copied byte-for-byte; hashes recorded |
 | Change coverage guard | Test rejects a staged file absent from a staged record |
 | Staged versus working log | Test rejects a log entry that was edited but not staged |
@@ -20,12 +20,28 @@ Separate foundation checks from app acceptance. A passing repository check does 
 
 Reproduce guard tests with `python3 -m unittest discover -s tools/tests -v`. Source inventory checks require the original packs; ordinary clone validation does not. The change record stores final command results and any temporary tool/dependency setup.
 
+## T02 preview evidence
+
+The UI target checks welcome → service → decision, both sample replies, real scene readiness, and reachable primary actions at accessibility XXXL. Screenshot review caught a cramped masthead after the first passing interaction run; stacking the brand/Preview control fixed it. [The final record](evidence/T02/validation.json) identifies tested devices, results, exact captured frames, limitations and source hashes. Physical-device behavior and campaign acceptance remain separate.
+
+## T03 navigation evidence
+
+New checks cover the complete preview route sequence, native Back, selection retention/replacement, a fresh-preview reset, disabled plans/actions, History, temporary Settings preference, content retry/empty/loading states and actual scene-loader retry. Accessibility XXXL traverses the new route sequence. [T03 evidence](evidence/T03/validation.json) records tested devices, source hashes, screenshots and any corrected failures. The T02 tests remain available through the design-preview launch argument.
+
+## T04 asset checks
+
+[Asset evidence](evidence/T04/validation.json) records three cast variants, idle/walk/sit selection, three/six clones, pause/resume, reload and real palette/prop screenshots. Four focused converter regression checks cover duplicate display-name repair, accepted registered assets, hidden/unregistered bundle files and palette corruption. The initial fries import failure is retained in the change record; the repair does not edit original geometry or keyframes.
+
+## T05 adapter acceptance
+
+Run `sh tools/check_engine.sh` for three golden replays, 256 fixture paths, every-phase JSON resume, invalid input/phase checks, deterministic results and unknown private JSON retention. This compiles the same Foundation-only source as Xcode, without external packages. It does not claim final story consistency, UI wiring, on-disk saves or production engine compatibility. See [T05 evidence](evidence/T05/validation.json).
+
 ## iOS acceptance checklist
 
-All items below are **not run** at T00:
+T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:
 
-- T01 real GLB loading, materials and animation clips on a physical iPhone.
-- Small and large portrait safe-area layouts, keyboard and bottom sheets.
+- T01 converted USDZ loading, materials and animation clips on a physical iPhone.
+- Full-campaign small/large safe-area layouts, keyboard and bottom sheets. T02 preview screens have their own limited simulator checks.
 - VoiceOver and large text through the whole campaign.
 - Reduce Motion with identical information and choices.
 - All authored choice paths terminate and replay identically.

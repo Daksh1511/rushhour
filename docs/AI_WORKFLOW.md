@@ -16,7 +16,7 @@ OpenAI describes Luna as efficient for scoped work, Sol as a balance of capabili
 
 Claude's coding guidance similarly recommends Haiku for mechanical work, Sonnet for most coding and Opus for difficult or broad changes. Exact account access is determined by `/model`; the current documentation lists Haiku, Sonnet and Opus 5.5. [Usage guidance](https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code), [model configuration](https://support.claude.com/en/articles/11940350-claude-code-model-configuration).
 
-All recommendations were checked November 16, 2026. They are workflow judgments, not comparative benchmarks. No evidence here establishes that Claude is inherently better at React Native or OpenAI at Three.js. Favor the environment with working device access and the model that already has the relevant context. A second provider is useful for a short review of a hard decision, not a duplicate full implementation of every task.
+All recommendations were checked November 16, 2026. They are workflow judgments, not comparative benchmarks. No evidence here establishes that either provider is inherently better at SwiftUI or RealityKit. Favor the environment with working device access and the model that already has the relevant context. A second provider is useful for a short review of a hard decision, not a duplicate full implementation of every task.
 
 ## Keep each chat small
 

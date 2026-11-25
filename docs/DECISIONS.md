@@ -16,11 +16,15 @@ The owner's conversation on November 16, 2026 is the current product authority. 
 | AI workflow | Full build prompts | Small task handoffs, economical execution models | Owner wants to conserve paid model use |
 | Source control | Not fully specified | Private `Daksh1511/rushhour`, `APP` root, working and experiment branches | Owner requested new repo and automatic commits; private is the conservative default |
 
-## Technical choices subject to the first experiment
+## November 17, 2026: native Xcode workflow
 
-Keep TypeScript and Expo/React Native to preserve the teammate's TypeScript integration. Test native React Three Fiber with Expo GL and Three.js before committing to all scene work. This is a selected candidate architecture, not a claim that the particular package versions or asset imports already work.
+The owner explicitly selected “Switch to native Swift; work entirely in Xcode” after requesting a folder that opens and builds in Xcode. This supersedes the November 16 Expo/React Native candidate. Use SwiftUI controls and RealityKit in a non-AR view. The fixed camera and real animated models remain unchanged product requirements.
 
-Do not switch to Unity, Godot, native Swift, a WebView, or sprites to conceal a failed test. Record evidence and present the actual tradeoff if the 3D gate fails. A small genuine 3D scene is acceptable; a hidden platform change is not.
+T01 creates `ios/RushHour.xcodeproj` with bundled USDZ derivatives. Xcode builds require no npm, CocoaPods, Blender, or model conversion. The initial deployment target is iOS 18; the installed Xcode 27.2 simulator is the verified development environment. Real-phone installation needs the owner's signing team and connected device later.
+
+The teammate's TypeScript engine is no longer a direct import. Preserve the original contract and agree on a Swift package or an offline JavaScriptCore/JSON adapter in T12. Do not promise a one-import swap or build a production engine to hide this integration cost. The prototype will use a native scripted adapter in T05.
+
+macOS USD tools perform the GLB-to-USDZ conversion. The worker is exported as three explicit clip files because the importer selects the first animation. Source GLBs and the palette texture are preserved inside the repository; derived files and tool versions are registered. Blender was installed during investigation but was not used for these outputs and is not a build dependency.
 
 ## Reference issues to resolve deliberately
 
@@ -28,7 +32,7 @@ Do not switch to Unity, Godot, native Swift, a WebView, or sprites to conceal a 
 - The original UI says it never computes money, but its plan panel asks it to derive spendable cash. Display authored preview values through the adapter, or agree on an interface addition with the teammate; do not spread financial logic into views.
 - The original comparison screen asks for key decisions, but `RunSummary` only contains `SeasonResult`. Omit decision-by-decision comparison initially; a UI presentation archive or a versioned interface addition can be agreed later.
 - `SceneSnapshot` lacks persistent actor identity and dialogue speaker metadata. Keep those in presentation cues mapped by stable event IDs, not in restaurant rules.
-- Both extracted interface blocks match. Preserve their current hash. A “one import swap” is the goal, but save compatibility, installed package APIs and contract tests still require verification.
+- Both extracted interface blocks match. Preserve their current hash. The native app now requires an explicit adapter; save compatibility, data encoding and contract tests still require verification.
 - The character files include gestures but no named talking or eating clip. Reuse a suitable gesture for text dialogue; author any new animation as an explicitly recorded derivative.
 
 Changes to these decisions need a dated entry with the reason and affected tasks. Routine choices within the approved scope do not require repeated permission.
