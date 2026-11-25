@@ -1,0 +1,369 @@
+{
+  "id": "2026-11-25-003",
+  "date": "2026-11-25",
+  "task": "T07 connected four-month campaign screens",
+  "goal": "Playable native October\u2013January flow driven by deterministic adapter data",
+  "summary": "Connect engine and story to screens with committed feedback, monthly reviews, results, Back checkpoints and in-memory resume. Includes the ARView replacement/load-order fix for the observed blank service scene. No new art/dependencies/contract changes or disk persistence.",
+  "checks": [
+    {
+      "check": "App-model lifecycle",
+      "result": "passed",
+      "command": "sh tools/check_campaign.sh",
+      "notes": "PASS: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery"
+    },
+    {
+      "check": "Engine/story regression",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "PASS: 17264 assertions; 3 golden replays; 256 complete fixture paths; every phase save/resume; errors, restart, seed independence and opaque JSON preservation."
+    },
+    {
+      "check": "Native Debug build and simulator UI",
+      "result": "passed",
+      "notes": "Nine distinct device/method cases accepted (including the asset-controls regression): five NavigationTests on iPhone 17e assembled from initial recovery/large-text passes plus corrected journey/empty-state rerun; full four-month journey also passes on iPhone 18 Pro Max. After the lifecycle fix: full-season journey rerun on large iPhone, asset-controls/recovery/feedback checks rerun on small iPhone, and service/feedback screenshots verified on large iPhone. iOS 27.2 simulator; not minimum-OS or physical-device evidence."
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Service, decision, committed feedback, monthly figures and final results reviewed at both sizes; accessibility XXXL can scroll while primary actions remain reachable."
+    },
+    {
+      "check": "Repository guards and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 33-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "Physical iPhone, full VoiceOver, sustained scene performance, persistence and final choreography",
+      "result": "not_run",
+      "notes": "Open gates; no local saves or complete service choreography are claimed."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "First full-season UI run",
+      "result": "failed",
+      "reason": "The test looked for a mixed-case month eyebrow, but RushHourEyebrow renders uppercase. Four other methods passed.",
+      "resolution": "Use the displayed uppercase month label. Also update the empty-state negative assertion from the retired Start preview label to Start season. Corrected full journey and empty-state rerun pass.",
+      "initial_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+              "deviceName": "iPhone 17e",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 4,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1795594272.444,
+        "passedTests": 4,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1795594125.057,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed",
+            "targetName": "RushHourUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "NavigationTests/testJourneyBackAndSelections()",
+            "testIdentifierURL": "test://com.apple.xcode/RushHour/RushHourUITests/NavigationTests/testJourneyBackAndSelections",
+            "testName": "testJourneyBackAndSelections()"
+          }
+        ],
+        "title": "Test - RushHour",
+        "topInsights": [],
+        "totalTestCount": 5
+      }
+    },
+    {
+      "attempt": "Service scene visual verification",
+      "result": "failed",
+      "reason": "The larger iPhone reported Ready but displayed a blank service viewport, even after waiting for model readiness. Initial timing-only explanation was insufficient.",
+      "resolution": "Guard detach by the actual ARView identity and wait for cancelled prior loading before reattachment. Service art is visible after the fix; verify final lifecycle, full journey and small scene regression runs. No model binaries or camera placement changed."
+    }
+  ],
+  "outcome": "Model, engine, native build and simulator checks pass; final choreography/persistence/device gates remain open.",
+  "next_action": "T08 restaurant choreography and decision presentation",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe playable four-month scope, repeatable outcomes and in-memory limitation",
+      "why": "Give accurate current run expectations",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Record view replacement/loading lifecycle behavior for active clips",
+      "why": "Keep animation/lifecycle records aligned with the renderer fix",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Refresh original app-shell source hash and T07 provenance",
+      "why": "Track changed code-generated visuals without changing Kenney assets",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Document AppModel state checkpoints and connected SwiftUI campaign",
+      "why": "Separate presentation state from engine outcomes",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Document injected engine state/commands and remaining replacement-engine presentation mapping",
+      "why": "Preserve the teammate boundary without claiming full bridge compatibility",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Add current Start/Continue season instructions and label earlier milestones historical",
+      "why": "Retain simple direct Xcode Run guidance",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NAVIGATION.md",
+      "change": "Document commands, Back checkpoints, committed feedback, resume/reset, source boundaries and tests",
+      "why": "Explain when choices are reversible and how progress advances",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Add model command and connected campaign UI checks",
+      "why": "Make relevant verification reproducible",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SCRIPTED_ENGINE.md",
+      "change": "Update preview-provider role and connected campaign state",
+      "why": "Keep engine documentation current",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SEASON_STORY.md",
+      "change": "Update story handoff to reflect connected screens",
+      "why": "Remove obsolete preview-only status",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T07 connected flow and next T08 task",
+      "why": "Keep the next chat focused on unfinished choreography/persistence",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link T07 delivery and evidence while leaving later gates open",
+      "why": "Track bounded task completion",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-25-003.json",
+      "change": "Record each changed file, purpose, tests and failure correction",
+      "why": "Maintain detailed change history with exact diffs in Git",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-feedback-ready.png",
+      "change": "Preserve original simulator screenshot large-navigation-feedback-ready",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-results.png",
+      "change": "Preserve original simulator screenshot large-navigation-results",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-review-3.png",
+      "change": "Preserve original simulator screenshot large-navigation-review-3",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-service-ready.png",
+      "change": "Preserve original simulator screenshot large-navigation-service-ready",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-decision-largest-text.png",
+      "change": "Preserve original simulator screenshot small-navigation-decision-largest-text",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-decision.png",
+      "change": "Preserve original simulator screenshot small-navigation-decision",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-feedback-largest-text.png",
+      "change": "Preserve original simulator screenshot small-navigation-feedback-largest-text",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-feedback-ready.png",
+      "change": "Preserve original simulator screenshot small-navigation-feedback-ready",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-results.png",
+      "change": "Preserve original simulator screenshot small-navigation-results",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-review-0.png",
+      "change": "Preserve original simulator screenshot small-navigation-review-0",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-review-3.png",
+      "change": "Preserve original simulator screenshot small-navigation-review-3",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-review-largest-text.png",
+      "change": "Preserve original simulator screenshot small-navigation-review-largest-text",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-service.png",
+      "change": "Preserve original simulator screenshot small-navigation-service",
+      "why": "Make connected campaign and large-text layout reviewable",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T07/validation.json",
+      "change": "Record simulator summaries, screenshots/hashes, corrected test failure and limits",
+      "why": "Support actual completion claims",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Inject engine, own campaign/checkpoints, guard transitions, commit replies, resume/reset and handle errors",
+      "why": "Drive real four-month play with correct Back and duplicate-tap semantics",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Connect monthly story/plans/service/decision/feedback/review/results; label figures and in-memory progress",
+      "why": "Make the authored season playable in portrait native screens",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Guard detach by ARView identity and await cancelled prior loads before reattachment",
+      "why": "Fix Ready-but-blank service rendering caused by obsolete surface teardown",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Exercise full season, Back/selection, reset, largest text and retained recovery checks; correct uppercase lookup",
+      "why": "Verify real UI routes and action reachability",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_campaign.sh",
+      "change": "Compile the actual native app model and dependencies with a temporary cache",
+      "why": "Provide focused repeatable model acceptance without simulator startup",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/CampaignChecks.swift",
+      "change": "Test four-month lifecycle, disabled/invalid actions, Back rollback, duplicate commands, home/resume, restart and content failure",
+      "why": "Protect state/route boundaries behind the UI",
+      "goal": "T07 reliable connected campaign UI",
+      "verification": "App-model and engine checks, native build, simulator navigation and screenshot review; Repository integrity and 33-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

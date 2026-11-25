@@ -39,12 +39,21 @@ final class RestaurantScene: ObservableObject {
     init(failFirstLoad: Bool = false) { failNextLoad = failFirstLoad }
 
     func attach(to view: ARView) {
+        let previousLoad = loading
+        previousLoad?.cancel()
         self.view = view
         view.environment.background = .color(UIColor(red: 0.94, green: 0.87, blue: 0.75, alpha: 1))
-        loading = Task { await reload() }
+        loading = Task {
+            await previousLoad?.value
+            guard self.view === view else { return }
+            await reload()
+        }
     }
 
-    func detach() {
+    func detach(from detachedView: ARView) {
+        // SwiftUI can dismantle an older surface after its replacement has attached.
+        guard view === detachedView else { return }
+
         loading?.cancel()
         subscription?.cancel()
         subscription = nil
@@ -301,6 +310,6 @@ struct RestaurantSceneView: UIViewRepresentable {
         return view
     }
     func updateUIView(_ uiView: ARView, context: Context) { }
-    static func dismantleUIView(_ uiView: ARView, coordinator: RestaurantScene) { coordinator.detach() }
+    static func dismantleUIView(_ uiView: ARView, coordinator: RestaurantScene) { coordinator.detach(from: uiView) }
     func makeCoordinator() -> RestaurantScene { controller }
 }

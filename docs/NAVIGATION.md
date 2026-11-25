@@ -1,39 +1,27 @@
-# Native navigation and presentation boundary
+# Four-month native campaign navigation
 
-T03 is a navigable UI shell. It uses one sample October weekend. The results route previews a season-summary layout; reaching it is not a simulated four-month completion. No preview is saved or archived.
+T07 connects the T05 adapter and T06 story to SwiftUI. Welcome → monthly introduction → forecast → planning → service → decision → feedback → review repeats October–January, then shows the actual authored SeasonResult. Cash, profit, reviews and score come from the adapter and are explicitly marked prototype values. There is no production simulation or on-disk saving.
 
-## Route behavior
+## Commands and Back
 
-| Route | Action and behavior |
-| --- | --- |
-| Welcome | Start preview clears prior in-memory selections, then opens the scenario |
-| Scenario | Introduces `sta_weekend` and opens the October forecast |
-| Forecast | Shows authored outlook/risks and opens planning |
-| Planning | Two enabled sample presets; a third is unavailable with a reason. Continue is disabled until a valid selection |
-| Service | Displays the selected focus and live 3D room, then opens Sam's request |
-| Decision | Pauses decorative motion. Choose either reply; feedback comes from the data source. Review is disabled until selection |
-| Review | Displays exactly the selected plan/reply. Native Back allows revisiting the decision |
-| Results | Preview layout, with no fabricated score or season figures. Return clears the navigation stack |
-| History | Empty state; preview sessions are never presented as saved runs |
-| Settings | In-memory movement preference, guest/save status and Kenney credits; Debug-only link to T02 controls |
+`AppModel` receives an injected `RushHourEngine` selected by `AppServices.makeEngine()`. It owns the current CampaignState and temporary UI selections. Only the expected route can issue its next command; repeating a tap after a transition is a no-op. Views never compute financial outcomes. Two supported plan cards map through `ScriptedEngine.plan(for:)`; the pending card supplies enabled choices. Continue stays disabled until a valid choice exists.
 
-`NavigationStack` owns a typed `[AppRoute]` path. Native Back pops without restarting the preview. Selecting a different plan clears a stale reply. Returning home retains the current view model until Start preview explicitly begins another walkthrough. No route transition applies an engine command.
+Before a confirmed reply, native Back restores the engine checkpoint for the destination route. Returning from service to planning therefore restores planning phase and preserves the selected plan. Changing that plan clears the temporary reply. Returning from decision to service removes the uncommitted pending decision; reopening produces the same authored event. The engine’s opaque private state travels in the complete value snapshot.
 
-## Files
+**Confirm reply** commits exactly one decision and resets the navigation path to feedback. Feedback, review and results hide Back: returning to an earlier decision after committing is intentionally unavailable. Review advances the engine exactly once. Next month clears selections/checkpoints and opens that month’s introduction; January review opens the final result. No timer, animation or view appearance advances a month.
 
-- `AppShell.swift`: routes and screen composition.
-- `AppModel.swift`: load state, navigation and in-memory selections; rejects unavailable plan IDs and duplicate top-route pushes.
-- `CampaignData.swift`: Sendable presentation models, main-actor `CampaignDataSource`, local sample provider and one `AppServices` factory.
-- `ScreenComponents.swift`: scrollable screen layout, safe-area action bar, cards and lifecycle-aware restaurant component.
-- `RushHourTheme.swift`: shared visual tokens; T03 room viewport is 280pt, reduced to 230pt at accessibility text sizes.
-- `RestaurantScene.swift`: existing renderer, plus optional first-load failure injection used to exercise real error/retry handling.
+Returning to the welcome screen retains the current session. **Continue season** resumes the most recent campaign route without issuing an engine command. **Start a new season** on results explicitly starts a fresh campaign. Progress survives navigation, not app termination; T09 owns local saves and history. History accurately says no saved seasons. Settings keeps the existing temporary movement preference, guest status, credits and Debug design preview.
 
-The same scene may have separate paused controllers retained by navigation. Offscreen cards pause on disappearance; background and Reduce Motion pause movement too. This is not a measured memory/performance guarantee. T10 still owns sustained physical-device profiling.
+## Screen content
 
-## Recovery and development fixtures
+Introductions and plan cards use SeasonStory; forecasts, pending decisions, immediate replies, explanations and results use adapter values. The previous preview provider remains only the initial availability/loading/error gate and Debug fixtures, not the source of campaign outcomes. T12 will need a coordinated presentation mapper if a replacement engine supplies different situations or story metadata.
 
-Initial content load has loading, unavailable, empty and ready states. Retry uses the same data source; concurrent loads are guarded. History/Settings remain available without a scenario. Model-load failure shows a recovery card while navigation stays usable; retry goes through the actual scene loader.
+Service displays the live 3D restaurant with existing decorative walking loops. It pauses offscreen. Feedback shows the room paused; the decision screen prioritizes text/options and does not add another 3D view. This is not final seat/arrival choreography. No new model, texture, sound, icon, font or external library was introduced. T07 also fixes ARView replacement: a dismantled older surface must not clear the current surface, and new loading waits for cancelled prior loading to finish. This prevents an observed Ready-but-blank service viewport.
 
-Debug launch arguments provide reproducible checks: `--fixture fail-once`, `--fixture empty`, `--fixture loading` (holds loading until the view task is cancelled), `--scene-failure` (first load of each new room fails, retry succeeds), and `--design-preview` (T02 screen). Release builds ignore these launch arguments. No fixture requires network access.
+Command failures show an alert with the adapter’s message and a return-home action. Initial loading/empty/retry and scene-loader retry remain reachable independently of game commands. Debug fixtures are `--fixture fail-once`, `--fixture empty`, `--fixture loading`, `--scene-failure` and the separate `--design-preview`. Release ignores debug fixtures.
 
-The UI tests exercise route order, native Back, preserved/replaced selections, unavailable/disabled controls, fresh-preview reset, History, Settings, content recovery, empty/loading states, scene retry and accessibility XXXL. See `docs/evidence/T03/validation.json` for final outcomes, screenshots and source hashes. Full VoiceOver, physical-device performance, engine determinism and local-save recovery are separate gates.
+## Verification
+
+`sh tools/check_campaign.sh` compiles the actual app model with its dependencies and verifies four-month progression, disabled/unknown actions, Back restoration, duplicate commands, home/resume, fresh-season reset and content recovery. `sh tools/check_engine.sh` remains the exhaustive content/engine suite. Command-U runs UI tests: full four-month playthrough, early Back/selection retention, new-season reset, accessibility XXXL through November, loading/empty/retry and scene recovery. [T07 evidence](evidence/T07/validation.json) records actual device runs and screenshots.
+
+Physical-device profiling, full VoiceOver audit, final choreography, save corruption recovery and teammate integration remain separate gates. Earlier T03 evidence is historical.

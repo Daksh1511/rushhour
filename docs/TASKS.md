@@ -69,6 +69,8 @@ Exit: content data validates; all 256 basic choice paths are traversable; three 
 
 ## T07 Build the campaign screens
 
+Implemented on `feature/T07-campaign-screens`: [navigation](NAVIGATION.md), [validation](evidence/T07/validation.json). Disk persistence and final choreography remain T09/T08.
+
 Connect introduction → forecast → plan → service → decision → review → next month → results. Implement readable choice consequences, correct disabled states, and accessible labels. Screens display adapter data; they never calculate financial outcomes. Initially use static scene stand-ins only while T08 is underway. Component tests cover actions, disabled choices, phase transitions and duplicate taps. An iOS end-to-end run reaches all four months.
 
 ## T08 Make the restaurant feel alive

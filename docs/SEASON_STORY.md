@@ -31,4 +31,4 @@ Run `sh tools/check_engine.sh`. Story checks validate fields/lengths, supported 
 
 Editorial review of paths 0, 255 and 204 checked first-month knowledge, correct prior-month callbacks, Sam’s response matching the chosen action, January closure and ending consistency. All-help builds a shared routine; all-stations preserves dining coverage without inventing pickup help; alternating decisions recalls the correct previous month and closes with separate-station notes. Contradictory plan/response combinations are additionally checked on the exhaustive traversal. No content path is missing.
 
-The app still opens the earlier October preview. T07 connects this completed story to the native screens; local saves and final choreography remain later work.
+T07 now connects this story to the native four-month screens. Local saves and final choreography remain later work; see [current navigation](NAVIGATION.md).

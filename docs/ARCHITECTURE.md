@@ -8,6 +8,10 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
+## T07 connected campaign
+
+AppModel owns the injected native engine, CampaignState, uncommitted checkpoints and selected plan/reply IDs. AppShell displays the four-month lifecycle with a separate committed feedback route. Model methods guard phase-sensitive actions and duplicate taps; native Back restores the appropriate uncommitted checkpoint. Forecast/review/result values come from the engine. See [navigation and state semantics](NAVIGATION.md).
+
 ## T05 scripted engine
 
 Foundation-only `EngineTypes.swift` and `ScriptedEngine.swift` compile into the native target. `AppServices.makeEngine()` selects the implementation; the presentation preview provider is still separate until T07. State values use copy semantics, authored fixture outcomes and opaque private JSON. No render callback, wall clock, network or file I/O participates in outcomes. [Adapter guide](SCRIPTED_ENGINE.md) specifies lifecycle, save checks and integration limits.
