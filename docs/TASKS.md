@@ -61,6 +61,8 @@ Create golden replays for at least three complete answer sequences. Verify same 
 
 ## T06 Author the scenario
 
+Implemented on `feature/T06-season-story`: [story/handoff](SEASON_STORY.md), [validation](evidence/T06/validation.json). Native campaign screen integration remains T07.
+
 Write four month introductions, one planning choice and one major character decision per month, immediate feedback, month reviews and convergent endings. Two choices per each of eight decision points create 256 basic paths; use explicit story flags and content rules to keep them manageable. Every combination must reach results without missing dialogue. Add alternate text for relevant prior choices, not four months of unrelated scenes. Keep dialogue short enough for portrait cards. Label authored cash/review values as prototype data.
 
 Exit: content data validates; all 256 basic choice paths are traversable; three representative paths are manually reviewed for narrative consistency. This traversal is a focused check of authored content, not a production balance simulation.

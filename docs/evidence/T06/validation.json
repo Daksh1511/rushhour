@@ -1,0 +1,66 @@
+{
+  "task": "T06",
+  "date": "2026-11-25",
+  "result": "passed",
+  "base_commit": "c7289b80bcd3d8bca7c819a363e4d98bb2f4e4eb",
+  "content_version": "little-table-season-1",
+  "engine_version": "scripted-swift-1",
+  "checks": [
+    {
+      "check": "Engine and story acceptance",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "17264 counted engine assertions plus StoryChecks preconditions: 256 paths, all phases save/resume, three golden numeric replays, story field/length/plan validity, prior-choice callbacks, review follow-through, endings and old-content-version rejection."
+    },
+    {
+      "check": "Three complete story transcripts",
+      "result": "passed",
+      "notes": "Paths 0, 255 and 204 reviewed for prior knowledge, matching feedback, plan/decision consistency and January closure; source transcripts in docs/evidence/T06/story-review.txt."
+    },
+    {
+      "check": "Native Debug simulator build",
+      "result": "passed",
+      "command": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
+      "notes": "SeasonStory registered in native app target; build succeeds. No new UI screenshots claimed."
+    },
+    {
+      "check": "Repository integrity and staged coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 16-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "Four-month screen integration, typography review, service choreography, disk persistence, physical-device performance",
+      "result": "not_run",
+      "notes": "T07 onward; current visible app remains the earlier October preview."
+    }
+  ],
+  "attempts": [],
+  "source_sha256": {
+    "ios/RushHour/SeasonStory.swift": "b7785831a834f2f8b131c35f1cdad66b34585460487335accebc5b915c518eac",
+    "ios/RushHour/ScriptedEngine.swift": "44e3775358ddc9204cae5d191ce6130bc4505611966515c0ca7f382511ca9e20",
+    "ios/RushHour.xcodeproj/project.pbxproj": "f5d6a4d70f6c9b5b4962d298fa4211477e098607a0d464d5050b8575b026cc06",
+    "tools/check_engine.sh": "672c5c669a2ae4e797e03a1b7f141daf4cbf731350a745088c0d0ccc15e26656",
+    "tools/tests/EngineChecks.swift": "269a78b29663f2f1f979c6ba3c3c9adf1e6c15e8c791e725cb71e4eb88bea0a5",
+    "tools/tests/StoryChecks.swift": "b7ecb7a0a1d90694bad4c1db5c438a5972be5c3a03b37f1575f7c0aa116e77c6"
+  },
+  "transcript_sha256": "184db7db9d6b078a3e3020dd3bd8d28f3585b67c4b8444ab66652be5ec46edb4",
+  "editorial_review": [
+    {
+      "path": 0,
+      "finding": "All-help callbacks accurately build a shared routine; January rehearses it and the ending acknowledges every help decision."
+    },
+    {
+      "path": 255,
+      "finding": "Separate stations retain dining coverage; callbacks never invent player pickup help; January records both stations."
+    },
+    {
+      "path": 204,
+      "finding": "Alternating responses recall the actual prior month; January acknowledges two prior help decisions but closes with the chosen separate-station notes."
+    }
+  ],
+  "limitations": [
+    "Authored numeric fixtures retained; no production simulation or balance claim.",
+    "Character-length checks are not a substitute for T07 portrait layout review.",
+    "Prior content-version saves rejected, not migrated; no save files touched."
+  ]
+}

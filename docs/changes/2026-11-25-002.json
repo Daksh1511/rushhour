@@ -1,0 +1,169 @@
+{
+  "id": "2026-11-25-002",
+  "date": "2026-11-25",
+  "task": "T06 four-month scenario content",
+  "goal": "Coherent portrait-friendly story with choice memory and complete paths",
+  "summary": "Author October\u2013January story in native content, connect adapter text, version old fixtures out explicitly, and retain original numeric outcomes. No art imports, new dependencies, contract edits or disk writes.",
+  "checks": [
+    {
+      "check": "Engine and story acceptance",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "17264 counted engine assertions plus StoryChecks preconditions: 256 paths, all phases save/resume, three golden numeric replays, story field/length/plan validity, prior-choice callbacks, review follow-through, endings and old-content-version rejection."
+    },
+    {
+      "check": "Three complete story transcripts",
+      "result": "passed",
+      "notes": "Paths 0, 255 and 204 reviewed for prior knowledge, matching feedback, plan/decision consistency and January closure; source transcripts in docs/evidence/T06/story-review.txt."
+    },
+    {
+      "check": "Native Debug simulator build",
+      "result": "passed",
+      "command": "xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
+      "notes": "SeasonStory registered in native app target; build succeeds. No new UI screenshots claimed."
+    },
+    {
+      "check": "Repository integrity and staged coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 16-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "Four-month screen integration, typography review, service choreography, disk persistence, physical-device performance",
+      "result": "not_run",
+      "notes": "T07 onward; current visible app remains the earlier October preview."
+    }
+  ],
+  "attempts": [],
+  "outcome": "All paths and native build pass; three representative transcripts reviewed. UI integration remains T07.",
+  "next_action": "T07 connect campaign screens to the adapter and story",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Link completed season story and distinguish it from pending screen/persistence work",
+      "why": "Keep the entry point accurate",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe adapter-returned story text, presentation introductions and unchanged event IDs",
+      "why": "Guide screen integration without duplicating content or changing the frozen contract",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Document exhaustive story checks and editorial transcript review",
+      "why": "Separate content coverage from future UI/device verification",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SCRIPTED_ENGINE.md",
+      "change": "Document current story version and three prose endings while retaining numeric fixture behavior",
+      "why": "Avoid stale save/version and ending guidance",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SEASON_STORY.md",
+      "change": "Document monthly arc, choice memory, endings, UI mapping, version policy and editorial review",
+      "why": "Provide a complete handoff for T07",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T06 scope, version and T07 screen handoff",
+      "why": "Focus the next task on the playable app flow",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link completed story and evidence without closing T07",
+      "why": "Track bounded milestone acceptance",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-25-002.json",
+      "change": "Record all changed files with purpose, actual checks and limits",
+      "why": "Maintain the requested per-file audit trail",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T06/story-review.txt",
+      "change": "Save actual three-path story transcripts and final acceptance output",
+      "why": "Make editorial review reproducible",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T06/validation.json",
+      "change": "Record commands, results, source/transcript hashes and editorial findings",
+      "why": "Support completion claims with observed evidence",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register SeasonStory in the native application target",
+      "why": "Keep the project directly buildable in Xcode",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScriptedEngine.swift",
+      "change": "Return authored forecasts, cards, feedback, reviews, risks and ending text; bump content version",
+      "why": "Connect content to deterministic adapter output while preserving numerical outcomes",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/SeasonStory.swift",
+      "change": "Author four chapters, two monthly plan options, prior-choice flags/callbacks, replies, four plan/choice review variants and three endings",
+      "why": "Make one restaurant season coherent and responsive to earlier choices",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_engine.sh",
+      "change": "Compile SeasonStory and StoryChecks alongside engine checks",
+      "why": "Use the same native content in repeatable acceptance checks",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineChecks.swift",
+      "change": "Invoke story validations at chapter/decision/review phases, emit three transcripts and reject old fixture content saves",
+      "why": "Validate full paths and content-version boundary",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/StoryChecks.swift",
+      "change": "Check required text/lengths, plans, callbacks, follow-through and endings along all 256 paths",
+      "why": "Detect missing/contradictory content before screen integration",
+      "goal": "T06 complete and consistent authored season",
+      "verification": "Engine/content acceptance, native Debug build and three-path editorial review passed; Repository integrity and 16-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

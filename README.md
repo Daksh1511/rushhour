@@ -2,7 +2,7 @@
 
 RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The planned first version uses guest play and local saves. The production game brain will be supplied separately.
 
-**Current state:** native SwiftUI + RealityKit app shell with welcome, scenario introduction, forecast, plan selection, animated service, dialogue, monthly review and season-results layouts. Sam, two customers, and six food props now appear in the 3D restaurant. History and Settings are reachable from the welcome toolbar. One October preview uses sample content; it does not simulate or save a four-month season. In Debug builds, Settings → Open design preview retains the earlier animation controls. The native scripted engine adapter is implemented and tested, but screen integration, complete story content and local saves remain later tasks. Physical-iPhone performance is not yet verified.
+**Current state:** native SwiftUI + RealityKit app shell with welcome, scenario introduction, forecast, plan selection, animated service, dialogue, monthly review and season-results layouts. Sam, two customers, and six food props now appear in the 3D restaurant. History and Settings are reachable from the welcome toolbar. One October preview uses sample content; it does not simulate or save a four-month season. In Debug builds, Settings → Open design preview retains the earlier animation controls. The native scripted engine adapter is implemented and tested, but the four-month story is authored; campaign screen integration and local saves remain later tasks. Physical-iPhone performance is not yet verified.
 
 ## Open and run in Xcode
 
@@ -21,6 +21,7 @@ No project initialization, package installation or asset conversion is needed. T
 - Working rules for any coding assistant: [AGENTS.md](AGENTS.md)
 - Reusable project prompt: [System prompt](docs/SYSTEM_PROMPT.md)
 - Model choices and token-saving workflow: [AI workflow](docs/AI_WORKFLOW.md)
+- Four-month story and UI handoff: [T06 story](docs/SEASON_STORY.md)
 - Native scripted adapter: [T05 guide](docs/SCRIPTED_ENGINE.md)
 - Current cast and food selection: [T04 asset guide](docs/ASSET_SELECTION.md)
 - Assets, animation mapping, and provenance: [Asset pipeline](docs/ASSET_PIPELINE.md), [licenses](docs/LICENSES.md)

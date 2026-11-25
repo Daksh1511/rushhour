@@ -4,19 +4,19 @@ Updated November 25, 2026, America/Chicago.
 
 ## Current milestone
 
-T05 implements a native deterministic scripted adapter: four-month lifecycle, two plan presets, stable team decisions, authored results, restart, representative snapshots, and JSON save/restore with reachability validation. One factory selects the engine. See [adapter guide](SCRIPTED_ENGINE.md) and [test evidence](evidence/T05/validation.json).
+T06 supplies a coherent October–January story: opening, rainy lunches, winter market and a January routine. Plans and Sam’s decisions carry forward through callbacks, immediate replies, monthly reviews and three convergent endings. All 256 paths pass content and engine checks; three full transcripts were editorially reviewed. See [story and screen handoff](SEASON_STORY.md) and [evidence](evidence/T06/validation.json).
 
-The visible app still uses the T03 sample October walkthrough and T04 restaurant cast/food. The adapter is compiled into Xcode but is not yet wired to the campaign screens. No disk saves or production simulation. The frozen TypeScript reference is unchanged; native bridge differences are documented.
+The adapter uses content version `little-table-season-1`; previous fixture saves fail explicitly as unsupported. Authored numeric outcomes are unchanged and labelled prototype values. No production simulation, new assets or contract edits.
 
-Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. No initialization, package install or asset conversion. `sh tools/check_engine.sh` runs engine acceptance checks separately from Command-U UI tests. Physical-iPhone performance remains pending.
+The visible app still uses the original October preview and T04 cast/food. Story and engine compile into Xcode but are not yet connected to the campaign screens. No disk saves. Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. `sh tools/check_engine.sh` runs engine/content checks separately from Command-U UI tests.
 
 ## Next task
 
-T06: author the four-month scenario using the adapter fixtures as a lifecycle scaffold, versioning content changes. T07 then connects the complete campaign screens; T08 handles final service choreography; T09 adds local saves. Do not mistake fixture coverage for a finished game.
+T07: connect introduction → forecast → plan → service → decision → feedback → review across all four months and show the ending. Use adapter data and the T06 handoff; preserve correct Back/disabled/double-tap behavior. T08 handles service choreography; T09 adds local saves. Physical-iPhone performance remains pending.
 
 ## Working decisions
 
-- SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, warm cream/red, fixed camera.
-- Guest play; no voice, accounts/cloud service or runtime package dependencies.
-- Active branch: `feature/T05-scripted-adapter`; private remote `Daksh1511/rushhour`. Verify publication with Git.
+- SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, fixed camera, cream/red palette.
+- Guest play; no voice, accounts/cloud service or external runtime packages.
+- Active branch: `feature/T06-season-story`; private remote `Daksh1511/rushhour`.
 - Daily checkpoint remains a safeguard for completed changes, with no automatic main merge.

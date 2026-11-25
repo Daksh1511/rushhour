@@ -2,6 +2,10 @@
 
 The public interface in `src/contract/rushhour-contract.ts` is extracted from both supplied build documents. Their interface blocks were compared and matched. Its SHA-256 is stored beside it. Keep the file exact; do not normalize whitespace while claiming an identical hash.
 
+## T06 content mapping
+
+`SeasonStory` supplies month introductions and supported plan-card labels. Forecast, decision, recorded feedback, monthly explanations and season ending are returned by the adapter. T07 consumes these; it must not copy the old static October preview into the four-month flow. The stable event/template IDs remain unchanged. Content version `little-table-season-1` explicitly rejects prior fixture saves; no migration or file write occurs here. See [screen handoff](SEASON_STORY.md).
+
 ## T05 implemented native adapter
 
 `RushHourEngine` and Codable types now live in `EngineTypes.swift`; `ScriptedEngine` supplies pure authored lifecycle transitions. `AppServices.makeEngine()` is the engine selection point. The separate preview provider still feeds current screens until T07. [Adapter guide](SCRIPTED_ENGINE.md) records exact supported presets, checkpoint cadence, fixture metrics, versions and save validation.

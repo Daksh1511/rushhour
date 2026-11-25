@@ -3,6 +3,7 @@ import Foundation
 @main struct EngineChecks {
     static func main() throws {
         let engine = ScriptedEngine()
+        StoryChecks.validateCatalog()
         var assertions = 0
         func check(_ value: Bool, _ message: String) { assertions += 1; precondition(value, message) }
         func error<T>(_ result: EngineResult<T>, _ code: EngineErrorCode) {
@@ -17,6 +18,7 @@ import Foundation
             var s = try engine.createCampaign(setup: setup).get()
             for month in 0..<4 {
                 try roundTrip(s)
+                StoryChecks.validateChapter(s)
                 s = try engine.beginPlanning(state: s).get(); try roundTrip(s)
                 s = try engine.submitMonthlyPlan(state: s, plan: bits & (1 << (month * 2)) == 0 ? ScriptedEngine.pickup : ScriptedEngine.floor).get(); try roundTrip(s)
                 let before = s
@@ -29,12 +31,14 @@ import Foundation
                 s = try engine.advance(state: s, until: "next_stop").get().state
                 check(s == viaDay, "Advance cadence changed outcome"); try roundTrip(s)
                 let pending = s.pendingDecision!
+                StoryChecks.validateDecision(s)
                 error(engine.resolveChoice(state: s, eventId: "stale", choiceId: "help_pickup"), .unknownChoice)
                 error(engine.resolveChoice(state: s, eventId: pending.eventId, choiceId: "missing"), .unknownChoice)
                 error(engine.advance(state: s, until: "next_stop"), .wrongPhase)
                 s = try engine.resolveChoice(state: s, eventId: pending.eventId, choiceId: bits & (1 << (month * 2 + 1)) == 0 ? "help_pickup" : "keep_stations").get(); try roundTrip(s)
                 error(engine.resolveChoice(state: s, eventId: pending.eventId, choiceId: "help_pickup"), .wrongPhase)
                 s = try engine.advance(state: s, until: "next_stop").get().state; try roundTrip(s)
+                StoryChecks.validateReview(s)
                 if month < 3 { s = try engine.continueToNextMonth(state: s).get() }
             }
             check(s.phase == "complete" && s.decisionHistory.count == 4 && s.monthReviews.count == 4, "Incomplete season")
@@ -43,6 +47,7 @@ import Foundation
         // Golden answers are fixed product fixtures, not computed from implementation tables.
         for (bits, profit, reviews, supported) in [(0,480,4.4,true), (255,640,4.0,false), (204,560,4.0,true)] {
             let a = try play(bits), b = try play(bits)
+            StoryChecks.reviewTranscript(a, bits: bits)
             check(a == b, "Replay is nondeterministic")
             let result = try engine.getSeasonResult(state: a).get()
             check(result.final.profitSeason == profit && result.final.cash == 5000 + profit && result.final.reviews == reviews && result.goalOutcome.achieved == supported, "Golden result mismatch \(bits)")
@@ -61,6 +66,7 @@ import Foundation
             var corrupt = a; corrupt.metrics.cash += 1
             error(engine.deserialize(json: try engine.serialize(state: corrupt, history: [], savedAtIso: "fixture")), .corruptSave)
             error(engine.deserialize(json: json.replacingOccurrences(of: "scripted-swift-1", with: "future-engine")), .unsupportedVersion)
+            error(engine.deserialize(json: json.replacingOccurrences(of: SeasonStory.version, with: "adapter-fixtures-1")), .unsupportedVersion)
         }
         // Every combination of eight binary plan/decision points must terminate and round-trip.
         for path in 0..<256 { _ = try play(path) }

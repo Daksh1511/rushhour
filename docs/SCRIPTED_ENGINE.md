@@ -2,6 +2,10 @@
 
 `EngineTypes.swift` defines Codable value types and `RushHourEngine`; `ScriptedEngine.swift` implements it with Foundation only. `AppServices.makeEngine()` is the single engine selection point. The existing `makeCampaignDataSource()` continues to serve the October UI preview; T07 connects engine commands and results to the four-month screens. No screen now claims a playable season or saved progress.
 
+## T06 content update
+
+The lifecycle and numeric tables below remain unchanged. `SeasonStory.swift` now supplies four distinct chapters, prior-choice callbacks, plan follow-through, immediate responses, review text and three endings. Read [story/handoff](SEASON_STORY.md). Content version is `little-table-season-1`; fixture-version saves fail explicitly as unsupported. The current app preview is still separate until T07.
+
 ## Supported scope
 
 The catalog contains one situation (`sta_weekend`), staffing capacity, service quality, staff constraint and steady volatility. Other setups return INVALID_SETUP. Skin is stored but never changes outcome rules. All three contract skin IDs are accepted; the app still presents one small restaurant. UInt32 seeds identify runs; absent seeds use a stable FNV-1a hash of setup text. Neither seed nor frame timing changes authored results. `new_version` therefore returns INVALID_SETUP and must stay hidden in the UI.
@@ -14,7 +18,7 @@ Lifecycle: forecast → planning → running → awaiting_choice → running →
 
 ## Authored acceptance fixtures
 
-These values exercise adapter behavior; T06 authors final dialogue and consequences. They are not restaurant balance or financial predictions.
+These numerical values exercise adapter behavior. T06 adds coherent story consequences without changing this prototype table. They are not restaurant balance or financial predictions.
 
 | Plan / decision | Monthly profit and cash delta | Review | Morale | Wait minutes |
 | --- | ---: | ---: | ---: | ---: |
@@ -23,11 +27,11 @@ These values exercise adapter behavior; T06 authors final dialogue and consequen
 | Floor / help | 100 | 4.1 | 75 | 6 |
 | Floor / keep stations | 160 | 4.0 | 70 | 7 |
 
-Starting cash is 5000. Monthly deltas accumulate; reviews/morale/wait use the selected authored row. Revenue is zero because there is no sales simulation; an event ledger entry explicitly explains the authored profit. At least two help decisions select the supported-team ending and fixture score 80, otherwise steady-dining and 65. All component scores use the same fixture value, with equal weights. These are placeholders with a version, never UI-calculated metrics.
+Starting cash is 5000. Monthly deltas accumulate; reviews/morale/wait use the selected authored row. Revenue is zero because there is no sales simulation; an event ledger entry explicitly explains the authored profit. At least two help decisions earn the prototype service-goal badge and fixture score 80, otherwise 65. T06 ending prose separately converges on all-help, all-stations or mixed responses. All component scores use the same fixture value, with equal weights. These are placeholders with a version, never UI-calculated metrics.
 
 ## Saves and replacement
 
-Serialization returns sorted-key JSON with the reference SaveFile envelope. Engine version is `scripted-swift-1`; private `contentVersion` is `adapter-fixtures-1`. Private plan IDs allow deserialization to replay every transition and reject inconsistent metrics, decisions, review history, IDs or phase. Unknown fields inside `internal` are retained as opaque JSON and carried through normal commands. Incompatible engine/content versions fail explicitly; no silent migration is attempted. Save history is retained as typed RunSummary values, not recalculated or mixed with the current campaign. T09 owns disk writes, timestamps, history storage, corruption recovery and interrupted-write handling; T05 does no I/O.
+Serialization returns sorted-key JSON with the reference SaveFile envelope. Engine version is `scripted-swift-1`; private `contentVersion` is now `little-table-season-1` (original T05: `adapter-fixtures-1`). Private plan IDs allow deserialization to replay every transition and reject inconsistent metrics, decisions, review history, IDs or phase. Unknown fields inside `internal` are retained as opaque JSON and carried through normal commands. Incompatible engine/content versions fail explicitly; no silent migration is attempted. Save history is retained as typed RunSummary values, not recalculated or mixed with the current campaign. T09 owns disk writes, timestamps, history storage, corruption recovery and interrupted-write handling; T05 does no I/O.
 
 Retry resets the season and increments runNumber while preserving setup/seed. A new run clears prior private extension state; normal round trips preserve it. Caller-provided save timestamps are opaque strings; the engine never reads a clock.
 
@@ -43,4 +47,4 @@ Run `sh tools/check_engine.sh` from a Mac with Xcode command-line tools. It comp
 
 Three golden paths assert fixed profit/cash/review/ending results: all pickup/help (480), all floor/stations (640), and alternating those month pairs (560). All 256 fixture paths terminate and round-trip at every phase. Checks cover cadence-independent outcomes, pending-choice resume, stale/unknown/duplicate choices, invalid setups/plans, restart, seed independence, corrupted/version-mismatched saves, canonical JSON, and opaque private extension/history retention. See [evidence](evidence/T05/validation.json).
 
-Full story prose/path consistency belongs to T06, connected campaign UI to T07, choreography to T08, local persistence to T09 and physical-device performance to T10. Passing adapter fixture paths does not close those tasks.
+Story prose/path consistency is recorded in T06; connected campaign UI belongs to T07, choreography to T08, local persistence to T09 and physical-device performance to T10. Passing adapter fixture paths does not close those tasks.
