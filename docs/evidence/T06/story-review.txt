@@ -1,0 +1,97 @@
+
+PATH 0
+oct: The sign is up, the tables are set, and Sam is checking the first tickets. Little Table has one small team. Decide how you’ll share the rush.
+Callback: It’s your first service together. Sam is still learning when to ask you for a hand.
+Sam: The first takeaway bags are ready, but I’m still matching names to orders. Can you cover pickup while I check the tickets?
+Plan: Make room at pickup
+Choice: I’ll help at pickup
+Sam replies: Thanks. You hand out the bags; I’ll make sure every order has the right name.
+Review: You covered the handoffs while Sam checked tickets. The team has a way to ask for help. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+nov: A few guests now greet Sam by name. Rain pushes more lunches into takeaway bags, and the same small team has to make room for both regulars and new orders.
+Callback: Sharing pickup last month helped me check the orders. Can we use that handoff again?
+Sam: The pickup line is reaching the door. Can you guide people to their bags while I keep the names in order?
+Plan: Make room at pickup
+Choice: I’ll help at pickup
+Sam replies: That helps. You keep the doorway clear; I’ll call the next name when the bag is ready.
+Review: You guided the pickup line while Sam called names. Regulars could get through the doorway. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+dec: The neighborhood’s winter market brings an unfamiliar crowd. Little Table still has the same tables and the same team. A busy room will test the habits you’ve been building.
+Callback: Sharing pickup last month helped me check the orders. Can we use that handoff again?
+Sam: Three bags are ready at once, and the next tickets are coming through. Can you take the handoffs while I check the next batch?
+Plan: Make room at pickup
+Choice: I’ll help at pickup
+Sam replies: Yes, that gives me room to check. Call me if a name or bag doesn’t match.
+Review: You took the handoffs while Sam checked the next batch. The team shared the busiest moment instead of guessing who should move. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+jan: The market is gone and lunch is quieter. A few new faces have become regulars. Sam wants to end the season with a routine the team can explain to anyone who joins next.
+Callback: We’ve shared pickup a few times now. Let’s make those handoffs easy to repeat.
+Sam: Before we close, can you run pickup with me once more? I’d like to write down the handoffs while they’re fresh.
+Plan: Rehearse the handoffs
+Choice: Rehearse pickup together
+Sam replies: Let’s do it. You hand out the bags, I check the names, and we’ll write down when to call for help.
+Review: You rehearsed the handoffs together and wrote down when to ask for support. Little Table finishes the season with a shared pickup routine. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+Ending: A habit of helping
+You joined Sam at every pickup decision. By January, shared handoffs were something you could rehearse together. You finish by rehearsing pickup together. Prototype values · authored outcomes. The service-goal badge uses the prototype rule: help at least twice.
+
+PATH 255
+oct: The sign is up, the tables are set, and Sam is checking the first tickets. Little Table has one small team. Decide how you’ll share the rush.
+Callback: It’s your first service together. Sam is still learning when to ask you for a hand.
+Sam: The first takeaway bags are ready, but I’m still matching names to orders. Can you cover pickup while I check the tickets?
+Plan: Keep the floor steady
+Choice: Let’s keep our stations
+Sam replies: Okay. I’ll call each name clearly. Keep an eye on the tables while I finish here.
+Review: You kept dining covered while Sam handled pickup. Clear stations gave the opening rush a shape. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+nov: A few guests now greet Sam by name. Rain pushes more lunches into takeaway bags, and the same small team has to make room for both regulars and new orders.
+Callback: Last month you kept the tables covered while I handled pickup. Today we can keep that split or share the handoffs.
+Sam: The pickup line is reaching the door. Can you guide people to their bags while I keep the names in order?
+Plan: Keep the floor steady
+Choice: Let’s keep our stations
+Sam replies: I’ll call one name at a time. Please let the seated guests know we haven’t forgotten them.
+Review: You stayed with the tables while Sam called pickup names one at a time. Both sides of the room had someone watching. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+dec: The neighborhood’s winter market brings an unfamiliar crowd. Little Table still has the same tables and the same team. A busy room will test the habits you’ve been building.
+Callback: Last month you kept the tables covered while I handled pickup. Today we can keep that split or share the handoffs.
+Sam: Three bags are ready at once, and the next tickets are coming through. Can you take the handoffs while I check the next batch?
+Plan: Keep the floor steady
+Choice: Let’s keep our stations
+Sam replies: I’ll hand them out in ticket order. Keep the tables informed while I work through this batch.
+Review: You kept dining covered and Sam worked through the bags in ticket order. The rush tested your stations, but everyone knew their job. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+jan: The market is gone and lunch is quieter. A few new faces have become regulars. Sam wants to end the season with a routine the team can explain to anyone who joins next.
+Callback: Last month you kept the tables covered while I handled pickup. Today we can keep that split or share the handoffs.
+Sam: Before we close, can you run pickup with me once more? I’d like to write down the handoffs while they’re fresh.
+Plan: Write down each station
+Choice: Record our separate stations
+Sam replies: I’ll write down the pickup steps. You note what the dining room needs so both stations are clear.
+Review: Sam recorded pickup and you recorded dining. Little Table finishes the season with clear responsibilities on both sides of the room. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+Ending: A place for everyone
+You kept dining covered at every decision while Sam handled pickup. January gave each station a routine to write down. You finish by recording each station’s responsibilities. Prototype values · authored outcomes. The service-goal badge uses the prototype rule: help at least twice.
+
+PATH 204
+oct: The sign is up, the tables are set, and Sam is checking the first tickets. Little Table has one small team. Decide how you’ll share the rush.
+Callback: It’s your first service together. Sam is still learning when to ask you for a hand.
+Sam: The first takeaway bags are ready, but I’m still matching names to orders. Can you cover pickup while I check the tickets?
+Plan: Make room at pickup
+Choice: I’ll help at pickup
+Sam replies: Thanks. You hand out the bags; I’ll make sure every order has the right name.
+Review: You covered the handoffs while Sam checked tickets. The team has a way to ask for help. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+nov: A few guests now greet Sam by name. Rain pushes more lunches into takeaway bags, and the same small team has to make room for both regulars and new orders.
+Callback: Sharing pickup last month helped me check the orders. Can we use that handoff again?
+Sam: The pickup line is reaching the door. Can you guide people to their bags while I keep the names in order?
+Plan: Keep the floor steady
+Choice: Let’s keep our stations
+Sam replies: I’ll call one name at a time. Please let the seated guests know we haven’t forgotten them.
+Review: You stayed with the tables while Sam called pickup names one at a time. Both sides of the room had someone watching. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+dec: The neighborhood’s winter market brings an unfamiliar crowd. Little Table still has the same tables and the same team. A busy room will test the habits you’ve been building.
+Callback: Last month you kept the tables covered while I handled pickup. Today we can keep that split or share the handoffs.
+Sam: Three bags are ready at once, and the next tickets are coming through. Can you take the handoffs while I check the next batch?
+Plan: Make room at pickup
+Choice: I’ll help at pickup
+Sam replies: Yes, that gives me room to check. Call me if a name or bag doesn’t match.
+Review: You took the handoffs while Sam checked the next batch. The team shared the busiest moment instead of guessing who should move. The pickup practice gave you a starting point. Prototype values · authored outcomes.
+jan: The market is gone and lunch is quieter. A few new faces have become regulars. Sam wants to end the season with a routine the team can explain to anyone who joins next.
+Callback: We’ve shared pickup a few times now. Let’s make those handoffs easy to repeat.
+Sam: Before we close, can you run pickup with me once more? I’d like to write down the handoffs while they’re fresh.
+Plan: Write down each station
+Choice: Record our separate stations
+Sam replies: I’ll write down the pickup steps. You note what the dining room needs so both stations are clear.
+Review: Sam recorded pickup and you recorded dining. Little Table finishes the season with clear responsibilities on both sides of the room. You followed the separate-station plan through the decision. Prototype values · authored outcomes.
+Ending: Learning when to step in
+You tried both sharing pickup and holding your stations. Little Table’s first season taught you when to change the plan. You finish by recording each station’s responsibilities. Prototype values · authored outcomes. The service-goal badge uses the prototype rule: help at least twice.
+PASS: 17264 assertions; 3 golden replays; 256 complete fixture paths; every phase save/resume; errors, restart, seed independence and opaque JSON preservation.

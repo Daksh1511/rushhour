@@ -1,10 +1,10 @@
 import Foundation
 
-/// Authored fixtures for adapter acceptance; T06 replaces prose, not lifecycle semantics.
+/// Authored season content and prototype outcomes; independent from rendering.
 struct ScriptedEngine: RushHourEngine {
     let contractVersion = "1.0.0"
     let engineVersion = "scripted-swift-1"
-    static let contentVersion = "adapter-fixtures-1"
+    static let contentVersion = SeasonStory.version
     static let months = ["oct", "nov", "dec", "jan"]
     static let pickup = MonthlyPlan(purchasing: "standard", backupSupplier: false, staffingHours: 3, training: true, priceAdjustPct: 0, promotion: "none", promotionBudget: 0, cashReserve: 0)
     static let floor = MonthlyPlan(purchasing: "standard", backupSupplier: false, staffingHours: 3, training: false, priceAdjustPct: 0, promotion: "none", promotionBudget: 0, cashReserve: 0)
@@ -48,7 +48,8 @@ struct ScriptedEngine: RushHourEngine {
         var next = state; next.phase = to; return .success(next)
     }
     func getForecast(state: CampaignState) -> Forecast {
-        Forecast(month: state.month, role: "Authored prototype forecast", demandOutlook: "growing", expectedLoadPct: 80, knownEvents: ["One team decision this month"], risks: ["Pickup and dining share a team"], commitmentsDue: [], reliability: "high")
+        let chapter = SeasonStory.month(state.month)!
+        return Forecast(month: state.month, role: chapter.title, demandOutlook: chapter.outlook, expectedLoadPct: chapter.load, knownEvents: [chapter.forecast], risks: [chapter.risk], commitmentsDue: [], reliability: "high")
     }
     func beginPlanning(state: CampaignState) -> EngineResult<CampaignState> { transition(state, from: "forecast", to: "planning") }
     func submitMonthlyPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<CampaignState> {
@@ -64,11 +65,7 @@ struct ScriptedEngine: RushHourEngine {
             return .success(next)
         }
     }
-    private func card(_ state: CampaignState) -> DecisionCard {
-        DecisionCard(eventId: "staffing.\(state.month).pickup", templateId: "staffing.pickup", title: "Your team needs you.", body: "Can you help Sam at pickup?", urgency: "important", whyNow: "An authored service checkpoint.", choices: [
-            DecisionChoice(id: "help_pickup", label: "I’ll help at pickup", detail: "Give Sam a hand.", hints: ["Authored service-support outcome"], enabled: true),
-            DecisionChoice(id: "keep_stations", label: "Let’s keep our stations", detail: "Keep dining covered.", hints: ["Authored steady-floor outcome"], enabled: true)])
-    }
+    private func card(_ state: CampaignState) -> DecisionCard { SeasonStory.decision(state) }
     func advance(state: CampaignState, until: String) -> EngineResult<AdvanceResult> {
         guard valid(state), state.plan != nil else { return failure(state.phase == "running" ? .corruptSave : .wrongPhase, "Advance needs a running plan.") }
         guard state.phase == "running" else { return failure(.wrongPhase, "Resolve the current stop first.") }
@@ -82,7 +79,7 @@ struct ScriptedEngine: RushHourEngine {
             next.day = 3; finishMonth(&next); stop = next.phase == "complete" ? "season_complete" : "month_review"
         }
         let snapshot = SceneSnapshot(month: next.month, week: 1, day: next.day, arrivalGroups: 2, queueLength: stop == "decision" ? 3 : 1, waitMinutes: next.metrics.avgWaitMinutes, occupiedSlots: 2, totalSlots: 4, unavailableDishes: [], backlogStations: stop == "decision" ? ["pickup"] : [], departures: [SceneDeparture(reaction: "neutral", count: 1)])
-        return .success(AdvanceResult(state: next, snapshots: [snapshot], observations: [Observation(id: "\(next.month).\(next.day).\(stop)", month: next.month, week: 1, text: "Scripted presentation checkpoint; values are authored.", severity: "info")], stoppedBecause: stop))
+        return .success(AdvanceResult(state: next, snapshots: [snapshot], observations: [Observation(id: "\(next.month).\(next.day).\(stop)", month: next.month, week: 1, text: SeasonStory.month(next.month)!.forecast, severity: "info")], stoppedBecause: stop))
     }
     func applyAdjustment(state: CampaignState, adjustmentId: String) -> EngineResult<CampaignState> {
         guard state.phase == "running" else { return failure(.wrongPhase, "Adjustments require running service.") }
@@ -92,7 +89,7 @@ struct ScriptedEngine: RushHourEngine {
         transition(state, from: "awaiting_choice", to: "running").flatMap { next in
             guard let pending = state.pendingDecision, pending.eventId == eventId, let choice = pending.choices.first(where: { $0.id == choiceId && $0.enabled }), ["help_pickup", "keep_stations"].contains(choiceId) else { return failure(.unknownChoice, "Choose an enabled option from the pending event.") }
             var next = next
-            next.decisionHistory.append(DecisionRecord(eventId: eventId, templateId: pending.templateId, month: state.month, week: 1, choiceId: choiceId, choiceLabel: choice.label, resultSummary: choiceId == "help_pickup" ? "Sam gets support at pickup." : "Dining keeps its stations."))
+            next.decisionHistory.append(DecisionRecord(eventId: eventId, templateId: pending.templateId, month: state.month, week: 1, choiceId: choiceId, choiceLabel: choice.label, resultSummary: SeasonStory.feedback(month: state.month, choice: choiceId)))
             next.pendingDecision = nil; return .success(next)
         }
     }
@@ -106,7 +103,7 @@ struct ScriptedEngine: RushHourEngine {
         state.metrics.reviews = reviews; state.metrics.staffMorale = [80, 65, 75, 70][index]; state.metrics.avgWaitMinutes = [4, 8, 6, 7][index]
         let ledgerId = "\(state.month).authored-outcome"
         state.ledger.append(LedgerEntry(id: ledgerId, month: state.month, week: 1, day: 3, kind: "event", cashDelta: profit, profitDelta: profit, cause: "Authored prototype outcome, not simulated revenue.", sourceId: state.decisionHistory.last?.eventId))
-        state.monthReviews.append(MonthReview(month: state.month, revenue: 0, profit: profit, cashStart: start.cash, cashEnd: state.metrics.cash, popularityStart: start.popularity, popularityEnd: state.metrics.popularity, reviewsStart: start.reviews, reviewsEnd: reviews, explanations: [Explanation(id: ledgerId, metric: "profit", summary: "Scripted prototype value; no sales simulation.", causes: [ExplanationCause(label: "Authored plan/choice result", amount: profit, ledgerIds: [ledgerId])])], carriedForward: [], nextMonthRisks: state.month == "jan" ? [] : ["Next month's team decision"]))
+        state.monthReviews.append(MonthReview(month: state.month, revenue: 0, profit: profit, cashStart: start.cash, cashEnd: state.metrics.cash, popularityStart: start.popularity, popularityEnd: state.metrics.popularity, reviewsStart: start.reviews, reviewsEnd: reviews, explanations: [Explanation(id: ledgerId, metric: "profit", summary: SeasonStory.review(state) + " " + SeasonStory.prototypeLabel + ".", causes: [ExplanationCause(label: "Authored plan/choice result", amount: profit, ledgerIds: [ledgerId])])], carriedForward: [], nextMonthRisks: state.month == "jan" ? [] : [SeasonStory.month(Self.months[Self.months.firstIndex(of: state.month)! + 1])!.risk]))
         state.phase = state.month == "jan" ? "complete" : "month_review"
     }
     func continueToNextMonth(state: CampaignState) -> EngineResult<CampaignState> {
@@ -118,7 +115,7 @@ struct ScriptedEngine: RushHourEngine {
     func getSeasonResult(state: CampaignState) -> EngineResult<SeasonResult> {
         guard valid(state), state.phase == "complete", state.monthReviews.count == 4 else { return failure(.wrongPhase, "Finish all four months first.") }
         let supported = state.decisionHistory.filter { $0.choiceId == "help_pickup" }.count >= 2
-        return .success(SeasonResult(campaignId: state.campaignId, runNumber: state.runNumber, seed: state.seed, setup: state.setup, final: state.metrics, monthlyProfit: state.monthReviews.map { MonthlyProfit(month: $0.month, profit: $0.profit, cashEnd: $0.cashEnd) }, score: SeasonScore(total: supported ? 80 : 65, reviews: supported ? 80 : 65, profit: supported ? 80 : 65, popularity: supported ? 80 : 65, goal: supported ? 80 : 65, weights: weights, cappedByCashCrisis: false), goalOutcome: GoalOutcome(achieved: supported, headline: supported ? "A supported team" : "A steady dining room", details: ["Authored prototype ending; not a production score."]), highlights: state.decisionHistory.map(\.resultSummary)))
+        return .success(SeasonResult(campaignId: state.campaignId, runNumber: state.runNumber, seed: state.seed, setup: state.setup, final: state.metrics, monthlyProfit: state.monthReviews.map { MonthlyProfit(month: $0.month, profit: $0.profit, cashEnd: $0.cashEnd) }, score: SeasonScore(total: supported ? 80 : 65, reviews: supported ? 80 : 65, profit: supported ? 80 : 65, popularity: supported ? 80 : 65, goal: supported ? 80 : 65, weights: weights, cappedByCashCrisis: false), goalOutcome: SeasonStory.ending(state), highlights: state.decisionHistory.map(\.resultSummary)))
     }
     func summarizeRun(state: CampaignState, savedAtIso: String?) -> EngineResult<RunSummary> {
         getSeasonResult(state: state).map { RunSummary(runId: "\(state.campaignId).\(state.runNumber)", savedAtIso: savedAtIso, result: $0) }

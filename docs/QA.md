@@ -36,6 +36,10 @@ New checks cover the complete preview route sequence, native Back, selection ret
 
 Run `sh tools/check_engine.sh` for three golden replays, 256 fixture paths, every-phase JSON resume, invalid input/phase checks, deterministic results and unknown private JSON retention. This compiles the same Foundation-only source as Xcode, without external packages. It does not claim final story consistency, UI wiring, on-disk saves or production engine compatibility. See [T05 evidence](evidence/T05/validation.json).
 
+## T06 story acceptance
+
+The same engine-check command now validates chapter fields/lengths, both supported plans, prior-choice callbacks, immediate replies, plan/decision review combinations and three endings across 256 paths. Three full generated transcripts were editorially reviewed. Old content-version saves are rejected. [T06 evidence](evidence/T06/validation.json) distinguishes content validation from future screen-layout and device tests.
+
 ## iOS acceptance checklist
 
 T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:
