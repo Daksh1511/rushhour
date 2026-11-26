@@ -519,6 +519,58 @@
       "runtime_settings": "docs/design/tokens.json; docs/ASSET_SELECTION.md",
       "change_record": "docs/changes/2026-11-24-001.json",
       "runtime_role": "Customer B"
+    },
+    {
+      "id": "rushhour--demo-video",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "output_path": "artifacts/demo/RushHour-demo.mp4",
+      "output_sha256": "8ed58f9d996b734ff91dbc637710440756bfb5fd9f572bf3a1fb3e1753276a46",
+      "purpose": "Share the current T07 native campaign with the owner",
+      "source_commit": "c1f7dc84340ccda323108bdbc2d78015e838c338",
+      "source_files": [
+        {
+          "path": "tools/demo/DemoWalkthrough.swift",
+          "sha256": "3d0ab626afda6befa545a84876003bc8125a121106fac29cf37c0a77357ad9f9"
+        },
+        {
+          "path": "tools/demo/record_demo.py",
+          "sha256": "82c2a25bbb3cab67858f941e307da6d008b49f7960c2f9b77fac12557a16c8aa"
+        },
+        {
+          "path": "tools/demo/ExportDemo.swift",
+          "sha256": "e0e8f027da37441141c480153e2495615c111884e803fe2b6b39a1b442068276"
+        }
+      ],
+      "license": "Original project recording; underlying Kenney CC0 and Apple system resources retain their notices; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "modifications": [
+        "Screen-recorded simulator UI",
+        "Cut to 17 authored intervals; scale to 720 × 1558 at 30 fps",
+        "Final four-second original text card; no sound",
+        "Poster and three review sheets derived from exported frames"
+      ],
+      "derivatives": [
+        {
+          "path": "artifacts/demo/evidence/contact-0.png",
+          "sha256": "4c275b0dbb2fceb26fe891d70e17f5afeea0a77e3e24aa6c0042274fcade8ba2"
+        },
+        {
+          "path": "artifacts/demo/evidence/contact-1.png",
+          "sha256": "52407defc104815737c457dd89e651cc8b50d4e7589cbf7d1cdc0f708a56e83a"
+        },
+        {
+          "path": "artifacts/demo/evidence/contact-2.png",
+          "sha256": "392a92c10007508d731b4aad8e5e702b4c2593bf90146ce1ed94bf19b3c8d07f"
+        },
+        {
+          "path": "artifacts/demo/poster.png",
+          "sha256": "cdfdcc44ebe9c476661f5a622220d0b609e7e4e61458eebd6f6c2809de49ac54"
+        }
+      ],
+      "verification": "artifacts/demo/metadata.json; visual inspection of all 17 segment midpoints",
+      "change_record": "docs/changes/2026-11-25-004.json"
     }
   ]
 }

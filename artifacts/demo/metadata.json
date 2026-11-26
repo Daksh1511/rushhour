@@ -1,0 +1,226 @@
+{
+  "audio": "none",
+  "bytes": 10903638,
+  "duration_seconds": 74,
+  "fps": 30,
+  "height": 1558,
+  "segments": [
+    {
+      "duration": 5,
+      "name": "welcome"
+    },
+    {
+      "duration": 4,
+      "name": "October-intro"
+    },
+    {
+      "duration": 4,
+      "name": "forecast"
+    },
+    {
+      "duration": 4,
+      "name": "planning"
+    },
+    {
+      "duration": 8,
+      "name": "service"
+    },
+    {
+      "duration": 5,
+      "name": "decision"
+    },
+    {
+      "duration": 4,
+      "name": "choice"
+    },
+    {
+      "duration": 6,
+      "name": "feedback"
+    },
+    {
+      "duration": 5,
+      "name": "October-review"
+    },
+    {
+      "duration": 3,
+      "name": "November-intro"
+    },
+    {
+      "duration": 3,
+      "name": "November-review"
+    },
+    {
+      "duration": 3,
+      "name": "December-intro"
+    },
+    {
+      "duration": 3,
+      "name": "December-review"
+    },
+    {
+      "duration": 3,
+      "name": "January-intro"
+    },
+    {
+      "duration": 3,
+      "name": "January-review"
+    },
+    {
+      "duration": 7,
+      "name": "results"
+    },
+    {
+      "duration": 4,
+      "name": "monthly-results"
+    }
+  ],
+  "width": 720,
+  "source_commit": "c1f7dc84340ccda323108bdbc2d78015e838c338",
+  "recorded_on": "2026-11-25",
+  "device": "iPhone 17e simulator",
+  "os": "iOS 27.2 (24B8117)",
+  "toolchain": "Xcode 27.2 (27B52)",
+  "sha256": "8ed58f9d996b734ff91dbc637710440756bfb5fd9f572bf3a1fb3e1753276a46",
+  "poster_sha256": "cdfdcc44ebe9c476661f5a622220d0b609e7e4e61458eebd6f6c2809de49ac54",
+  "source_segments": {
+    "recording_origin_epoch": 1795644930.932927,
+    "segments": [
+      {
+        "name": "welcome",
+        "start": 32.08900427818298,
+        "duration": 5.0
+      },
+      {
+        "name": "October-intro",
+        "start": 40.95838713645935,
+        "duration": 4.0
+      },
+      {
+        "name": "forecast",
+        "start": 47.65516209602356,
+        "duration": 4.0
+      },
+      {
+        "name": "planning",
+        "start": 54.729650259017944,
+        "duration": 4.0
+      },
+      {
+        "name": "service",
+        "start": 68.54328227043152,
+        "duration": 8.0
+      },
+      {
+        "name": "decision",
+        "start": 79.2410740852356,
+        "duration": 5.0
+      },
+      {
+        "name": "choice",
+        "start": 85.63940501213074,
+        "duration": 4.0
+      },
+      {
+        "name": "feedback",
+        "start": 99.4210090637207,
+        "duration": 6.0
+      },
+      {
+        "name": "October-review",
+        "start": 109.84578919410706,
+        "duration": 5.0
+      },
+      {
+        "name": "November-intro",
+        "start": 118.2870180606842,
+        "duration": 3.0
+      },
+      {
+        "name": "November-review",
+        "start": 147.0533640384674,
+        "duration": 3.0
+      },
+      {
+        "name": "December-intro",
+        "start": 153.5119230747223,
+        "duration": 3.0
+      },
+      {
+        "name": "December-review",
+        "start": 184.27084803581238,
+        "duration": 3.0
+      },
+      {
+        "name": "January-intro",
+        "start": 190.69212317466736,
+        "duration": 3.0
+      },
+      {
+        "name": "January-review",
+        "start": 219.38662910461426,
+        "duration": 3.0
+      },
+      {
+        "name": "results",
+        "start": 225.88777899742126,
+        "duration": 7.0
+      },
+      {
+        "name": "monthly-results",
+        "start": 235.32899808883667,
+        "duration": 4.0
+      }
+    ],
+    "test_exit_code": 0
+  },
+  "raw_sha256": "c364947f61e42f887567900845d0c61435612ac101941d5a26771af114115a70",
+  "raw_storage": "Temporary local recording; excluded from Git. Reproduce using tools/demo.",
+  "edit": "17 marked intervals; chronological cuts; 720-pixel width, 30 fps; original text card replaces final four seconds; no audio.",
+  "path": "support_pickup + help_pickup each month; final cash 5480; profit 480; score 80",
+  "sources": "Original project UI/story and closing text; existing Kenney CC0 assets; Apple system typography and controls. See docs/LICENSES.md. Composite recording not designated CC0.",
+  "app_source_hashes": {
+    "ios/RushHour/ScriptedEngine.swift": "44e3775358ddc9204cae5d191ce6130bc4505611966515c0ca7f382511ca9e20",
+    "ios/RushHour/EngineTypes.swift": "ab0cfabc93cb397ce2fbcce8b605d1231984c860b81ea62a69e1129c4ab49e92",
+    "ios/RushHour/RestaurantPreview.swift": "0892725bed18b68f91a5206f88393c227960f2dc1c277f41607155081828c3a4",
+    "ios/RushHour/AppModel.swift": "b536d6c0eeae1de11de8bce3ab8ea149384ad11b8c30fb35625a911f04edbc52",
+    "ios/RushHour/ScreenComponents.swift": "27d365ca6b269752fccbd4553328c839868079cdeaa90340a5370c6e22a2058c",
+    "ios/RushHour/RestaurantAssets.swift": "a9bf118615a84da5c2040198d0418f0de4473b73f930844d481b7e4505f8f14a",
+    "ios/RushHour/CampaignData.swift": "71a7947c0be0f99061e5c6829889a5aea3f3a600eceed9d573f979f0722fafc5",
+    "ios/RushHour/RushHourApp.swift": "28c3173966af92c72a7199c43f74aa812dc9657623164149ae10eac868c1ae64",
+    "ios/RushHour/SeasonStory.swift": "b7785831a834f2f8b131c35f1cdad66b34585460487335accebc5b915c518eac",
+    "ios/RushHour/RestaurantScene.swift": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
+    "ios/RushHour/RushHourTheme.swift": "0f8604997e11de0c08c82d28abe8e0dd9a03d7e82714ef480de15e81a91d6ee9",
+    "ios/RushHour/AppShell.swift": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
+    "ios/RushHour/Models/customer-a-sit.usdz": "86891052baf90fe2f0e2040ff2d2a0d897ebf720d9d46c44a662688f7ec4a1ba",
+    "ios/RushHour/Models/customer-b-walk.usdz": "0f998bf44ff5c89fc6a63d11a23b7e0685ab87d246f07d17950c1ae9bd9139e8",
+    "ios/RushHour/Models/chair.usdz": "c7d3921b1d64d3747632ae9aa84553f33f339d398af18078085ef76fc69aa572",
+    "ios/RushHour/Models/customer-b-idle.usdz": "46068c3282b8fe1d95c97fcb9983236ae569f7f49eeb234f24a824c9bfde4465",
+    "ios/RushHour/Models/plate.usdz": "cbcc11a02ec398f16fdd31d085c2466b78b41f53144f7747a9091cb829072b31",
+    "ios/RushHour/Models/counter.usdz": "3985eb7293a5e8b08e9d2528fec4e7f85826967452ba38c9c409bf1fd526e4b6",
+    "ios/RushHour/Models/frappe.usdz": "1b93da9735892685dad87c7efff243f569b73c6c8404a723832af59d1a093375",
+    "ios/RushHour/Models/pizza.usdz": "7590ae0bdf583452a7da3a93c94ef3f9e64c13946287f1b099a2e1c59b2ab605",
+    "ios/RushHour/Models/burger.usdz": "c0b8e7238d49f20fe575815bc6ebbb5ccded52c23c42a248e63c1abceb6bf953",
+    "ios/RushHour/Models/customer-a-idle.usdz": "5ba4461ecaecae23498e1180be956cade08ca9658778197cf113810a46093b7e",
+    "ios/RushHour/Models/plant.usdz": "94599e65bcd47492c3da9abd0b1c01155e663efae0e1b4d1c554b5af96cd191a",
+    "ios/RushHour/Models/bag.usdz": "71599135c9ad4bd7939adedd61527904f08de6c354a045ff6309b7a7e80d4ff7",
+    "ios/RushHour/Models/sam-idle.usdz": "7a9190a8ce38600166d886c2590fb26ade405d19638254b30494c66c43df3454",
+    "ios/RushHour/Models/customer-b-sit.usdz": "1bf705135b737536b487776ba55c9561068ccf55b624f978b3120880e5627541",
+    "ios/RushHour/Models/table.usdz": "363360113136b19f7e0ea230a3b978a9b9711b1aee306b583f0eac946406a20e",
+    "ios/RushHour/Models/sam-sit.usdz": "33c41ef9dc8d95441d12c9d66431d1cdf65db7d4d5fbdfccf72dcb917cc24c31",
+    "ios/RushHour/Models/customer-a-walk.usdz": "b7d69198e8e25fcca4748941764e63d53365649ffb00fa6dea4a1f16ce9dbfac",
+    "ios/RushHour/Models/fries.usdz": "176f77637c4b078b4bad140021a95dcccb154bf67c2d3a7c749877499c4bbb29",
+    "ios/RushHour/Models/sam-walk.usdz": "c1546480b04881961ca82bc8c9475ca384f3cebd74654cdbd08c46f61bde94d4"
+  },
+  "checks": {
+    "ui_recording": "passed: full October–January path and final cash assertion",
+    "app_source": "temporary captured runtime files match the source repository byte-for-byte; only temporary UI-test harness appended",
+    "export": "duration, dimensions, frame rate and absence of audio tracks verified from exported file",
+    "visual_review": "17 segment midpoints and seven exact-time frames reviewed; restaurant visible in welcome/service/feedback; two service frames show different poses; final card visible",
+    "limitations": "Simulator recording; not a physical-device or sustained frame-rate benchmark. Persistence/final choreography remain unfinished."
+  },
+  "evidence": [
+    "artifacts/demo/evidence/contact-0.png",
+    "artifacts/demo/evidence/contact-1.png",
+    "artifacts/demo/evidence/contact-2.png"
+  ]
+}

@@ -200,6 +200,16 @@
       "modifications": "none",
       "checked_on": "2026-11-23",
       "runtime_used": false
+    },
+    {
+      "name": "AVFoundation, AppKit and Core Animation",
+      "version": "macOS SDK bundled with Xcode 27.2 (27B52)",
+      "purpose": "Offline simulator demo editing, system-font closing card, MP4 export and frame inspection; not required to build the app",
+      "runtime_used": false,
+      "license_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "modifications": "none; system frameworks referenced through Apple APIs",
+      "checked_on": "2026-11-25"
     }
   ]
 }

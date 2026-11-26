@@ -4,6 +4,8 @@ RushHour is a portrait iPhone restaurant game. The first version follows one res
 
 **Current state:** a playable native October–January campaign with Sam, two customers, six food props, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress lasts while the app is open; local saves/history and final service choreography are later tasks. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
 
+[Watch the 74-second app demo](artifacts/demo/RushHour-demo.mp4) · [Recording notes](docs/DEMO_VIDEO.md)
+
 ## Open and run in Xcode
 
 1. Open [ios/RushHour.xcodeproj](ios/RushHour.xcodeproj).

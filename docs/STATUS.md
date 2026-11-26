@@ -10,6 +10,8 @@ Progress and movement preferences last while the app stays open. Welcome resumes
 
 Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. Command-U runs UI checks; `sh tools/check_campaign.sh` and `sh tools/check_engine.sh` run model/engine checks.
 
+A [74-second portrait demo](DEMO_VIDEO.md) records the current campaign in the simulator, with October in detail and later months condensed. App source and milestone scope are unchanged.
+
 ## Next task
 
 T08: replace diagnostic walking lanes with restaurant choreography and speaker presentation. T09 adds local saves/resume/history. Physical-iPhone performance and final accessibility audit remain pending.
@@ -18,5 +20,5 @@ T08: replace diagnostic walking lanes with restaurant choreography and speaker p
 
 - Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette, fixed camera.
 - Guest play; no voice, account/cloud service or external runtime packages.
-- Active branch: `feature/T07-campaign-screens`; private remote `Daksh1511/rushhour`.
+- Active branch: `feature/demo-video`; private remote `Daksh1511/rushhour`.
 - Daily checkpoint remains a safeguard; no automatic main merge.
