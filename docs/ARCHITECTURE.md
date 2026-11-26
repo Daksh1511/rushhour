@@ -8,6 +8,10 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
+## T08 presentation
+
+`ServiceChoreography.swift` owns a decorative clock, two exclusive seats and sampled route poses. The renderer owns three independently animated actor roots, serves per-table food groups and presents Sam through a closer camera. `DialogueCard` provides cancellable typed text with full accessible content and motion-off behavior. No renderer callback reaches the engine. See [choreography](CHOREOGRAPHY.md).
+
 ## T07 connected campaign
 
 AppModel owns the injected native engine, CampaignState, uncommitted checkpoints and selected plan/reply IDs. AppShell displays the four-month lifecycle with a separate committed feedback route. Model methods guard phase-sensitive actions and duplicate taps; native Back restores the appropriate uncommitted checkpoint. Forecast/review/result values come from the engine. See [navigation and state semantics](NAVIGATION.md).
@@ -20,7 +24,7 @@ Foundation-only `EngineTypes.swift` and `ScriptedEngine.swift` compile into the 
 
 `RestaurantAssets.swift` declares the current cast IDs (`sam`, `customer-a`, `customer-b`) and six food IDs. The renderer validates all nine selected character/clip combinations before reporting ready. The bundle contains 19 registered USDZ files; three worker derivatives are retired. [Selection and transforms](ASSET_SELECTION.md) document source art, pivots, palettes, conversion and motion limits.
 
-Foods normalize by footprint width and use model bounds for stacked plate/food placement. Default scenes use three characters; Debug controls expand to six independent clones. The short preview walking lanes are renderer-only inspection movement, not full service choreography.
+Foods normalize by footprint width and use model bounds for stacked plate/food placement. Default scenes use three characters; Debug controls expand to six independent clones. Debug preview walking lanes remain inspection-only. The campaign uses the T08 seat-aware routes described above.
 
 ## T03 application boundary
 

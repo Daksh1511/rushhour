@@ -1,24 +1,24 @@
 # RushHour current status
 
-Updated November 25, 2026, America/Chicago.
+Updated November 26, 2026, America/Chicago.
 
 ## Current milestone
 
-T07 connects the full October–January story to the native app: monthly introduction, forecast, plan, live restaurant, decision, immediate reply, review and final authored results. Views display adapter values and never calculate outcomes. Back restores uncommitted checkpoints; confirming a reply commits it and moves to feedback. Duplicate commands are guarded. See [navigation guide](NAVIGATION.md) and [evidence](evidence/T07/validation.json).
+T08 adds a first restaurant service loop: two guests arrive, wait, walk to their own seats, receive food, react, dine and leave. Sam stays at pickup and appears in a closer view for decisions and replies. Dialogue can reveal gradually or display immediately; full text remains accessible. Motion off shows a static seated scene with the same choices and results. See [choreography](CHOREOGRAPHY.md) and [validation](evidence/T08/validation.json).
 
-Progress and movement preferences last while the app stays open. Welcome resumes the current season; results can start a fresh one. No local disk saves, saved history, accounts or production simulation. All figures are labelled prototype values. Story version remains `little-table-season-1` and the frozen contract is unchanged.
+The full October–January campaign remains repeatable and labelled with authored prototype values. Only accepted engine commands change outcomes; the decorative clock pauses offscreen, in decisions and in the background. All 19 Kenney USDZ files and the frozen contract are unchanged. No new dependency, sound or clip import.
 
-Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. Command-U runs UI checks; `sh tools/check_campaign.sh` and `sh tools/check_engine.sh` run model/engine checks.
+Route/clock, model/engine, asset integrity and simulator checks pass, with recorded failed attempts and corrections. A simulator can report model readiness before its first visible 3D frame; loading presentation still needs polish. Physical-device performance/foot contact and the final accessibility audit remain open.
 
-A [74-second portrait demo](DEMO_VIDEO.md) records the current campaign in the simulator, with October in detail and later months condensed. App source and milestone scope are unchanged.
+Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. Progress remains in memory only. The [74-second demo](DEMO_VIDEO.md) is the earlier T07 version, before choreography.
 
 ## Next task
 
-T08: replace diagnostic walking lanes with restaurant choreography and speaker presentation. T09 adds local saves/resume/history. Physical-iPhone performance and final accessibility audit remain pending.
+T09: versioned local saves, safe resume and completed-season history. T10 covers first-frame loading polish, physical-device performance and final accessibility verification.
 
 ## Working decisions
 
-- Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette, fixed camera.
-- Guest play; no voice, account/cloud service or external runtime packages.
-- Active branch: `feature/demo-video`; private remote `Daksh1511/rushhour`.
+- Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette, fixed cameras.
+- Guest play; no voice, account/cloud service or production simulation.
+- Active branch: `feature/T08-choreography`; private remote `Daksh1511/rushhour`.
 - Daily checkpoint remains a safeguard; no automatic main merge.

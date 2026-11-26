@@ -1,0 +1,283 @@
+{
+  "id": "2026-11-26-001",
+  "date": "2026-11-26",
+  "task": "T08 first restaurant choreography and speaker presentation",
+  "goal": "Make the current restaurant and team decisions feel alive while preserving authored outcomes",
+  "summary": "Add bounded seat-aware service presentation, Sam close-up and optional typed dialogue using existing clips. No engine/contract/model-binary changes. Includes accessibility identifier fix and honest first-frame/device limits.",
+  "checks": [
+    {
+      "check": "choreography",
+      "result": "passed",
+      "notes": "passed: 18664 visible poses across two cycles; nine stages; exclusive seats; table/actor clearance; speed bound; paused/background/Reduce Motion clock"
+    },
+    {
+      "check": "campaign_model",
+      "result": "passed",
+      "notes": "passed: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery"
+    },
+    {
+      "check": "engine_story",
+      "result": "passed",
+      "notes": "passed: 17264 assertions, three golden replays, 256 complete fixture paths, save/resume, errors, restart, seed independence and opaque JSON preservation"
+    },
+    {
+      "check": "asset_integrity",
+      "result": "passed",
+      "notes": "passed: all 19 registered USDZ files unchanged"
+    },
+    {
+      "check": "visual",
+      "result": "passed",
+      "notes": "Reviewed settled service/food, speaker and feedback scenes, movement-off tableau and large-text choices on small/large simulator screenshots"
+    },
+    {
+      "check": "Repository guards and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, local links, JSON, 27-file staged change coverage, skill parity, unchanged native assets and whitespace checks passed. Installed sources match the tested snapshot."
+    },
+    {
+      "check": "Physical device, minimum OS and full accessibility audit",
+      "result": "not_run",
+      "notes": "See validation limits."
+    }
+  ],
+  "attempts": [
+    {
+      "issue": "Two first-run checks could not locate service-summary",
+      "cause": "SwiftUI inherited the caption container accessibility identifier onto children, replacing the status identifier.",
+      "resolution": "Apply readiness identifier/value only to the title; status remains separately addressable. Corrected tests pass."
+    },
+    {
+      "issue": "Early scene screenshots could show a blank background or a previous render state after models reported Ready",
+      "resolution": "Capture after settling; loaded-model readiness is not proof of first rendered frame. This remains a loading-presentation/performance polish issue; no runtime first-frame fix is claimed."
+    },
+    {
+      "issue": "Additional large-iPhone feedback check stalled before service and timed out",
+      "resolution": "Retried with caffeinate; the next run exposed a separate navigation-transition query race. Root cause of the long initial stall is unconfirmed."
+    },
+    {
+      "issue": "Retry matched both incoming and outgoing primary actions during navigation",
+      "resolution": "Test helpers now wait for exactly one primary action before tapping or comparing frames. Final large-screen rerun passed; no production UI change was needed."
+    }
+  ],
+  "outcome": "Behavior and simulator checks passed after recorded corrections; repository checks passed. First-frame loading, device performance and final accessibility remain open.",
+  "next_action": "T09 local saves/resume/history; retain T10 loading/device/accessibility gates.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe service choreography and Sam’s presentation; identify the video as earlier T07",
+      "why": "Give accurate current run expectations",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/animation-register.json",
+      "change": "Record per-actor service mappings, pause behavior and original root-tilt reaction",
+      "why": "Distinguish reused clips from planned carrying/emote imports",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Refresh changed visual source hashes and register choreography/screenshots",
+      "why": "Track code-generated visuals and evidence",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Document presentation-only choreography/clock and separate debug modes",
+      "why": "Keep renderer and engine responsibilities clear",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/CHOREOGRAPHY.md",
+      "change": "Document routes, clip reuse, food/reaction/speaker behavior, reading, motion off and known limits",
+      "why": "Make the implementation understandable and maintainable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record original path/tilt/text work and unchanged Kenney resources",
+      "why": "Retain provenance for every visual change",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Add targeted route and presentation UI checks",
+      "why": "Make acceptance reproducible",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record T08 first pass, known loading/device gates and next T09",
+      "why": "Keep the next chat focused",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link the T08 implementation and evidence without claiming new gesture clips",
+      "why": "Track delivered scope accurately",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-26-001.json",
+      "change": "Record every changed file, reason, goal, checks and failure correction",
+      "why": "Maintain the requested change history",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/large-decision-largest-text.png",
+      "change": "Preserve unedited simulator screenshot large-decision-largest-text",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/large-response.png",
+      "change": "Preserve unedited simulator screenshot large-response",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/large-service.png",
+      "change": "Preserve unedited simulator screenshot large-service",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/large-speaker.png",
+      "change": "Preserve unedited simulator screenshot large-speaker",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/small-movement-off.png",
+      "change": "Preserve unedited simulator screenshot small-movement-off",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/small-response.png",
+      "change": "Preserve unedited simulator screenshot small-response",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/small-served.png",
+      "change": "Preserve unedited simulator screenshot small-served",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/small-service.png",
+      "change": "Preserve unedited simulator screenshot small-service",
+      "why": "Make service, dialogue and access behavior reviewable",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T08/validation.json",
+      "change": "Record tested source hashes, all UI runs, failures, results and evidence",
+      "why": "Support completion claims with actual observations",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Include ServiceChoreography.swift in the native target",
+      "why": "Preserve direct Xcode Run without setup",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Use Sam’s scene and dialogue cards on decision and committed feedback screens",
+      "why": "Connect speaker presentation to the existing campaign",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RestaurantScene.swift",
+      "change": "Add three actor service pool, per-actor clip switching, food groups, consistent clip scale and Sam camera; retain diagnostic mode",
+      "why": "Replace inspection lanes in the campaign with restaurant behavior using current assets",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Configure campaign scene modes, status captions and optional accessible typed dialogue; scope readiness identifier to title",
+      "why": "Show Sam and service states while preserving motion-off and accessible content",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ServiceChoreography.swift",
+      "change": "Add pure route poses, stages, unique seats and pausable decorative clock",
+      "why": "Keep motion repeatable and independent of game outcomes",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Add service/background/speaker and movement-off checks; wait for a unique navigation action and rendered-scene settling",
+      "why": "Verify new presentation and retain readable evidence",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_choreography.sh",
+      "change": "Compile actual Foundation-only choreography and focused checks with a temporary cache",
+      "why": "Provide repeatable route/clock acceptance",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/ChoreographyChecks.swift",
+      "change": "Check two cycles of route speed/clearance, distinct seats, all phases and pause/background/reduced-motion clock",
+      "why": "Protect meaningful presentation invariants",
+      "goal": "T08 presentation without changes to authored outcomes",
+      "verification": "Route/model/engine/asset checks and simulator evidence; repository integrity, asset hashes, skill parity, whitespace and 27-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

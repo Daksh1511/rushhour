@@ -35,3 +35,5 @@ Blender was installed during investigation but was not used to generate these fi
 ## Demo recording
 
 The silent [demo video](DEMO_VIDEO.md) and its poster are original recordings of this project at the source commit listed in `artifacts/demo/metadata.json`. They contain the registered Kenney CC0 assets, original UI/story, and Apple system typography/controls. Underlying notices above continue to apply; the composite video is not designated CC0. The closing card uses original text and Apple system font APIs. No music, voice, stock media, custom fonts or new character clips were added. AVFoundation/AppKit/Core Animation are authoring tools only and are not new app dependencies.
+
+T08 reuses all 19 registered USDZ files unchanged. Seat-aware routes, timing, dish visibility, a small root-tilt reaction, speaker framing and typed-text presentation are original project code registered with source hashes. No new character clip, texture, model, sound, symbol, font or third-party dependency was imported. Simulator evidence screenshots contain those same registered resources.

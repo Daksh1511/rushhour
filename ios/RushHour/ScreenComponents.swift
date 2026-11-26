@@ -84,10 +84,11 @@ struct RestaurantCard: View {
     let movement: Bool
     var serving = false
     var paused = false
+    var speaker = false
     @State private var visible = false
 
-    init(movement: Bool, serving: Bool = false, paused: Bool = false) {
-        self.movement = movement; self.serving = serving; self.paused = paused
+    init(movement: Bool, serving: Bool = false, paused: Bool = false, speaker: Bool = false) {
+        self.movement = movement; self.serving = serving; self.paused = paused; self.speaker = speaker
         _scene = StateObject(wrappedValue: RestaurantScene(failFirstLoad: AppServices.failFirstSceneLoad))
     }
     var body: some View {
@@ -95,7 +96,7 @@ struct RestaurantCard: View {
             ZStack {
                 RestaurantSceneView(controller: scene)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Little Table, a small three dimensional restaurant with Sam, two customers, food on two tables, and a pickup counter.")
+                    .accessibilityLabel(speaker ? "Sam, your shift lead, is listening. Service is paused." : "Little Table, a small three dimensional restaurant with Sam, two customer seats, and a pickup counter.")
                 if scene.errorMessage != nil {
                     VStack(spacing: 12) {
                         Text("The restaurant couldn’t open").font(.headline)
@@ -107,14 +108,18 @@ struct RestaurantCard: View {
                 } else if !scene.ready {
                     ProgressView("Opening the doors…").padding().background(RushHourTheme.paper, in: Capsule())
                 }
-            }.frame(height: RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
+            }.frame(height: speaker ? 200 : RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
             VStack(alignment: .leading, spacing: 5) {
-                Text("Little Table").font(.headline)
+                Text(speaker ? "Sam · Your shift lead" : "Little Table").font(.headline)
+                    .accessibilityIdentifier("app-restaurant-caption")
+                    .accessibilityValue(scene.ready ? "Ready" : scene.errorMessage == nil ? "Loading" : "Unavailable")
                 Text(paused ? "Service paused · take your time" : serving ? "The team is on the floor" : "One restaurant. Your story.")
                     .font(.caption).foregroundStyle(RushHourTheme.muted)
+                if serving {
+                    Text(scene.serviceSummary).font(.caption).foregroundStyle(RushHourTheme.muted)
+                        .accessibilityIdentifier("service-summary")
+                }
             }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(RushHourTheme.paper)
-                .accessibilityIdentifier("app-restaurant-caption")
-                .accessibilityValue(scene.ready ? "Ready" : scene.errorMessage == nil ? "Loading" : "Unavailable")
         }.clipShape(RoundedRectangle(cornerRadius: RushHourTheme.radius))
             .overlay(RoundedRectangle(cornerRadius: RushHourTheme.radius).strokeBorder(RushHourTheme.line, lineWidth: 1))
             .onAppear { visible = true; updatePlayback() }
@@ -126,8 +131,41 @@ struct RestaurantCard: View {
     }
     private func updatePlayback() {
         scene.setActive(visible && phase == .active)
-        scene.setMode(serving ? .walk : .idle)
+        scene.setPresentation(speaker ? .speaker : serving ? .service : .welcome)
         scene.setReducedMotion(reduceMotion || !movement)
-        scene.setPresentationPaused(paused)
+        scene.setPresentationPaused(paused && !speaker)
+    }
+}
+
+/// Text remains available in full to accessibility; the reveal is optional decoration.
+struct DialogueCard: View {
+    let text: String
+    let movement: Bool
+    var identifier = "decision-dialogue"
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.scenePhase) private var phase
+    @State private var revealed = 0
+
+    var body: some View {
+        StoryCard {
+            Text(text).font(.title3).hidden()
+                .overlay(alignment: .topLeading) { Text(String(text.prefix(revealed))).font(.title3).accessibilityHidden(true) }
+                .accessibilityHidden(false).accessibilityLabel(text).accessibilityIdentifier(identifier)
+            if revealed < text.count {
+                Button("Show full message") { revealed = text.count }
+                    .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                    .accessibilityIdentifier("show-full-message")
+            }
+        }
+        .onChange(of: text) { _, _ in revealed = 0 }
+        .task(id: "\(text)|\(movement)|\(reduceMotion)|\(voiceOver)|\(phase)") {
+            if reduceMotion || voiceOver || !movement { revealed = text.count; return }
+            guard phase == .active else { return }
+            while revealed < text.count && !Task.isCancelled {
+                do { try await Task.sleep(for: .milliseconds(22)) } catch { return }
+                revealed += 1
+            }
+        }
     }
 }

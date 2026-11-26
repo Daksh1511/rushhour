@@ -113,10 +113,8 @@ struct AppShell: View {
         case .decision:
             ScreenLayout(eyebrow: "\(month) · Team decision", title: "Your team needs you.",
                 action: "Confirm reply", actionEnabled: model.selectedChoice != nil, perform: { model.open(.feedback) }) {
-                    StoryCard {
-                        Text("Sam · Your shift lead").font(.headline)
-                        Text(model.campaign?.pendingDecision?.body ?? "").font(.title3)
-                    }
+                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: true)
+                    DialogueCard(text: model.campaign?.pendingDecision?.body ?? "", movement: model.restaurantMovement)
                     ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
                         OptionCard(title: choice.label, detail: choice.detail, selected: model.selectedChoiceID == choice.id,
                             enabled: choice.enabled, reason: choice.disabledReason) { model.selectChoice(choice.id) }
@@ -127,8 +125,9 @@ struct AppShell: View {
         case .feedback:
             ScreenLayout(eyebrow: "\(month) · Sam’s response", title: "A moment with your team.",
                 action: "Review the month", perform: { model.open(.review) }) {
-                    StoryCard { Text(model.campaign?.decisionHistory.last?.choiceLabel ?? "").font(.headline); Text("“\(model.campaign?.decisionHistory.last?.resultSummary ?? "")”").font(.title3).accessibilityIdentifier("choice-response") }
-                    RestaurantCard(movement: model.restaurantMovement, paused: true)
+                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: true)
+                    Text(model.campaign?.decisionHistory.last?.choiceLabel ?? "").font(.headline)
+                    DialogueCard(text: "“\(model.campaign?.decisionHistory.last?.resultSummary ?? "")”", movement: model.restaurantMovement, identifier: "choice-response")
                 }
         case .review:
             ScreenLayout(eyebrow: "\(month) · Monthly review", title: "One month. A little wiser.",

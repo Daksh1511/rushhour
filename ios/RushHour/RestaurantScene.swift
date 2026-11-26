@@ -8,6 +8,8 @@ enum PreviewMotion: String, CaseIterable, Identifiable {
     var title: String { switch self { case .idle: "Idle"; case .walk: "Walk"; case .sit: "Sit" } }
 }
 
+enum RestaurantPresentation { case diagnostic, welcome, service, speaker }
+
 @MainActor
 final class RestaurantScene: ObservableObject {
     @Published private(set) var ready = false
@@ -20,6 +22,13 @@ final class RestaurantScene: ObservableObject {
     @Published private(set) var clipSummary = "Loading"
     @Published private(set) var assetSummary = "Loading"
 
+    @Published private(set) var serviceSummary = "Guests arrive, settle in, and enjoy their food."
+    private var presentation: RestaurantPresentation = .diagnostic
+    private var serviceClock = ServiceClock()
+    private var servicePivots: [Entity] = []
+    private var serviceMotions: [Int: PreviewMotion] = [:]
+    private var servicePlayback: [Int: AnimationPlaybackController] = [:]
+    private var meals: [Entity] = []
     private weak var view: ARView?
     private var root = AnchorEntity(world: .zero)
     private var actors = Entity()
@@ -57,6 +66,8 @@ final class RestaurantScene: ObservableObject {
         loading?.cancel()
         subscription?.cancel()
         subscription = nil
+        servicePlayback.values.forEach { $0.stop() }
+        servicePlayback.removeAll()
         controllers.forEach { $0.stop() }
         controllers.removeAll()
         view?.scene.anchors.removeAll()
@@ -72,10 +83,13 @@ final class RestaurantScene: ObservableObject {
         ready = false
         errorMessage = nil
         subscription?.cancel()
+        servicePlayback.values.forEach { $0.stop() }
+        servicePlayback.removeAll()
         controllers.forEach { $0.stop() }
         controllers.removeAll()
         view.scene.anchors.removeAll()
         root = AnchorEntity(world: .zero)
+        meals.removeAll()
         actors = Entity()
         elapsed = 0
         statsTime = 0
@@ -103,7 +117,7 @@ final class RestaurantScene: ObservableObject {
             createRoom()
             root.addChild(actors)
             view.scene.addAnchor(root)
-            rebuildActors()
+            if presentation == .diagnostic { rebuildActors() } else { buildServiceActors() }
             clipSummary = "3 characters · idle ✓ · walk ✓ · sit ✓"
             assetSummary = "\(templates.count) models · 3 characters · 6 food props"
             subscription = view.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
@@ -121,14 +135,33 @@ final class RestaurantScene: ObservableObject {
         }
     }
 
-    func setMode(_ mode: PreviewMotion) { self.mode = mode; rebuildActors() }
+    func setMode(_ mode: PreviewMotion) {
+        guard self.mode != mode else { return }
+        self.mode = mode
+        if presentation == .diagnostic { rebuildActors() }
+    }
+    func setPresentation(_ value: RestaurantPresentation) {
+        guard presentation != value else { return }
+        presentation = value
+        if ready { buildServiceActors() }
+    }
     func setActorCount(_ count: Int) { actorCount = count == 6 ? 6 : 3; rebuildActors() }
     func togglePause() { userPaused.toggle(); updatePlayback() }
     func setActive(_ active: Bool) { self.active = active; updatePlayback() }
     func setPresentationPaused(_ value: Bool) { presentationPaused = value; updatePlayback() }
-    func setReducedMotion(_ value: Bool) { reducedMotion = value; updatePlayback() }
+    func setReducedMotion(_ value: Bool) {
+        guard reducedMotion != value else { return }
+        reducedMotion = value
+        if ready && presentation != .diagnostic { applyServicePose() }
+        updatePlayback()
+    }
 
     private func updatePlayback() {
+        for (index, controller) in servicePlayback {
+            if userPaused || !active || reducedMotion || presentationPaused || (presentation == .speaker && index != 0) {
+                controller.pause()
+            } else { controller.resume() }
+        }
         for controller in controllers {
             if userPaused || !active || reducedMotion || presentationPaused { controller.pause() } else { controller.resume() }
         }
@@ -176,6 +209,11 @@ final class RestaurantScene: ObservableObject {
             statsFrames = 0
             statsTime = 0
         }
+        if presentation != .diagnostic {
+            serviceClock.advance(delta, active: active && presentation == .service, paused: userPaused || presentationPaused, reducedMotion: reducedMotion)
+            if presentation == .service && !userPaused && !presentationPaused && !reducedMotion { applyServicePose() }
+            return
+        }
         guard !userPaused, !reducedMotion, !presentationPaused, mode == .walk else { return }
         elapsed += Float(min(delta, 0.1))
         for (index, actor) in actors.children.enumerated() {
@@ -191,10 +229,70 @@ final class RestaurantScene: ObservableObject {
         }
     }
 
+    private func buildServiceActors() {
+        guard templates["sam-idle"] != nil else { return }
+        controllers.forEach { $0.stop() }; controllers.removeAll()
+        servicePlayback.values.forEach { $0.stop() }; servicePlayback.removeAll()
+        actors.children.removeAll(); servicePivots.removeAll(); serviceMotions.removeAll()
+        for role in RestaurantCharacter.allCases {
+            let pivot = Entity(); pivot.name = role.rawValue
+            servicePivots.append(pivot); actors.addChild(pivot)
+        }
+        applyServicePose()
+        meshCount = countModels(root)
+    }
+
+    private func setServiceMotion(_ motion: PreviewMotion, actor index: Int) {
+        guard serviceMotions[index] != motion else { return }
+        let role = RestaurantCharacter.allCases[index]
+        guard let template = templates[role.asset(for: motion)], let reference = templates[role.asset(for: .idle)] else { return }
+        servicePlayback[index]?.stop(); servicePlayback[index] = nil
+        let pivot = servicePivots[index]; pivot.children.removeAll()
+        let character = template.clone(recursive: true)
+        // Same bind-space scale and ground offset for every clip; never resize a seated pose.
+        let bounds = reference.visualBounds(relativeTo: reference)
+        let scale = Float(0.95) / max(bounds.extents.y, 0.001)
+        character.scale = SIMD3(repeating: scale)
+        character.position = [-bounds.center.x * scale, -bounds.min.y * scale, -bounds.center.z * scale]
+        pivot.addChild(character)
+        if let animation = character.availableAnimations.first {
+            let playback = character.playAnimation(animation.repeat(), transitionDuration: 0.15)
+            playback.speed = motion == .walk ? ServiceChoreography.walkingSpeed / 0.45 : 1
+            servicePlayback[index] = playback
+        }
+        serviceMotions[index] = motion
+        updatePlayback()
+    }
+
+    private func applyServicePose() {
+        guard servicePivots.count == 3 else { return }
+        setServiceMotion(.idle, actor: 0)
+        let sam = presentation == .speaker ? FloorPoint(x: 0.15, z: 0.95) : ServiceChoreography.sam
+        servicePivots[0].position = [sam.x, 0, sam.z]
+        servicePivots[0].orientation = simd_quatf(angle: presentation == .speaker ? 0.35 : 0, axis: [0,1,0])
+        var captions: [String] = []
+        for guest in 0..<2 {
+            let pose = presentation == .service && !reducedMotion
+                ? ServiceChoreography.pose(guest: guest, seconds: serviceClock.seconds)
+                : ServiceChoreography.tableau(guest: guest)
+            let index = guest + 1, pivot = servicePivots[guest + 1]
+            pivot.isEnabled = pose.visible
+            setServiceMotion(pose.stage.walking ? .walk : pose.stage.seated ? .sit : .idle, actor: index)
+            pivot.position = [pose.position.x, 0, pose.position.z]
+            pivot.orientation = simd_quatf(angle: pose.heading, axis: [0,1,0]) * simd_quatf(angle: pose.reactionTilt, axis: [1,0,0])
+            if meals.indices.contains(guest) { meals[guest].isEnabled = pose.foodVisible }
+            captions.append("Guest \(guest + 1): \(pose.stage.caption.lowercased())")
+        }
+        let summary = reducedMotion ? "Guests are seated. Sam is at pickup. Movement is off." : captions.joined(separator: " · ")
+        if serviceSummary != summary { serviceSummary = summary }
+    }
+
     private func createRoom() {
         let camera = PerspectiveCamera()
         camera.camera.fieldOfViewInDegrees = 35
-        camera.look(at: [0, 0.3, 0], from: [4.8, 6.2, 8.4], relativeTo: nil)
+        if presentation == .speaker {
+            camera.look(at: [0.15, 0.55, 0.7], from: [2.3, 2.3, 4.3], relativeTo: nil)
+        } else { camera.look(at: [0, 0.3, 0], from: [4.8, 6.2, 8.4], relativeTo: nil) }
         root.addChild(camera)
         let light = DirectionalLight()
         light.light.intensity = 1400
@@ -243,18 +341,20 @@ final class RestaurantScene: ObservableObject {
         }
         place("table", height: 0.60, at: [-0.6,0,-0.15])
         place("table", height: 0.60, at: [1.05,0,0.15])
-        place("chair", height: 0.75, at: [-0.6,0,-0.78])
+        place("chair", height: 0.75, at: [-0.6,0,-0.83])
         place("chair", height: 0.75, at: [1.05,0,-0.48])
         place("plant", height: 0.83, at: [-1.8,0,-1.6])
         box(size: [0.30,0.035,0.24], position: [-0.6,0.61,-0.15], color: red)
         box(size: [0.30,0.035,0.24], position: [1.05,0.61,0.15], color: red)
         // Food uses width-normalized footprints so thin plates keep sensible proportions.
-        let burgerPlate = placeProp("plate", width: 0.42, at: [-0.6,0.63,-0.15])
-        placeProp("burger", width: 0.25, at: [-0.6,burgerPlate + 0.003,-0.15])
-        placeProp("fries", width: 0.17, at: [-0.28,0.61,-0.24])
-        let pizzaPlate = placeProp("plate", width: 0.46, at: [1.05,0.63,0.15])
-        placeProp("pizza", width: 0.36, at: [1.05,pizzaPlate + 0.003,0.15])
-        placeProp("frappe", width: 0.14, at: [1.35,0.61,0.04])
+        let firstMeal = Entity(); root.addChild(firstMeal); meals.append(firstMeal)
+        let secondMeal = Entity(); root.addChild(secondMeal); meals.append(secondMeal)
+        let burgerPlate = placeProp("plate", width: 0.42, at: [-0.6,0.63,-0.15], parent: firstMeal)
+        placeProp("burger", width: 0.25, at: [-0.6,burgerPlate + 0.003,-0.15], parent: firstMeal)
+        placeProp("fries", width: 0.17, at: [-0.28,0.61,-0.24], parent: firstMeal)
+        let pizzaPlate = placeProp("plate", width: 0.46, at: [1.05,0.63,0.15], parent: secondMeal)
+        placeProp("pizza", width: 0.36, at: [1.05,pizzaPlate + 0.003,0.15], parent: secondMeal)
+        placeProp("frappe", width: 0.14, at: [1.35,0.61,0.04], parent: secondMeal)
         placeProp("bag", width: 0.25, at: [0.50,0.70,-1.5])
 
     }
@@ -275,14 +375,14 @@ final class RestaurantScene: ObservableObject {
     }
 
     @discardableResult
-    private func placeProp(_ name: String, width: Float, at position: SIMD3<Float>) -> Float {
+    private func placeProp(_ name: String, width: Float, at position: SIMD3<Float>, parent: Entity? = nil) -> Float {
         guard let source = templates[name] else { return position.y }
         let instance = source.clone(recursive: true)
         let bounds = instance.visualBounds(relativeTo: instance)
         let scale = width / max(max(bounds.extents.x, bounds.extents.z), 0.001)
         instance.scale = SIMD3(repeating: scale)
         instance.position = position + [-bounds.center.x * scale, -bounds.min.y * scale, -bounds.center.z * scale]
-        root.addChild(instance)
+        (parent ?? root).addChild(instance)
         return position.y + bounds.extents.y * scale
     }
 

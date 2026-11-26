@@ -398,21 +398,22 @@
       "id": "rushhour--restaurant-geometry",
       "pack": "original-project",
       "source_path": "ios/RushHour/RestaurantScene.swift",
-      "source_sha256": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
+      "source_sha256": "1e2d535e35c7f9082c473b06cf58749fcfd3f716bd8443909d7a7805eefb3e74",
       "license": "Original project work; no public open-source license selected",
       "status": "used",
       "runtime_used": true,
       "output_path": "ios/RushHour/RestaurantScene.swift",
-      "output_sha256": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
+      "output_sha256": "1e2d535e35c7f9082c473b06cf58749fcfd3f716bd8443909d7a7805eefb3e74",
       "purpose": "Original procedural floor, checker tiles, walls/trim, window, door/handle, entrance mat, awning, menu lines and table mats",
       "modifications": [
         "Created/updated for T02 using native primitives; no third-party artwork copied",
-        "T03 adds loader failure injection; room geometry itself unchanged"
+        "T03 adds loader failure injection; room geometry itself unchanged",
+        "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue"
       ],
       "conversion_tool": null,
-      "verification": "T07 service/feedback rendering and scene/asset regression checks; models/geometry unchanged, view-lifecycle guard updated.",
+      "verification": "T08 native build, scene/UI review and route checks; docs/evidence/T08/validation.json",
       "runtime_settings": "docs/design/tokens.json",
-      "change_record": "docs/changes/2026-11-25-003.json"
+      "change_record": "docs/changes/2026-11-26-001.json"
     },
     {
       "id": "rushhour--interface-shapes",
@@ -443,24 +444,25 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08"
+          "sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
-          "sha256": "27d365ca6b269752fccbd4553328c839868079cdeaa90340a5370c6e22a2058c"
+          "sha256": "5edf1016d70f52570eb6d00e04edde33e0fe264e5db69d94b6d1905b7c1969f7"
         }
       ],
       "modifications": [
         "T03 original SwiftUI implementation; no external design/art dependency",
-        "T07 connects campaign screens and feedback/review/results; no imported visual resources"
+        "T07 connects campaign screens and feedback/review/results; no imported visual resources",
+        "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue"
       ],
-      "change_record": "docs/changes/2026-11-25-003.json",
+      "change_record": "docs/changes/2026-11-26-001.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
+      "source_sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
+      "output_sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944",
       "conversion_tool": null,
-      "verification": "Native build/model/UI checks and screenshots in docs/evidence/T07/validation.json"
+      "verification": "T08 native build, scene/UI review and route checks; docs/evidence/T08/validation.json"
     },
     {
       "id": "mini-characters--character-male-d",
@@ -571,6 +573,97 @@
       ],
       "verification": "artifacts/demo/metadata.json; visual inspection of all 17 segment midpoints",
       "change_record": "docs/changes/2026-11-25-004.json"
+    },
+    {
+      "id": "rushhour--service-choreography",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": true,
+      "license": "Original project code; no public open-source license selected",
+      "source_path": "ios/RushHour/ServiceChoreography.swift",
+      "source_sha256": "9c60d0e878ef28ef374ce3c930765e1b98f679a2fcb3fdc68d3b84536652de14",
+      "output_path": "ios/RushHour/ServiceChoreography.swift",
+      "output_sha256": "9c60d0e878ef28ef374ce3c930765e1b98f679a2fcb3fdc68d3b84536652de14",
+      "purpose": "Bounded two-guest routes, distinct seats, state timing, food visibility and original root-tilt reaction",
+      "modifications": [
+        "New renderer-only presentation; no Kenney keyframe edits"
+      ],
+      "verification": "tools/tests/ChoreographyChecks.swift; docs/evidence/T08/validation.json",
+      "change_record": "docs/changes/2026-11-26-001.json"
+    },
+    {
+      "id": "rushhour--t08-simulator-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original project screenshots containing registered Kenney CC0 art and Apple system resources; underlying notices retained; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review T08 service, speaker, motion-off and large-text layouts",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T08/small-service.png",
+          "sha256": "9d94ed83bef254ca32a90950c85702b9bc84c1f5e5cfb03d392d586ca35a736f"
+        },
+        {
+          "path": "docs/evidence/T08/small-response.png",
+          "sha256": "ebdbaf8e64be9536f0a10af2dbb3676d9c08184ba83572d22edf6cc22107fc76"
+        },
+        {
+          "path": "docs/evidence/T08/small-served.png",
+          "sha256": "870af7b678e265fb65068711dedb264e247f4931e6c54a2221ace78e8e890433"
+        },
+        {
+          "path": "docs/evidence/T08/small-movement-off.png",
+          "sha256": "6ceb35246000c45881dfccd161f1c42214a3773b5d461cfafcc9701b757202d5"
+        },
+        {
+          "path": "docs/evidence/T08/large-decision-largest-text.png",
+          "sha256": "9e9999114a610e58d02a1a4b498a912fb89f68153060f52d85f8dbe3880f1fe1"
+        },
+        {
+          "path": "docs/evidence/T08/large-speaker.png",
+          "sha256": "12208d291e0fc46e8f372bbdb3fa3e8652ff1db3ae912b4c40c1df1b585f56ee"
+        },
+        {
+          "path": "docs/evidence/T08/large-response.png",
+          "sha256": "b625fc4fd8a20d32d8ae7ad96b661f9b0973fd80a08a6f269d431d80b31549da"
+        },
+        {
+          "path": "docs/evidence/T08/large-service.png",
+          "sha256": "63dbd899f20c50cab8d46fa26473036a4bb57a7aa335ca40b5130d839b4140ab"
+        }
+      ],
+      "source_files": [
+        {
+          "path": "ios/RushHour/ServiceChoreography.swift",
+          "sha256": "9c60d0e878ef28ef374ce3c930765e1b98f679a2fcb3fdc68d3b84536652de14"
+        },
+        {
+          "path": "ios/RushHour/RestaurantScene.swift",
+          "sha256": "1e2d535e35c7f9082c473b06cf58749fcfd3f716bd8443909d7a7805eefb3e74"
+        },
+        {
+          "path": "ios/RushHour/ScreenComponents.swift",
+          "sha256": "5edf1016d70f52570eb6d00e04edde33e0fe264e5db69d94b6d1905b7c1969f7"
+        },
+        {
+          "path": "ios/RushHour/AppShell.swift",
+          "sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944"
+        },
+        {
+          "path": "ios/RushHourUITests/NavigationTests.swift",
+          "sha256": "ae09843f995fb90c22b92f77dcfa0fa5a4db537a20a05cf3b9b69be9aa51a5af"
+        },
+        {
+          "path": "ios/RushHour.xcodeproj/project.pbxproj",
+          "sha256": "ba4d12a935bfd189adee5faf1876671f17619b4af0c30d6136cccfa9aebadbf1"
+        }
+      ],
+      "modifications": [
+        "Captured original simulator screenshots via XCTest; no alteration"
+      ],
+      "verification": "docs/evidence/T08/validation.json",
+      "change_record": "docs/changes/2026-11-26-001.json"
     }
   ]
 }

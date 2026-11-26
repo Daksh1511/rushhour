@@ -60,3 +60,7 @@ T01 simulator build/visual/control results are in [native build notes](NATIVE_BU
 - Replay/history preservation and explicit data deletion behavior.
 
 For each device run record build/commit, device, OS, reproduction steps, expected/observed result and evidence path. Keep large recordings outside Git unless intentionally versioned; link their retained location in the change record. Do not check these items merely because an implementation or test script exists.
+
+## T08 presentation checks
+
+Run `sh tools/check_choreography.sh` for route clearance, distinct seats, speed limits and the paused/background/reduced-motion clock. UI checks `testServiceChoreographyAndSpeaker` and `testMovementOffDialogue` cover served-state captions, background return, full accessible dialogue, motion-off choices and unchanged October cash. Recheck `testJourneyBackAndSelections`, `testLargestTextNavigation` and `testFeedbackRestaurantLoads` after shared-card changes. Evidence and remaining physical-device gates are in [T08 validation](evidence/T08/validation.json).

@@ -113,6 +113,7 @@ final class NavigationTests: XCTestCase {
         let service = app.descendants(matching: .any).matching(identifier: "app-restaurant-caption").firstMatch
         let serviceLoaded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Ready"), object: service)
         XCTAssertEqual(XCTWaiter.wait(for: [serviceLoaded], timeout: 40), .completed)
+        Thread.sleep(forTimeInterval: 6)
         app.swipeUp()
         capture("service-ready", app)
         tapPrimary(app)
@@ -121,9 +122,69 @@ final class NavigationTests: XCTestCase {
         let caption = app.descendants(matching: .any).matching(identifier: "app-restaurant-caption").firstMatch
         let loaded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Ready"), object: caption)
         XCTAssertEqual(XCTWaiter.wait(for: [loaded], timeout: 40), .completed)
+        Thread.sleep(forTimeInterval: 6)
         app.swipeUp()
         capture("feedback-ready", app)
         XCTAssertTrue(app.staticTexts["Service paused · take your time"].exists)
+    }
+
+    @MainActor
+    func testServiceChoreographyAndSpeaker() {
+        let app = launch(); ready(app); tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap(); tapPrimary(app)
+        let summary = app.staticTexts["service-summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 30))
+        let served = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "Guest 1: dining"), object: summary)
+        XCTAssertEqual(XCTWaiter.wait(for: [served], timeout: 70), .completed)
+        Thread.sleep(forTimeInterval: 2) // Inspect rendered dishes after the stage label changes.
+        capture("choreography-served", app)
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Sam · Your shift lead"].waitForExistence(timeout: 10))
+        let full = app.buttons["show-full-message"]
+        if full.waitForExistence(timeout: 2) { reveal(full, app); full.tap() }
+        let dialogue = app.descendants(matching: .any).matching(identifier: "decision-dialogue").firstMatch
+        XCTAssertTrue(dialogue.waitForExistence(timeout: 10))
+        XCTAssertTrue(dialogue.label.contains("Can you cover pickup"))
+        app.swipeDown(); Thread.sleep(forTimeInterval: 6)
+        capture("speaker", app)
+        let choice = app.buttons["choice-help_pickup"]; reveal(choice, app); choice.tap(); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Service paused · take your time"].waitForExistence(timeout: 15))
+        let response = app.descendants(matching: .any).matching(identifier: "choice-response").firstMatch
+        XCTAssertTrue(response.waitForExistence(timeout: 10))
+        XCTAssertTrue(response.label.contains("Thanks"))
+        let caption = app.descendants(matching: .any).matching(identifier: "app-restaurant-caption").firstMatch
+        let loaded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Ready"), object: caption)
+        XCTAssertEqual(XCTWaiter.wait(for: [loaded], timeout: 40), .completed)
+        Thread.sleep(forTimeInterval: 6) // Asset readiness precedes settled simulator Metal output.
+        capture("speaker-response", app)
+    }
+
+    @MainActor
+    func testMovementOffDialogue() {
+        let app = launch(); ready(app)
+        app.buttons["Settings"].tap()
+        let toggle = app.switches["movement-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10)); toggle.tap()
+        back(app); tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap(); tapPrimary(app)
+        let summary = app.staticTexts["service-summary"]
+        let still = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "Movement is off"), object: summary)
+        XCTAssertEqual(XCTWaiter.wait(for: [still], timeout: 35), .completed)
+        Thread.sleep(forTimeInterval: 6); capture("movement-off", app)
+        tapPrimary(app)
+        let dialogue = app.descendants(matching: .any).matching(identifier: "decision-dialogue").firstMatch
+        XCTAssertTrue(dialogue.waitForExistence(timeout: 10))
+        XCTAssertTrue(dialogue.label.contains("Can you cover pickup"))
+        XCTAssertFalse(app.buttons["show-full-message"].exists)
+        let choice = app.buttons["choice-help_pickup"]; reveal(choice, app); choice.tap()
+        XCTAssertTrue(app.buttons["primary-action"].isEnabled); capture("movement-off-choice", app)
+        tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["review-cash"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["review-cash"].label.replacingOccurrences(of: ",", with: "").contains("5120"))
     }
 
     @MainActor private func launch(_ arguments: [String] = []) -> XCUIApplication {
@@ -141,11 +202,19 @@ final class NavigationTests: XCTestCase {
         title("A little place.\nA big first season.", app)
         reachable(app.buttons["primary-action"])
     }
+    @MainActor private func waitForSingleAction(_ app: XCUIApplication) {
+        // During a navigation transition both incoming and outgoing actions can exist.
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            app.buttons.matching(identifier: "primary-action").count == 1
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 15), .completed)
+    }
     @MainActor private func reachable(_ element: XCUIElement) {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: element)
         XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 10), .completed)
     }
     @MainActor private func tapPrimary(_ app: XCUIApplication) {
+        waitForSingleAction(app)
         let button = app.buttons["primary-action"]
         reachable(button)
         XCTAssertTrue(button.isEnabled)
@@ -157,6 +226,7 @@ final class NavigationTests: XCTestCase {
         reachable(button); button.tap()
     }
     @MainActor private func reveal(_ element: XCUIElement, _ app: XCUIApplication) {
+        waitForSingleAction(app)
         for _ in 0..<18 {
             if element.isHittable && element.frame.midY < app.buttons["primary-action"].frame.minY { return }
             app.swipeUp()
