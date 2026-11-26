@@ -1,10 +1,10 @@
 # T05 native scripted adapter
 
-`EngineTypes.swift` defines Codable value types and `RushHourEngine`; `ScriptedEngine.swift` implements it with Foundation only. `AppServices.makeEngine()` is the single engine selection point. The existing `makeCampaignDataSource()` continues to serve the October UI preview; T07 connects engine commands and results to the four-month screens. No screen now claims a playable season or saved progress.
+`EngineTypes.swift` defines Codable value types and `RushHourEngine`; `ScriptedEngine.swift` implements it with Foundation only. `AppServices.makeEngine()` is the single engine selection point. T07 now connects engine commands and results to the four-month screens. The existing `makeCampaignDataSource()` remains an availability/loading fixture gate. Progress is held in memory; no screen claims on-disk saving.
 
 ## T06 content update
 
-The lifecycle and numeric tables below remain unchanged. `SeasonStory.swift` now supplies four distinct chapters, prior-choice callbacks, plan follow-through, immediate responses, review text and three endings. Read [story/handoff](SEASON_STORY.md). Content version is `little-table-season-1`; fixture-version saves fail explicitly as unsupported. The current app preview is still separate until T07.
+The lifecycle and numeric tables below remain unchanged. `SeasonStory.swift` now supplies four distinct chapters, prior-choice callbacks, plan follow-through, immediate responses, review text and three endings. Read [story/handoff](SEASON_STORY.md). Content version is `little-table-season-1`; fixture-version saves fail explicitly as unsupported. T07 now displays this content through the connected campaign screens.
 
 ## Supported scope
 

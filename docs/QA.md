@@ -40,6 +40,10 @@ Run `sh tools/check_engine.sh` for three golden replays, 256 fixture paths, ever
 
 The same engine-check command now validates chapter fields/lengths, both supported plans, prior-choice callbacks, immediate replies, plan/decision review combinations and three endings across 256 paths. Three full generated transcripts were editorially reviewed. Old content-version saves are rejected. [T06 evidence](evidence/T06/validation.json) distinguishes content validation from future screen-layout and device tests.
 
+## T07 connected campaign checks
+
+`sh tools/check_campaign.sh` covers actual app-model lifecycle, Back restoration, selection/disabled behavior, duplicate commands, home/resume, fresh-season reset and availability failures. Updated navigation UI checks exercise all four months and results, plus accessibility XXXL and loading/scene recovery. [T07 evidence](evidence/T07/validation.json) records actual outcomes and screenshots. Existing design/asset UI tests remain separate, unchanged.
+
 ## iOS acceptance checklist
 
 T01 simulator build/visual/control results are in [native build notes](NATIVE_BUILD.md). The following full-app or physical-device gates remain **not run**:

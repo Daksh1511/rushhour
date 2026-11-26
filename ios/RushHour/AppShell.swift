@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct AppShell: View {
-    @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource())
+    @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource(), engine: AppServices.makeEngine())
     @State private var showDesignPreview = false
 
     var body: some View {
@@ -16,9 +16,13 @@ struct AppShell: View {
                 }
                 .navigationDestination(for: AppRoute.self) { route in
                     destination(route).navigationTitle(route.title).navigationBarTitleDisplayMode(.inline)
+                        .navigationBarBackButtonHidden([.feedback, .review, .results].contains(route))
                 }
         }.tint(RushHourTheme.tomato)
             .task { await model.load() }
+            .alert("We couldn’t continue", isPresented: Binding(get: { model.commandError != nil }, set: { _ in })) {
+                Button("Return home") { model.returnHome() }
+            } message: { Text(model.commandError ?? "Please try again.") }
             .sheet(isPresented: $showDesignPreview) {
                 NavigationStack {
                     RestaurantPreview().toolbar {
@@ -37,7 +41,7 @@ struct AppShell: View {
             }
         case .failed:
             ScreenLayout(eyebrow: "A small pause", title: "We couldn’t get things ready.",
-                subtitle: "Your restaurant preview didn’t load. Give it another try.", action: "Try again",
+                subtitle: "Your restaurant didn’t load. Give it another try.", action: "Try again",
                 perform: { Task { await model.load(retry: true) } }) {
                     Text("You can still open History and Settings.").font(.subheadline)
                 }
@@ -50,12 +54,12 @@ struct AppShell: View {
         case .ready:
             ScreenLayout(eyebrow: "One restaurant. Your story.", title: "A little place.\nA big first season.",
                 subtitle: "Good food, a busy room, and a few decisions that make all the difference.",
-                action: "Start preview", perform: model.startPreview) {
+                action: model.campaign == nil ? "Start season" : "Continue season", perform: model.startPreview) {
                     RestaurantCard(movement: model.restaurantMovement)
                     StoryCard {
                         RushHourEyebrow(text: "October → January")
                         Text("Make room for your first rush.").font(.headline)
-                        Text("Meet your team and try an opening-weekend plan.").font(.subheadline)
+                        Text("Guide one small team from October to January.").font(.subheadline)
                     }
                     previewNote
                 }
@@ -77,111 +81,97 @@ struct AppShell: View {
     }
 
     @ViewBuilder private func campaignScreen(_ route: AppRoute, data: CampaignPreviewData) -> some View {
+        let month = model.monthName
         switch route {
         case .scenario:
-            ScreenLayout(eyebrow: "Your first season", title: data.scenario.title, subtitle: data.scenario.summary,
-                action: "See October’s forecast", perform: { model.open(.forecast) }) {
-                    StoryCard {
-                        RushHourEyebrow(text: "The starting point")
-                        ForEach(data.scenario.highlights, id: \.self) { Text($0).font(.body) }
-                    }
+            ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.chapter?.title ?? "Little Table",
+                subtitle: model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
+                    StoryCard { Text("One small team. A season of choices.").font(.headline); Text("Your plan and your response to Sam shape this month.") }
                     previewNote
                 }
         case .forecast:
-            ScreenLayout(eyebrow: "\(data.month) · Look ahead", title: data.forecast,
-                subtitle: "A little preparation goes a long way.", action: "Make a plan", perform: { model.open(.planning) }) {
-                    StoryCard {
-                        RushHourEyebrow(text: "What to watch")
-                        ForEach(data.risks, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-                    }
-                    Text("Sample forecast · opening weekend").font(.caption).foregroundStyle(RushHourTheme.muted)
+            ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
+                action: "Make a plan", perform: { model.open(.planning) }) {
+                    StoryCard { RushHourEyebrow(text: "What to watch"); ForEach(model.forecast?.risks ?? [], id: \.self) { Text($0) } }
+                    Text(SeasonStory.prototypeLabel).font(.caption)
                 }
         case .planning:
-            ScreenLayout(eyebrow: "\(data.month) · Before the doors open", title: "Give your team a plan.",
-                subtitle: "Choose where to focus for the opening rush.", action: "Open for service",
-                actionEnabled: model.selectedPlan != nil, perform: { model.open(.service) }) {
-                    ForEach(data.plans) { plan in
-                        OptionCard(title: plan.title, detail: plan.detail, selected: model.selectedPlanID == plan.id,
-                            enabled: plan.enabled, reason: plan.disabledReason) { model.selectPlan(plan.id) }
+            ScreenLayout(eyebrow: "\(month) · Before service", title: "Give your team a plan.",
+                action: "Open for service", actionEnabled: model.selectedPlan != nil, perform: { model.open(.service) }) {
+                    ForEach(model.plans, id: \.id) { plan in
+                        OptionCard(title: plan.title, detail: plan.detail, selected: model.selectedPlanID == plan.id) { model.selectPlan(plan.id) }
                             .accessibilityIdentifier("plan-\(plan.id)")
                     }
-                    Text(model.selectedPlan == nil ? "Select a plan to continue." : "You can come back and change this preview plan.")
-                        .font(.caption).foregroundStyle(RushHourTheme.muted)
+                    Text("You can change your plan before confirming a reply to Sam.").font(.caption)
                 }
         case .service:
-            ScreenLayout(eyebrow: "\(data.month) · Opening weekend", title: "The lunch rush is on.",
+            ScreenLayout(eyebrow: "\(month) · Service", title: "The team is on the floor.",
                 action: "Hear Sam’s request", perform: { model.open(.decision) }) {
                     RestaurantCard(movement: model.restaurantMovement, serving: true)
-                    StoryCard {
-                        RushHourEyebrow(text: "Your focus")
-                        Text(model.selectedPlan?.title ?? "Your team is ready").font(.headline)
-                        Text("Sam is watching the pickup counter. Take a moment to hear what the team needs.").font(.subheadline)
-                    }
+                    StoryCard { RushHourEyebrow(text: "Your focus"); Text(model.selectedPlan?.title ?? "").font(.headline); Text(model.selectedPlan?.detail ?? "") }
                 }
         case .decision:
-            ScreenLayout(eyebrow: "\(data.month) · A moment with your team", title: "Your team needs you.",
-                action: "Review October", actionEnabled: model.selectedChoice != nil, perform: { model.open(.review) }) {
-                    RestaurantCard(movement: model.restaurantMovement, paused: true)
+            ScreenLayout(eyebrow: "\(month) · Team decision", title: "Your team needs you.",
+                action: "Confirm reply", actionEnabled: model.selectedChoice != nil, perform: { model.open(.feedback) }) {
                     StoryCard {
-                        Text(data.speaker).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
-                        Text(data.role).font(.caption).foregroundStyle(RushHourTheme.muted)
-                        Text("“\(data.request)”").font(.title3).fixedSize(horizontal: false, vertical: true)
+                        Text("Sam · Your shift lead").font(.headline)
+                        Text(model.campaign?.pendingDecision?.body ?? "").font(.title3)
                     }
-                    ForEach(data.choices) { choice in
-                        OptionCard(title: choice.title, detail: choice.detail, selected: model.selectedChoiceID == choice.id) {
-                            model.selectChoice(choice.id)
-                        }.accessibilityIdentifier("choice-\(choice.id)")
+                    ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
+                        OptionCard(title: choice.label, detail: choice.detail, selected: model.selectedChoiceID == choice.id,
+                            enabled: choice.enabled, reason: choice.disabledReason) { model.selectChoice(choice.id) }
+                            .accessibilityIdentifier("choice-\(choice.id)")
                     }
-                    if let choice = model.selectedChoice {
-                        StoryCard {
-                            RushHourEyebrow(text: "Sam’s response")
-                            Text("“\(choice.response)”").fixedSize(horizontal: false, vertical: true)
-                        }.accessibilityIdentifier("choice-response")
-                    } else {
-                        Text("Choose a reply to continue. Service waits for you.").font(.caption).foregroundStyle(RushHourTheme.muted)
-                    }
+                    Text("Service is paused. Confirming commits your reply for this month.").font(.caption)
+                }
+        case .feedback:
+            ScreenLayout(eyebrow: "\(month) · Sam’s response", title: "A moment with your team.",
+                action: "Review the month", perform: { model.open(.review) }) {
+                    StoryCard { Text(model.campaign?.decisionHistory.last?.choiceLabel ?? "").font(.headline); Text("“\(model.campaign?.decisionHistory.last?.resultSummary ?? "")”").font(.title3).accessibilityIdentifier("choice-response") }
+                    RestaurantCard(movement: model.restaurantMovement, paused: true)
                 }
         case .review:
-            ScreenLayout(eyebrow: "\(data.month) · Monthly review", title: "One rush. A little wiser.",
-                subtitle: "Take a moment to look back at your opening weekend.", action: "Preview season results", perform: { model.open(.results) }) {
-                    StoryCard {
-                        RushHourEyebrow(text: "The plan you chose")
-                        Text(model.selectedPlan?.title ?? "").font(.headline)
-                        Text(model.selectedPlan?.detail ?? "").font(.subheadline)
+            ScreenLayout(eyebrow: "\(month) · Monthly review", title: "One month. A little wiser.",
+                action: model.campaign?.phase == "complete" ? "See season results" : "Continue to next month",
+                perform: { model.open(model.campaign?.phase == "complete" ? .results : .scenario) }) {
+                    if let review = model.campaign?.monthReviews.last {
+                        StoryCard { ForEach(review.explanations, id: \.id) { Text($0.summary) } }
+                        StoryCard {
+                            Text(SeasonStory.prototypeLabel).font(.caption)
+                            Text("Cash: $\(review.cashEnd)").font(.headline).accessibilityIdentifier("review-cash")
+                            Text("Month profit: $\(review.profit)")
+                            Text("Guest review: \(review.reviewsEnd, specifier: "%.1f") / 5")
+                        }
                     }
-                    StoryCard {
-                        RushHourEyebrow(text: "Your moment with Sam")
-                        Text(model.selectedChoice?.title ?? "").font(.headline)
-                        Text(model.selectedChoice?.response ?? "").font(.subheadline)
-                    }
-                    Text("Preview review · season figures will appear here in the full game.")
-                        .font(.caption).foregroundStyle(RushHourTheme.muted)
                 }
         case .results:
-            ScreenLayout(eyebrow: "Season results · Preview", title: "Small choices.\nA season of stories.",
-                subtitle: "Your season summary will bring together the decisions, lessons, and moments that made Little Table yours.",
-                action: "Back to the restaurant", perform: model.returnHome) {
-                    StoryCard {
-                        RushHourEyebrow(text: "Your October preview")
-                        Text(model.selectedPlan?.title ?? "").font(.headline)
-                        Text(model.selectedChoice?.title ?? "").font(.subheadline)
+            if let result = model.seasonResult {
+                ScreenLayout(eyebrow: "October → January · Season complete", title: result.goalOutcome.headline,
+                    action: "Start a new season", perform: model.newSeason) {
+                        StoryCard { ForEach(result.goalOutcome.details, id: \.self) { Text($0) } }
+                        StoryCard {
+                            Text(SeasonStory.prototypeLabel).font(.caption)
+                            Text("Final cash: $\(result.final.cash)").font(.headline).accessibilityIdentifier("final-cash")
+                            Text("Season profit: $\(result.final.profitSeason)")
+                            Text("Prototype score: \(result.score.total) / 100")
+                        }
+                        ForEach(result.monthlyProfit, id: \.month) { item in
+                            StoryCard { Text(item.month.uppercased()).font(.headline); Text("Profit $\(item.profit) · Cash $\(item.cashEnd)") }
+                        }
+                        Button("Back to the restaurant", action: model.returnHome).frame(minHeight: 44)
+                        previewNote
                     }
-                    StoryCard {
-                        Text("The rest of the season is ahead.").font(.headline)
-                        Text("November, December, and January will follow. Full-season results are coming next.").font(.subheadline)
-                    }
-                    previewNote
-                }
+            }
         case .history, .settings: EmptyView()
         }
     }
 
     private var history: some View {
         ScreenLayout(eyebrow: "Your past seasons", title: "Your story starts here.",
-            subtitle: "Completed seasons will appear here. Preview sessions aren’t saved.",
+            subtitle: "Saved seasons will appear here once local saving is available.",
             action: "Back to the restaurant", perform: model.returnHome) {
                 StoryCard {
-                    Text("No completed seasons yet").font(.headline).accessibilityIdentifier("history-empty")
+                    Text("No saved seasons yet").font(.headline).accessibilityIdentifier("history-empty")
                     Text("Every restaurant has a first day.").font(.subheadline)
                 }
             }
@@ -197,7 +187,7 @@ struct AppShell: View {
             }
             StoryCard {
                 Text("Playing as a guest").font(.headline)
-                Text("No sign-in needed. Local saving is coming in a later version; this preview starts fresh when you reopen it.")
+                Text("No sign-in needed. Local saving is coming in a later version; this version starts fresh when you reopen it.")
                     .font(.subheadline)
             }
             StoryCard {
@@ -213,7 +203,7 @@ struct AppShell: View {
     }
 
     private var previewNote: some View {
-        Text("A first look · this preview does not save season progress.")
+        Text("Play through the season · progress lasts only while the app is open.")
             .font(.caption).foregroundStyle(RushHourTheme.muted).fixedSize(horizontal: false, vertical: true)
     }
 }

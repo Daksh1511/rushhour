@@ -1,0 +1,464 @@
+{
+  "task": "T07",
+  "date": "2026-11-25",
+  "result": "passed",
+  "base_commit": "ec385b628ee2684115b183f77f1460af67ceee32",
+  "checks": [
+    {
+      "check": "App-model lifecycle",
+      "result": "passed",
+      "command": "sh tools/check_campaign.sh",
+      "notes": "PASS: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery"
+    },
+    {
+      "check": "Engine/story regression",
+      "result": "passed",
+      "command": "sh tools/check_engine.sh",
+      "notes": "PASS: 17264 assertions; 3 golden replays; 256 complete fixture paths; every phase save/resume; errors, restart, seed independence and opaque JSON preservation."
+    },
+    {
+      "check": "Native Debug build and simulator UI",
+      "result": "passed",
+      "notes": "Nine distinct device/method cases accepted (including the asset-controls regression): five NavigationTests on iPhone 17e assembled from initial recovery/large-text passes plus corrected journey/empty-state rerun; full four-month journey also passes on iPhone 18 Pro Max. After the lifecycle fix: full-season journey rerun on large iPhone, asset-controls/recovery/feedback checks rerun on small iPhone, and service/feedback screenshots verified on large iPhone. iOS 27.2 simulator; not minimum-OS or physical-device evidence."
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Service, decision, committed feedback, monthly figures and final results reviewed at both sizes; accessibility XXXL can scroll while primary actions remain reachable."
+    },
+    {
+      "check": "Repository guards and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, JSON, local links, 33-file staged change coverage, skill parity and diff whitespace checks passed."
+    },
+    {
+      "check": "Physical iPhone, full VoiceOver, sustained scene performance, persistence and final choreography",
+      "result": "not_run",
+      "notes": "Open gates; no local saves or complete service choreography are claimed."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "First full-season UI run",
+      "result": "failed",
+      "reason": "The test looked for a mixed-case month eyebrow, but RushHourEyebrow renders uppercase. Four other methods passed.",
+      "resolution": "Use the displayed uppercase month label. Also update the empty-state negative assertion from the retired Start preview label to Start season. Corrected full journey and empty-state rerun pass.",
+      "initial_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+              "deviceName": "iPhone 17e",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 4,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1795594272.444,
+        "passedTests": 4,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1795594125.057,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed",
+            "targetName": "RushHourUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "NavigationTests/testJourneyBackAndSelections()",
+            "testIdentifierURL": "test://com.apple.xcode/RushHour/RushHourUITests/NavigationTests/testJourneyBackAndSelections",
+            "testName": "testJourneyBackAndSelections()"
+          }
+        ],
+        "title": "Test - RushHour",
+        "topInsights": [],
+        "totalTestCount": 5
+      }
+    },
+    {
+      "attempt": "Service scene visual verification",
+      "result": "failed",
+      "reason": "The larger iPhone reported Ready but displayed a blank service viewport, even after waiting for model readiness. Initial timing-only explanation was insufficient.",
+      "resolution": "Guard detach by the actual ARView identity and wait for cancelled prior loading before reattachment. Service art is visible after the fix; verify final lifecycle, full journey and small scene regression runs. No model binaries or camera placement changed."
+    }
+  ],
+  "test_runs": [
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795628682.342,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795628511.333,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795628718.364,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795628539.936,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795628776.103,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795628742.825,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795628879.916,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795628813.504,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795629008.491,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795628937.89,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "C3B9692B-BEF3-4CB3-99A8-9D46A6D24271",
+            "deviceName": "iPhone 17e",
+            "modelName": "iPhone 17e",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 3,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795643894.092,
+      "passedTests": 3,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795643777.095,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 3
+    },
+    {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "3C794E08-53E6-4185-9D93-80350FF62BA4",
+            "deviceName": "iPhone 18 Pro Max",
+            "modelName": "iPhone 18 Pro Max",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "RushHour \u00b7 Built with macOS 26.6.2",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1795643963.39,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795643777.309,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - RushHour",
+      "topInsights": [],
+      "totalTestCount": 1
+    }
+  ],
+  "accepted_distinct_device_test_cases": 9,
+  "screenshots": [
+    {
+      "path": "docs/evidence/T07/small-navigation-review-largest-text.png",
+      "sha256": "d1ab599e46de2d902ff51ed883ff3662a40165ea72099df866d2c354bf6188e9",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "attachment": "navigation-review-largest-text_0_EC5047BF-6123-4285-AB1C-AF579F5D2B37.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-feedback-largest-text.png",
+      "sha256": "356ed35c9e93abe87186fb54a8a99b77596cb5a75a9a494576282839c04496e0",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "attachment": "navigation-feedback-largest-text_0_DEF70C6A-DAA6-451B-8318-BEED7A0E26EF.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-decision-largest-text.png",
+      "sha256": "cff665f651670b996f317555bcbde36ff5c5494e911523d7f28cc4419db82929",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "attachment": "navigation-decision-largest-text_0_2F1182EF-48F4-47C9-951E-671031800023.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-results.png",
+      "sha256": "ed40a067da93a33276b529f909022a8cd923b9355a585c1fab8379794f30ee39",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-results_0_01566BD6-4DB9-48A7-BE6A-824C1FA27DB0.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-review-3.png",
+      "sha256": "f0363774efdd983a621f0cf51a20a69aadd0b33d78dd620e6a4f24dcaa7ce144",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-review-3_0_22012EB7-41E6-4FE2-B343-3178882B1F3C.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-review-0.png",
+      "sha256": "c2e257879b8ed6f956991812e1928e1e8ac47881e8ad449bfd40bec2fb7c5697",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-review-0_0_9C859E79-1624-42FA-AB03-68064EFBB987.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-decision.png",
+      "sha256": "7124cfc8fc3db77de5f41567b00fde16f1bf13ddf870ec63b400e0019ad10e44",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-decision_0_2529D01C-3B3F-4DBE-88B6-980ED85FFD6D.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-service.png",
+      "sha256": "c59b1055d5e36178763f704a3abd4f2f7e713f0db9ed85baad0dba83a74b61ce",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-service_0_CE825527-E170-4146-898C-56A5775F80A1.png"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-results.png",
+      "sha256": "9e4c494ee143675bdc94538f5768ef31975609fde80f807164e5bdc80a1664ae",
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-results_0_6C2C5C6F-F5C7-44DD-A397-371EA3604E67.png"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-review-3.png",
+      "sha256": "54e8b6cbb93b9b29bd21a9ee32061ace1686f98c5c134fc39f1ad9ebf8fc8e97",
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testJourneyBackAndSelections()",
+      "attachment": "navigation-review-3_0_9BC495D9-5F48-4862-8D46-948D9EA0294B.png"
+    },
+    {
+      "path": "docs/evidence/T07/small-navigation-feedback-ready.png",
+      "sha256": "c8047b08db6bbf7efd1b5774b3c959e28b99b6b3131cac2d74298dab4eae7a6b",
+      "device": "iPhone 17e",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "attachment": "navigation-feedback-ready_0_05ADC10D-37AC-4B00-AC28-9CE053F8A12C.png"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-feedback-ready.png",
+      "sha256": "9ca4ff3f26fe5067451b5c53aa03f39b9bf074f708be1748d052422e7a3b2642",
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "attachment": "navigation-feedback-ready_0_F94BD6FD-87C9-4E93-AF95-0B9EE45175F6.png"
+    },
+    {
+      "path": "docs/evidence/T07/large-navigation-service-ready.png",
+      "sha256": "c65a619db59169387ce330bcbec5f847de2971bc03069bde423115113862bcda",
+      "device": "iPhone 18 Pro Max",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "attachment": "navigation-service-ready_0_F10B576D-5561-4D00-AAC6-B0BE13B6065D.png"
+    }
+  ],
+  "source_sha256": {
+    "ios/RushHour/RestaurantScene.swift": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
+    "ios/RushHour/AppModel.swift": "b536d6c0eeae1de11de8bce3ab8ea149384ad11b8c30fb35625a911f04edbc52",
+    "ios/RushHour/AppShell.swift": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
+    "ios/RushHourUITests/NavigationTests.swift": "5bd02fa84a071e60d703a02fc4d1dc01ed4814cb571f577b8328ae60b7b65dd1",
+    "tools/check_campaign.sh": "956e1c2f375f3d6713ca86c94d6660541d24f67006a32e751ee8d3d24bbff827",
+    "tools/tests/CampaignChecks.swift": "9c30dd422937463f574b20c70fe35fc83f61ea4a196dc9d7847d1eb64c702aca"
+  },
+  "scope": "Connected four-month in-memory campaign; engine/story/numeric outcomes and model binaries unchanged; ARView lifecycle corrected. No new third-party resources."
+}

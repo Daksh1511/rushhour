@@ -4,19 +4,19 @@ Updated November 25, 2026, America/Chicago.
 
 ## Current milestone
 
-T06 supplies a coherent October–January story: opening, rainy lunches, winter market and a January routine. Plans and Sam’s decisions carry forward through callbacks, immediate replies, monthly reviews and three convergent endings. All 256 paths pass content and engine checks; three full transcripts were editorially reviewed. See [story and screen handoff](SEASON_STORY.md) and [evidence](evidence/T06/validation.json).
+T07 connects the full October–January story to the native app: monthly introduction, forecast, plan, live restaurant, decision, immediate reply, review and final authored results. Views display adapter values and never calculate outcomes. Back restores uncommitted checkpoints; confirming a reply commits it and moves to feedback. Duplicate commands are guarded. See [navigation guide](NAVIGATION.md) and [evidence](evidence/T07/validation.json).
 
-The adapter uses content version `little-table-season-1`; previous fixture saves fail explicitly as unsupported. Authored numeric outcomes are unchanged and labelled prototype values. No production simulation, new assets or contract edits.
+Progress and movement preferences last while the app stays open. Welcome resumes the current season; results can start a fresh one. No local disk saves, saved history, accounts or production simulation. All figures are labelled prototype values. Story version remains `little-table-season-1` and the frozen contract is unchanged.
 
-The visible app still uses the original October preview and T04 cast/food. Story and engine compile into Xcode but are not yet connected to the campaign screens. No disk saves. Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. `sh tools/check_engine.sh` runs engine/content checks separately from Command-U UI tests.
+Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. Command-U runs UI checks; `sh tools/check_campaign.sh` and `sh tools/check_engine.sh` run model/engine checks.
 
 ## Next task
 
-T07: connect introduction → forecast → plan → service → decision → feedback → review across all four months and show the ending. Use adapter data and the T06 handoff; preserve correct Back/disabled/double-tap behavior. T08 handles service choreography; T09 adds local saves. Physical-iPhone performance remains pending.
+T08: replace diagnostic walking lanes with restaurant choreography and speaker presentation. T09 adds local saves/resume/history. Physical-iPhone performance and final accessibility audit remain pending.
 
 ## Working decisions
 
-- SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, fixed camera, cream/red palette.
-- Guest play; no voice, accounts/cloud service or external runtime packages.
-- Active branch: `feature/T06-season-story`; private remote `Daksh1511/rushhour`.
-- Daily checkpoint remains a safeguard for completed changes, with no automatic main merge.
+- Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette, fixed camera.
+- Guest play; no voice, account/cloud service or external runtime packages.
+- Active branch: `feature/T07-campaign-screens`; private remote `Daksh1511/rushhour`.
+- Daily checkpoint remains a safeguard; no automatic main merge.

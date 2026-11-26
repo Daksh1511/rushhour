@@ -1,6 +1,6 @@
 # Open RushHour in Xcode
 
-## Run the preview
+## Run the campaign
 
 1. Open `APP/ios/RushHour.xcodeproj` in Xcode. The folder is already initialized.
 2. Choose the **RushHour** scheme and an **iPhone simulator**, such as iPhone 18 Pro.
@@ -9,6 +9,10 @@
 All models are bundled. No npm, CocoaPods, API key, account service or Blender step is required. The first simulator boot or shader load may take longer than subsequent launches. If the selected destination is a real phone, switch to a simulator for the simplest first run.
 
 For a physical iPhone later, select the RushHour target, **Signing & Capabilities**, then your own development team. Connect and trust the phone and follow Xcode's device setup. The repository intentionally contains no personal team ID, signing certificate or provisioning profile.
+
+## T07 current campaign
+
+Use **Start season** to play October through January. Select a plan, hear Sam’s request, select and confirm a reply, read feedback and review, then advance to the next month. January shows authored results. **Continue season** resumes in-memory progress; **Start a new season** on results resets it. Closing the app loses progress until T09 saves are implemented. [Navigation](NAVIGATION.md) documents Back/commit behavior; [T07 evidence](evidence/T07/validation.json) records checks. Earlier T01–T06 notes below describe historical milestones.
 
 ## T04 current cast and food
 

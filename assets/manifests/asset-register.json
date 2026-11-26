@@ -398,21 +398,21 @@
       "id": "rushhour--restaurant-geometry",
       "pack": "original-project",
       "source_path": "ios/RushHour/RestaurantScene.swift",
-      "source_sha256": "6e98a090a61361d82893e1710c103650b6e686b825fc2660de4a35021e2f987f",
+      "source_sha256": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
       "license": "Original project work; no public open-source license selected",
       "status": "used",
       "runtime_used": true,
       "output_path": "ios/RushHour/RestaurantScene.swift",
-      "output_sha256": "6e98a090a61361d82893e1710c103650b6e686b825fc2660de4a35021e2f987f",
+      "output_sha256": "f4ad719effaefac28e88010f095ab53de29d520ca7b10191f83c428580da2353",
       "purpose": "Original procedural floor, checker tiles, walls/trim, window, door/handle, entrance mat, awning, menu lines and table mats",
       "modifications": [
         "Created/updated for T02 using native primitives; no third-party artwork copied",
         "T03 adds loader failure injection; room geometry itself unchanged"
       ],
       "conversion_tool": null,
-      "verification": "Compiled and reviewed in simulator; evidence in docs/evidence/T02",
+      "verification": "T07 service/feedback rendering and scene/asset regression checks; models/geometry unchanged, view-lifecycle guard updated.",
       "runtime_settings": "docs/design/tokens.json",
-      "change_record": "docs/changes/2026-11-24-001.json"
+      "change_record": "docs/changes/2026-11-25-003.json"
     },
     {
       "id": "rushhour--interface-shapes",
@@ -443,7 +443,7 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "6a74fef54d1c1af9b4f745502c6265c413e16fd533a185f23766d80947809a59"
+          "sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
@@ -451,15 +451,16 @@
         }
       ],
       "modifications": [
-        "T03 original SwiftUI implementation; no external design/art dependency"
+        "T03 original SwiftUI implementation; no external design/art dependency",
+        "T07 connects campaign screens and feedback/review/results; no imported visual resources"
       ],
-      "change_record": "docs/changes/2026-11-24-001.json",
+      "change_record": "docs/changes/2026-11-25-003.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "6a74fef54d1c1af9b4f745502c6265c413e16fd533a185f23766d80947809a59",
+      "source_sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "6a74fef54d1c1af9b4f745502c6265c413e16fd533a185f23766d80947809a59",
+      "output_sha256": "3fecbebd6dfe0e8be054d49f319504bbfcd7801c952f31b10653726ac4d36c08",
       "conversion_tool": null,
-      "verification": "Native simulator builds, navigation tests and screenshots in docs/evidence/T03/validation.json"
+      "verification": "Native build/model/UI checks and screenshots in docs/evidence/T07/validation.json"
     },
     {
       "id": "mini-characters--character-male-d",

@@ -24,7 +24,8 @@
         "mode_change": "stop old playback, clone selected template",
         "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
         "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
       "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
       "used_model": "character-male-d.glb",
@@ -43,7 +44,7 @@
         "ios/RushHour/Models/customer-a-idle.usdz",
         "ios/RushHour/Models/customer-b-idle.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-24-001.json"
+      "asset_change_record": "docs/changes/2026-11-25-003.json"
     },
     {
       "behavior": "walking",
@@ -68,7 +69,8 @@
         "mode_change": "stop old playback, clone selected template",
         "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
         "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
       "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
       "used_model": "character-male-d.glb",
@@ -87,7 +89,7 @@
         "ios/RushHour/Models/customer-a-walk.usdz",
         "ios/RushHour/Models/customer-b-walk.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-24-001.json"
+      "asset_change_record": "docs/changes/2026-11-25-003.json"
     },
     {
       "behavior": "seated",
@@ -112,7 +114,8 @@
         "mode_change": "stop old playback, clone selected template",
         "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
         "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast."
+        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
       "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
       "used_model": "character-male-d.glb",
@@ -131,7 +134,7 @@
         "ios/RushHour/Models/customer-a-sit.usdz",
         "ios/RushHour/Models/customer-b-sit.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-24-001.json"
+      "asset_change_record": "docs/changes/2026-11-25-003.json"
     },
     {
       "behavior": "carrying",

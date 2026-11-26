@@ -2,6 +2,10 @@
 
 The public interface in `src/contract/rushhour-contract.ts` is extracted from both supplied build documents. Their interface blocks were compared and matched. Its SHA-256 is stored beside it. Keep the file exact; do not normalize whitespace while claiming an identical hash.
 
+## T07 connected screens
+
+`AppModel(source:engine:)` now applies native engine commands from guarded routes, retains complete state checkpoints before commitment, and exposes adapter forecasts/reviews/results to AppShell. The preview provider remains an initial availability/test-fixture gate only. Numeric values and confirmed replies come from the engine. T12 still needs a presentation mapping for alternate catalog/story metadata; the current introductions and plan-card labels intentionally use the scripted SeasonStory. See [navigation](NAVIGATION.md).
+
 ## T06 content mapping
 
 `SeasonStory` supplies month introductions and supported plan-card labels. Forecast, decision, recorded feedback, monthly explanations and season ending are returned by the adapter. T07 consumes these; it must not copy the old static October preview into the four-month flow. The stable event/template IDs remain unchanged. Content version `little-table-season-1` explicitly rejects prior fixture saves; no migration or file write occurs here. See [screen handoff](SEASON_STORY.md).
