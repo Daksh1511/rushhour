@@ -1,8 +1,11 @@
 import SwiftUI
 
 struct AppShell: View {
-    @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource(), engine: AppServices.makeEngine())
+    @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource(), engine: AppServices.makeEngine(), store: AppServices.makeSaveStore())
     @State private var showDesignPreview = false
+    @State private var selectedHistory: ArchivedSeason?
+    @Environment(\.scenePhase) private var phase
+    @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
 
     var body: some View {
         NavigationStack(path: $model.path) {
@@ -19,10 +22,41 @@ struct AppShell: View {
                         .navigationBarBackButtonHidden([.feedback, .review, .results].contains(route))
                 }
         }.tint(RushHourTheme.tomato)
+            .disabled(!model.canEdit)
+            .overlay {
+                if model.isSaving {
+                    ZStack {
+                        RushHourTheme.cream.opacity(0.75).ignoresSafeArea()
+                        ProgressView("Saving progress…").padding(24).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 20))
+                    }.accessibilityIdentifier("saving-progress")
+                } else if let issue = model.saveIssue {
+                    ScreenLayout(eyebrow: "Your saved season", title: "Let’s keep your progress safe.", subtitle: issue.message) {
+                        if model.canRestoreBackup {
+                            Text("A previous save is available. It may be one step behind. Your original file will be kept.")
+                            Button("Use previous save") { Task { await model.restoreBackup() } }.buttonStyle(RushHourPrimaryButton())
+                        }
+                        Button("Try again") { Task { await model.retrySave() } }.buttonStyle(RushHourPrimaryButton())
+                        Button("Play without saving", action: model.playWithoutSaving).frame(minHeight: 44)
+                        Text("Playing without saving leaves your existing files untouched.").font(.caption)
+                    }.background(RushHourTheme.cream.ignoresSafeArea()).accessibilityIdentifier("save-recovery")
+                }
+            }
+            .onChange(of: phase) { _, value in
+                guard value != .active, model.isSaving, backgroundSave == .invalid else { return }
+                backgroundSave = UIApplication.shared.beginBackgroundTask(withName: "Save season") {
+                    if backgroundSave != .invalid { UIApplication.shared.endBackgroundTask(backgroundSave); backgroundSave = .invalid }
+                }
+                let token = backgroundSave
+                Task {
+                    await model.waitForSave()
+                    if backgroundSave == token && token != .invalid { UIApplication.shared.endBackgroundTask(token); backgroundSave = .invalid }
+                }
+            }
             .task { await model.load() }
             .alert("We couldn’t continue", isPresented: Binding(get: { model.commandError != nil }, set: { _ in })) {
                 Button("Return home") { model.returnHome() }
             } message: { Text(model.commandError ?? "Please try again.") }
+            .sheet(item: $selectedHistory) { entry in historyDetail(entry) }
             .sheet(isPresented: $showDesignPreview) {
                 NavigationStack {
                     RestaurantPreview().toolbar {
@@ -166,14 +200,43 @@ struct AppShell: View {
     }
 
     private var history: some View {
-        ScreenLayout(eyebrow: "Your past seasons", title: "Your story starts here.",
-            subtitle: "Saved seasons will appear here once local saving is available.",
+        ScreenLayout(eyebrow: "Your past seasons", title: model.history.isEmpty ? "Your story starts here." : "A little history.",
+            subtitle: "Completed seasons stay here when you start another.",
             action: "Back to the restaurant", perform: model.returnHome) {
-                StoryCard {
-                    Text("No saved seasons yet").font(.headline).accessibilityIdentifier("history-empty")
-                    Text("Every restaurant has a first day.").font(.subheadline)
+                if model.history.isEmpty {
+                    StoryCard { Text("No saved seasons yet").font(.headline).accessibilityIdentifier("history-empty"); Text("Finish January to save your first season here.") }
+                } else {
+                    Text(model.history.count == 1 ? "1 completed season" : "\(model.history.count) completed seasons").font(.subheadline).accessibilityIdentifier("history-count")
+                    ForEach(Array(model.history.enumerated()).reversed(), id: \.element.id) { index, entry in
+                        Button { selectedHistory = entry } label: {
+                            StoryCard {
+                                Text("Season \(index + 1)").font(.headline)
+                                Text(entry.result.goalOutcome.headline).font(.title3)
+                                Text("Final cash: $\(entry.result.final.cash) · Profit: $\(entry.result.final.profitSeason)")
+                                Text("View season").font(.subheadline.weight(.semibold))
+                            }
+                        }.buttonStyle(.plain).accessibilityIdentifier("history-season-\(entry.id)")
+                    }
                 }
+                if !model.savingEnabled { Text("Playing without saving. New history will be lost when you close the app.").font(.caption) }
             }
+    }
+    private func historyDetail(_ entry: ArchivedSeason) -> some View {
+        NavigationStack {
+            ScreenLayout(eyebrow: "Saved season", title: entry.result.goalOutcome.headline) {
+                StoryCard {
+                    Text(SeasonStory.prototypeLabel).font(.caption)
+                    Text("Final cash: $\(entry.result.final.cash)").font(.headline).accessibilityIdentifier("history-final-cash")
+                    Text("Season profit: $\(entry.result.final.profitSeason)")
+                    Text("Prototype score: \(entry.result.score.total) / 100")
+                    ForEach(entry.result.goalOutcome.details, id: \.self) { Text($0) }
+                }
+                ForEach(model.historyChoices(entry), id: \.eventId) { choice in
+                    StoryCard { RushHourEyebrow(text: choice.month); Text(choice.choiceLabel).font(.headline); Text(choice.resultSummary) }
+                }
+            }.navigationTitle("Season history").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { selectedHistory = nil } } }
+        }
     }
 
     private var settings: some View {
@@ -181,12 +244,12 @@ struct AppShell: View {
             StoryCard {
                 Text("Restaurant movement").font(.headline)
                 Toggle("Animate the restaurant", isOn: $model.restaurantMovement).accessibilityIdentifier("movement-toggle")
-                Text("Applies while the app is open. Your iPhone’s Reduce Motion setting is always respected.")
+                Text("Your preference saves on this iPhone. Your iPhone’s Reduce Motion setting is always respected.")
                     .font(.caption).foregroundStyle(RushHourTheme.muted)
             }
             StoryCard {
                 Text("Playing as a guest").font(.headline)
-                Text("No sign-in needed. Local saving is coming in a later version; this version starts fresh when you reopen it.")
+                Text(model.savingEnabled ? "No sign-in needed. Progress and completed seasons save on this iPhone." : "Playing without saving. This session will be lost when you close the app.")
                     .font(.subheadline)
             }
             StoryCard {
@@ -202,7 +265,7 @@ struct AppShell: View {
     }
 
     private var previewNote: some View {
-        Text("Play through the season · progress lasts only while the app is open.")
+        Text(model.saveNotice ?? (model.savingEnabled ? "Progress saves on this iPhone after each choice and screen change." : "Playing without saving · progress lasts only while the app is open."))
             .font(.caption).foregroundStyle(RushHourTheme.muted).fixedSize(horizontal: false, vertical: true)
     }
 }

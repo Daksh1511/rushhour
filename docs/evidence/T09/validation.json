@@ -1,0 +1,216 @@
+{
+  "task": "T09 local saves, resume and completed-season history",
+  "date": "2026-11-26",
+  "base_commit": "419374f3a57d1ef7aae123236da3c25deb6a2649",
+  "source_sha256": {
+    "ios/RushHour/LocalSaveStore.swift": "df25996d9f5ab35d5c086ae7ae4e2929fb400a11ebc6bdb83f16d519439853e3",
+    "ios/RushHour/AppModel.swift": "e77ad66262fe6dfa326e94c60923d687fd88196e89e0cdeec0aaabfb11f9358d",
+    "ios/RushHour/CampaignData.swift": "91a768e4264fd4ff9d431e6dee2c4b12d746d84beaf68f3fbb20883553342077",
+    "ios/RushHour/LocalArchive.swift": "9287b616cb5644d02b17f74d40584ddc02078e9f2174c5605ab261de243a7ca7",
+    "ios/RushHour/AppShell.swift": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
+    "ios/RushHour.xcodeproj/project.pbxproj": "543e78a10d0d3fce14d6be5efbd0ecaa690a830ba8e938f32b0c5af1b782f940",
+    "ios/RushHourUITests/PersistenceTests.swift": "9ae26d91b0731fdd417e0b637ad720002d929e1ccc4ca79fff2da27d56c69865",
+    "ios/RushHourUITests/NavigationTests.swift": "5079d41ab6af837c38108e3b2537601d5447fd0588a6c00115fa5443359b4153",
+    "tools/tests/PersistenceChecks.swift": "0a3b692db12fe9dadd1c0f84f614a4b242c214163dfab7070bf25ef898898c38"
+  },
+  "toolchain": "Xcode 27.2 (27B52); iOS 27.2 (24B8117) simulators",
+  "checks": {
+    "persistence": "PASS: 346 persistence assertions; two complete replayed seasons; every transition/selection relaunched; backup/corruption/version/storage checks; three real process interruptions; stale-writer protection",
+    "model": "PASS: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery",
+    "engine": "PASS: 17264 assertions; 3 golden replays; 256 complete fixture paths; every phase save/resume; errors, restart, seed independence and opaque JSON preservation.",
+    "iOS_file_replacement": "Actual private simulator storage used across kill/relaunch UI tests; valid backup recovery and new-season history passed. Foundation replaceItemAt was also exercised by child-process interruption checks on the Mac.",
+    "UI": "Six distinct final small-iPhone methods and three large-iPhone methods pass; full-season history, every October transition/reply selection, background return, corrupt and future-file handling, unavailable storage, bad backups, saved movement preference and largest-text recovery."
+  },
+  "ui_runs": [
+    {
+      "run": "small",
+      "result": "passed",
+      "tests": [
+        {
+          "test": "testCompletedHistorySurvivesNewSeason",
+          "result": "passed",
+          "seconds": 162.694
+        },
+        {
+          "test": "testCorruptBackupRecoveryAndUnsupportedProtection",
+          "result": "passed",
+          "seconds": 39.929
+        },
+        {
+          "test": "testRelaunchAtEveryOctoberTransition",
+          "result": "passed",
+          "seconds": 125.414
+        },
+        {
+          "test": "testUnavailableStorageAndSavedMovementPreference",
+          "result": "passed",
+          "seconds": 29.419
+        }
+      ],
+      "device": "iPhone 17e",
+      "notes": "Initial four checks before added invalid-backup handling."
+    },
+    {
+      "run": "final-small",
+      "result": "passed",
+      "tests": [
+        {
+          "test": "testBadBackupPreservedWithHealthyPrimary",
+          "result": "passed",
+          "seconds": 46.138
+        },
+        {
+          "test": "testCompletedHistorySurvivesNewSeason",
+          "result": "passed",
+          "seconds": 158.314
+        },
+        {
+          "test": "testCorruptBackupRecoveryAndUnsupportedProtection",
+          "result": "passed",
+          "seconds": 52.452
+        },
+        {
+          "test": "testRecoveryAtLargestText",
+          "result": "passed",
+          "seconds": 18.002
+        },
+        {
+          "test": "testRelaunchAtEveryOctoberTransition",
+          "result": "passed",
+          "seconds": 201.263
+        },
+        {
+          "test": "testUnavailableStorageAndSavedMovementPreference",
+          "result": "passed",
+          "seconds": 35.53
+        }
+      ],
+      "device": "iPhone 17e",
+      "notes": "Final persistence implementation; small screenshot copy predates singular history-count wording."
+    },
+    {
+      "run": "large",
+      "result": "passed",
+      "tests": [
+        {
+          "test": "testBadBackupPreservedWithHealthyPrimary",
+          "result": "passed",
+          "seconds": 55.822
+        },
+        {
+          "test": "testCompletedHistorySurvivesNewSeason",
+          "result": "passed",
+          "seconds": 181.407
+        },
+        {
+          "test": "testRecoveryAtLargestText",
+          "result": "passed",
+          "seconds": 11.921
+        }
+      ],
+      "device": "iPhone 18 Pro Max",
+      "notes": "Final sources including singular history-count wording."
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/T09/small-history-detail.png",
+      "sha256": "77cbeb5ad9c21fc22c84779598f5be14e2d6101b4049027bc02361e172560d27",
+      "test": "PersistenceTests/testCompletedHistorySurvivesNewSeason()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-history.png",
+      "sha256": "06456797ce0f00fe6c1ce98ed715c139a65115274f8cf85f12cb759d35a264de",
+      "test": "PersistenceTests/testCompletedHistorySurvivesNewSeason()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-unsupported.png",
+      "sha256": "3ce027c6f5c2fac1c3a8503112386a4d9b9dc9ecc4831d653e763b16c1541729",
+      "test": "PersistenceTests/testCorruptBackupRecoveryAndUnsupportedProtection()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-recovery.png",
+      "sha256": "9b89f238d42a60bc2746dcfdaa860c895286d705d1e7597a454b831e335e688c",
+      "test": "PersistenceTests/testCorruptBackupRecoveryAndUnsupportedProtection()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-recovery-largest-text.png",
+      "sha256": "0ac8eabbfbab79ac2826cc7cd90b5c4ab2bf9fb23afa3133e5929797ef07d707",
+      "test": "PersistenceTests/testRecoveryAtLargestText()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-restored-review.png",
+      "sha256": "86a869ef3404d88e5a72f5b2ccb7b8c3ce59f306658c40af111869ec45b2516c",
+      "test": "PersistenceTests/testRelaunchAtEveryOctoberTransition()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-restored-decision.png",
+      "sha256": "771f9f2ad8cb068e1bec7d1eac1d2712bb6047b498c19d36d9fd96aa605c9697",
+      "test": "PersistenceTests/testRelaunchAtEveryOctoberTransition()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/small-storage-unavailable.png",
+      "sha256": "0b565a55e0e586cfe1416aba7fc2629d20a8581b4d20ba9c956bdd045cdd75f7",
+      "test": "PersistenceTests/testUnavailableStorageAndSavedMovementPreference()",
+      "device": "iPhone 17e",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/large-history-detail.png",
+      "sha256": "35845b30041dad724cf14e397249aca2fcaa81780e314312906edbe24e61745e",
+      "test": "PersistenceTests/testCompletedHistorySurvivesNewSeason()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/large-history.png",
+      "sha256": "d763093b96e2c25fa80cd5f353adb89ccd51d56b39cfe047417e54d506af3d30",
+      "test": "PersistenceTests/testCompletedHistorySurvivesNewSeason()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    },
+    {
+      "path": "docs/evidence/T09/large-recovery-largest-text.png",
+      "sha256": "45415a9121003e9bf4ee16462e764acb36f1ec262c360a4d4c864a1b14444a2d",
+      "test": "PersistenceTests/testRecoveryAtLargestText()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original unedited XCTest screenshot; existing project, Kenney and Apple system resources."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial persistence-check compilation",
+      "result": "failed",
+      "reason": "Two throwing file reads used short-circuit expressions without marking the whole expression try.",
+      "resolution": "Corrected test syntax; final suite passes 346 assertions."
+    },
+    {
+      "attempt": "Implementation review before acceptance",
+      "result": "passed",
+      "notes": "Added bad-backup preservation/future-backup blocking and failed-write retry coverage; initial four UI cases pass, then final six/three-device runs verify the added behavior."
+    }
+  ],
+  "limits": [
+    "Physical iPhone, storage-pressure/protected-file behavior, device power loss and minimum iOS 18 are untested.",
+    "Kill/relaunch UI checks wait for save acknowledgement. Child processes separately interrupt the writer at three actual boundaries; unsaved in-flight changes may restore the previous checkpoint.",
+    "One actor/store is used by the production app. Stale-byte detection is verified; no cross-process file locking is claimed.",
+    "Full VoiceOver audit remains T10. Largest-text recovery is checked on two simulator sizes.",
+    "Decorative scene time and dialogue reveal restart; the logical campaign/screen/selections restore.",
+    "No erase/reset-history UI was added. Completed runs are retained, including identical replays.",
+    "T07 demo video remains historical. No model/clip/engine/contract changes."
+  ]
+}

@@ -44,6 +44,43 @@ enum AppServices {
     /// Single selection point for the native engine; T07 connects it to campaign screens.
     static func makeEngine() -> any RushHourEngine { ScriptedEngine() }
 
+    static func makeSaveStore() -> LocalSaveStore? {
+        let fm = FileManager.default
+        let root = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--memory-only") || args.contains("--fixture") { return nil }
+        if let index = args.firstIndex(of: "--save-profile"), args.indices.contains(index + 1) {
+            let name = args[index + 1]
+            guard !name.isEmpty, name.count <= 64, name.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
+            let directory = root.appendingPathComponent("RushHourTestRuns").appendingPathComponent(name)
+            // Test fixtures are confined to an explicitly named DEBUG profile; never the player's saves.
+            if let fixtureIndex = args.firstIndex(of: "--save-fixture"), args.indices.contains(fixtureIndex + 1), !fm.fileExists(atPath: directory.path) {
+                let fixture = args[fixtureIndex + 1]
+                try? fm.createDirectory(at: directory.deletingLastPathComponent(), withIntermediateDirectories: true)
+                if fixture == "unavailable" { try? Data("occupied".utf8).write(to: directory) }
+                else {
+                    try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
+                    var archive = LocalArchive()
+                    if fixture == "corrupt" {
+                        try? archive.encoded().write(to: directory.appendingPathComponent("backup.json"))
+                        try? Data("{broken".utf8).write(to: directory.appendingPathComponent("current.json"))
+                    } else if fixture == "bad-backup" || fixture == "unsupported-backup" {
+                        try? archive.encoded().write(to: directory.appendingPathComponent("current.json"))
+                        if fixture == "bad-backup" { try? Data("{broken".utf8).write(to: directory.appendingPathComponent("backup.json")) }
+                        else { archive.schemaVersion = 99; try? archive.encoded().write(to: directory.appendingPathComponent("backup.json")) }
+                    } else if fixture == "unsupported" {
+                        archive.schemaVersion = 99
+                        try? archive.encoded().write(to: directory.appendingPathComponent("current.json"))
+                    }
+                }
+            }
+            return LocalSaveStore(directory: directory)
+        }
+        #endif
+        return LocalSaveStore(directory: root.appendingPathComponent("RushHour/scripted-v1"))
+    }
+
     static func makeCampaignDataSource() -> any CampaignDataSource {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments

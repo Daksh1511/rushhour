@@ -188,7 +188,7 @@ final class NavigationTests: XCTestCase {
     }
 
     @MainActor private func launch(_ arguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = arguments; app.launch(); return app
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + arguments; app.launch(); return app
     }
     @MainActor private func title(_ value: String, _ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts[value].waitForExistence(timeout: 10), value)

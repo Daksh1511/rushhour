@@ -4,21 +4,23 @@ Updated November 26, 2026, America/Chicago.
 
 ## Current milestone
 
-T08 adds a first restaurant service loop: two guests arrive, wait, walk to their own seats, receive food, react, dine and leave. Sam stays at pickup and appears in a closer view for decisions and replies. Dialogue can reveal gradually or display immediately; full text remains accessible. Motion off shows a static seated scene with the same choices and results. See [choreography](CHOREOGRAPHY.md) and [validation](evidence/T08/validation.json).
+T09 adds versioned local saves, automatic screen resume, pending plan/reply restoration, saved movement preferences and completed-season history. January completion archives the run before starting another; identical replays retain separate history entries with the same authored results. See [local saves](LOCAL_SAVES.md) and [validation](evidence/T09/validation.json).
 
-The full October–January campaign remains repeatable and labelled with authored prototype values. Only accepted engine commands change outcomes; the decorative clock pauses offscreen, in decisions and in the background. All 19 Kenney USDZ files and the frozen contract are unchanged. No new dependency, sound or clip import.
+A serialized writer uses verified temporary-file replacement and a previous-good backup. Invalid/future files are protected; explicit backup recovery preserves the original. Storage failures block further changes until Retry or explicit unsaved play. No deletion UI, account, cloud save or external package was added.
 
-Route/clock, model/engine, asset integrity and simulator checks pass, with recorded failed attempts and corrections. A simulator can report model readiness before its first visible 3D frame; loading presentation still needs polish. Physical-device performance/foot contact and the final accessibility audit remain open.
+The full October–January campaign, T08 service choreography and Sam dialogue remain intact. Saves preserve logical screens/selections, while decorative animation/text reveal restart. All 19 Kenney USDZ files, scripted engine and frozen contract are unchanged.
 
-Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. Progress remains in memory only. The [74-second demo](DEMO_VIDEO.md) is the earlier T07 version, before choreography.
+Persistence checks pass 346 assertions, including real process interruption at three writer boundaries. Model/engine regression and six small-iPhone plus three large-iPhone UI cases pass. Physical-device storage/performance, power-loss behavior, minimum-OS and complete VoiceOver checks remain open.
+
+Open `ios/RushHour.xcodeproj`, choose RushHour and an iPhone simulator, then Run. No initialization or packages. The [74-second demo](DEMO_VIDEO.md) remains the earlier T07 recording, before choreography and saving.
 
 ## Next task
 
-T09: versioned local saves, safe resume and completed-season history. T10 covers first-frame loading polish, physical-device performance and final accessibility verification.
+T10: first-frame 3D loading polish, full accessibility audit and sustained device/performance checks. Verify the saved/recovered flows under physical-device storage pressure when a phone is available. T11 first-playable delivery follows those gates; no release is tagged yet.
 
 ## Working decisions
 
-- Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette, fixed cameras.
-- Guest play; no voice, account/cloud service or production simulation.
-- Active branch: `feature/T08-choreography`; private remote `Daksh1511/rushhour`.
+- Native SwiftUI/RealityKit, portrait iPhone, one restaurant/staffing scenario, cream/red palette.
+- Guest play; local saves; no voice, account/cloud service or production simulation.
+- Active branch: `feature/T09-local-saves`; private remote `Daksh1511/rushhour`.
 - Daily checkpoint remains a safeguard; no automatic main merge.

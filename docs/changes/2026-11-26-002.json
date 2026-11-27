@@ -1,0 +1,373 @@
+{
+  "id": "2026-11-26-002",
+  "date": "2026-11-26",
+  "task": "T09 local save, resume and history",
+  "goal": "Preserve progress and completed seasons safely across app restarts",
+  "summary": "Add versioned local app archive, serialized verified replacement/backups, protected recovery, exact screen/selection restoration, archived replay history and saved movement preference. No engine, contract, art binary or external package changes.",
+  "checks": [
+    {
+      "check": "persistence",
+      "result": "passed",
+      "notes": "PASS: 346 persistence assertions; two complete replayed seasons; every transition/selection relaunched; backup/corruption/version/storage checks; three real process interruptions; stale-writer protection"
+    },
+    {
+      "check": "model",
+      "result": "passed",
+      "notes": "PASS: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery"
+    },
+    {
+      "check": "engine",
+      "result": "passed",
+      "notes": "PASS: 17264 assertions; 3 golden replays; 256 complete fixture paths; every phase save/resume; errors, restart, seed independence and opaque JSON preservation."
+    },
+    {
+      "check": "iOS_file_replacement",
+      "result": "passed",
+      "notes": "Actual private simulator storage used across kill/relaunch UI tests; valid backup recovery and new-season history passed. Foundation replaceItemAt was also exercised by child-process interruption checks on the Mac."
+    },
+    {
+      "check": "UI",
+      "result": "passed",
+      "notes": "Six distinct final small-iPhone methods and three large-iPhone methods pass; full-season history, every October transition/reply selection, background return, corrupt and future-file handling, unavailable storage, bad backups, saved movement preference and largest-text recovery."
+    },
+    {
+      "check": "Repository guards and per-file coverage",
+      "result": "passed",
+      "notes": "Frozen contract, local links, JSON, 39-file staged change coverage, skill parity, native asset integrity and whitespace checks passed. Installed source hashes match tested files."
+    },
+    {
+      "check": "Physical-device power loss, minimum OS and full accessibility audit",
+      "result": "not_run",
+      "notes": "See validation limits."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial persistence-check compilation",
+      "result": "failed",
+      "reason": "Two throwing file reads used short-circuit expressions without marking the whole expression try.",
+      "resolution": "Corrected test syntax; final suite passes 346 assertions."
+    },
+    {
+      "attempt": "Implementation review before acceptance",
+      "result": "passed",
+      "notes": "Added bad-backup preservation/future-backup blocking and failed-write retry coverage; initial four UI cases pass, then final six/three-device runs verify the added behavior."
+    }
+  ],
+  "outcome": "Persistence, regression and simulator checks passed; repository checks passed. No physical-device or power-loss claim.",
+  "next_action": "T10 first-frame loading, full accessibility and sustained device/performance checks.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe current local saves, resume/history and link save guide",
+      "why": "Give accurate app/run expectations",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Refresh original UI hashes, record demo-tool revision and register screenshots",
+      "why": "Track every changed visual artifact and its source",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Extend existing UIKit/Foundation purpose with file replacement and background-save APIs",
+      "why": "Track newly used capabilities without adding packages",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Describe app archive, serialized store and model acknowledgement boundary",
+      "why": "Separate persistence from engine and presentation",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/DEMO_VIDEO.md",
+      "change": "Document memory-only future captures and historical video revision",
+      "why": "Keep recording instructions compatible with saving",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Document isolated scripted save namespace and future engine migration boundary",
+      "why": "Prevent incompatible teammate saves from being reinterpreted",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record original save/history UI and already registered Apple APIs",
+      "why": "Keep license provenance aligned without invented dependencies",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LOCAL_SAVES.md",
+      "change": "Document storage format, writes, recovery, replay identity, limitations and tests",
+      "why": "Provide an implementation/handoff guide",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Update current run/resume/history instructions; retain labelled historical milestones",
+      "why": "Make Xcode testing instructions accurate",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NAVIGATION.md",
+      "change": "Update durable screen/selection/Back semantics and T08 presentation description",
+      "why": "Remove obsolete in-memory-only guidance",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Add persistence commands and isolated UI fixture workflow",
+      "why": "Make meaningful verification reproducible",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SCRIPTED_ENGINE.md",
+      "change": "Point to app-owned persistence while retaining pure engine behavior",
+      "why": "Clarify no engine I/O or contract change",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record completed T09 checks, remaining gates and next T10",
+      "why": "Keep future work focused",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link T09 implementation/evidence and explicit limits",
+      "why": "Track actual milestone acceptance",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-26-002.json",
+      "change": "Record every changed file, purpose, tests and observed outcomes",
+      "why": "Maintain requested detailed change history",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/large-history-detail.png",
+      "change": "Preserve unedited simulator screenshot large-history-detail",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/large-history.png",
+      "change": "Preserve unedited simulator screenshot large-history",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/large-recovery-largest-text.png",
+      "change": "Preserve unedited simulator screenshot large-recovery-largest-text",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-history-detail.png",
+      "change": "Preserve unedited simulator screenshot small-history-detail",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-history.png",
+      "change": "Preserve unedited simulator screenshot small-history",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-recovery-largest-text.png",
+      "change": "Preserve unedited simulator screenshot small-recovery-largest-text",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-recovery.png",
+      "change": "Preserve unedited simulator screenshot small-recovery",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-restored-decision.png",
+      "change": "Preserve unedited simulator screenshot small-restored-decision",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-restored-review.png",
+      "change": "Preserve unedited simulator screenshot small-restored-review",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-storage-unavailable.png",
+      "change": "Preserve unedited simulator screenshot small-storage-unavailable",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/small-unsupported.png",
+      "change": "Preserve unedited simulator screenshot small-unsupported",
+      "why": "Make save, history and recovery behavior reviewable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09/validation.json",
+      "change": "Record source hashes, actual test runs/screenshots, compile correction and limits",
+      "why": "Support completion claims with evidence",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register save files and persistence UI tests in native targets",
+      "why": "Preserve direct Xcode Run without setup",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Save accepted transitions, selections and preferences; validate/restore checkpoints; archive completed seasons; block/retry failed writes",
+      "why": "Resume safely without replaying committed answers or erasing history",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add save/recovery overlay, background write allowance, history/detail sheets and saved-status copy",
+      "why": "Give players readable progress, recovery and past-season access",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/CampaignData.swift",
+      "change": "Add private save-store factory and isolated DEBUG fixture profiles",
+      "why": "Keep player files separate from tests and future engine namespaces",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/LocalArchive.swift",
+      "change": "Define versioned app/session/history envelopes and strict header decoding",
+      "why": "Keep presentation and unique run identity outside the engine contract",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/LocalSaveStore.swift",
+      "change": "Add serialized file store with verified same-directory replacement, backup rotation, preserved recovery copies and stale-state checks",
+      "why": "Write local progress safely and preserve invalid/future data",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Launch existing navigation tests with memory-only mode",
+      "why": "Avoid old test assumptions interacting with saved player progress",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/PersistenceTests.swift",
+      "change": "Test kill/relaunch checkpoints, completed history, backup/version/storage protection, saved preference and largest-text recovery",
+      "why": "Verify actual iPhone saving and recovery UI",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_campaign.sh",
+      "change": "Compile model persistence dependencies in existing lifecycle checks",
+      "why": "Keep the regression command runnable",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_persistence.sh",
+      "change": "Compile actual model/store plus dedicated persistence acceptance suite",
+      "why": "Provide repeatable local-save verification without packages",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/DemoWalkthrough.swift",
+      "change": "Use memory-only mode for future demo captures",
+      "why": "Prevent recordings from resuming or changing player saves",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/PersistenceChecks.swift",
+      "change": "Check 346 persistence assertions including all transitions, two replays, failed retry, file preservation and three child-process interruptions",
+      "why": "Test behavior and failure boundaries rather than intended commands",
+      "goal": "T09 safe local progress and season history",
+      "verification": "Persistence/model/engine checks and simulator evidence; repository integrity, native asset hashes, skill parity, whitespace and 39-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

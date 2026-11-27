@@ -23,3 +23,5 @@ xcrun swiftc -parse-as-library -module-cache-path /tmp/rushhour-demo-new/compile
 The accepted export is 74 seconds, portrait 720 × 1558, 30 fps, with no audio. See the metadata for its exact size and SHA-256.
 
 The exporter keeps only the marked intervals, scales to 720 pixels wide at 30 fps, and places the prototype card over the final four seconds. It adds no audio. It also exports sampled frames for visual review. Timing is measured from the simulator recorder’s first-frame notification to the UI harness’s clock markers, so review the actual output after every capture. Apple’s SDK emits deprecation warnings for the older mutable video-composition authoring APIs; they compile and export successfully with the current toolchain. This tooling is not shipped inside the iOS app.
+
+Since T09, the recording harness launches with `--memory-only` so recording a new walkthrough cannot resume or alter player saves. The existing video and its creation hashes remain historical T07 evidence; use its recorded source revision for that exact UI. Running the workflow on the current branch captures the current app.

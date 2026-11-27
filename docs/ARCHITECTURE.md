@@ -8,6 +8,10 @@ The owner selected native Swift on November 17, 2026. The app is SwiftUI plus Re
 
 The former Expo/React Native proposal is superseded. The frozen TypeScript interface remains an integration reference and is not compiled into this app. See [integration](INTEGRATION.md) for the cost and options of bridging the teammate's engine.
 
+## T09 local persistence
+
+`LocalArchive.swift` defines the versioned app envelope; engine saves remain engine-owned JSON strings. `LocalSaveStore.swift` serializes checked Foundation file replacements and keeps a last-known-good backup. AppModel validates restoration, saves accepted commands and UI checkpoints, blocks actions until acknowledgement and archives completed runs before reset. See [local saving](LOCAL_SAVES.md).
+
 ## T08 presentation
 
 `ServiceChoreography.swift` owns a decorative clock, two exclusive seats and sampled route poses. The renderer owns three independently animated actor roots, serves per-table food groups and presents Sam through a closer camera. `DialogueCard` provides cancellable typed text with full accessible content and motion-off behavior. No renderer callback reaches the engine. See [choreography](CHOREOGRAPHY.md).

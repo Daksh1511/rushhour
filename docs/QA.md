@@ -64,3 +64,7 @@ For each device run record build/commit, device, OS, reproduction steps, expecte
 ## T08 presentation checks
 
 Run `sh tools/check_choreography.sh` for route clearance, distinct seats, speed limits and the paused/background/reduced-motion clock. UI checks `testServiceChoreographyAndSpeaker` and `testMovementOffDialogue` cover served-state captions, background return, full accessible dialogue, motion-off choices and unchanged October cash. Recheck `testJourneyBackAndSelections`, `testLargestTextNavigation` and `testFeedbackRestaurantLoads` after shared-card changes. Evidence and remaining physical-device gates are in [T08 validation](evidence/T08/validation.json).
+
+## T09 local storage checks
+
+Run `sh tools/check_persistence.sh` for the actual file store/model round trips, failure retry, version protection, backup preservation, stale writers and three real child-process interruptions. `PersistenceTests` uses unique isolated save profiles for kill/relaunch transitions, history, recovery and movement preferences. Old navigation tests use memory-only mode. See [T09 evidence](evidence/T09/validation.json). Do not run storage fixtures against the player namespace.

@@ -5,7 +5,7 @@ import XCTest
 final class DemoWalkthrough: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
     @MainActor func testRecord() {
-        let app = XCUIApplication(); app.launch()
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only"]; app.launch()
         XCTAssertTrue(app.buttons["primary-action"].waitForExistence(timeout: 20))
         room(app); mark("welcome", seconds: 5)
         primary(app)

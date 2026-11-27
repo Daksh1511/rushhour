@@ -444,7 +444,7 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944"
+          "sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
@@ -454,15 +454,16 @@
       "modifications": [
         "T03 original SwiftUI implementation; no external design/art dependency",
         "T07 connects campaign screens and feedback/review/results; no imported visual resources",
-        "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue"
+        "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue",
+        "T09 original local-save recovery overlay, history cards/details and saved-status copy"
       ],
-      "change_record": "docs/changes/2026-11-26-001.json",
+      "change_record": "docs/changes/2026-11-26-002.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944",
+      "source_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944",
+      "output_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
       "conversion_tool": null,
-      "verification": "T08 native build, scene/UI review and route checks; docs/evidence/T08/validation.json"
+      "verification": "T09 simulator and persistence checks; docs/evidence/T09/validation.json"
     },
     {
       "id": "mini-characters--character-male-d",
@@ -572,7 +573,16 @@
         }
       ],
       "verification": "artifacts/demo/metadata.json; visual inspection of all 17 segment midpoints",
-      "change_record": "docs/changes/2026-11-25-004.json"
+      "change_record": "docs/changes/2026-11-25-004.json",
+      "tooling_updates": [
+        {
+          "date": "2026-11-26",
+          "path": "tools/demo/DemoWalkthrough.swift",
+          "sha256": "12575c21592b37802bacd19d3c70e6f33a7817cdbedeb03e8a606c65d348aff5",
+          "change": "Use memory-only mode for future captures; original video/source hashes above remain unchanged.",
+          "change_record": "docs/changes/2026-11-26-002.json"
+        }
+      ]
     },
     {
       "id": "rushhour--service-choreography",
@@ -664,6 +674,88 @@
       ],
       "verification": "docs/evidence/T08/validation.json",
       "change_record": "docs/changes/2026-11-26-001.json"
+    },
+    {
+      "id": "rushhour--t09-simulator-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original project screenshots containing registered Kenney CC0 art and Apple system resources; underlying notices retained; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review restored campaign, completed-season history, safe recovery and largest-text access",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T09/small-history-detail.png",
+          "sha256": "77cbeb5ad9c21fc22c84779598f5be14e2d6101b4049027bc02361e172560d27"
+        },
+        {
+          "path": "docs/evidence/T09/small-history.png",
+          "sha256": "06456797ce0f00fe6c1ce98ed715c139a65115274f8cf85f12cb759d35a264de"
+        },
+        {
+          "path": "docs/evidence/T09/small-unsupported.png",
+          "sha256": "3ce027c6f5c2fac1c3a8503112386a4d9b9dc9ecc4831d653e763b16c1541729"
+        },
+        {
+          "path": "docs/evidence/T09/small-recovery.png",
+          "sha256": "9b89f238d42a60bc2746dcfdaa860c895286d705d1e7597a454b831e335e688c"
+        },
+        {
+          "path": "docs/evidence/T09/small-recovery-largest-text.png",
+          "sha256": "0ac8eabbfbab79ac2826cc7cd90b5c4ab2bf9fb23afa3133e5929797ef07d707"
+        },
+        {
+          "path": "docs/evidence/T09/small-restored-review.png",
+          "sha256": "86a869ef3404d88e5a72f5b2ccb7b8c3ce59f306658c40af111869ec45b2516c"
+        },
+        {
+          "path": "docs/evidence/T09/small-restored-decision.png",
+          "sha256": "771f9f2ad8cb068e1bec7d1eac1d2712bb6047b498c19d36d9fd96aa605c9697"
+        },
+        {
+          "path": "docs/evidence/T09/small-storage-unavailable.png",
+          "sha256": "0b565a55e0e586cfe1416aba7fc2629d20a8581b4d20ba9c956bdd045cdd75f7"
+        },
+        {
+          "path": "docs/evidence/T09/large-history-detail.png",
+          "sha256": "35845b30041dad724cf14e397249aca2fcaa81780e314312906edbe24e61745e"
+        },
+        {
+          "path": "docs/evidence/T09/large-history.png",
+          "sha256": "d763093b96e2c25fa80cd5f353adb89ccd51d56b39cfe047417e54d506af3d30"
+        },
+        {
+          "path": "docs/evidence/T09/large-recovery-largest-text.png",
+          "sha256": "45415a9121003e9bf4ee16462e764acb36f1ec262c360a4d4c864a1b14444a2d"
+        }
+      ],
+      "source_files": [
+        {
+          "path": "ios/RushHour/LocalSaveStore.swift",
+          "sha256": "df25996d9f5ab35d5c086ae7ae4e2929fb400a11ebc6bdb83f16d519439853e3"
+        },
+        {
+          "path": "ios/RushHour/AppModel.swift",
+          "sha256": "e77ad66262fe6dfa326e94c60923d687fd88196e89e0cdeec0aaabfb11f9358d"
+        },
+        {
+          "path": "ios/RushHour/CampaignData.swift",
+          "sha256": "91a768e4264fd4ff9d431e6dee2c4b12d746d84beaf68f3fbb20883553342077"
+        },
+        {
+          "path": "ios/RushHour/LocalArchive.swift",
+          "sha256": "9287b616cb5644d02b17f74d40584ddc02078e9f2174c5605ab261de243a7ca7"
+        },
+        {
+          "path": "ios/RushHour/AppShell.swift",
+          "sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113"
+        }
+      ],
+      "modifications": [
+        "Original simulator screenshots captured via XCTest; no image editing"
+      ],
+      "verification": "docs/evidence/T09/validation.json",
+      "change_record": "docs/changes/2026-11-26-002.json"
     }
   ]
 }
