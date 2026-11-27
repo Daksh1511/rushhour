@@ -1,0 +1,197 @@
+{
+  "id": "2026-11-25-004",
+  "date": "2026-11-25",
+  "task": "Current app demo video",
+  "goal": "Deliver a truthful, reviewable portrait video of the T07 app",
+  "summary": "Record real four-month UI play; export a silent 74-second demo with prototype closing card. Register sources, rights, tooling and evidence. No production app changes.",
+  "checks": [
+    {
+      "check": "Recording UI walkthrough",
+      "result": "passed",
+      "notes": "Final testRecord passed; all four months played with final cash 5480."
+    },
+    {
+      "check": "Actual MP4 and visual review",
+      "result": "passed",
+      "notes": "74 seconds; 720 × 1558; 30 fps; no audio; all 17 retained segment midpoints and seven exact-time frames reviewed. 3D scene present; closing text readable."
+    },
+    {
+      "check": "Production source identity",
+      "result": "passed",
+      "notes": "Captured runtime files match repository source byte-for-byte."
+    },
+    {
+      "check": "Repository guards, change coverage and skill parity",
+      "result": "passed",
+      "notes": "Frozen contract, local links, JSON, 16-file staged change coverage, skill parity and whitespace checks passed."
+    },
+    {
+      "check": "Physical-device performance",
+      "result": "not_run",
+      "notes": "Simulator demo only; no frame-rate benchmark claim."
+    },
+    {
+      "check": "Capture destination guard",
+      "result": "passed",
+      "notes": "Existing capture directory rejected with exit code 2 before recording or changing files."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "First export visual review",
+      "result": "failed",
+      "reason": "Closing background exported but attributed CATextLayer text was missing; service interval included first-render delay.",
+      "resolution": "Rasterize closing text with AppKit, wait six extra seconds after Ready, recapture and verify exact-time frames. Final export passes."
+    },
+    {
+      "attempt": "Local simulator/decoder access",
+      "result": "blocked",
+      "reason": "Initial restricted service calls could not access simulator/video decoder.",
+      "resolution": "Authorized elevated calls succeeded."
+    },
+    {
+      "attempt": "Open Simulator application",
+      "result": "failed",
+      "reason": "Named and standard Xcode-path Simulator.app not available in this environment.",
+      "resolution": "Existing booted simulator and simctl recording completed without launching the desktop application."
+    },
+    {
+      "attempt": "Compiler warnings",
+      "result": "passed",
+      "reason": "SDK warns that mutable video-composition authoring APIs are deprecated.",
+      "resolution": "Current compiler and export succeed; tooling only, not an app dependency."
+    }
+  ],
+  "outcome": "Final demo capture, export, visual review, source identity and repository checks passed.",
+  "next_action": "T08 restaurant choreography and decision presentation; demo does not complete that task.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Link the finished demo and recording notes",
+      "why": "Make the current app easy to preview",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/RushHour-demo.mp4",
+      "change": "Add 74-second silent portrait demo of the current app",
+      "why": "Let the owner view progress without building",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/evidence/contact-0.png",
+      "change": "Preserve review sheet 1 of actual exported segment midpoint frames",
+      "why": "Retain visual evidence for the accepted demo",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/evidence/contact-1.png",
+      "change": "Preserve review sheet 2 of actual exported segment midpoint frames",
+      "why": "Retain visual evidence for the accepted demo",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/evidence/contact-2.png",
+      "change": "Preserve review sheet 3 of actual exported segment midpoint frames",
+      "why": "Retain visual evidence for the accepted demo",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/metadata.json",
+      "change": "Record source/output hashes, dimensions, capture markers, checks and limitations",
+      "why": "Make production and validation traceable",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/poster.png",
+      "change": "Extract welcome frame from final MP4",
+      "why": "Provide a representative preview",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Register video, derived poster/review sheets, source hashes and notices",
+      "why": "Track every delivered media derivative",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Register Apple video and graphics frameworks as authoring tools only",
+      "why": "Track tools without adding app dependencies",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/DEMO_VIDEO.md",
+      "change": "Describe scope, limitations, selected path and reproduction commands",
+      "why": "Make the recording understandable and reproducible",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Document recording, underlying art/font rights and original closing card",
+      "why": "Preserve media provenance without mislabelling composite work CC0",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record demo availability and its working branch; retain T08 next",
+      "why": "Keep the handoff accurate",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-25-004.json",
+      "change": "Record every changed path, purpose, failed attempts and final checks",
+      "why": "Maintain requested detailed change history",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/DemoWalkthrough.swift",
+      "change": "Add temporary UI-test recording path and timed segment markers with render settling",
+      "why": "Capture a real full season without app-source or state injection",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/ExportDemo.swift",
+      "change": "Cut marked intervals, export portrait silent MP4, rasterize closing card and extract exact-time review frames",
+      "why": "Deliver a compact video and inspect actual output",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/record_demo.py",
+      "change": "Copy the iOS project to a fresh temporary folder, record actual UI play, clear status override, reject nonempty destinations",
+      "why": "Make repeat recording safe and repeatable",
+      "goal": "Deliver and track the current app demo",
+      "verification": "UI recording, exported metadata/source hashes and visual review; repository integrity, skill parity, whitespace and 16-file staged coverage checks passed.",
+      "result": "passed"
+    }
+  ]
+}

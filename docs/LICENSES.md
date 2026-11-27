@@ -31,3 +31,11 @@ The installed Xcode license is preserved byte-for-byte as [Apple Xcode and SDK a
 T03 adds original SwiftUI screen/card/selection-marker code, recorded with source hashes in the asset register. Settings contains credits for all three Kenney packs now bundled. T03 added no imported media; T04 adds only the registered Kenney source models, palettes and clip selections. No third-party runtime package was added.
 
 Blender was installed during investigation but was not used to generate these files. It is not shipped and is not required to open or build this project.
+
+## Demo recording
+
+The silent [demo video](DEMO_VIDEO.md) and its poster are original recordings of this project at the source commit listed in `artifacts/demo/metadata.json`. They contain the registered Kenney CC0 assets, original UI/story, and Apple system typography/controls. Underlying notices above continue to apply; the composite video is not designated CC0. The closing card uses original text and Apple system font APIs. No music, voice, stock media, custom fonts or new character clips were added. AVFoundation/AppKit/Core Animation are authoring tools only and are not new app dependencies.
+
+T08 reuses all 19 registered USDZ files unchanged. Seat-aware routes, timing, dish visibility, a small root-tilt reaction, speaker framing and typed-text presentation are original project code registered with source hashes. No new character clip, texture, model, sound, symbol, font or third-party dependency was imported. Simulator evidence screenshots contain those same registered resources.
+
+T09 adds original save/recovery/history UI and Foundation file operations. UIKit’s background-task API is used only to give an in-flight local save time to finish. These are already registered Apple SDK APIs; no third-party package, model, clip, font, symbol or audio resource was added. T09 screenshots contain the same registered project/Kenney/system resources.

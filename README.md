@@ -1,8 +1,10 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The planned first version uses guest play and local saves. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app uses guest play and local saves. The production game brain will be supplied separately.
 
-**Current state:** a playable native October–January campaign with Sam, two customers, six food props, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress lasts while the app is open; local saves/history and final service choreography are later tasks. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
+**Current state:** a playable native October–January campaign with Sam, two customers, six food props, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
+
+[Watch the earlier T07 demo](artifacts/demo/RushHour-demo.mp4) · [Recording notes](docs/DEMO_VIDEO.md)
 
 ## Open and run in Xcode
 
@@ -23,6 +25,8 @@ No project initialization, package installation or asset conversion is needed. T
 - Model choices and token-saving workflow: [AI workflow](docs/AI_WORKFLOW.md)
 - Four-month story and UI handoff: [T06 story](docs/SEASON_STORY.md)
 - Native scripted adapter: [T05 guide](docs/SCRIPTED_ENGINE.md)
+- Local saves, recovery and history: [T09 save guide](docs/LOCAL_SAVES.md)
+- Restaurant movement and speaker presentation: [T08 choreography](docs/CHOREOGRAPHY.md)
 - Current cast and food selection: [T04 asset guide](docs/ASSET_SELECTION.md)
 - Assets, animation mapping, and provenance: [Asset pipeline](docs/ASSET_PIPELINE.md), [licenses](docs/LICENSES.md)
 - Branches, commits, daily checkpoints: [Git workflow](docs/GIT_WORKFLOW.md)

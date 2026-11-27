@@ -12,7 +12,7 @@ For a physical iPhone later, select the RushHour target, **Signing & Capabilitie
 
 ## T07 current campaign
 
-Use **Start season** to play October through January. Select a plan, hear Sam’s request, select and confirm a reply, read feedback and review, then advance to the next month. January shows authored results. **Continue season** resumes in-memory progress; **Start a new season** on results resets it. Closing the app loses progress until T09 saves are implemented. [Navigation](NAVIGATION.md) documents Back/commit behavior; [T07 evidence](evidence/T07/validation.json) records checks. Earlier T01–T06 notes below describe historical milestones.
+Use **Start season** to play October through January. Select a plan, hear Sam’s request, select and confirm a reply, read feedback and review, then advance to the next month. January shows authored results. **Continue season** resumes your saved campaign; reopening restores the last saved screen. **Start a new season** keeps the completed run in History. T09 also saves pending selections and movement preferences locally. See [local-save recovery and limits](LOCAL_SAVES.md). [Navigation](NAVIGATION.md) documents Back/commit behavior; [T07 evidence](evidence/T07/validation.json) records checks. Earlier T01–T06 notes below describe historical milestones.
 
 ## T04 current cast and food
 

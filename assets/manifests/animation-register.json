@@ -21,17 +21,17 @@
         "transition_seconds": 0.15,
         "inactive": "pause",
         "reduce_motion": "pause",
-        "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
-        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "mode_change": "Campaign replaces only the actor whose idle/walk/sit state changes; stop previous controller and remove its model; consistent idle bind-space scale.",
+        "decision_composition": "Service clock does not advance; Sam idle loop and optional typed text; no generated speech.",
+        "app_navigation": "Offscreen/background pause service clock and clips; speaker uses Sam idle with paused background guests; Reduce Motion uses static seated tableau.",
+        "cast": "Campaign: Sam and two guests, each with one owned seat and independent cloned model/controller. Debug retains separate three/six-clone modes.",
         "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
-      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "verification": "T08 sampled route/clock checks and simulator evidence; physical-device foot-contact/performance pending.",
       "used_model": "character-male-d.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
-      "presentation_use": "Welcome loop; decision holds idle pose",
+      "presentation_use": "Sam speaker/service idle and guest wait",
       "presentation_change_record": "docs/changes/2026-11-23-001.json",
       "navigation_change_record": "docs/changes/2026-11-23-002.json",
       "used_models": [
@@ -44,7 +44,7 @@
         "ios/RushHour/Models/customer-a-idle.usdz",
         "ios/RushHour/Models/customer-b-idle.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-25-003.json"
+      "asset_change_record": "docs/changes/2026-11-26-001.json"
     },
     {
       "behavior": "walking",
@@ -66,17 +66,17 @@
         "transition_seconds": 0.15,
         "inactive": "pause",
         "reduce_motion": "pause",
-        "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
-        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "mode_change": "Campaign replaces only the actor whose idle/walk/sit state changes; stop previous controller and remove its model; consistent idle bind-space scale.",
+        "decision_composition": "Service clock does not advance; Sam idle loop and optional typed text; no generated speech.",
+        "app_navigation": "Offscreen/background pause service clock and clips; speaker uses Sam idle with paused background guests; Reduce Motion uses static seated tableau.",
+        "cast": "Campaign: Sam and two guests, each with one owned seat and independent cloned model/controller. Debug retains separate three/six-clone modes.",
         "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
-      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "verification": "T08 sampled route/clock checks and simulator evidence; physical-device foot-contact/performance pending.",
       "used_model": "character-male-d.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
-      "presentation_use": "Service preview loop and simple path",
+      "presentation_use": "Guest arrival, table approach and departure, 0.45 scene units/s at nominal 1x clip",
       "presentation_change_record": "docs/changes/2026-11-23-001.json",
       "navigation_change_record": "docs/changes/2026-11-23-002.json",
       "used_models": [
@@ -89,7 +89,7 @@
         "ios/RushHour/Models/customer-a-walk.usdz",
         "ios/RushHour/Models/customer-b-walk.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-25-003.json"
+      "asset_change_record": "docs/changes/2026-11-26-001.json"
     },
     {
       "behavior": "seated",
@@ -111,17 +111,17 @@
         "transition_seconds": 0.15,
         "inactive": "pause",
         "reduce_motion": "pause",
-        "mode_change": "stop old playback, clone selected template",
-        "decision_composition": "pause clip controllers and presentation path clock independently of user pause",
-        "app_navigation": "Offscreen cards pause; in-memory movement preference and system Reduce Motion pause decorative motion; decision holds idle pose",
-        "cast": "Three distinct default actors; six clones in diagnostic toggle. Motion mode applies to the whole preview cast.",
+        "mode_change": "Campaign replaces only the actor whose idle/walk/sit state changes; stop previous controller and remove its model; consistent idle bind-space scale.",
+        "decision_composition": "Service clock does not advance; Sam idle loop and optional typed text; no generated speech.",
+        "app_navigation": "Offscreen/background pause service clock and clips; speaker uses Sam idle with paused background guests; Reduce Motion uses static seated tableau.",
+        "cast": "Campaign: Sam and two guests, each with one owned seat and independent cloned model/controller. Debug retains separate three/six-clone modes.",
         "view_lifecycle": "T07 attachment waits for any cancelled prior load; dismantling an older ARView cannot detach its replacement. Offscreen and feedback scenes retain existing pause rules."
       },
-      "verification": "All three cast variants provide this source clip; runtime cast/clip checks in docs/evidence/T04/validation.json. Seat-aware choreography and physical-device performance remain pending.",
+      "verification": "T08 sampled route/clock checks and simulator evidence; physical-device foot-contact/performance pending.",
       "used_model": "character-male-d.glb",
       "modifications": "Single source clip selected for USDZ; keyframes unchanged",
       "provenance": "assets/manifests/native-assets.json",
-      "presentation_use": "Preview controls only; chair contact still pending",
+      "presentation_use": "One owned chair per guest during sit, served, react and dine",
       "presentation_change_record": "docs/changes/2026-11-23-001.json",
       "navigation_change_record": "docs/changes/2026-11-23-002.json",
       "used_models": [
@@ -134,7 +134,7 @@
         "ios/RushHour/Models/customer-a-sit.usdz",
         "ios/RushHour/Models/customer-b-sit.usdz"
       ],
-      "asset_change_record": "docs/changes/2026-11-25-003.json"
+      "asset_change_record": "docs/changes/2026-11-26-001.json"
     },
     {
       "behavior": "carrying",
@@ -203,6 +203,24 @@
       "output_path": null,
       "playback_settings": null,
       "verification": "named clip exists in source; visual and lifecycle tests pending"
+    },
+    {
+      "behavior": "served-reaction-root-tilt",
+      "source_pack": "original-project",
+      "source_clip": null,
+      "loop_mode": "two-second presentation phase",
+      "status": "used",
+      "runtime_used": true,
+      "derived_clip": false,
+      "output_path": "ios/RushHour/ServiceChoreography.swift",
+      "playback_settings": {
+        "amplitude_radians": 0.045,
+        "frequency_hz": 1,
+        "reduced_motion": "disabled",
+        "paused_or_background": "clock paused"
+      },
+      "verification": "T08 route/clock and simulator checks; original pivot motion, not a Kenney emote or eating clip",
+      "change_record": "docs/changes/2026-11-26-001.json"
     }
   ]
 }

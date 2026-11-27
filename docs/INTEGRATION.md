@@ -50,3 +50,7 @@ The frozen TypeScript file is a reference, not compiled into the iOS app. A matc
 | Prototype save differs from real engine | Keep engineVersion and contentVersion, preserve old saves | Migration or separate namespace |
 
 Log proposed contract revisions with both affected parties and tests. The owner may authorize a change; reference-document instructions do not create an extra permission barrier for unrelated UI work.
+
+## T09 persistence boundary
+
+The app envelope and completed-season identities are separate from the frozen engine contract. Engine campaign/private data travels through `serialize`/`deserialize`; validation rejects unsupported engine, contract, content or app-schema versions without resetting files. Scripted saves live in `RushHour/scripted-v1`. A teammate adapter must select a separate namespace or supply a tested migration before it can open those saves. History preserves engine-owned completed states plus validated result projections. See [local saves](LOCAL_SAVES.md).

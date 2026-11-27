@@ -75,9 +75,13 @@ Connect introduction → forecast → plan → service → decision → review �
 
 ## T08 Make the restaurant feel alive
 
+T08 implementation and observed gates: [choreography](CHOREOGRAPHY.md), [validation](evidence/T08/validation.json). Reuses idle/walk/sit, stylized food reveal and an original root-tilt reaction; no carrying/talking/emote clip import is claimed. Physical-device polish remains T10.
+
 Add reusable paths and animation states: arrive, wait, walk to seat, sit, receive food, react and exit. Use bounded actor pools and skeleton-safe cloning. Synchronize locomotion speed with visual distance, avoid wall intersections, and prevent characters sharing seats. Decision dialogue uses a designated speaker, idle/gesture loop and typed text card; there is no generated speech. Pause the service clock during decisions and while backgrounded. Presentation time cannot change authored outcomes. Verify Reduce Motion conveys the same information.
 
 ## T09 Persist and replay
+
+Implemented with [versioned local saves](LOCAL_SAVES.md), backup recovery, distinct replay history and [T09 validation](evidence/T09/validation.json). Save corruption/version protection and real process-interruption checks are recorded; physical-device/power-loss claims are not made.
 
 Use local versioned JSON, a serialized write queue, a temporary file and verified atomic-write/replace behavior using Foundation file APIs. Save after accepted state changes and the current presentation checkpoint. Keep a last-known-good backup. Handle corrupt or unsupported saves without overwriting them. Resume an unanswered decision; do not apply a confirmed choice twice. Store completed runs before reset, preserve history, and require confirmation only for user-triggered destructive data deletion.
 

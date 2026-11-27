@@ -1,6 +1,6 @@
 # Four-month native campaign navigation
 
-T07 connects the T05 adapter and T06 story to SwiftUI. Welcome → monthly introduction → forecast → planning → service → decision → feedback → review repeats October–January, then shows the actual authored SeasonResult. Cash, profit, reviews and score come from the adapter and are explicitly marked prototype values. There is no production simulation or on-disk saving.
+T07 connects the T05 adapter and T06 story to SwiftUI. Welcome → monthly introduction → forecast → planning → service → decision → feedback → review repeats October–January, then shows the actual authored SeasonResult. Cash, profit, reviews and score come from the adapter and are explicitly marked prototype values. There is no production simulation. T09 now persists the campaign and presentation checkpoint locally; see [local saves](LOCAL_SAVES.md).
 
 ## Commands and Back
 
@@ -10,13 +10,13 @@ Before a confirmed reply, native Back restores the engine checkpoint for the des
 
 **Confirm reply** commits exactly one decision and resets the navigation path to feedback. Feedback, review and results hide Back: returning to an earlier decision after committing is intentionally unavailable. Review advances the engine exactly once. Next month clears selections/checkpoints and opens that month’s introduction; January review opens the final result. No timer, animation or view appearance advances a month.
 
-Returning to the welcome screen retains the current session. **Continue season** resumes the most recent campaign route without issuing an engine command. **Start a new season** on results explicitly starts a fresh campaign. Progress survives navigation, not app termination; T09 owns local saves and history. History accurately says no saved seasons. Settings keeps the existing temporary movement preference, guest status, credits and Debug design preview.
+Returning to the welcome screen retains the current session. **Continue season** resumes the most recent campaign route without issuing an engine command. **Start a new season** on results explicitly starts a fresh campaign. Progress now survives app termination. T09 stores the current navigation path, resume route, Back checkpoints and selections together. Completed seasons remain in History when starting another; Settings retains the saved movement preference, guest status, credits and Debug design preview.
 
 ## Screen content
 
 Introductions and plan cards use SeasonStory; forecasts, pending decisions, immediate replies, explanations and results use adapter values. The previous preview provider remains only the initial availability/loading/error gate and Debug fixtures, not the source of campaign outcomes. T12 will need a coordinated presentation mapper if a replacement engine supplies different situations or story metadata.
 
-Service displays the live 3D restaurant with existing decorative walking loops. It pauses offscreen. Feedback shows the room paused; the decision screen prioritizes text/options and does not add another 3D view. This is not final seat/arrival choreography. No new model, texture, sound, icon, font or external library was introduced. T07 also fixes ARView replacement: a dismantled older surface must not clear the current surface, and new loading waits for cancelled prior loading to finish. This prevents an observed Ready-but-blank service viewport.
+T08 service displays seat-aware decorative choreography and pauses offscreen. Decision/feedback use Sam’s close-up and optional typed text. T09 resumes the logical screen and selections; decorative time and the text reveal restart. No new model, texture, sound, icon, font or external library was introduced. T07 also fixes ARView replacement: a dismantled older surface must not clear the current surface, and new loading waits for cancelled prior loading to finish. This prevents an observed Ready-but-blank service viewport.
 
 Command failures show an alert with the adapter’s message and a return-home action. Initial loading/empty/retry and scene-loader retry remain reachable independently of game commands. Debug fixtures are `--fixture fail-once`, `--fixture empty`, `--fixture loading`, `--scene-failure` and the separate `--design-preview`. Release ignores debug fixtures.
 
@@ -24,4 +24,4 @@ Command failures show an alert with the adapter’s message and a return-home ac
 
 `sh tools/check_campaign.sh` compiles the actual app model with its dependencies and verifies four-month progression, disabled/unknown actions, Back restoration, duplicate commands, home/resume, fresh-season reset and content recovery. `sh tools/check_engine.sh` remains the exhaustive content/engine suite. Command-U runs UI tests: full four-month playthrough, early Back/selection retention, new-season reset, accessibility XXXL through November, loading/empty/retry and scene recovery. [T07 evidence](evidence/T07/validation.json) records actual device runs and screenshots.
 
-Physical-device profiling, full VoiceOver audit, final choreography, save corruption recovery and teammate integration remain separate gates. Earlier T03 evidence is historical.
+Physical-device profiling, full VoiceOver audit, first-render polish and teammate integration remain separate gates. T09 save/recovery evidence is linked from the local-save guide. Earlier T03 evidence is historical.

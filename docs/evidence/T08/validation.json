@@ -1,0 +1,221 @@
+{
+  "task": "T08 first service choreography and speaker presentation",
+  "date": "2026-11-26",
+  "base_commit": "b8a2370fc919daea36be09d3d876ade9b3bd5579",
+  "revision": "Changed sources in this commit; hashes below identify the tested build.",
+  "source_sha256": {
+    "ios/RushHour/ServiceChoreography.swift": "9c60d0e878ef28ef374ce3c930765e1b98f679a2fcb3fdc68d3b84536652de14",
+    "ios/RushHour/RestaurantScene.swift": "1e2d535e35c7f9082c473b06cf58749fcfd3f716bd8443909d7a7805eefb3e74",
+    "ios/RushHour/ScreenComponents.swift": "5edf1016d70f52570eb6d00e04edde33e0fe264e5db69d94b6d1905b7c1969f7",
+    "ios/RushHour/AppShell.swift": "e1a3638002fe5ec3798198411ed3c04b0cbb19ae5c0565ce274dac4ece49f944",
+    "ios/RushHourUITests/NavigationTests.swift": "ae09843f995fb90c22b92f77dcfa0fa5a4db537a20a05cf3b9b69be9aa51a5af",
+    "ios/RushHour.xcodeproj/project.pbxproj": "ba4d12a935bfd189adee5faf1876671f17619b4af0c30d6136cccfa9aebadbf1"
+  },
+  "toolchain": "Xcode 27.2 (27B52), iOS 27.2 (24B8117) simulators",
+  "checks": {
+    "choreography": "passed: 18664 visible poses across two cycles; nine stages; exclusive seats; table/actor clearance; speed bound; paused/background/Reduce Motion clock",
+    "campaign_model": "passed: four-month UI model lifecycle, disabled actions, Back rollback, duplicate commands, home/resume, fresh season and loading recovery",
+    "engine_story": "passed: 17264 assertions, three golden replays, 256 complete fixture paths, save/resume, errors, restart, seed independence and opaque JSON preservation",
+    "asset_integrity": "passed: all 19 registered USDZ files unchanged",
+    "visual": "Reviewed settled service/food, speaker and feedback scenes, movement-off tableau and large-text choices on small/large simulator screenshots"
+  },
+  "ui_runs": [
+    {
+      "run": "small",
+      "tests": [
+        {
+          "test": "testJourneyBackAndSelections",
+          "result": "passed",
+          "seconds": 131.595
+        },
+        {
+          "test": "testLargestTextNavigation",
+          "result": "passed",
+          "seconds": 50.489
+        },
+        {
+          "test": "testMovementOffDialogue",
+          "result": "failed",
+          "seconds": 56.04
+        },
+        {
+          "test": "testServiceChoreographyAndSpeaker",
+          "result": "failed",
+          "seconds": 47.776
+        }
+      ],
+      "result": "failed"
+    },
+    {
+      "run": "small-fixed",
+      "tests": [
+        {
+          "test": "testFeedbackRestaurantLoads",
+          "result": "passed",
+          "seconds": 31.195
+        },
+        {
+          "test": "testMovementOffDialogue",
+          "result": "passed",
+          "seconds": 36.886
+        },
+        {
+          "test": "testServiceChoreographyAndSpeaker",
+          "result": "passed",
+          "seconds": 51.773
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "run": "large",
+      "tests": [
+        {
+          "test": "testLargestTextNavigation",
+          "result": "passed",
+          "seconds": 58.812
+        },
+        {
+          "test": "testServiceChoreographyAndSpeaker",
+          "result": "passed",
+          "seconds": 52.91
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "run": "final-small",
+      "tests": [
+        {
+          "test": "testFeedbackRestaurantLoads",
+          "result": "passed",
+          "seconds": 41.799
+        },
+        {
+          "test": "testServiceChoreographyAndSpeaker",
+          "result": "passed",
+          "seconds": 67.345
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "run": "final-large",
+      "tests": [
+        {
+          "test": "testFeedbackRestaurantLoads",
+          "result": "failed",
+          "seconds": 832.821
+        }
+      ],
+      "result": "failed"
+    },
+    {
+      "run": "large-retry",
+      "tests": [
+        {
+          "test": "testFeedbackRestaurantLoads",
+          "result": "failed",
+          "seconds": 39.908
+        }
+      ],
+      "result": "failed"
+    },
+    {
+      "run": "large-stable",
+      "tests": [
+        {
+          "test": "testFeedbackRestaurantLoads",
+          "result": "passed",
+          "seconds": 77.884
+        }
+      ],
+      "result": "passed"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/T08/small-service.png",
+      "sha256": "9d94ed83bef254ca32a90950c85702b9bc84c1f5e5cfb03d392d586ca35a736f",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "device": "iPhone 17e",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/small-response.png",
+      "sha256": "ebdbaf8e64be9536f0a10af2dbb3676d9c08184ba83572d22edf6cc22107fc76",
+      "test": "NavigationTests/testServiceChoreographyAndSpeaker()",
+      "device": "iPhone 17e",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/small-served.png",
+      "sha256": "870af7b678e265fb65068711dedb264e247f4931e6c54a2221ace78e8e890433",
+      "test": "NavigationTests/testServiceChoreographyAndSpeaker()",
+      "device": "iPhone 17e",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/small-movement-off.png",
+      "sha256": "6ceb35246000c45881dfccd161f1c42214a3773b5d461cfafcc9701b757202d5",
+      "test": "NavigationTests/testMovementOffDialogue()",
+      "device": "iPhone 17e",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/large-decision-largest-text.png",
+      "sha256": "9e9999114a610e58d02a1a4b498a912fb89f68153060f52d85f8dbe3880f1fe1",
+      "test": "NavigationTests/testLargestTextNavigation()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/large-speaker.png",
+      "sha256": "12208d291e0fc46e8f372bbdb3fa3e8652ff1db3ae912b4c40c1df1b585f56ee",
+      "test": "NavigationTests/testServiceChoreographyAndSpeaker()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/large-response.png",
+      "sha256": "b625fc4fd8a20d32d8ae7ad96b661f9b0973fd80a08a6f269d431d80b31549da",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    },
+    {
+      "path": "docs/evidence/T08/large-service.png",
+      "sha256": "63dbd899f20c50cab8d46fa26473036a4bb57a7aa335ca40b5130d839b4140ab",
+      "test": "NavigationTests/testFeedbackRestaurantLoads()",
+      "device": "iPhone 18 Pro Max",
+      "origin": "Original XCUITest screenshot; no image editing. Render settling allowed where needed."
+    }
+  ],
+  "failures_and_resolutions": [
+    {
+      "issue": "Two first-run checks could not locate service-summary",
+      "cause": "SwiftUI inherited the caption container accessibility identifier onto children, replacing the status identifier.",
+      "resolution": "Apply readiness identifier/value only to the title; status remains separately addressable. Corrected tests pass."
+    },
+    {
+      "issue": "Early scene screenshots could show a blank background or a previous render state after models reported Ready",
+      "resolution": "Capture after settling; loaded-model readiness is not proof of first rendered frame. This remains a loading-presentation/performance polish issue; no runtime first-frame fix is claimed."
+    },
+    {
+      "issue": "Additional large-iPhone feedback check stalled before service and timed out",
+      "resolution": "Retried with caffeinate; the next run exposed a separate navigation-transition query race. Root cause of the long initial stall is unconfirmed."
+    },
+    {
+      "issue": "Retry matched both incoming and outgoing primary actions during navigation",
+      "resolution": "Test helpers now wait for exactly one primary action before tapping or comparing frames. Final large-screen rerun passed; no production UI change was needed."
+    }
+  ],
+  "limits": [
+    "Physical-iPhone sustained frame rate, memory and foot contact not measured.",
+    "Minimum iOS 18 not tested; simulator runtime is iOS 27.2.",
+    "Full VoiceOver and actual system Reduce Motion interaction audit not run; full accessibility labels, in-app movement-off flow and shared clock guards checked.",
+    "Path clearance uses authored footprint assumptions, not physics collision.",
+    "Food delivery is a stylized reveal and reaction is an original root tilt, not carrying/eating/talking clips.",
+    "Existing T07 demo video remains unchanged and does not show T08."
+  ]
+}

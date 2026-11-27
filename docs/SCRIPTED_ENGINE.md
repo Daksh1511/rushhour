@@ -1,6 +1,6 @@
 # T05 native scripted adapter
 
-`EngineTypes.swift` defines Codable value types and `RushHourEngine`; `ScriptedEngine.swift` implements it with Foundation only. `AppServices.makeEngine()` is the single engine selection point. T07 now connects engine commands and results to the four-month screens. The existing `makeCampaignDataSource()` remains an availability/loading fixture gate. Progress is held in memory; no screen claims on-disk saving.
+`EngineTypes.swift` defines Codable value types and `RushHourEngine`; `ScriptedEngine.swift` implements it with Foundation only. `AppServices.makeEngine()` is the single engine selection point. T07 now connects engine commands and results to the four-month screens. The existing `makeCampaignDataSource()` remains an availability/loading fixture gate. T09 persists engine-owned JSON inside a separately versioned local app archive; see [local saves](LOCAL_SAVES.md). The engine itself still performs no file I/O.
 
 ## T06 content update
 

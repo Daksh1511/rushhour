@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum AppRoute: String, Hashable {
+enum AppRoute: String, Hashable, Codable {
     case scenario, forecast, planning, service, decision, feedback, review, results, history, settings
     var title: String {
         switch self {
@@ -23,16 +23,40 @@ final class AppModel: ObservableObject {
     enum LoadState { case loading, ready, empty, failed }
     @Published var path: [AppRoute] = [] {
         didSet {
-            if path.count < oldValue.count, let route = path.last, let saved = checkpoints[route] {
+            guard !restoring, path.count < oldValue.count else { return }
+            guard canEdit else { restoring = true; path = oldValue; restoring = false; return }
+            if let route = path.last, let saved = checkpoints[route] {
                 campaign = saved; resumeRoute = route; commandError = nil
             }
+            saveProgress()
         }
     }
     @Published private(set) var loadState: LoadState = .loading
     @Published private(set) var preview: CampaignPreviewData?
     @Published private(set) var selectedPlanID: String?
     @Published private(set) var selectedChoiceID: String?
-    @Published var restaurantMovement = true
+    @Published var restaurantMovement = true {
+        didSet {
+            guard !restoring, oldValue != restaurantMovement else { return }
+            guard canEdit else { restoring = true; restaurantMovement = oldValue; restoring = false; return }
+            saveProgress()
+        }
+    }
+    @Published private(set) var history: [ArchivedSeason] = []
+    @Published private(set) var isSaving = false
+    @Published private(set) var saveIssue: SaveProblem?
+    @Published private(set) var canRestoreBackup = false
+    @Published private(set) var savingEnabled: Bool
+    @Published private(set) var saveNotice: String?
+    private let store: LocalSaveStore?
+    private var sessionID: String?
+    private var restoring = false
+    private var saveLoaded = false
+    private var pendingData: Data?
+    private var backupData: Data?
+    private var writerTask: Task<Void, Never>?
+    var canEdit: Bool { !isSaving && saveIssue == nil }
+
     @Published private(set) var campaign: CampaignState?
     @Published private(set) var commandError: String?
     private let engine: any RushHourEngine
@@ -42,8 +66,8 @@ final class AppModel: ObservableObject {
     private var loading = false
     private var hasLoaded = false
 
-    init(source: any CampaignDataSource, engine: any RushHourEngine) {
-        self.source = source; self.engine = engine
+    init(source: any CampaignDataSource, engine: any RushHourEngine, store: LocalSaveStore? = nil) {
+        self.source = source; self.engine = engine; self.store = store; savingEnabled = store != nil
     }
     var monthName: String { ["oct": "October", "nov": "November", "dec": "December", "jan": "January"][campaign?.month ?? "oct"]! }
     var chapter: StoryMonth? { campaign.flatMap { SeasonStory.month($0.month) } }
@@ -65,6 +89,7 @@ final class AppModel: ObservableObject {
             preview = result
             loadState = result == nil ? .empty : .ready
             hasLoaded = true
+            if result != nil && !saveLoaded { await loadSavedProgress() }
         } catch is CancellationError {
             // A later appearance may retry a cancelled initial load.
             hasLoaded = false
@@ -75,25 +100,30 @@ final class AppModel: ObservableObject {
     }
 
     func startPreview() {
-        guard preview != nil else { return }
-        if campaign != nil { path = [resumeRoute]; return }
+        guard preview != nil, canEdit else { return }
+        if campaign != nil { restoring = true; path = [resumeRoute]; restoring = false; saveProgress(); return }
         newSeason()
     }
     func newSeason() {
-        guard preview != nil else { return }
+        guard preview != nil, canEdit, campaign == nil || campaign?.phase == "complete" else { return }
+        archiveCompletedSeason()
         accept(engine.createCampaign(setup: ScriptedEngine.defaultSetup)) { state in
+            sessionID = UUID().uuidString
             campaign = state; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
             show(.scenario, reset: true)
+            saveProgress()
         }
     }
     func selectPlan(_ id: String) {
-        guard path.last == .planning, campaign?.phase == "planning", ScriptedEngine.plan(for: id) != nil else { return }
+        guard canEdit, path.last == .planning, campaign?.phase == "planning", ScriptedEngine.plan(for: id) != nil else { return }
         if selectedPlanID != id { selectedChoiceID = nil }
         selectedPlanID = id
+        saveProgress()
     }
     func selectChoice(_ id: String) {
-        guard path.last == .decision, campaign?.pendingDecision?.choices.contains(where: { $0.id == id && $0.enabled }) == true else { return }
+        guard canEdit, path.last == .decision, campaign?.pendingDecision?.choices.contains(where: { $0.id == id && $0.enabled }) == true else { return }
         selectedChoiceID = id
+        saveProgress()
     }
     private func accept<T>(_ result: EngineResult<T>, _ success: (T) -> Void) {
         switch result {
@@ -104,10 +134,13 @@ final class AppModel: ObservableObject {
     private func show(_ route: AppRoute, reset: Bool = false) {
         if let campaign { checkpoints[route] = campaign }
         resumeRoute = route
+        restoring = true
         if reset { path = [route] } else { path.append(route) }
+        restoring = false
     }
     func open(_ route: AppRoute) {
-        if [.history, .settings].contains(route) { if path.last != route { path.append(route) }; return }
+        guard canEdit else { return }
+        if [.history, .settings].contains(route) { if path.last != route { path.append(route); saveProgress() }; return }
         guard let state = campaign, path.last != route else { return }
         switch (path.last, route) {
         case (.scenario, .forecast): show(route)
@@ -127,8 +160,173 @@ final class AppModel: ObservableObject {
             accept(engine.continueToNextMonth(state: state)) { campaign = $0; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]; show(route, reset: true) }
         case (.review, .results):
             accept(engine.getSeasonResult(state: state)) { _ in show(route, reset: true) }
-        default: break
+        default: return
+        }
+        if commandError == nil { saveProgress() }
+    }
+    func returnHome() { guard canEdit else { return }; commandError = nil; path.removeAll() }
+
+    private func archiveCompletedSeason() {
+        guard let campaign, campaign.phase == "complete", let sessionID,
+              !history.contains(where: { $0.id == sessionID }),
+              let result = try? engine.getSeasonResult(state: campaign).get() else { return }
+        let date = ISO8601DateFormatter().string(from: Date())
+        guard let json = try? engine.serialize(state: campaign, history: [], savedAtIso: date) else { return }
+        history.append(ArchivedSeason(id: sessionID, completedAt: date, engineSave: json, result: result))
+    }
+    private func snapshot() throws -> LocalArchive {
+        let date = ISO8601DateFormatter().string(from: Date())
+        var session: StoredSession?
+        if let campaign, let sessionID {
+            session = StoredSession(id: sessionID, engineSave: try engine.serialize(state: campaign, history: [], savedAtIso: date),
+                path: path.map(\.rawValue), resumeRoute: resumeRoute.rawValue,
+                selectedPlanID: selectedPlanID, selectedChoiceID: selectedChoiceID,
+                checkpoints: try Dictionary(uniqueKeysWithValues: checkpoints.map { ($0.key.rawValue, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }))
+        }
+        return LocalArchive(session: session, history: history, restaurantMovement: restaurantMovement)
+    }
+    private func state(from json: String) throws -> CampaignState {
+        switch engine.deserialize(json: json) {
+        case .success(let restored):
+            guard restored.history.isEmpty else { throw SaveProblem.invalid }; return restored.state
+        case .failure(let failure): throw failure.code == .unsupportedVersion ? SaveProblem.unsupported : SaveProblem.invalid
         }
     }
-    func returnHome() { commandError = nil; path.removeAll() }
+    private func validate(_ data: Data) throws -> LocalArchive {
+        let archive = try LocalArchive.decode(data)
+        guard Set(archive.history.map(\.id)).count == archive.history.count else { throw SaveProblem.invalid }
+        for item in archive.history {
+            guard UUID(uuidString: item.id) != nil, ISO8601DateFormatter().date(from: item.completedAt) != nil else { throw SaveProblem.invalid }
+            let saved = try state(from: item.engineSave)
+            guard (try? engine.getSeasonResult(state: saved).get()) == item.result else { throw SaveProblem.invalid }
+        }
+        guard let session = archive.session else { return archive }
+        guard UUID(uuidString: session.id) != nil, let route = AppRoute(rawValue: session.resumeRoute),
+              ![.history, .settings].contains(route), session.path.count <= 12,
+              session.path.allSatisfy({ AppRoute(rawValue: $0) != nil }) else { throw SaveProblem.invalid }
+        let current = try state(from: session.engineSave)
+        let phases: [AppRoute: [String]] = [.scenario: ["forecast"], .forecast: ["forecast"], .planning: ["planning"], .service: ["running"], .decision: ["awaiting_choice"], .feedback: ["running"], .review: ["month_review", "complete"], .results: ["complete"]]
+        guard phases[route]?.contains(current.phase) == true else { throw SaveProblem.invalid }
+        if route == .service && current.pendingDecision != nil { throw SaveProblem.invalid }
+        if route == .feedback && (current.pendingDecision != nil || current.decisionHistory.last?.month != current.month) { throw SaveProblem.invalid }
+        let routePath = session.path.compactMap(AppRoute.init(rawValue:)).filter { ![.history, .settings].contains($0) }
+        guard routePath.isEmpty || routePath.last == route else { throw SaveProblem.invalid }
+        if [.feedback, .review, .results].contains(route), routePath.count > 1 { throw SaveProblem.invalid }
+        let sequence: [AppRoute] = [.scenario, .forecast, .planning, .service, .decision]
+        if let first = routePath.first, let start = sequence.firstIndex(of: first), let end = sequence.firstIndex(of: route) {
+            guard start <= end, routePath == Array(sequence[start...end]) else { throw SaveProblem.invalid }
+        }
+        var sawUtility = false
+        for value in session.path {
+            let item = AppRoute(rawValue: value)!
+            if [.history, .settings].contains(item) { sawUtility = true }
+            else if sawUtility { throw SaveProblem.invalid }
+        }
+        for (key, json) in session.checkpoints {
+            guard let checkpointRoute = AppRoute(rawValue: key), let allowed = phases[checkpointRoute] else { throw SaveProblem.invalid }
+            let checkpoint = try state(from: json)
+            guard checkpoint.campaignId == current.campaignId, checkpoint.runNumber == current.runNumber,
+                  checkpoint.month == current.month, checkpoint.setup == current.setup,
+                  checkpoint.decisionHistory == current.decisionHistory, checkpoint.monthReviews == current.monthReviews,
+                  allowed.contains(checkpoint.phase) else { throw SaveProblem.invalid }
+        }
+        guard let json = session.checkpoints[route.rawValue], try state(from: json) == current,
+              routePath.allSatisfy({ session.checkpoints[$0.rawValue] != nil }) else { throw SaveProblem.invalid }
+        if let plan = session.selectedPlanID, ScriptedEngine.plan(for: plan) == nil { throw SaveProblem.invalid }
+        if [.service, .decision, .feedback, .review, .results].contains(route) {
+            guard let id = session.selectedPlanID, ScriptedEngine.plan(for: id) == current.plan else { throw SaveProblem.invalid }
+        }
+        if route == .decision, let choice = session.selectedChoiceID,
+           current.pendingDecision?.choices.contains(where: { $0.id == choice && $0.enabled }) != true { throw SaveProblem.invalid }
+        if current.phase != "complete", archive.history.contains(where: { $0.id == session.id }) { throw SaveProblem.invalid }
+        if current.phase == "complete" {
+            guard let archived = archive.history.first(where: { $0.id == session.id }), try state(from: archived.engineSave) == current else { throw SaveProblem.invalid }
+            guard archive.history.contains(where: { $0.id == session.id && $0.result == (try? engine.getSeasonResult(state: current).get()) }) else { throw SaveProblem.invalid }
+        }
+        return archive
+    }
+    private func apply(_ archive: LocalArchive) throws {
+        restoring = true; defer { restoring = false }
+        restaurantMovement = archive.restaurantMovement; history = archive.history
+        campaign = nil; sessionID = nil; checkpoints = [:]; selectedPlanID = nil; selectedChoiceID = nil; path = []
+        if let session = archive.session {
+            campaign = try state(from: session.engineSave); sessionID = session.id
+            checkpoints = try Dictionary(uniqueKeysWithValues: session.checkpoints.map { (AppRoute(rawValue: $0.key)!, try state(from: $0.value)) })
+            resumeRoute = AppRoute(rawValue: session.resumeRoute)!
+            selectedPlanID = session.selectedPlanID; selectedChoiceID = session.selectedChoiceID
+            path = session.path.compactMap(AppRoute.init(rawValue:))
+        }
+    }
+    private func loadSavedProgress() async {
+        guard let store, savingEnabled else { saveLoaded = true; return }
+        isSaving = true; defer { isSaving = false }
+        saveIssue = nil; canRestoreBackup = false; backupData = nil
+        do {
+            let files = try await store.load()
+            if let data = files.primary {
+                do {
+                    let archive = try validate(data)
+                    if let backup = files.backup {
+                        do { _ = try validate(backup) }
+                        catch {
+                            guard error as? SaveProblem == .invalid else { throw error }
+                            try await store.quarantineInvalidBackup()
+                            saveNotice = "An unreadable backup was kept separately. Your current season is intact."
+                        }
+                    }
+                    try await store.authorize(validatedPrimary: data)
+                    try apply(archive); saveLoaded = true
+                } catch {
+                    let issue = (error as? SaveProblem) ?? .invalid
+                    if issue == .invalid, let backup = files.backup, (try? validate(backup)) != nil {
+                        backupData = backup; canRestoreBackup = true
+                    }
+                    throw issue
+                }
+            } else if let backup = files.backup {
+                _ = try validate(backup); backupData = backup; canRestoreBackup = true; throw SaveProblem.invalid
+            } else {
+                try await store.authorize(validatedPrimary: nil); saveLoaded = true
+            }
+        } catch { saveIssue = (error as? SaveProblem) ?? .unavailable }
+    }
+    private func saveProgress() {
+        guard !restoring else { return }
+        archiveCompletedSeason()
+        guard savingEnabled, let store, saveLoaded, !isSaving, saveIssue == nil else { return }
+        do {
+            let data = try snapshot().encoded(); _ = try validate(data)
+            pendingData = data; write(data, to: store)
+        } catch { saveIssue = (error as? SaveProblem) ?? .invalid }
+    }
+    private func write(_ data: Data, to store: LocalSaveStore) {
+        isSaving = true
+        writerTask = Task {
+            defer { isSaving = false }
+            do { try await store.commit(data); pendingData = nil; saveIssue = nil }
+            catch { saveIssue = (error as? SaveProblem) ?? .unavailable }
+        }
+    }
+    func historyChoices(_ entry: ArchivedSeason) -> [DecisionRecord] { (try? state(from: entry.engineSave).decisionHistory) ?? [] }
+    func waitForSave() async { await writerTask?.value }
+    func retrySave() async {
+        guard !isSaving else { return }
+        if let data = pendingData, let store { saveIssue = nil; write(data, to: store); await waitForSave() }
+        else { await loadSavedProgress() }
+    }
+    func restoreBackup() async {
+        guard !isSaving, let data = backupData, let store else { return }
+        isSaving = true; defer { isSaving = false }
+        do {
+            let archive = try validate(data)
+            try await store.recover(validatedBackup: data)
+            try apply(archive); saveIssue = nil; saveLoaded = true; backupData = nil; canRestoreBackup = false
+            saveNotice = "Restored the previous save. The original file has been kept."
+        } catch { saveIssue = (error as? SaveProblem) ?? .unavailable }
+    }
+    func playWithoutSaving() {
+        guard !isSaving else { return }
+        savingEnabled = false; saveIssue = nil; canRestoreBackup = false; pendingData = nil
+        saveNotice = "Playing without saving. Progress will be lost when you close the app."
+    }
 }
