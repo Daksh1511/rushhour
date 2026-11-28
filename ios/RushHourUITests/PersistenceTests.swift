@@ -44,7 +44,7 @@ final class PersistenceTests: XCTestCase {
         picture.name = "persistence-" + name; picture.lifetime = .keepAlways; add(picture)
     }
     @MainActor func testRelaunchAtEveryOctoberTransition() {
-        let app = launch(); title("A little place.\nA big first season.", app)
+        let app = launch(); title("A little place. A big first season.", app)
         primary(app); relaunch(app, "Opening weekend")
         primary(app); relaunch(app, "The neighborhood is getting curious.")
         primary(app); relaunch(app, "Give your team a plan.")
@@ -64,7 +64,7 @@ final class PersistenceTests: XCTestCase {
         primary(app); relaunch(app, "The familiar faces")
     }
     @MainActor func testCompletedHistorySurvivesNewSeason() {
-        let app = launch(); title("A little place.\nA big first season.", app); primary(app)
+        let app = launch(); title("A little place. A big first season.", app); primary(app)
         for _ in 0..<4 {
             primary(app); primary(app)
             select("plan-support_pickup", app); primary(app); primary(app)
@@ -87,12 +87,12 @@ final class PersistenceTests: XCTestCase {
     @MainActor func testCorruptBackupRecoveryAndUnsupportedProtection() {
         let app = launch(fixture: "corrupt")
         XCTAssertTrue(app.buttons["Use previous save"].waitForExistence(timeout: 25)); capture("corrupt-recovery")
-        app.buttons["Use previous save"].tap(); title("A little place.\nA big first season.", app)
+        app.buttons["Use previous save"].tap(); title("A little place. A big first season.", app)
         primary(app); relaunch(app, "Opening weekend"); app.terminate()
         let future = launch(fixture: "unsupported")
         XCTAssertTrue(future.buttons["Play without saving"].waitForExistence(timeout: 25))
         XCTAssertFalse(future.buttons["Use previous save"].exists); capture("unsupported-protected")
-        future.buttons["Play without saving"].tap(); title("A little place.\nA big first season.", future)
+        future.buttons["Play without saving"].tap(); title("A little place. A big first season.", future)
         primary(future); title("Opening weekend", future)
         future.terminate(); future.launch()
         XCTAssertTrue(future.buttons["Play without saving"].waitForExistence(timeout: 25))
@@ -106,11 +106,11 @@ final class PersistenceTests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(recover.isHittable); capture("recovery-largest-text")
-        recover.tap(); title("A little place.\nA big first season.", app)
+        recover.tap(); title("A little place. A big first season.", app)
         XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "save-recovery").firstMatch.exists)
     }
     @MainActor func testBadBackupPreservedWithHealthyPrimary() {
-        let app = launch(fixture: "bad-backup"); title("A little place.\nA big first season.", app)
+        let app = launch(fixture: "bad-backup"); title("A little place. A big first season.", app)
         primary(app); relaunch(app, "Opening weekend"); app.terminate()
         let future = launch(fixture: "unsupported-backup")
         XCTAssertTrue(future.buttons["Play without saving"].waitForExistence(timeout: 25))
@@ -122,10 +122,10 @@ final class PersistenceTests: XCTestCase {
         let blocked = launch(fixture: "unavailable")
         XCTAssertTrue(blocked.buttons["Try again"].waitForExistence(timeout: 25)); capture("storage-unavailable")
         XCTAssertFalse(blocked.buttons["Use previous save"].exists); blocked.terminate()
-        let app = launch(); title("A little place.\nA big first season.", app)
+        let app = launch(); title("A little place. A big first season.", app)
         app.buttons["Settings"].tap(); title("A few small comforts.", app)
         app.switches["movement-toggle"].tap(); settled(app)
-        app.terminate(); app.launch(); title("A little place.\nA big first season.", app)
+        app.terminate(); app.launch(); title("A little place. A big first season.", app)
         app.buttons["Settings"].tap(); title("A few small comforts.", app)
         XCTAssertEqual(app.switches["movement-toggle"].value as? String, "0")
     }

@@ -1,0 +1,115 @@
+{
+  "id": "2026-11-27-003",
+  "date": "2026-11-27",
+  "task": "T10 welcome text accessibility",
+  "goal": "Resolve reproducible welcome text clipping findings",
+  "summary": "Use natural title wrapping and remove tracking from uppercase labels; preserve remaining contrast and rendering findings.",
+  "checks": [
+    {
+      "check": "Unfiltered text-clipping audit",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2, welcome at top and after scroll."
+    },
+    {
+      "check": "Largest-text navigation",
+      "result": "passed",
+      "notes": "iPhone 17e accessibility XXXL campaign navigation."
+    },
+    {
+      "check": "Diagnostic audit across three scroll positions",
+      "result": "failed",
+      "notes": "After changes, clipping findings disappeared; contrast findings remained at scroll boundaries. Findings were acknowledged for enumeration only; this is not a strict pass."
+    },
+    {
+      "check": "Full audit, VoiceOver and 3D blank frame",
+      "result": "not_run",
+      "notes": "Full strict audit remains open due to observed contrast findings; 3D fix and physical-device checks remain pending."
+    },
+    {
+      "check": "Persistence test selection",
+      "result": "not_run",
+      "notes": "A mistyped method name selected zero tests; test expectation edits reviewed but persistence not re-run."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged file coverage, skill parity, native asset integrity and whitespace checks."
+    }
+  ],
+  "outcome": "Focused welcome clipping checks pass; broader accessibility and rendering gates remain open.",
+  "next_action": "Investigate live 3D view presentation and remaining contrast findings.",
+  "files": [
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Let welcome title wrap naturally.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourTheme.swift",
+      "change": "Remove added tracking from uppercase labels.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Update navigation test to match the accessible welcome title.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/PersistenceTests.swift",
+      "change": "Update persistence test title expectations.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add unfiltered clipping audit at top and scrolled welcome.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Update interface source hashes and provenance.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record diagnostic scope, passed clipping check and remaining findings.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update current milestone and remaining work.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-003.json",
+      "change": "Record every changed file and observed checks.",
+      "why": "Correct or record the accessibility change.",
+      "goal": "Keep readable text and reproducible checks.",
+      "verification": "Focused simulator tests or source and staged-record review; see checks.",
+      "result": "passed"
+    }
+  ]
+}

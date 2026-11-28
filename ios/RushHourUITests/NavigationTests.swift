@@ -199,7 +199,7 @@ final class NavigationTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 10), .completed)
     }
     @MainActor private func ready(_ app: XCUIApplication) {
-        title("A little place.\nA big first season.", app)
+        title("A little place. A big first season.", app)
         reachable(app.buttons["primary-action"])
     }
     @MainActor private func waitForSingleAction(_ app: XCUIApplication) {

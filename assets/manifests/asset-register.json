@@ -444,7 +444,7 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113"
+          "sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
@@ -456,15 +456,16 @@
         "T07 connects campaign screens and feedback/review/results; no imported visual resources",
         "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue",
         "T09 original local-save recovery overlay, history cards/details and saved-status copy",
-        "T10 flexible scene-error panel for large text"
+        "T10 flexible scene-error panel for large text",
+        "T10 natural welcome title wrapping and removed uppercase label tracking to address text clipping audit"
       ],
-      "change_record": "docs/changes/2026-11-27-001.json",
+      "change_record": "docs/changes/2026-11-27-003.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
+      "source_sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
+      "output_sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb",
       "conversion_tool": null,
-      "verification": "T10 simulator recovery and control audits; docs/SIMULATOR_QA.md"
+      "verification": "iPhone 17e unfiltered visible text-clipping audit and largest-text navigation; docs/SIMULATOR_QA.md"
     },
     {
       "id": "mini-characters--character-male-d",

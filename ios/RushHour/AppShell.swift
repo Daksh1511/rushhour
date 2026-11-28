@@ -86,7 +86,7 @@ struct AppShell: View {
                     StoryCard { Text("Come back when a restaurant is ready to welcome you.") }
                 }
         case .ready:
-            ScreenLayout(eyebrow: "One restaurant. Your story.", title: "A little place.\nA big first season.",
+            ScreenLayout(eyebrow: "One restaurant. Your story.", title: "A little place. A big first season.",
                 subtitle: "Good food, a busy room, and a few decisions that make all the difference.",
                 action: model.campaign == nil ? "Start season" : "Continue season", perform: model.startPreview) {
                     RestaurantCard(movement: model.restaurantMovement)

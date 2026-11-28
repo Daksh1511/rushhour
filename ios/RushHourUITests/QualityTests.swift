@@ -52,6 +52,13 @@ final class QualityTests: XCTestCase {
         try app.performAccessibilityAudit(for: [.contrast, .textClipped, .dynamicType])
     }
 
+    @MainActor func testWelcomeTextClipping() throws {
+        let app = launch(); room(app)
+        try app.performAccessibilityAudit(for: .textClipped)
+        app.swipeUp()
+        try app.performAccessibilityAudit(for: .textClipped)
+    }
+
     @MainActor func testTenMinuteServiceSession() {
         let app = launch(); room(app)
         primary(app); primary(app); primary(app)
