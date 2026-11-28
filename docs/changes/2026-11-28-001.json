@@ -1,0 +1,99 @@
+{
+  "id": "2026-11-28-001",
+  "date": "2026-11-28",
+  "task": "T10 simulator service and first-frame investigation",
+  "goal": "Test GPU completion as a readiness signal and complete a sustained simulator service session",
+  "summary": "GPU completion did not fix early blank frame and was discarded. Committed app passed a 603-second simulator service and return test.",
+  "checks": [
+    {
+      "check": "GPU-completion readiness experiment",
+      "result": "failed",
+      "notes": "Temporary pass-through post-process callback gated Ready on three completed GPU command buffers. Immediate service screenshot still blank at first entry; compiler reported Sendable warning. Experiment discarded."
+    },
+    {
+      "check": "GPU experiment ten-second re-entry",
+      "result": "passed",
+      "notes": "Three entries passed once; no reliability claim."
+    },
+    {
+      "check": "Committed build ten-minute simulator service",
+      "result": "passed",
+      "notes": "20 checks over 603.2 seconds, foreground and service summary, then Home return and Sam navigation. Mid/end captures visually show room; continuous frames/FPS not measured."
+    },
+    {
+      "check": "Simulator host RSS",
+      "result": "passed",
+      "notes": "20 samples of app host process during service; see evidence. Not device memory or leak diagnosis."
+    },
+    {
+      "check": "Device FPS, physical memory, full accessibility and first-frame fix",
+      "result": "not_run",
+      "notes": "Remain open; GPU experiment failed the immediate check."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged file coverage, skills, asset integrity and whitespace."
+    }
+  ],
+  "outcome": "Sustained simulator service test passed; live first-frame defect remains unresolved.",
+  "next_action": "Investigate live view presentation; verify on physical iPhone when available.",
+  "files": [
+    {
+      "path": "docs/evidence/T10/iphone-17e-service-ten-minutes.png",
+      "change": "Record unedited ten-minute service screenshot.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T10/service-soak-2026-11-28.json",
+      "change": "Record test duration, source revision and host RSS samples.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document sustained test, limits and discarded GPU-signal experiment.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update simulator soak and unresolved readiness status.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record screenshot provenance.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Register screenshot hash and attribution.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-001.json",
+      "change": "Record all changed files and results.",
+      "why": "Preserve reproducible evidence and provenance.",
+      "goal": "Advance simulator QA without overstating device results.",
+      "verification": "Simulator logs, capture review and staged repository checks; see checks.",
+      "result": "passed"
+    }
+  ]
+}

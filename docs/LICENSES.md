@@ -41,3 +41,5 @@ T08 reuses all 19 registered USDZ files unchanged. Seat-aware routes, timing, di
 T09 adds original save/recovery/history UI and Foundation file operations. UIKit’s background-task API is used only to give an in-flight local save time to finish. These are already registered Apple SDK APIs; no third-party package, model, clip, font, symbol or audio resource was added. T09 screenshots contain the same registered project/Kenney/system resources.
 
 T10 adds original scene-error layout and test code plus a simulator screenshot. The screenshot includes previously registered Kenney CC0 art and Apple system resources; original notices remain intact. No new model, animation, font, sound or third-party library was added.
+
+The November 28 T10 simulator evidence screenshot is an original app capture containing previously registered Kenney CC0 assets and Apple system resources; the composite is not designated CC0. No new app asset or runtime dependency was added.

@@ -778,6 +778,26 @@
       ],
       "verification": "docs/SIMULATOR_QA.md",
       "change_record": "docs/changes/2026-11-27-001.json"
+    },
+    {
+      "id": "rushhour--t10-soak-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshot containing registered Kenney CC0 art and Apple system resources; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review service room at end of ten-minute simulator session",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/iphone-17e-service-ten-minutes.png",
+          "sha256": "64720ec93823a56b552ec899478a44d9c0b9a480032b1c11e09e8e6860b77ff3"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshot"
+      ],
+      "verification": "docs/evidence/T10/service-soak-2026-11-28.json",
+      "change_record": "docs/changes/2026-11-28-001.json"
     }
   ]
 }
