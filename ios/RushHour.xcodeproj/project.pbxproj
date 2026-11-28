@@ -26,10 +26,10 @@ A10000000000000000000043 = {isa = PBXBuildFile; fileRef = A100000000000000000000
 A10000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RushHourTheme.swift; sourceTree = "<group>";};
 A10000000000000000000044 = {isa = PBXBuildFile; fileRef = A10000000000000000000034;};
 A20000000000000000000001 = {isa = PBXNativeTarget; buildConfigurationList = A20000000000000000000004; buildPhases = (A20000000000000000000005, A20000000000000000000006); buildRules = (); dependencies = (A20000000000000000000007); name = RushHourUITests; productName = RushHourUITests; productReference = A20000000000000000000003; productType = "com.apple.product-type.bundle.ui-testing";};
-A20000000000000000000002 = {isa = PBXGroup; children = (A90000000000000000000005, A20000000000000000000008, A30000000000000000000201, A40000000000000000000003); path = RushHourUITests; sourceTree = "<group>";};
+A20000000000000000000002 = {isa = PBXGroup; children = (AA0000000000000000000003, A90000000000000000000005, A20000000000000000000008, A30000000000000000000201, A40000000000000000000003); path = RushHourUITests; sourceTree = "<group>";};
 A20000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RushHourUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
 A20000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (A20000000000000000000010, A20000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-A20000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A90000000000000000000006, A20000000000000000000009, A30000000000000000000202, A40000000000000000000004); runOnlyForDeploymentPostprocessing = 0;};
+A20000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000004, A90000000000000000000006, A20000000000000000000009, A30000000000000000000202, A40000000000000000000004); runOnlyForDeploymentPostprocessing = 0;};
 A20000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
 A20000000000000000000007 = {isa = PBXTargetDependency; target = A10000000000000000000005; targetProxy = A20000000000000000000012;};
 A20000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionTests.swift; sourceTree = "<group>";};
@@ -65,4 +65,6 @@ A90000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourceco
 A90000000000000000000004 = {isa = PBXBuildFile; fileRef = A90000000000000000000003;};
 A90000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>";};
 A90000000000000000000006 = {isa = PBXBuildFile; fileRef = A90000000000000000000005;};
+AA0000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualityTests.swift; sourceTree = "<group>";};
+AA0000000000000000000004 = {isa = PBXBuildFile; fileRef = AA0000000000000000000003;};
 }; rootObject = A10000000000000000000001; }

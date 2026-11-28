@@ -95,20 +95,26 @@ struct RestaurantCard: View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack {
                 RestaurantSceneView(controller: scene)
+                    .frame(height: speaker ? 200 : RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(speaker ? "Sam, your shift lead, is listening. Service is paused." : "Little Table, a small three dimensional restaurant with Sam, two customer seats, and a pickup counter.")
+                    .accessibilityIdentifier("restaurant-viewport")
                 if scene.errorMessage != nil {
                     VStack(spacing: 12) {
                         Text("The restaurant couldn’t open").font(.headline)
-                        Text("You can still explore the screens, or try loading the room again.").font(.subheadline)
-                        Button("Reload restaurant") { Task { await scene.reload() } }
-                            .frame(minHeight: 44)
-                    }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("You can keep playing or reload the room.").font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button { Task { await scene.reload() } } label: {
+                            Text("Reload restaurant").fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                        }
+                    }.padding(20).frame(maxWidth: .infinity)
                         .background(RushHourTheme.paper).accessibilityIdentifier("scene-error")
                 } else if !scene.ready {
                     ProgressView("Opening the doors…").padding().background(RushHourTheme.paper, in: Capsule())
                 }
-            }.frame(height: speaker ? 200 : RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
+            }.frame(minHeight: speaker ? 200 : RushHourTheme.appSceneHeight(accessibility: textSize.isAccessibilitySize))
             VStack(alignment: .leading, spacing: 5) {
                 Text(speaker ? "Sam · Your shift lead" : "Little Table").font(.headline)
                     .accessibilityIdentifier("app-restaurant-caption")

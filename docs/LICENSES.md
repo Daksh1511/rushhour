@@ -39,3 +39,5 @@ The silent [demo video](DEMO_VIDEO.md) and its poster are original recordings of
 T08 reuses all 19 registered USDZ files unchanged. Seat-aware routes, timing, dish visibility, a small root-tilt reaction, speaker framing and typed-text presentation are original project code registered with source hashes. No new character clip, texture, model, sound, symbol, font or third-party dependency was imported. Simulator evidence screenshots contain those same registered resources.
 
 T09 adds original save/recovery/history UI and Foundation file operations. UIKit’s background-task API is used only to give an in-flight local save time to finish. These are already registered Apple SDK APIs; no third-party package, model, clip, font, symbol or audio resource was added. T09 screenshots contain the same registered project/Kenney/system resources.
+
+T10 adds original scene-error layout and test code plus a simulator screenshot. The screenshot includes previously registered Kenney CC0 art and Apple system resources; original notices remain intact. No new model, animation, font, sound or third-party library was added.

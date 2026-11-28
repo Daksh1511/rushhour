@@ -448,22 +448,23 @@
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
-          "sha256": "5edf1016d70f52570eb6d00e04edde33e0fe264e5db69d94b6d1905b7c1969f7"
+          "sha256": "b71a5353cd8e1c8a3897b1b3cc92ca26b882f8470f2578c09d773a8b4ef5e5f7"
         }
       ],
       "modifications": [
         "T03 original SwiftUI implementation; no external design/art dependency",
         "T07 connects campaign screens and feedback/review/results; no imported visual resources",
         "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue",
-        "T09 original local-save recovery overlay, history cards/details and saved-status copy"
+        "T09 original local-save recovery overlay, history cards/details and saved-status copy",
+        "T10 flexible scene-error panel for large text"
       ],
-      "change_record": "docs/changes/2026-11-26-002.json",
+      "change_record": "docs/changes/2026-11-27-001.json",
       "source_path": "ios/RushHour/AppShell.swift",
       "source_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
       "output_path": "ios/RushHour/AppShell.swift",
       "output_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
       "conversion_tool": null,
-      "verification": "T09 simulator and persistence checks; docs/evidence/T09/validation.json"
+      "verification": "T10 simulator recovery and control audits; docs/SIMULATOR_QA.md"
     },
     {
       "id": "mini-characters--character-male-d",
@@ -756,6 +757,26 @@
       ],
       "verification": "docs/evidence/T09/validation.json",
       "change_record": "docs/changes/2026-11-26-002.json"
+    },
+    {
+      "id": "rushhour--t10-error-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshot containing registered Kenney CC0 art and Apple system resources; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review large-text scene-error layout",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/large-text-error-simulator.png",
+          "sha256": "7b29af86c93e08afc86f7ff9c76102d87a75af86b767244922abc8d4573a28ee"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshot"
+      ],
+      "verification": "docs/SIMULATOR_QA.md",
+      "change_record": "docs/changes/2026-11-27-001.json"
     }
   ]
 }

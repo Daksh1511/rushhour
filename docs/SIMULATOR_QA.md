@@ -1,0 +1,13 @@
+# T10 simulator QA checkpoint
+
+The iPhone 17e simulator used Xcode 27.2 (27B52), iOS 27.2. The app's scene error card now expands to fit large text; [a screenshot](evidence/T10/large-text-error-simulator.png) shows the retry text wrapping at accessibility XXXL. The card is scrollable and the retry action recovered in the test. The existing scripted campaign, assets and animations remain unchanged.
+
+The test target includes `QualityTests`: `testRenderedFramesAndRepeatedEntry` takes immediate screenshots and checks visible viewport pixels through five service re-entries; `testFullTextAccessibilityAudit` runs the strict text audit; `testTenMinuteServiceSession` is available for a sustained check. Run individual methods from Xcode's Test navigator, or use `xcodebuild test -project ios/RushHour.xcodeproj -scheme RushHour -destination 'platform=iOS Simulator,name=iPhone 17e' -only-testing:RushHourUITests/QualityTests/testRenderedFramesAndRepeatedEntry`.
+
+## Open findings
+
+- A rendered-snapshot readiness experiment still produced a blank live scene at Ready after service re-entry. It was removed rather than shipped. The original loader still reports model readiness before the live view is guaranteed visible. The pixel assertion remains to reproduce and verify a future fix. The failed experiment is documented in the change record.
+- Strict accessibility text auditing reported clipped uppercase text and the large welcome title. The audit also found text underneath the pinned footer. Fix and rerun without suppressing findings; manually check VoiceOver throughout the campaign.
+- The ten-minute service test, large-iPhone checks for this change, true offline test, system Reduce Motion, iOS 18, physical iPhone frame rate, GPU/memory, thermal and storage pressure remain unverified in this checkpoint. Simulator results do not establish device performance.
+
+The separate control audit checks hit regions, element descriptions and traits at welcome, scrolled welcome, settings and the large-text error. It is not a complete accessibility certification. See [Apple's accessibility audit guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app).

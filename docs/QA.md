@@ -68,3 +68,7 @@ Run `sh tools/check_choreography.sh` for route clearance, distinct seats, speed 
 ## T09 local storage checks
 
 Run `sh tools/check_persistence.sh` for the actual file store/model round trips, failure retry, version protection, backup preservation, stale writers and three real child-process interruptions. `PersistenceTests` uses unique isolated save profiles for kill/relaunch transitions, history, recovery and movement preferences. Old navigation tests use memory-only mode. See [T09 evidence](evidence/T09/validation.json). Do not run storage fixtures against the player namespace.
+
+## T10 simulator checkpoint
+
+See [simulator QA](SIMULATOR_QA.md) for the large-text scene-error fix, new reproducible checks and unresolved first-frame and text-audit findings. T10 is not complete.
