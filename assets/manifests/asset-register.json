@@ -798,6 +798,34 @@
       ],
       "verification": "docs/evidence/T10/service-soak-2026-11-28.json",
       "change_record": "docs/changes/2026-11-28-001.json"
+    },
+    {
+      "id": "rushhour--t10-large-iphone-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshots containing registered Kenney CC0 art and Apple system resources; composites not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review large-iPhone campaign, large text and error recovery",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-decision-largest-text.png",
+          "sha256": "ce5b2621cfe2cf2f1a99d16ad60489a67823b2f0c71a588828b7ca052f6289a6"
+        },
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-scene-error-largest-text.png",
+          "sha256": "2cee563ce75e83aeafe631d034dddb9740ffb098d7f316726d19cbbd01e21b6e"
+        },
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-season-result.png",
+          "sha256": "dc47aad4357d6d0fb5c5cbf77bd4e3a3e5ca6e81b6f0cda267cdfe74f1d921b9"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshots"
+      ],
+      "verification": "docs/evidence/T10/large-iphone-qa-2026-11-28.json",
+      "change_record": "docs/changes/2026-11-28-002.json"
     }
   ]
 }

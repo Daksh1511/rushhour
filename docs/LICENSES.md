@@ -43,3 +43,5 @@ T09 adds original save/recovery/history UI and Foundation file operations. UIKit
 T10 adds original scene-error layout and test code plus a simulator screenshot. The screenshot includes previously registered Kenney CC0 art and Apple system resources; original notices remain intact. No new model, animation, font, sound or third-party library was added.
 
 The November 28 T10 simulator evidence screenshot is an original app capture containing previously registered Kenney CC0 assets and Apple system resources; the composite is not designated CC0. No new app asset or runtime dependency was added.
+
+November 28 large-iPhone simulator screenshots are original app captures with previously registered Kenney CC0 assets and Apple system resources; composites are not designated CC0. No new art, animation, font, sound or app library was added.

@@ -1,0 +1,130 @@
+{
+  "id": "2026-11-28-002",
+  "date": "2026-11-28",
+  "task": "T10 large-iPhone simulator QA",
+  "goal": "Verify campaign navigation, large text, recovery and saved preference on a large portrait iPhone",
+  "summary": "Five targeted iPhone 18 Pro Max simulator methods passed; three captured screens reviewed. First-frame and physical-device gates remain open.",
+  "checks": [
+    {
+      "check": "testJourneyBackAndSelections",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max simulator, iOS 27.2; see validation."
+    },
+    {
+      "check": "testLargestTextNavigation",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max simulator, iOS 27.2; see validation."
+    },
+    {
+      "check": "testUnavailableStorageAndSavedMovementPreference",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max simulator, iOS 27.2; see validation."
+    },
+    {
+      "check": "testLargestTextSceneRecovery",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max simulator, iOS 27.2; see validation."
+    },
+    {
+      "check": "testWelcomeTextClipping",
+      "result": "passed",
+      "notes": "iPhone 18 Pro Max simulator, iOS 27.2; see validation."
+    },
+    {
+      "check": "Screenshot review",
+      "result": "passed",
+      "notes": "Reviewed decision at accessibility XXXL, scene error at XXXL, and season results at captured scroll positions."
+    },
+    {
+      "check": "Static networking search",
+      "result": "passed",
+      "notes": "No direct URLSession, Network, web view, speech or authentication APIs found in app Swift source. Not an offline runtime test."
+    },
+    {
+      "check": "Immediate scene display, full accessibility, network disabled and device performance",
+      "result": "not_run",
+      "notes": "Open T10 gates; no claim that existing 3D first-frame failure is resolved."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged file coverage, skills, native asset integrity and whitespace checks."
+    }
+  ],
+  "outcome": "Large simulator selected campaign and recovery checks pass; first-frame and physical-device acceptance remain open.",
+  "next_action": "Resolve live 3D first-frame readiness and remaining accessibility; test actual offline and physical device when available.",
+  "files": [
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-decision-largest-text.png",
+      "change": "Preserve unedited large-iPhone simulator screenshot.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-scene-error-largest-text.png",
+      "change": "Preserve unedited large-iPhone simulator screenshot.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-season-result.png",
+      "change": "Preserve unedited large-iPhone simulator screenshot.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T10/large-iphone-qa-2026-11-28.json",
+      "change": "Record selected test results, source revision, screenshots and limitations.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document large-iPhone campaign and recovery checks.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the current simulator QA state.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record screenshot provenance.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Register evidence screenshots and hashes.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-002.json",
+      "change": "Record every changed file and observed checks.",
+      "why": "Preserve verifiable simulator results and provenance.",
+      "goal": "Advance portrait iPhone QA.",
+      "verification": "Simulator results, screenshot review and staged checks; see checks.",
+      "result": "passed"
+    }
+  ]
+}
