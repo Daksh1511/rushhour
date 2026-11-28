@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-27-006",
+  "date": "2026-11-27",
+  "task": "T10 RealityKit rendering investigation",
+  "goal": "Test whether disabling rendering effects resolves blank initial frames",
+  "summary": "Temporarily disabled HDR, motion blur, depth of field and grounding shadows; immediate frame still blank, so changes were discarded.",
+  "checks": [
+    {
+      "check": "Immediate service frame",
+      "result": "failed",
+      "notes": "iPhone 17e iOS 27.2; first service entry remained blank with temporary options."
+    },
+    {
+      "check": "Ten-second re-entry",
+      "result": "passed",
+      "notes": "Three entries passed once under temporary options; previous intermittent failure means no reliability claim."
+    },
+    {
+      "check": "Physical-device performance and visual comparison",
+      "result": "not_run",
+      "notes": "No retained effects change; device gate remains open."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged coverage, skills and whitespace verified."
+    }
+  ],
+  "outcome": "Rendering-effects change did not solve immediate blank frame and was not shipped.",
+  "next_action": "Investigate live renderer/view presentation without assuming a fixed delay.",
+  "files": [
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the temporary RealityKit effects experiment and limitations.",
+      "why": "Keep results traceable and avoid repeating an unsuccessful experiment.",
+      "goal": "Support a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update unresolved rendering investigation.",
+      "why": "Keep results traceable and avoid repeating an unsuccessful experiment.",
+      "goal": "Support a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-006.json",
+      "change": "Record the experiment and changed files.",
+      "why": "Keep results traceable and avoid repeating an unsuccessful experiment.",
+      "goal": "Support a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    }
+  ]
+}

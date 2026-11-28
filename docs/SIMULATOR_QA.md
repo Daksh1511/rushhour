@@ -29,3 +29,7 @@ A separate strict test, `QualityTests/testServiceEventuallyRendersAfterReentry`,
 ## Offscreen-view cleanup experiment
 
 A temporary version removed each `ARView` when its restaurant screen disappeared and cleared retained scene entities on teardown. On iPhone 17e / iOS 27.2 the immediate-render test still failed at the first service entry; the three-entry ten-second check passed once. Because the original build failed that check previously and a single pass cannot establish a fix, the temporary change was discarded. This experiment does not establish whether offscreen 3D views contribute to resource usage. The early-Ready and intermittent display issues remain open.
+
+## Rendering-effects experiment
+
+A temporary build disabled HDR, motion blur, depth of field and grounding shadows via RealityKit render options. On iPhone 17e / iOS 27.2, the immediate-frame test still failed on the first service entry. The three-entry ten-second check passed once; previous failure and varying timings mean this is not proof of a reliable fix or performance improvement. The temporary settings were discarded, preserving the existing visual appearance. Apple describes the options and recommends measuring their cost on supported devices in its [RealityKit render options documentation](https://developer.apple.com/documentation/realitykit/arview/renderoptions-swift.property). The actual display-readiness issue remains open.
