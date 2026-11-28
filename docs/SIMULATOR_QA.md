@@ -19,3 +19,9 @@ The committed build reproduced both failures on iPhone 17e / iOS 27.2: `testFull
 ## Text clipping follow-up
 
 A diagnostic audit at the initial and two scrolled positions reported the welcome title and the October–January label as clipped. Removing the forced title line break and uppercase-label letter spacing removed those clipping findings. The unfiltered `.textClipped` audit passed at the top and after scrolling on iPhone 17e / iOS 27.2; largest-text navigation also passed. The diagnostic collector acknowledged findings only to enumerate them and is not shipped as a passing strict audit. Contrast findings remained at scroll boundaries beneath navigation/footer chrome, so the existing full strict audit and VoiceOver review remain open. The intermittent blank 3D frame is also unchanged.
+
+## Live-frame timing follow-up
+
+A diagnostic run captured the actual iPhone 17e simulator viewport at model Ready, three seconds later, and ten seconds later over five service entries. Four were blank at Ready; three were still blank at three seconds; all five showed room contrast at the ten-second capture in that run. Sam and feedback were blank at their immediate captures. This diagnostic deliberately recorded values instead of asserting the first-frame gate, so its passing process exit is not a first-frame pass.
+
+A separate strict test, `QualityTests/testServiceEventuallyRendersAfterReentry`, failed: the third service entry was still blank after a ten-second wait. This rules out a fixed ten-second wait as a reliable fix. The test is retained as a failing regression check alongside the original immediate-frame test. Both failures remain open; investigate actual view presentation and renderer lifecycle, not a timer. No application code changed in this follow-up.

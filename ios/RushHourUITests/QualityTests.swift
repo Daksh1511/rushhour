@@ -21,6 +21,20 @@ final class QualityTests: XCTestCase {
         room(app); captureRoom("feedback-first-ready", app)
     }
 
+    /// Complements the strict first-frame check; does not establish readiness at load time.
+    @MainActor func testServiceEventuallyRendersAfterReentry() {
+        let app = launch(); room(app)
+        primary(app); primary(app); primary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        for index in 0..<3 {
+            primary(app); room(app)
+            Thread.sleep(forTimeInterval: 10)
+            captureRoom("service-eventual-\(index)", app)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(app.staticTexts["Give your team a plan."].waitForExistence(timeout: 10))
+        }
+    }
+
     @MainActor func testWelcomeAndSettingsControlAccessibility() throws {
         let app = launch(); room(app)
         // Bring the lower story card clear of the pinned action before auditing its text.

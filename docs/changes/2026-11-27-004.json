@@ -1,0 +1,65 @@
+{
+  "id": "2026-11-27-004",
+  "date": "2026-11-27",
+  "task": "T10 live 3D rendering investigation",
+  "goal": "Distinguish delayed and persistent blank frames during service re-entry",
+  "summary": "Capture at Ready, three and ten seconds; add a separate eventual-render regression test.",
+  "checks": [
+    {
+      "check": "Five-entry timed viewport diagnostic",
+      "result": "passed",
+      "notes": "Diagnostic captured all requested frames; four blank at Ready, three blank at 3 seconds, all five visible at 10-second capture. This is observation, not a first-frame pass."
+    },
+    {
+      "check": "Separate eventual-render regression",
+      "result": "failed",
+      "notes": "Third service entry blank after ten seconds on iPhone 17e iOS 27.2. Test retained as a failing gate."
+    },
+    {
+      "check": "Immediate frame, full accessibility, physical-device performance",
+      "result": "not_run",
+      "notes": "Previously open gates remain open; no app fix in this checkpoint."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged file coverage, skill parity and whitespace checks."
+    }
+  ],
+  "outcome": "Scene visibility is intermittent and can take longer than ten seconds; no timer fix or app behavior change shipped.",
+  "next_action": "Investigate live renderer/view lifecycle and fix early Ready, then rerun immediate and eventual tests.",
+  "files": [
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add a strict test for scene visibility ten seconds after three service entries.",
+      "why": "Preserve a reproducible diagnosis of the loading problem.",
+      "goal": "Support a reliable live-render fix.",
+      "verification": "Simulator logs and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record timed visual observations and failing eventual-render check.",
+      "why": "Preserve a reproducible diagnosis of the loading problem.",
+      "goal": "Support a reliable live-render fix.",
+      "verification": "Simulator logs and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update rendering diagnosis and next action.",
+      "why": "Preserve a reproducible diagnosis of the loading problem.",
+      "goal": "Support a reliable live-render fix.",
+      "verification": "Simulator logs and staged-record review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-004.json",
+      "change": "Record test results and every changed file.",
+      "why": "Preserve a reproducible diagnosis of the loading problem.",
+      "goal": "Support a reliable live-render fix.",
+      "verification": "Simulator logs and staged-record review; see checks.",
+      "result": "passed"
+    }
+  ]
+}
