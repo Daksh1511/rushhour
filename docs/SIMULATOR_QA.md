@@ -11,3 +11,7 @@ The test target includes `QualityTests`: `testRenderedFramesAndRepeatedEntry` ta
 - The ten-minute service test, large-iPhone checks for this change, true offline test, system Reduce Motion, iOS 18, physical iPhone frame rate, GPU/memory, thermal and storage pressure remain unverified in this checkpoint. Simulator results do not establish device performance.
 
 The separate control audit checks hit regions, element descriptions and traits at welcome, scrolled welcome, settings and the large-text error. It is not a complete accessibility certification. See [Apple's accessibility audit guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app).
+
+## Follow-up reproduction, November 27
+
+The committed build reproduced both failures on iPhone 17e / iOS 27.2: `testFullTextAccessibilityAudit` reported a clipped welcome title, and `testRenderedFramesAndRepeatedEntry` saw a blank viewport on service re-entry 2. A temporary six-second wait after loading still failed on service entry 0. Adding a readiness reset on attach/detach to that wait still failed on entry 2 and produced a SwiftUI publishing-during-view-update warning. Neither experiment was retained in the app. A timer and RealityKit snapshot are insufficient evidence that the live view has presented. Next investigation should trace view/controller identity and actual presentation lifecycle without publishing during view updates, and independently inspect the strict text audit at multiple scroll positions.

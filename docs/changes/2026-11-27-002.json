@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-27-002",
+  "date": "2026-11-27",
+  "task": "T10 simulator defect investigation",
+  "goal": "Reproduce loading and accessibility defects and test a possible lifecycle correction",
+  "summary": "Reproduced both failures. A six-second delay and a readiness reset plus delay both failed; discarded temporary changes.",
+  "checks": [
+    {
+      "check": "Committed iPhone 17e simulator baseline",
+      "result": "failed",
+      "notes": "Strict text audit reported clipped welcome title; first-frame test failed on service re-entry 2."
+    },
+    {
+      "check": "Temporary six-second rendering delay",
+      "result": "failed",
+      "notes": "Still blank on service entry 0."
+    },
+    {
+      "check": "Temporary attach/detach reset plus delay",
+      "result": "failed",
+      "notes": "Still blank on service entry 2 and emitted SwiftUI publishing warning."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged change coverage, skill parity and whitespace verified."
+    }
+  ],
+  "outcome": "Both defects remain open; no experimental code shipped.",
+  "next_action": "Trace actual live view lifecycle without publishing during SwiftUI view updates, and inspect strict text audit at multiple scroll positions.",
+  "files": [
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record baseline reproduction and two discarded loading experiments.",
+      "why": "Preserve reproducible findings and avoid repeating failed approaches.",
+      "goal": "Guide the next defect fix.",
+      "verification": "Reviewed against simulator logs and staged checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update next investigation with the new test findings.",
+      "why": "Preserve reproducible findings and avoid repeating failed approaches.",
+      "goal": "Guide the next defect fix.",
+      "verification": "Reviewed against simulator logs and staged checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-002.json",
+      "change": "Record this follow-up and its observed test outcomes.",
+      "why": "Preserve reproducible findings and avoid repeating failed approaches.",
+      "goal": "Guide the next defect fix.",
+      "verification": "Reviewed against simulator logs and staged checks.",
+      "result": "passed"
+    }
+  ]
+}

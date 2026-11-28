@@ -6,4 +6,4 @@ T10 is in progress on `feature/T10-simulator-qa`. The scene-error panel grows fo
 
 The playable scripted October–January campaign, choreography and local saves from T09 remain. Physical-iPhone performance, full VoiceOver, ten-minute simulator soak, offline and minimum-OS checks remain open. The [demo](DEMO_VIDEO.md) is the earlier T07 recording.
 
-Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. No project initialization or packages are needed. Next: fix the live 3D first-frame issue and text audit findings, then rerun simulator and physical-device gates when available. No release is tagged.
+Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. No project initialization or packages are needed. Both failures were reproduced again; a six-second wait and a readiness-reset experiment did not resolve the blank frame. Next: investigate the live view lifecycle and text audit findings, then rerun simulator and physical-device gates when available. No release is tagged.
