@@ -162,7 +162,7 @@ final class QualityTests: XCTestCase {
     }
 
     @MainActor private func launch(_ extra: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + extra; app.launch(); return app
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "-rushhour.game.brain", "scripted"] + extra; app.launch(); return app
     }
     @MainActor private func room(_ app: XCUIApplication) {
         let captions = app.descendants(matching: .any).matching(identifier: "app-restaurant-caption")

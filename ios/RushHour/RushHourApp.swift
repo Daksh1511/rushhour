@@ -6,7 +6,17 @@ struct RushHourApp: App {
 }
 
 private struct GameHost: View {
-    @AppStorage("rushhour.game.brain") private var brain = "scripted"
+    @AppStorage("rushhour.game.brain") private var brain = "teammate"
+
+    init() {
+        // Apply the new default once to existing installs; later choices remain the player's.
+        let defaults = UserDefaults.standard
+        let migration = "rushhour.game.teammateDefaultApplied"
+        if !defaults.bool(forKey: migration) {
+            defaults.set("teammate", forKey: "rushhour.game.brain")
+            defaults.set(true, forKey: migration)
+        }
+    }
     @ViewBuilder private var game: some View {
         if brain == "teammate" {
             if let url = Bundle.main.url(forResource: "rushhour-engine", withExtension: "js"), let engine = try? JavaScriptEngine(bundleURL: url) {

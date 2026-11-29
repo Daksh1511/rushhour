@@ -44,7 +44,7 @@ final class NavigationTests: XCTestCase {
     @MainActor
     func testGuestEntryWhenSignInIsNotConfigured() {
         let app = XCUIApplication()
-        app.launchArguments = ["--memory-only", "--auth-preview"]
+        app.launchArguments = ["--memory-only", "--auth-preview", "-rushhour.game.brain", "scripted"]
         app.launch()
         XCTAssertTrue(app.staticTexts["auth-unavailable"].waitForExistence(timeout: 30))
         let guestImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); guestImage.name = "auth-guest-entry"; guestImage.lifetime = .keepAlways; add(guestImage)
@@ -58,7 +58,7 @@ final class NavigationTests: XCTestCase {
 
     @MainActor
     func testConfiguredEmailRejectsInvalidAddress() throws {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "--auth-preview"]; app.launch()
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "--auth-preview", "-rushhour.game.brain", "scripted"]; app.launch()
         let emailButton = app.buttons["Continue with email"]
         XCTAssertTrue(emailButton.waitForExistence(timeout: 30))
         try XCTSkipUnless(emailButton.isEnabled, "Account provider configuration is not present")
@@ -142,7 +142,7 @@ final class NavigationTests: XCTestCase {
         tapPrimary(app)
         ready(app)
         app.terminate()
-        app.launchArguments = ["--fixture", "empty"]
+        app.launchArguments = ["--fixture", "empty", "-rushhour.game.brain", "scripted"]
         app.launch()
         title("The tables are waiting.", app)
         capture("empty-content", app)
@@ -280,8 +280,8 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["review-cash"].label.replacingOccurrences(of: ",", with: "").contains("5120"))
     }
 
-    @MainActor private func launch(_ arguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + arguments; app.launch(); return app
+    @MainActor private func launch(_ arguments: [String] = [], useScriptedFixture: Bool = true) -> XCUIApplication {
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + (useScriptedFixture ? ["-rushhour.game.brain", "scripted"] : []) + arguments; app.launch(); return app
     }
     @MainActor private func title(_ value: String, _ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts[value].waitForExistence(timeout: 10), value)
@@ -343,8 +343,24 @@ final class NavigationTests: XCTestCase {
 
 extension NavigationTests {
     @MainActor
+    func testTeammateEngineDefaultAndLaterChoice() {
+        let app = XCUIApplication()
+        // Simulate an installation that has not yet received the one-time default update.
+        app.launchArguments = ["--memory-only", "-rushhour.game.teammateDefaultApplied", "NO"]
+        app.launch(); ready(app); app.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["Playing with your teammate’s simulation"].waitForExistence(timeout: 15))
+        let toggle = app.buttons["switch-game-engine"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        toggle.tap(); app.buttons["Switch engine"].tap(); ready(app)
+        app.terminate(); app.launchArguments = ["--memory-only"]; app.launch(); ready(app)
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["Playing the original scripted season"].waitForExistence(timeout: 15))
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        toggle.tap(); app.buttons["Switch engine"].tap(); ready(app)
+    }
+    @MainActor
     func testSwitchToTeammateEngineAndPlayDecision() {
-        let app = launch(); ready(app)
+        let app = launch(useScriptedFixture: false); ready(app)
         app.buttons["Settings"].tap()
         let toggle = app.buttons["switch-game-engine"]
         for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
