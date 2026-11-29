@@ -1,10 +1,10 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app supports guest play and local saves. Supabase account sign-in requires project setup and live testing. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app supports guest play and local saves. Email-link sign-in was checked by the owner in the simulator; Google and Apple require provider setup. The production game brain will be supplied separately.
 
 **Current state:** a playable native October–January campaign with Sam, two customers, six food props, 15 selectable situations sharing the same prototype season, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
 
-[Watch the earlier T07 demo](artifacts/demo/RushHour-demo.mp4) · [Recording notes](docs/DEMO_VIDEO.md)
+[Watch the current first-playable demo](artifacts/demo/t11/RushHour-first-playable.mp4) · [First-playable handoff](docs/FIRST_PLAYABLE_HANDOFF.md) · [Recording notes](docs/DEMO_VIDEO.md)
 
 ## Open and run in Xcode
 
@@ -38,7 +38,7 @@ No project initialization or asset conversion is needed. Xcode automatically res
 
 One small restaurant, 15 selectable situations sharing one authored staffing storyline, four months, one fixed camera, real 3D animated models over a coordinated backdrop, native app controls, and character dialogue during decisions. The same ordered answers yield the same game result. Animation timing never changes that result.
 
-Apple/Google/email sign-in code needs project/provider setup and live verification. Cloud sync, voice, scenario-specific outcomes, additional restaurant skins, a full simulation, purchases, and multiplayer are later work. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
+Email-link sign-in is configured on this Mac and was checked by the owner; Google and Apple still need provider setup and verification. Cloud sync, voice, scenario-specific outcomes, additional restaurant skins, a full simulation, purchases, and multiplayer are later work. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
 
 ## Repository layout
 
@@ -73,7 +73,7 @@ python3 tools/sync_skills.py --check
 git config --local core.hooksPath .githooks
 ```
 
-The native app uses Apple frameworks only and all runtime models are bundled. Optional asset regeneration uses `python3 tools/convert_native_assets.py` on a Mac with the required USD tools; it is not part of Xcode Build. See the native build notes for the tested command.
+The native app uses Apple frameworks and the pinned Supabase Swift package; all runtime models are bundled. Optional asset regeneration uses `python3 tools/convert_native_assets.py` on a Mac with the required USD tools; it is not part of Xcode Build. See the native build notes for the tested command.
 
 ## Repository and ownership
 

@@ -1,0 +1,142 @@
+{
+  "audio": "none",
+  "bytes": 12439336,
+  "duration_seconds": 74,
+  "fps": 29.999998092651367,
+  "height": 1558,
+  "segments": [
+    {
+      "duration": 5,
+      "name": "welcome"
+    },
+    {
+      "duration": 4,
+      "name": "October-intro"
+    },
+    {
+      "duration": 4,
+      "name": "forecast"
+    },
+    {
+      "duration": 4,
+      "name": "planning"
+    },
+    {
+      "duration": 8,
+      "name": "service"
+    },
+    {
+      "duration": 5,
+      "name": "decision"
+    },
+    {
+      "duration": 4,
+      "name": "choice"
+    },
+    {
+      "duration": 6,
+      "name": "feedback"
+    },
+    {
+      "duration": 5,
+      "name": "October-review"
+    },
+    {
+      "duration": 3,
+      "name": "November-intro"
+    },
+    {
+      "duration": 3,
+      "name": "November-review"
+    },
+    {
+      "duration": 3,
+      "name": "December-intro"
+    },
+    {
+      "duration": 3,
+      "name": "December-review"
+    },
+    {
+      "duration": 3,
+      "name": "January-intro"
+    },
+    {
+      "duration": 3,
+      "name": "January-review"
+    },
+    {
+      "duration": 7,
+      "name": "results"
+    },
+    {
+      "duration": 4,
+      "name": "monthly-results"
+    }
+  ],
+  "width": 720,
+  "source_commit": "b16c8b436a1739503d19713120ab32bbe2f661e6",
+  "source_branch": "feature/T11-first-playable",
+  "device": "iPhone 17e simulator",
+  "ios_runtime": "27.2",
+  "app_state": "memory-only; no persistent player saves touched",
+  "recording_date": "2026-11-29",
+  "sha256": "4b8ffaa3a7f979cd44aceddd71de20c773a32612661ea9e2c395139354b7833b",
+  "content": "Full October, shortened November\u2013January, authored $5480 final cash.",
+  "checks": {
+    "walkthrough": "passed: actual four-month UI path and final cash assertion",
+    "runtime_source": "36 Swift and USDZ files matched the source checkout",
+    "visual": "reviewed 17 segment midpoints and key exported frames; visible restaurant in selected service and decision captures",
+    "motion": "two sampled service frames showed no material scene pixel difference; continuous movement is not established",
+    "limitations": "simulator only; intermittent first-frame issue remains deferred; no account, device performance or persistence demonstrated"
+  },
+  "runtime_files": {
+    "ios/RushHour/LocalSaveStore.swift": "df25996d9f5ab35d5c086ae7ae4e2929fb400a11ebc6bdb83f16d519439853e3",
+    "ios/RushHour/ScriptedEngine.swift": "4d152ed58d41f51e0e4fcbad6358c608ab39c52140427553eaaa4b44579dd085",
+    "ios/RushHour/EngineTypes.swift": "0fb0b06e293efba2662813a18546972bd90d716051fa0539326c026a1689e758",
+    "ios/RushHour/RestaurantPreview.swift": "0892725bed18b68f91a5206f88393c227960f2dc1c277f41607155081828c3a4",
+    "ios/RushHour/AppModel.swift": "abfab80b67fdbc414e063231596bf3509f9c68cc801361fe24cf0bc50059800b",
+    "ios/RushHour/ServiceChoreography.swift": "9c60d0e878ef28ef374ce3c930765e1b98f679a2fcb3fdc68d3b84536652de14",
+    "ios/RushHour/ScreenComponents.swift": "b71a5353cd8e1c8a3897b1b3cc92ca26b882f8470f2578c09d773a8b4ef5e5f7",
+    "ios/RushHour/RestaurantAssets.swift": "a9bf118615a84da5c2040198d0418f0de4473b73f930844d481b7e4505f8f14a",
+    "ios/RushHour/CampaignData.swift": "91a768e4264fd4ff9d431e6dee2c4b12d746d84beaf68f3fbb20883553342077",
+    "ios/RushHour/RushHourApp.swift": "28c3173966af92c72a7199c43f74aa812dc9657623164149ae10eac868c1ae64",
+    "ios/RushHour/SeasonStory.swift": "b7785831a834f2f8b131c35f1cdad66b34585460487335accebc5b915c518eac",
+    "ios/RushHour/LocalArchive.swift": "9287b616cb5644d02b17f74d40584ddc02078e9f2174c5605ab261de243a7ca7",
+    "ios/RushHour/RestaurantScene.swift": "1e2d535e35c7f9082c473b06cf58749fcfd3f716bd8443909d7a7805eefb3e74",
+    "ios/RushHour/RushHourTheme.swift": "856ef4f7506f455084985967cb661ee7c838a46d07706b3a06ce55b9f2af7b9f",
+    "ios/RushHour/AuthManager.swift": "f4c1df6439d5128206ecbc515718f7e227aff81500c2ce1659d8f7cd3f29a587",
+    "ios/RushHour/AuthScreen.swift": "0d206f5eb65651439947c7771b3cc385348dcf83e9e8204b6cd8fe7932dac31e",
+    "ios/RushHour/AppShell.swift": "d669c6e444aa2e52778313f5a0ed4858e99a20877dee3456b348ab05a5efc74d",
+    "ios/RushHour/Models/customer-a-sit.usdz": "86891052baf90fe2f0e2040ff2d2a0d897ebf720d9d46c44a662688f7ec4a1ba",
+    "ios/RushHour/Models/customer-b-walk.usdz": "0f998bf44ff5c89fc6a63d11a23b7e0685ab87d246f07d17950c1ae9bd9139e8",
+    "ios/RushHour/Models/chair.usdz": "c7d3921b1d64d3747632ae9aa84553f33f339d398af18078085ef76fc69aa572",
+    "ios/RushHour/Models/customer-b-idle.usdz": "46068c3282b8fe1d95c97fcb9983236ae569f7f49eeb234f24a824c9bfde4465",
+    "ios/RushHour/Models/plate.usdz": "cbcc11a02ec398f16fdd31d085c2466b78b41f53144f7747a9091cb829072b31",
+    "ios/RushHour/Models/counter.usdz": "3985eb7293a5e8b08e9d2528fec4e7f85826967452ba38c9c409bf1fd526e4b6",
+    "ios/RushHour/Models/frappe.usdz": "1b93da9735892685dad87c7efff243f569b73c6c8404a723832af59d1a093375",
+    "ios/RushHour/Models/pizza.usdz": "7590ae0bdf583452a7da3a93c94ef3f9e64c13946287f1b099a2e1c59b2ab605",
+    "ios/RushHour/Models/burger.usdz": "c0b8e7238d49f20fe575815bc6ebbb5ccded52c23c42a248e63c1abceb6bf953",
+    "ios/RushHour/Models/customer-a-idle.usdz": "5ba4461ecaecae23498e1180be956cade08ca9658778197cf113810a46093b7e",
+    "ios/RushHour/Models/plant.usdz": "94599e65bcd47492c3da9abd0b1c01155e663efae0e1b4d1c554b5af96cd191a",
+    "ios/RushHour/Models/bag.usdz": "71599135c9ad4bd7939adedd61527904f08de6c354a045ff6309b7a7e80d4ff7",
+    "ios/RushHour/Models/sam-idle.usdz": "7a9190a8ce38600166d886c2590fb26ade405d19638254b30494c66c43df3454",
+    "ios/RushHour/Models/customer-b-sit.usdz": "1bf705135b737536b487776ba55c9561068ccf55b624f978b3120880e5627541",
+    "ios/RushHour/Models/table.usdz": "363360113136b19f7e0ea230a3b978a9b9711b1aee306b583f0eac946406a20e",
+    "ios/RushHour/Models/sam-sit.usdz": "33c41ef9dc8d95441d12c9d66431d1cdf65db7d4d5fbdfccf72dcb917cc24c31",
+    "ios/RushHour/Models/customer-a-walk.usdz": "b7d69198e8e25fcca4748941764e63d53365649ffb00fa6dea4a1f16ce9dbfac",
+    "ios/RushHour/Models/fries.usdz": "176f77637c4b078b4bad140021a95dcccb154bf67c2d3a7c749877499c4bbb29",
+    "ios/RushHour/Models/sam-walk.usdz": "c1546480b04881961ca82bc8c9475ca384f3cebd74654cdbd08c46f61bde94d4"
+  },
+  "tool_files": {
+    "tools/demo/DemoWalkthrough.swift": "3e27e215d852d9cbf43437b1daf4c2bafe375934baadf8cb20d5cedfd07ec791",
+    "tools/demo/record_demo.py": "9f99102327aef91a6370007b6ea5c61c2f24c777325e6d19a47fe212927c0b4a",
+    "tools/demo/ExportDemo.swift": "946f9f4760e04aded4fd39173a2c510ac54898099c42f458f3837a714ba1fef4"
+  },
+  "screenshots": {
+    "welcome.png": "507199325ccc7e9e120ee45f14f927ab883b25007de4e7b02477b7170af8753a",
+    "service.png": "37e1598bbf27554d7249b47fc466f05abd3bdfed064e8ce8d6d181f9eb0a50fb",
+    "decision.png": "b38568ca51620bf13285cba6b4937ae499b0b6ee116e7b352ce93945aae481f0",
+    "results.png": "8a5c64dbff4594189565f8399635eafcae84e0b5887394ceeb62028796b7a6cf"
+  }
+}

@@ -100,6 +100,8 @@ The owner removed manual VoiceOver, iOS 18 and physical-iPhone tests from T10 an
 
 ## T11 Deliver the first playable
 
+Completed on the working branch: [first-playable handoff](FIRST_PLAYABLE_HANDOFF.md), [current demo and screenshots](DEMO_VIDEO.md), test results, license credits and teammate integration notes. Owner-reported and unverified checks are labeled; no release tag was created.
+
 Provide verified build/install steps, screenshots, a full month recording, test results, known limitations, license credits, current file map and teammate integration notes. Update README commands from the actual project. Keep the final backlog small and explicit. Tag an accepted version only after the first-playable acceptance criteria are met; a development checkpoint is not a release.
 
 ## T12 Integrate the teammate brain later

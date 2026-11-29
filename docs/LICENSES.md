@@ -49,3 +49,5 @@ November 28 large-iPhone simulator screenshots are original app captures with pr
 ## Account SDK and dependency notices
 
 Supabase Swift 2.55.6 (MIT) and the pinned SwiftPM dependencies are recorded with revision, license and exact preserved source notices in `assets/manifests/dependencies.json` and `docs/licenses/auth/`. `ios/RushHour/ThirdPartyNotices.txt` combines those notices and is accessible in Settings. Apple AuthenticationServices provides the Apple-branded system button; it is covered by the existing Apple SDK agreement. Simulator screenshots use the previously registered Kenney CC0 art and Apple resources. No new model, animation, sound or font was added.
+
+The T11 [first-playable demo](DEMO_VIDEO.md) and its four screenshots are original simulator captures of the current app. They include the same Kenney CC0 models, original UI/story, and Apple system controls; underlying notices remain in this document and the app. The composite is not designated CC0. No new third-party media was added. Provenance and SHA-256 hashes are in `artifacts/demo/t11/metadata.json` and the asset register.

@@ -2,11 +2,11 @@
 """Record real simulator UI into temporary files. Requires Xcode; no app edits or packages."""
 import argparse,json,shutil,subprocess,signal,time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--device',required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--device',required=True);p.add_argument('--packages',type=Path);a=p.parse_args()
 if a.work.exists() and any(a.work.iterdir()):
  p.error('--work must be empty or new; existing recordings are never overwritten')
 a.work.mkdir(parents=True,exist_ok=True)
-staging=a.work/'project';shutil.copytree(a.repo/'ios',staging/'ios',dirs_exist_ok=True,ignore=shutil.ignore_patterns('xcuserdata'))
+staging=a.work/'project';shutil.copytree(a.repo/'ios',staging/'ios',dirs_exist_ok=True,ignore=shutil.ignore_patterns('xcuserdata', 'Auth.local.xcconfig'))
 harness=Path(__file__).with_name('DemoWalkthrough.swift').read_text()
 test=staging/'ios/RushHourUITests/NavigationTests.swift';test.write_text(test.read_text()+'\n'+harness)
 def run(*args):subprocess.run(args,check=True)
@@ -22,6 +22,7 @@ try:
   else:raise RuntimeError('Recorder did not start')
   with (a.work/'walkthrough.log').open('w') as output:
    command=['xcodebuild','-project','ios/RushHour.xcodeproj','-scheme','RushHour','-configuration','Debug','-destination',f'platform=iOS Simulator,id={a.device}','-derivedDataPath',str(a.work/'build'),'-resultBundlePath',str(a.work/'walkthrough.xcresult'),'-parallel-testing-enabled','NO','-only-testing:RushHourUITests/DemoWalkthrough/testRecord','test']
+   if a.packages: command[1:1] = ['-clonedSourcePackagesDirPath',str(a.packages)]
    task=subprocess.Popen(command,cwd=staging,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
    for line in task.stdout:
     output.write(line);output.flush()

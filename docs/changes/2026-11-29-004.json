@@ -1,0 +1,198 @@
+{
+  "id": "2026-11-29-004",
+  "date": "2026-11-29",
+  "task": "T11 first-playable handoff",
+  "goal": "Deliver a current simulator demo, screenshots and practical handoff for the owner and teammate.",
+  "summary": "Recorded the current four-month UI journey with October in detail, assembled screenshots, build instructions, known limitations, test results, license provenance and teammate integration notes.",
+  "checks": [
+    {
+      "check": "Current four-month UI walkthrough",
+      "result": "passed",
+      "notes": "iPhone 17e simulator iOS 27.2; all four months played with final cash assertion; in-memory game data."
+    },
+    {
+      "check": "Video export and visual inspection",
+      "result": "passed",
+      "notes": "74 seconds, portrait 720x1558, about 30 fps, no audio; reviewed segment midpoints and key frames. Two sampled service frames did not establish visible motion."
+    },
+    {
+      "check": "Scripted engine",
+      "result": "passed",
+      "notes": "19,354 assertions, 256 complete fixture paths, deterministic replay and validation checks."
+    },
+    {
+      "check": "Local persistence",
+      "result": "passed",
+      "notes": "359 assertions including process interruptions and file recovery, with isolated test data."
+    },
+    {
+      "check": "Xcode Run",
+      "result": "passed",
+      "notes": "Xcode was observed launching the app on iPhone 18 Pro in previous build fix checkpoint; no new device certification."
+    },
+    {
+      "check": "Physical iPhone, iOS 18, full VoiceOver, continuous animation and public account release",
+      "result": "not_run",
+      "notes": "Owner removed or deferred device and VoiceOver gates; no claim of continuous animation or release readiness."
+    },
+    {
+      "check": "Asset integrity and movement logic",
+      "result": "passed",
+      "notes": "Source inventory and 19 bundled USDZ hashes verified; 18,664 guest-pose choreography assertions passed. This does not establish visible motion in the recording."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "First current demo capture",
+      "result": "failed",
+      "reason": "The deferred intermittent simulator rendering issue left the service scene blank in the retained footage.",
+      "resolution": "Made a second capture that waits for visible scene content; reviewed exported frames. This does not fix the underlying issue."
+    },
+    {
+      "attempt": "Compare two service screenshots",
+      "result": "inconclusive",
+      "reason": "Two sampled frames showed no material scene pixel difference.",
+      "resolution": "Explicitly avoid claiming continuous movement or physical-device performance."
+    }
+  ],
+  "outcome": "T11 working-branch handoff complete; no release tag or public distribution created.",
+  "next_action": "Owner may review the demo and handoff; T12 awaits the teammate engine and agreed integration format.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Update current demo, account status and correct the SDK dependency description.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Add run steps, gameplay instructions, limitations, test evidence, licenses and teammate file map.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/DEMO_VIDEO.md",
+      "change": "Document the current recording and keep the earlier demo history.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record provenance and licensing of the demo and screenshots.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Mark the T11 handoff and current next step.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Record the first-playable handoff as completed on the working branch.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/DemoWalkthrough.swift",
+      "change": "Improve scrolling and wait for a visibly rendered viewport during the recording.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/record_demo.py",
+      "change": "Exclude local auth configuration and support an optional cached package directory.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/demo/ExportDemo.swift",
+      "change": "Correct the closing card to distinguish normal local saves and temporary demo data.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Register the current demo, authoring tools and extracted screenshots with provenance and hashes.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/RushHour-first-playable.mp4",
+      "change": "Add the current four-month simulator walkthrough with October in detail.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/welcome.png",
+      "change": "Add welcome screenshot extracted from the recording.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/service.png",
+      "change": "Add service screenshot extracted from the recording.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/decision.png",
+      "change": "Add decision screenshot extracted from the recording.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/results.png",
+      "change": "Add results screenshot extracted from the recording.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "artifacts/demo/t11/metadata.json",
+      "change": "Record video specifications, source hashes, provenance and limitations.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-004.json",
+      "change": "Record every changed file, checks, failed recording and limitations.",
+      "why": "Provide an honest, usable first-playable handoff.",
+      "goal": "Make the current app and its limitations easy to run, review and extend.",
+      "verification": "UI recording, focused checks, visual review, exact hashes or documentation review; see checks.",
+      "result": "passed"
+    }
+  ]
+}
