@@ -67,3 +67,9 @@ The owner also reported successful sign-out to guest mode with local game progre
 The Settings button now has a 48-point label frame with a plain button style. On iPhone 18 Pro / iOS 27.2, the strict scenario hit-area audit and a Settings navigation check passed. A smaller iPhone 17e test command exited successfully after running scenario/restart and hit-area checks, but its detailed result summary was not inspected because the inspection request was declined. These checks do not complete full VoiceOver or app-wide accessibility.
 
 A Run attempt in Xcode initially failed because the Debug build tried incompatible simulator architectures for Supabase. Cleaning the build folder did not resolve it. Setting the Debug project to build the active architecture allowed Xcode Run to report RushHour running on iPhone 18 Pro. Release settings were not changed.
+
+## Small-iPhone campaign touch-area audit, November 29
+
+A strict campaign touch-area, sufficient-description and trait audit on an iPhone 17e simulator running iOS 27.2 initially failed during the transition into the opening scenario: the system reported a small `_UIButtonBarButton`. A diagnostic snapshot captured a transient small History element while the navigation transition was in progress. Three seconds later, the accessible Back and Settings frames measured 44 × 44 and 48 × 48 points respectively, and a focused scenario hit-area audit passed.
+
+A separate audit that waited three seconds after each navigation before sampling passed on welcome, scenario, forecast, planning, service, decision, feedback, review and results along one scripted route. This does not clear the transition finding or establish actual VoiceOver behavior, every scroll position, contrast, offline behavior or physical-device performance. The owner asked to defer the intermittent blank first frame.
