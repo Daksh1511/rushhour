@@ -47,3 +47,11 @@ On November 28, five selected checks passed on the iPhone 18 Pro Max simulator (
 ## Post-integration simulator checks, November 28
 
 The owner asked to defer the intermittent simulator first-frame blank issue; neither its cause nor real-iPhone behavior is proven. After the scenario, restart and account UI changes, sampled iPhone simulator checks passed for 3D service/feedback, service choreography, movement-off dialogue, background return, guest entry, situation/restart, bundled notices and large-text error recovery. The strict text audit passed on the welcome screen at its initial position, with a separate welcome clipping check after scrolling; this does not cover full VoiceOver or contrast across all screens. Live account-provider checks, actual offline behavior and physical device tests remain open.
+
+## Additional sign-in and accessibility checks
+
+On November 28, an iPhone 18 Pro simulator running iOS 27.2 requested a real email sign-in link for the project owner. The app displayed its link-sent message; actual delivery, callback, session restoration and sign-out remain unverified. The temporary test used in-memory game state and no sign-in link or private email address is recorded here.
+
+An automated campaign audit passed for sufficient element descriptions and traits at the initial positions of welcome, scenario, forecast, planning, service, decision, feedback, review and final results, following one scripted route. It does not establish VoiceOver navigation, every scroll position, every situation, or contrast. A separate strict hit-area audit passed welcome but failed on the scenario screen: XCTest reported a small `_UIButtonBarButton`; the Settings accessibility frame measured about 36 by 36 points. A trial 44-point SwiftUI label widened the measured area but its height remained about 36 points, so the trial was not applied; the exact flagged control and real-world impact remain to be confirmed. Full hit-area coverage remains open.
+
+Only iOS 27.2 runtimes were installed when checked. The iOS 18 test, manual VoiceOver, actual network-disconnected behavior, full touch-area review and physical-device checks remain open. The owner asked to defer the known intermittent blank 3D frame.

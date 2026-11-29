@@ -1,0 +1,73 @@
+{
+  "id": "2026-11-28-005",
+  "date": "2026-11-28",
+  "task": "T10 simulator accessibility and email sign-in checks",
+  "goal": "Advance the requested simulator and real email sign-in checks, and preserve accurate results.",
+  "summary": "A real email link request succeeded; delivery and callback remain unverified. Automated campaign descriptions and traits passed on one route; scenario hit-area audit failed.",
+  "checks": [
+    {
+      "check": "Email link request",
+      "result": "passed",
+      "notes": "iPhone 18 Pro iOS 27.2 simulator: request accepted and link-sent screen shown. Inbox delivery and callback not verified."
+    },
+    {
+      "check": "Campaign accessibility descriptions and traits",
+      "result": "passed",
+      "notes": "One scripted route, initial screen positions, through final results; not a VoiceOver review."
+    },
+    {
+      "check": "Strict hit area audit",
+      "result": "failed",
+      "notes": "Welcome passed; scenario flagged a small UIKit navigation-bar button. Exact control remains to be confirmed."
+    },
+    {
+      "check": "Minimum iOS, real offline, full VoiceOver and physical iPhone",
+      "result": "not_run",
+      "notes": "iOS 18 runtime not installed; no isolated offline control or full VoiceOver/device verification performed."
+    }
+  ],
+  "outcome": "T10 and T11 remain open. A real email request succeeded but full sign-in remains unverified.",
+  "next_action": "Confirm email arrival and complete sign-in in the requesting simulator; diagnose the scenario navigation hit-area finding and finish remaining QA.",
+  "files": [
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add a repeatable automated description and trait audit across the scripted campaign.",
+      "why": "Record and repeat the requested project checks.",
+      "goal": "Advance T10 with clear evidence and limits.",
+      "verification": "Simulator test reports and documentation review.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the email request, passing audit, failing hit-area finding and open gates.",
+      "why": "Record and repeat the requested project checks.",
+      "goal": "Advance T10 with clear evidence and limits.",
+      "verification": "Simulator test reports and documentation review.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update current test status without claiming the email flow or T10 is complete.",
+      "why": "Record and repeat the requested project checks.",
+      "goal": "Advance T10 with clear evidence and limits.",
+      "verification": "Simulator test reports and documentation review.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-005.json",
+      "change": "Record changed files, checks and limitations.",
+      "why": "Record and repeat the requested project checks.",
+      "goal": "Advance T10 with clear evidence and limits.",
+      "verification": "Simulator test reports and documentation review.",
+      "result": "passed"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Increase the Settings button label frame in an isolated copy",
+      "result": "failed",
+      "reason": "The measured accessible height remained about 36 points despite widening the label.",
+      "resolution": "Did not apply the trial; retain the hit-area finding for further diagnosis."
+    }
+  ]
+}
