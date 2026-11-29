@@ -79,3 +79,5 @@ Screenshot: [simulator preview](evidence/T01/simulator-preview.png). A local scr
 T01's simulator deliverable is usable. Its physical-device gate is still open; T02 portrait design can proceed independently.
 
 For optional account configuration see [account setup](ACCOUNT_SETUP.md). With no Supabase project the app builds and offers guest play; provider sign-in is unavailable. A real iPhone still needs signing and device validation.
+
+On November 28, the project Debug configuration was set to build the selected simulator architecture, and Xcode Run was observed launching on iPhone 18 Pro after an earlier Supabase architecture mismatch. Select an installed iPhone simulator and the RushHour scheme before running.

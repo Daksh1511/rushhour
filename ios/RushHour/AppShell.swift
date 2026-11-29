@@ -20,7 +20,7 @@ struct AppShell: View {
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         Button("History", systemImage: "clock.arrow.circlepath") { model.open(.history) }
-                        Button("Settings", systemImage: "gearshape") { model.open(.settings) }
+                        settingsButton
                     }
                 }
                 .navigationDestination(for: AppRoute.self) { route in
@@ -28,7 +28,7 @@ struct AppShell: View {
                         .toolbar {
                             if route != .settings {
                                 ToolbarItem(placement: .topBarTrailing) {
-                                    Button("Settings", systemImage: "gearshape") { model.open(.settings) }
+                                    settingsButton
                                 }
                             }
                         }
@@ -133,6 +133,12 @@ struct AppShell: View {
                     }
                 }
             }
+    }
+
+    private var settingsButton: some View {
+        Button { model.open(.settings) } label: {
+            Image(systemName: "gearshape").frame(width: 48, height: 48).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel("Settings")
     }
 
     @ViewBuilder private var home: some View {

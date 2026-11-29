@@ -91,6 +91,7 @@ final class NavigationTests: XCTestCase {
         let picker = app.buttons["situation-picker"]
         reveal(picker, app); picker.tap()
         let situation = app.buttons["situation-sup_unreliable"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
         XCTAssertTrue(situation.waitForExistence(timeout: 5))
         let situationsImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); situationsImage.name = "situation-list"; situationsImage.lifetime = .keepAlways; add(situationsImage)
         situation.tap()
@@ -302,10 +303,14 @@ final class NavigationTests: XCTestCase {
     @MainActor private func reveal(_ element: XCUIElement, _ app: XCUIApplication) {
         waitForSingleAction(app)
         for _ in 0..<18 {
-            if element.isHittable && element.frame.midY < app.buttons["primary-action"].frame.minY { return }
-            app.swipeUp()
+            let top = app.navigationBars.firstMatch.frame.maxY + 8
+            let bottom = app.buttons["primary-action"].frame.minY - 12
+            if element.isHittable && element.frame.minY >= top && element.frame.maxY < bottom { return }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: element.frame.minY < top ? 0.70 : 0.40))
+            start.press(forDuration: 0.05, thenDragTo: end)
         }
-        XCTAssertTrue(element.isHittable)
+        XCTFail("Could not reveal the requested control clear of navigation and footer.")
     }
     @MainActor private func capture(_ name: String, _ app: XCUIApplication) {
         let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

@@ -1,0 +1,123 @@
+{
+  "id": "2026-11-28-010",
+  "date": "2026-11-28",
+  "task": "Fix Xcode simulator build and Settings touch area",
+  "goal": "Restore one-click simulator runs in Xcode and address the scenario navigation hit-area finding.",
+  "summary": "Use active architecture in Debug and enlarge the Settings touch target; improve scrolling in the scenario regression test.",
+  "checks": [
+    {
+      "check": "Xcode Run on iPhone 18 Pro simulator",
+      "result": "passed",
+      "notes": "Reproduced Supabase incompatible-target failure; clean build failed; after Debug active-architecture change Xcode reported app running."
+    },
+    {
+      "check": "Scenario hit-region audit and Settings navigation",
+      "result": "passed",
+      "notes": "iPhone 18 Pro iOS 27.2 focused UI tests passed; scenario audit and settings navigation checked."
+    },
+    {
+      "check": "iPhone 17e UI test command",
+      "result": "passed",
+      "notes": "Command targeting scenario/restart and hit-region checks exited zero. Detailed xcresult inspection was declined and was not independently verified."
+    },
+    {
+      "check": "Full VoiceOver, offline, minimum OS and physical iPhone",
+      "result": "not_run",
+      "notes": "Remain T10 gates."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Clean Xcode build folder",
+      "result": "failed",
+      "reason": "Supabase module still built for an incompatible simulator target.",
+      "resolution": "Build the active architecture in Debug; Xcode Run then succeeded."
+    },
+    {
+      "attempt": "Initial 44-point Settings label",
+      "result": "failed",
+      "reason": "Measured accessible height stayed too small.",
+      "resolution": "Use a plain button style and 48-point frame; strict scenario audit passed."
+    },
+    {
+      "attempt": "Scenario/restart UI check before scrolling adjustment",
+      "result": "failed",
+      "reason": "The test tapped the pinned footer instead of the obscured situation selector.",
+      "resolution": "Constrain scrolling so the complete control is clear of the navigation and footer."
+    },
+    {
+      "attempt": "Run test while the 18 Pro simulator was in use",
+      "result": "failed",
+      "reason": "Simulator rejected the test runner as busy.",
+      "resolution": "Run the remaining check on the smaller simulator."
+    }
+  ],
+  "outcome": "Xcode Run succeeded; focused scenario touch-area audit passed. Full T10 and T11 remain open.",
+  "next_action": "Continue remaining accessibility, offline, minimum-OS and physical-device verification.",
+  "files": [
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Set the Debug build to use the active simulator architecture.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Use an accessible 48-point Settings button on home and campaign screens.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add a focused scenario hit-area and Settings navigation check.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Make scenario test scrolling avoid tapping controls hidden beneath navigation and footer.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the scenario touch-area result.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record Xcode and touch-target results and limitations.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Record the confirmed Xcode Run configuration.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-010.json",
+      "change": "Record all file changes, test outcomes and failed attempts.",
+      "why": "Fix the reported build failure and improve the identified touch target.",
+      "goal": "Make the project runnable and improve simulator accessibility.",
+      "verification": "Xcode Run, focused simulator checks, or documentation review; see checks.",
+      "result": "passed"
+    }
+  ]
+}

@@ -5,6 +5,14 @@ import UIKit
 final class QualityTests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// Keep the scenario navigation controls large enough for the system hit-area audit.
+    @MainActor func testScenarioHitRegionAudit() throws {
+        let app = launch(); room(app); primary(app)
+        try app.performAccessibilityAudit(for: .hitRegion)
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.switches["movement-toggle"].waitForExistence(timeout: 10))
+    }
+
     @MainActor func testCampaignControlAudits() throws {
         let app = launch(); room(app)
         func audit(_ screen: String) throws {

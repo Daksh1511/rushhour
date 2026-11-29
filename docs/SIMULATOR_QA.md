@@ -61,3 +61,9 @@ A subsequent simulator session-restoration probe did not find a signed-in accoun
 The owner subsequently requested a fresh email and confirmed that opening its link in the simulator returned to RushHour with Settings showing Signed in. This is owner-reported confirmation; the owner also confirmed that the session remained signed in after closing and reopening the app. Sign-out, cancellation and real-device behavior remain unverified.
 
 The owner also reported successful sign-out to guest mode with local game progress still available in the simulator. This is a user-observed result, not automated evidence of every save or multi-account case.
+
+## Settings touch target and Xcode build
+
+The Settings button now has a 48-point label frame with a plain button style. On iPhone 18 Pro / iOS 27.2, the strict scenario hit-area audit and a Settings navigation check passed. A smaller iPhone 17e test command exited successfully after running scenario/restart and hit-area checks, but its detailed result summary was not inspected because the inspection request was declined. These checks do not complete full VoiceOver or app-wide accessibility.
+
+A Run attempt in Xcode initially failed because the Debug build tried incompatible simulator architectures for Supabase. Cleaning the build folder did not resolve it. Setting the Debug project to build the active architecture allowed Xcode Run to report RushHour running on iPhone 18 Pro. Release settings were not changed.
