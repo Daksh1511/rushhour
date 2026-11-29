@@ -59,3 +59,5 @@ Only iOS 27.2 runtimes were installed when checked. The iOS 18 test, manual Voic
 A subsequent simulator session-restoration probe did not find a signed-in account. The owner clarified that the delivered link had not yet been opened, so the probe had no confirmed session as a precondition and does not establish a restore defect. Request a fresh link, complete sign-in on the same simulator, and then repeat restoration and sign-out checks.
 
 The owner subsequently requested a fresh email and confirmed that opening its link in the simulator returned to RushHour with Settings showing Signed in. This is owner-reported confirmation; the owner also confirmed that the session remained signed in after closing and reopening the app. Sign-out, cancellation and real-device behavior remain unverified.
+
+The owner also reported successful sign-out to guest mode with local game progress still available in the simulator. This is a user-observed result, not automated evidence of every save or multi-account case.
