@@ -1,0 +1,73 @@
+{
+  "id": "2026-11-29-008",
+  "date": "2026-11-29",
+  "task": "Fix simulation decision save validation",
+  "goal": "Allow valid simulation decisions to change a monthly plan without blocking saves or losing existing progress.",
+  "summary": "The app previously required the simulation\u2019s active plan to always match its originally submitted preset. Simulation decisions can legitimately modify it. The app now validates the original service checkpoint strictly and accepts later engine-validated plan changes.",
+  "checks": [
+    {
+      "check": "Reproduction using a copy of the simulator save",
+      "result": "passed",
+      "notes": "The previous validation rejected the feedback step. With the fix, the same saved decision, feedback, saving and monthly review succeeded. The original simulator files were not modified."
+    },
+    {
+      "check": "Simulation model regression",
+      "result": "passed",
+      "notes": "Both weekday plan-changing decisions saved, reloaded and continued; 15 bridge campaigns and a full saved season passed."
+    },
+    {
+      "check": "Existing scripted regression",
+      "result": "passed",
+      "notes": "365 persistence assertions and campaign model checks passed."
+    },
+    {
+      "check": "iPhone simulator regression",
+      "result": "passed",
+      "notes": "iPhone 17e simulator with an isolated save profile completed the supplier scenario, cut-hours decision and monthly review without save recovery."
+    }
+  ],
+  "outcome": "Valid simulation decisions that alter a monthly plan are accepted by save validation.",
+  "next_action": "Continue testing simulation events and their effects.",
+  "files": [
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Allow teammate simulation decisions to modify the active plan while still checking the submitted preset and the initial service checkpoint.",
+      "why": "The owner encountered a blocked save when an October decision changed the plan.",
+      "goal": "Preserve progress and allow valid simulation decisions to continue.",
+      "verification": "See reproduction, automated and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Exercise the supplier scenario, a plan-changing decision and saving in an isolated simulator profile.",
+      "why": "The owner encountered a blocked save when an October decision changed the plan.",
+      "goal": "Preserve progress and allow valid simulation decisions to continue.",
+      "verification": "See reproduction, automated and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/TeammateCampaignChecks.swift",
+      "change": "Test both weekday decision outcomes that change the active plan, including save, reload and continuation.",
+      "why": "The owner encountered a blocked save when an October decision changed the plan.",
+      "goal": "Preserve progress and allow valid simulation decisions to continue.",
+      "verification": "See reproduction, automated and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Document the plan-changing decision save fix.",
+      "why": "The owner encountered a blocked save when an October decision changed the plan.",
+      "goal": "Preserve progress and allow valid simulation decisions to continue.",
+      "verification": "See reproduction, automated and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-008.json",
+      "change": "Record the fix and checks.",
+      "why": "The owner encountered a blocked save when an October decision changed the plan.",
+      "goal": "Preserve progress and allow valid simulation decisions to continue.",
+      "verification": "See reproduction, automated and simulator checks.",
+      "result": "passed"
+    }
+  ]
+}

@@ -310,7 +310,12 @@ final class AppModel: ObservableObject {
               routePath.allSatisfy({ session.checkpoints[$0.rawValue] != nil }) else { throw SaveProblem.invalid }
         if let plan = session.selectedPlanID, ScriptedEngine.plan(for: plan) == nil { throw SaveProblem.invalid }
         if [.service, .decision, .feedback, .review, .results].contains(route) {
-            guard let id = session.selectedPlanID, ScriptedEngine.plan(for: id) == current.plan else { throw SaveProblem.invalid }
+            guard let id = session.selectedPlanID, let submittedPlan = ScriptedEngine.plan(for: id), let currentPlan = current.plan else { throw SaveProblem.invalid }
+            // The simulation may update the active plan after a decision. The service
+            // checkpoint is immediately after submission, before any such changes.
+            if !usesTeammateEngine || route == .service {
+                guard submittedPlan == currentPlan else { throw SaveProblem.invalid }
+            }
         }
         if route == .decision, let choice = session.selectedChoiceID,
            current.pendingDecision?.choices.contains(where: { $0.id == choice && $0.enabled }) != true { throw SaveProblem.invalid }

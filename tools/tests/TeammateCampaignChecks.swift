@@ -37,6 +37,27 @@ import Foundation
   precondition(model.campaign?.month == "oct" && model.campaign?.setup.situationId == "sup_unreliable" && model.history.count == 1)
   let switched = try make(); await switched.load(); valid(switched)
   precondition(switched.campaign == model.campaign && switched.history.count == 1)
+  // Regression: the engine can change staffing or promotion after a decision.
+  // Those changes must save and reload without weakening the scripted-engine check.
+  for choiceID in ["choice_0", "choice_1"] {
+   let testDir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("rushhour-plan-change-\(UUID().uuidString)")
+   defer { try? FileManager.default.removeItem(at: testDir) }
+   func makeScenario() throws -> AppModel { AppModel(source: PreviewCampaignDataSource(), engine: try JavaScriptEngine(bundleURL: url), store: LocalSaveStore(directory: testDir), usesTeammateEngine: true) }
+   let scenario = try makeScenario(); await scenario.load(); scenario.selectedSituationID = "sup_unreliable"; scenario.startPreview(); await scenario.waitForSave()
+   scenario.open(.forecast); await scenario.waitForSave(); scenario.open(.planning); await scenario.waitForSave()
+   scenario.selectPlan("support_pickup"); await scenario.waitForSave(); scenario.open(.service); await scenario.waitForSave()
+   scenario.open(.decision); await scenario.waitForSave()
+   guard let first = scenario.campaign?.pendingDecision?.choices.first(where: { $0.enabled }) else { fatalError("missing initial decision") }
+   scenario.selectChoice(first.id); await scenario.waitForSave(); scenario.open(.feedback); await scenario.waitForSave()
+   scenario.open(.review); await scenario.waitForSave(); valid(scenario)
+   precondition(scenario.campaign?.pendingDecision?.templateId == "weekday_slump", "expected weekday slump")
+   scenario.selectChoice(choiceID); await scenario.waitForSave(); scenario.open(.feedback); await scenario.waitForSave(); valid(scenario)
+   precondition(scenario.campaign?.plan != ScriptedEngine.pickup, "decision should alter the active plan")
+   let reloaded = try makeScenario(); await reloaded.load(); valid(reloaded)
+   precondition(reloaded.campaign == scenario.campaign && reloaded.path == scenario.path, "modified plan must reload")
+   reloaded.open(.review); await reloaded.waitForSave(); valid(reloaded)
+  }
+  print("PASS: both plan-changing weekday choices save, reload and continue")
   print("PASS: teammate season with \(decisions) decisions, reload after every screen, history and November restart")
  }
 }

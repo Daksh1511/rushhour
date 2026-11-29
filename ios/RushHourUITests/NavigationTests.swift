@@ -387,3 +387,27 @@ extension NavigationTests {
         XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
     }
 }
+
+extension NavigationTests {
+    @MainActor
+    func testSimulationDecisionChangingPlanSavesAndContinues() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--save-profile", UUID().uuidString, "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        let first = app.buttons["choice-choice_0"]; reveal(first, app); first.tap(); tapPrimary(app)
+        title("Your decision", app); tapPrimary(app)
+        let cutHours = app.buttons["choice-choice_1"]; reveal(cutHours, app)
+        XCTAssertTrue(cutHours.waitForExistence(timeout: 15)); cutHours.tap(); tapPrimary(app)
+        title("Your decision", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+        tapPrimary(app); title("One month. A little wiser.", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+    }
+}
