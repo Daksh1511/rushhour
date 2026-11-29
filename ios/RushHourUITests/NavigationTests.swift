@@ -62,10 +62,12 @@ final class NavigationTests: XCTestCase {
         let emailButton = app.buttons["Continue with email"]
         XCTAssertTrue(emailButton.waitForExistence(timeout: 30))
         try XCTSkipUnless(emailButton.isEnabled, "Account provider configuration is not present")
+        XCTAssertFalse(app.buttons["Continue with Apple"].isEnabled)
+        XCTAssertFalse(app.buttons["Continue with Google"].isEnabled)
         emailButton.tap()
         let field = app.textFields["Email address"]
         XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText("not-an-email")
-        app.buttons["Send email code"].tap()
+        app.buttons["Send sign-in link"].tap()
         XCTAssertTrue(app.staticTexts["Enter a valid email address."].waitForExistence(timeout: 5))
         XCTAssertFalse(app.textFields["Email code"].exists)
         app.buttons["continue-guest"].tap()

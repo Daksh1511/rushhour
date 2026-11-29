@@ -1,0 +1,116 @@
+{
+  "id": "2026-11-28-004",
+  "date": "2026-11-28",
+  "task": "Supabase project setup",
+  "goal": "Connect the account project and prepare temporary email-link sign-in while recording remaining provider work.",
+  "summary": "Confirmed the Supabase project and callback; connected the local app with its publishable key; implemented email links and kept unconfigured social providers disabled. Live sign-in remains unverified.",
+  "checks": [
+    {
+      "check": "Supabase callback allowlist",
+      "result": "passed",
+      "notes": "Dashboard showed the exact app callback after saving."
+    },
+    {
+      "check": "Email OTP and providers",
+      "result": "not_run",
+      "notes": "Email delivery and provider credentials require additional setup; app local configuration has not been installed."
+    },
+    {
+      "check": "Configured email-link interface on iPhone 18 Pro simulator",
+      "result": "passed",
+      "notes": "Built for arm64; invalid email rejected locally and guest navigation completed. Live link delivery and callback have not been tested."
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/ACCOUNT_SETUP.md",
+      "change": "Record project creation, callback setup, and the observed free-plan email template limitation.",
+      "why": "Preserve the requested project history and accurate setup guidance.",
+      "goal": "Make the project state clear for future work.",
+      "verification": "Reviewed the Supabase dashboard and documentation diff.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update project and account setup status.",
+      "why": "Preserve the requested project history and accurate setup guidance.",
+      "goal": "Make the project state clear for future work.",
+      "verification": "Reviewed the Supabase dashboard and documentation diff.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-004.json",
+      "change": "Record this setup checkpoint and verification.",
+      "why": "Preserve the requested project history and accurate setup guidance.",
+      "goal": "Make the project state clear for future work.",
+      "verification": "Reviewed the Supabase dashboard and documentation diff.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AuthManager.swift",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AuthScreen.swift",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Auth.xcconfig",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Info.plist",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Support temporary email-link sign-in or gate unconfigured social providers.",
+      "why": "The free Supabase project sends links and social providers are not configured.",
+      "goal": "Provide an honest, usable account flow while keeping guest play.",
+      "verification": "Build and simulator checks; live delivery remains unverified.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Auth.local.xcconfig",
+      "change": "Configure the local app with the public project URL and publishable key; keep it ignored by Git.",
+      "why": "Connect this checkout to the owner\u2019s Supabase project.",
+      "goal": "Enable development of email sign-in without storing provider secrets in the repository.",
+      "verification": "Git ignore check and local build configuration inspection.",
+      "result": "passed"
+    }
+  ],
+  "outcome": "Project and callback configured; email-link flow requires a live delivery and sign-in test. Apple and Google setup remain open.",
+  "next_action": "Verify email-link delivery on an eligible address, then configure social providers when their credentials are available.",
+  "attempts": [
+    {
+      "attempt": "Simulator test with default architectures",
+      "result": "failed",
+      "reason": "The package dependency was unavailable for the extra x86_64 simulator architecture.",
+      "resolution": "Rebuilt and tested for the active arm64 simulator."
+    }
+  ]
+}

@@ -6,7 +6,6 @@ struct AuthScreen: View {
     @ObservedObject var auth: AuthManager
     let finish: () -> Void
     @State private var address = ""
-    @State private var code = ""
     @State private var emailMode = false
     var body: some View {
         NavigationStack {
@@ -25,25 +24,26 @@ struct AuthScreen: View {
                             .textInputAutocapitalization(.never).autocorrectionDisabled().padding().background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 14))
                             .disabled(auth.codeSent || auth.busy)
                         if auth.codeSent {
-                            TextField("Email code", text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
-                                .padding().background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 14))
-                            Button("Verify code") { Task { if await auth.verifyCode(address, code: code) { finish() } } }
-                                .buttonStyle(RushHourPrimaryButton()).disabled(auth.busy)
-                            Button("Use another email") { auth.resetCode(); code = "" }.frame(minHeight: 44)
+                            Text("Check your email and open the sign-in link on this iPhone. The link expires and can only be used once.")
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button("Use another email") { auth.resetCode() }.frame(minHeight: 44)
                         } else {
-                            Button("Send email code") { Task { await auth.requestCode(address) } }
+                            Button("Send sign-in link") { Task { await auth.requestCode(address) } }
                                 .buttonStyle(RushHourPrimaryButton()).disabled(auth.busy || !auth.configured)
                             .opacity(auth.busy || !auth.configured ? 0.45 : 1)
                         }
                         Button("Other sign-in options") { auth.resetCode(); emailMode = false }.frame(minHeight: 44)
                     } else {
-                        AppleAccountButton(enabled: !auth.busy && auth.configured) {
+                        AppleAccountButton(enabled: !auth.busy && auth.appleAvailable) {
                             Task { if await auth.signIn(.apple) { finish() } }
-                        }.frame(height: 52).disabled(auth.busy || !auth.configured)
-                            .opacity(auth.busy || !auth.configured ? 0.45 : 1)
+                        }.frame(height: 52).disabled(auth.busy || !auth.appleAvailable)
+                            .opacity(auth.busy || !auth.appleAvailable ? 0.45 : 1)
                         Button("Continue with Google") { Task { if await auth.signIn(.google) { finish() } } }
-                            .buttonStyle(RushHourPrimaryButton()).disabled(auth.busy || !auth.configured)
-                            .opacity(auth.busy || !auth.configured ? 0.45 : 1)
+                            .buttonStyle(RushHourPrimaryButton()).disabled(auth.busy || !auth.googleAvailable)
+                            .opacity(auth.busy || !auth.googleAvailable ? 0.45 : 1)
+                        if auth.configured && (!auth.appleAvailable || !auth.googleAvailable) {
+                            Text("Apple and Google sign-in are being set up.").font(.caption)
+                        }
                         Button("Continue with email") { emailMode = true }.buttonStyle(RushHourPrimaryButton())
                             .disabled(auth.busy || !auth.configured).opacity(auth.busy || !auth.configured ? 0.45 : 1)
                     }

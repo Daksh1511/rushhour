@@ -3,5 +3,7 @@
 <plist version="1.0"><dict>
 <key>RushHourSupabaseURL</key><string>$(RUSHHOUR_SUPABASE_URL)</string>
 <key>RushHourSupabaseKey</key><string>$(RUSHHOUR_SUPABASE_PUBLISHABLE_KEY)</string>
+<key>RushHourAppleEnabled</key><string>$(RUSHHOUR_APPLE_ENABLED)</string>
+<key>RushHourGoogleEnabled</key><string>$(RUSHHOUR_GOOGLE_ENABLED)</string>
 <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>com.daksh.rushhour.auth</string></array></dict></array>
 </dict></plist>

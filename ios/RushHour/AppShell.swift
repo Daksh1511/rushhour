@@ -75,6 +75,13 @@ struct AppShell: View {
                 if !authChoiceMade && auth.email == nil { showAuth = true }
                 #endif
             }
+            .onOpenURL { url in
+                Task {
+                    if await auth.completeEmailLink(url) {
+                        authChoiceMade = true; showAuth = false
+                    }
+                }
+            }
             .alert("We couldn’t continue", isPresented: Binding(get: { model.commandError != nil }, set: { _ in })) {
                 Button("Return home") { model.returnHome() }
             } message: { Text(model.commandError ?? "Please try again.") }
