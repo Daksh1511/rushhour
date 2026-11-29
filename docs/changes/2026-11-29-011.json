@@ -1,0 +1,52 @@
+{
+  "id": "2026-11-29-011",
+  "date": "2026-11-29",
+  "task": "Create RushHour presentation guide",
+  "goal": "Provide a visual, slide-by-slide brief for building the project presentation.",
+  "summary": "Created a 22-page Word guide for a 17-slide deck, with real simulator screens, app and engine diagrams, a measured scenario comparison, and a live-demo ending.",
+  "checks": [
+    {
+      "check": "Engine example",
+      "result": "passed",
+      "notes": "Ran the teammate engine for both October branches under the stated setup and compared month-end results."
+    },
+    {
+      "check": "Simulator screenshots",
+      "result": "passed",
+      "notes": "Captured current app screens with the teammate engine in an isolated memory-only iPhone simulator session. The guide explains that the no-save text is due to test mode."
+    },
+    {
+      "check": "Document visual review",
+      "result": "passed",
+      "notes": "Rendered the Word document to 22 pages, visually inspected page layout, screenshots and diagrams, and reviewed the two appended reference pages."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial screenshot capture",
+      "result": "failed",
+      "reason": "The helper queried two primary buttons during a navigation transition.",
+      "resolution": "Used direct screenshot attachments and repeated the isolated sequence successfully."
+    }
+  ],
+  "outcome": "A shareable Word presentation guide is ready.",
+  "next_action": "Use the guide to create an editable slide deck and prepare a live iPhone demo.",
+  "files": [
+    {
+      "path": "docs/presentation/RushHour_Presentation_Guide.docx",
+      "change": "Create a 17-slide presentation production guide with real app screenshots, visual direction, verified engine example, architecture diagrams and future enhancements.",
+      "why": "The owner requested a detailed visual presentation guide.",
+      "goal": "Enable another person or tool to produce an accurate themed presentation.",
+      "verification": "See the recorded engine run, screenshot capture and visual review.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-011.json",
+      "change": "Record the presentation guide sources, screenshots and checks.",
+      "why": "The owner requested a detailed visual presentation guide.",
+      "goal": "Enable another person or tool to produce an accurate themed presentation.",
+      "verification": "See the recorded engine run, screenshot capture and visual review.",
+      "result": "passed"
+    }
+  ]
+}
