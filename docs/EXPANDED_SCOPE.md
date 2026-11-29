@@ -1,3 +1,7 @@
+# Current engine modes
+
+The scripted mode below remains available. The teammate simulation can be selected in Settings and supplies its own scenario data and decisions. Saves and History are separate for each engine. The app stores validated month-start snapshots for simulation-mode month restart, and keeps completed seasons in that mode’s History. The engine uses a fixed setup seed for a given setup when none is supplied. The earlier scripted-only descriptions below describe the original mode.
+
 # Expanded situations and month restart
 
 The owner expanded the initial single-situation scope. The catalog now lists the original five challenge categories and 15 situation titles. They use the **same** authored staffing story, choices, restaurant and outcomes for now; the selection is stored in `ScenarioSetup` and clearly labelled as a shared prototype. It does not implement 15 simulations, first cards, balances or unique storylines. Same selected setup and ordered answers remain deterministic. The future teammate engine must supply scenario-specific behavior.

@@ -10,7 +10,9 @@ Guest play works from a fresh clone without account configuration. This Mac has 
 
 Choose **Continue as guest**, select a situation on the home screen, and start the season. For each month: read the introduction and forecast, pick a plan, open service, reply to Sam, then review the month. After January, view the authored result and start a new season or open History. Settings allows changing situations at any time; when a season is active, confirming starts a new one and replaces unfinished progress while completed History remains. Settings also allows restart from a previous completed month; choices from that month onward are replaced while earlier months are retained. Fifteen labels currently share one scripted story and outcomes; same ordered choices produce the same scripted result. There is one small restaurant and a fixed camera with animated 3D characters.
 
-Saves and history are local to the device; different people on the same device share that local progress. Voice input, cloud saves, independent situation stories and the teammate's production engine are not implemented. The recorded walkthrough uses in-memory data and is not a save test.
+In Settings → Game engine, switch to the teammate simulation and confirm. Its seasons and History are separate from the original scripted game; switch back there to access the original progress. The simulation may present multiple decisions within a month and uses two basic plan presets. Earlier-month restarts use app-owned month-start checkpoints. The animated restaurant is a representative scene and does not yet display detailed simulated snapshots. The recorded demo shows the earlier scripted version.
+
+Saves and history are local to the device; different people on the same device share that local progress. Voice input, cloud saves, tailored narrative for every situation and detailed simulation-driven animations are not implemented. The recorded walkthrough uses in-memory data and is not a save test.
 
 ## Test evidence and limitations
 
@@ -32,12 +34,12 @@ Saves and history are local to the device; different people on the same device s
 | Tests and records | `ios/RushHourUITests/`, `tools/tests/`, `docs/changes/`, `docs/evidence/` |
 | Asset sources and licenses | `assets/native-source/`, `assets/manifests/`, `docs/LICENSES.md`, `docs/licenses/` |
 
-Read [engine integration](INTEGRATION.md) before replacing the scripted adapter. A Swift package or an explicitly tested JavaScriptCore/JSON bridge is needed; Swift does not import TypeScript directly. The teammate must provide interface/version details, fixtures and save-migration rules. Existing scripted saves must use a separate namespace or a tested migration. The earlier-month restart capability also requires explicit support by the replacement engine. Do not modify the frozen reference contract without coordination.
+Read [engine integration](INTEGRATION.md) before modifying either engine adapter. The teammate TypeScript package runs through a JavaScriptCore/JSON bridge. The two engines use separate save namespaces; app-owned checkpoints provide earlier-month restart for the teammate engine. Do not modify the frozen reference contract without coordination.
 
 Kenney Food Kit, Furniture Kit and Mini Characters are used under their existing CC0 notices; the app also includes the Supabase Swift SDK and its dependencies with their bundled notices. See [licenses and attribution](LICENSES.md), [asset register](../assets/manifests/asset-register.json) and Settings → Open-source notices. Original RushHour project code has no selected public license.
 
 ## Remaining backlog
 
 1. Complete Google and Apple provider setup, account deletion and account-specific release checks if accounts will be offered publicly.
-2. Agree on and test the teammate's engine package, integration boundary, content mappings and save migration (T12).
+2. Agree with the teammate on balancing, scenario content, source license and any future migration or engine updates.
 3. Address deferred scene rendering and transition findings if the owner reopens them; verify real-device and minimum-iOS behavior before making device-performance or compatibility claims.

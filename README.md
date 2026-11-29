@@ -1,10 +1,10 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app supports guest play and local saves. Email-link sign-in was checked by the owner in the simulator; Google and Apple require provider setup. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app supports guest play and local saves. Email-link sign-in was checked by the owner in the simulator; Google and Apple require provider setup. The teammate-supplied simulation is available as a separate game engine in Settings.
 
-**Current state:** a playable native October–January campaign with Sam, two customers, six food props, 15 selectable situations sharing the same prototype season, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
+**Current state:** a playable native October–January scripted campaign with Sam, two customers, six food props, 15 selectable situations sharing the same prototype season, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Settings → Game engine lets players switch to the teammate simulation, with separate on-device progress for each engine. In simulation mode, the engine supplies the situations, events, reviews and results; the scene remains a representative animation. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
 
-[Watch the current first-playable demo](artifacts/demo/t11/RushHour-first-playable.mp4) · [First-playable handoff](docs/FIRST_PLAYABLE_HANDOFF.md) · [Recording notes](docs/DEMO_VIDEO.md)
+[Watch the earlier scripted first-playable demo](artifacts/demo/t11/RushHour-first-playable.mp4) · [First-playable handoff](docs/FIRST_PLAYABLE_HANDOFF.md) · [Recording notes](docs/DEMO_VIDEO.md)
 
 ## Open and run in Xcode
 
@@ -19,7 +19,7 @@ No project initialization or asset conversion is needed. Xcode automatically res
 - Product and visual direction: [Game plan](docs/GAME_PLAN.md), [portrait composition and tokens](docs/design/PORTRAIT_COMPOSITION.md)
 - Ordered tasks, acceptance checks, and two model options per task: [Task plan](docs/TASKS.md)
 - Current handoff and next task: [Status](docs/STATUS.md)
-- Code boundaries and future brain integration: [Architecture](docs/ARCHITECTURE.md)
+- Code boundaries and brain integration: [Architecture](docs/ARCHITECTURE.md)
 - Working rules for any coding assistant: [AGENTS.md](AGENTS.md)
 - Reusable project prompt: [System prompt](docs/SYSTEM_PROMPT.md)
 - Model choices and token-saving workflow: [AI workflow](docs/AI_WORKFLOW.md)
@@ -36,9 +36,12 @@ No project initialization or asset conversion is needed. Xcode automatically res
 
 ## First version
 
-One small restaurant, 15 selectable situations sharing one authored staffing storyline, four months, one fixed camera, real 3D animated models over a coordinated backdrop, native app controls, and character dialogue during decisions. The same ordered answers yield the same game result. Animation timing never changes that result.
+In the original scripted engine the 15 situation labels share one authored staffing storyline. In the teammate simulation they use the teammate-provided scenario data and engine. Switch engines in Settings; their saves are separate.
 
-Email-link sign-in is configured on this Mac and was checked by the owner; Google and Apple still need provider setup and verification. Cloud sync, voice, scenario-specific outcomes, additional restaurant skins, a full simulation, purchases, and multiplayer are later work. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
+
+One small restaurant, 15 selectable situations, four months, one fixed camera, real 3D animated models over a coordinated backdrop, native app controls, and character dialogue during decisions. The same ordered answers yield the same game result. Animation timing never changes that result.
+
+Email-link sign-in is configured on this Mac and was checked by the owner; Google and Apple still need provider setup and verification. Cloud sync, voice, additional restaurant skins, purchases, and multiplayer are later work. The teammate simulation is integrated with two basic plan presets; balancing and broader device testing remain open. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
 
 ## Repository layout
 

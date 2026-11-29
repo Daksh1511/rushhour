@@ -44,7 +44,7 @@ enum AppServices {
     /// Single selection point for the native engine; T07 connects it to campaign screens.
     static func makeEngine() -> any RushHourEngine { ScriptedEngine() }
 
-    static func makeSaveStore() -> LocalSaveStore? {
+    static func makeSaveStore(usesTeammateEngine: Bool = false) -> LocalSaveStore? {
         let fm = FileManager.default
         let root = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         #if DEBUG
@@ -53,7 +53,7 @@ enum AppServices {
         if let index = args.firstIndex(of: "--save-profile"), args.indices.contains(index + 1) {
             let name = args[index + 1]
             guard !name.isEmpty, name.count <= 64, name.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
-            let directory = root.appendingPathComponent("RushHourTestRuns").appendingPathComponent(name)
+            let directory = root.appendingPathComponent("RushHourTestRuns").appendingPathComponent(usesTeammateEngine ? "team-" + name : name)
             // Test fixtures are confined to an explicitly named DEBUG profile; never the player's saves.
             if let fixtureIndex = args.firstIndex(of: "--save-fixture"), args.indices.contains(fixtureIndex + 1), !fm.fileExists(atPath: directory.path) {
                 let fixture = args[fixtureIndex + 1]
@@ -78,7 +78,7 @@ enum AppServices {
             return LocalSaveStore(directory: directory)
         }
         #endif
-        return LocalSaveStore(directory: root.appendingPathComponent("RushHour/scripted-v1"))
+        return LocalSaveStore(directory: root.appendingPathComponent(usesTeammateEngine ? "RushHour/teammate-v1" : "RushHour/scripted-v1"))
     }
 
     static func makeCampaignDataSource() -> any CampaignDataSource {

@@ -1,3 +1,7 @@
+# Current teammate engine integration
+
+The supplied v1.0.0 JavaScript engine is bundled as `ios/RushHour/rushhour-engine.js` and accessed through `JavaScriptEngine.swift` using JavaScriptCore and JSON. The Xcode app selects it from Settings; the original scripted engine remains available. The two engines use separate save and History namespaces. The app stores validated month-start checkpoints for restart, since the teammate engine does not expose a rewind command. It handles repeated decision stops before a monthly review. Two basic plans are currently exposed; the scene is representative and does not yet consume detailed simulation snapshots. The JavaScript bundle has no network or native callbacks. See `vendor/README.md` for provenance, licensing status, and bundle reproduction. The historical notes below describe earlier milestones and do not supersede this section.
+
 # RushHour engine integration contract
 
 The public interface in `src/contract/rushhour-contract.ts` is extracted from both supplied build documents. Their interface blocks were compared and matched. Its SHA-256 is stored beside it. Keep the file exact; do not normalize whitespace while claiming an identical hash.

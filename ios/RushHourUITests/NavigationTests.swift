@@ -340,3 +340,34 @@ final class NavigationTests: XCTestCase {
         data.name = "navigation-" + name + "-frames"; data.lifetime = .keepAlways; add(data)
     }
 }
+
+extension NavigationTests {
+    @MainActor
+    func testSwitchToTeammateEngineAndPlayDecision() {
+        let app = launch(); ready(app)
+        app.buttons["Settings"].tap()
+        let toggle = app.buttons["switch-game-engine"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        if toggle.label == "Switch to original game" {
+            toggle.tap(); app.buttons["Switch engine"].tap(); ready(app); app.buttons["Settings"].tap()
+            for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        }
+        toggle.tap()
+        XCTAssertTrue(app.buttons["Switch engine"].waitForExistence(timeout: 5)); app.buttons["Switch engine"].tap()
+        XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
+        tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-steady_floor"]; reveal(plan, app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        let choice = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice-'")).firstMatch
+        reveal(choice, app); XCTAssertTrue(choice.waitForExistence(timeout: 15)); choice.tap()
+        tapPrimary(app); title("Your decision", app)
+        tapPrimary(app)
+        XCTAssertFalse(app.alerts["We couldn’t continue"].exists)
+        app.buttons["Settings"].tap()
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10)); toggle.tap()
+        app.buttons["Switch engine"].tap()
+        XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
+    }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "2026-11-29-006",
+  "date": "2026-11-29",
+  "task": "Connect teammate game engine",
+  "goal": "Make the supplied engine playable while preserving original local saves and supporting multiple decisions and month restart.",
+  "summary": "Bundle the teammate simulation with a Swift bridge, connect its decisions to the app, keep separate saves, and offer an engine switch in Settings.",
+  "checks": [
+    {
+      "check": "Teammate engine Node tests",
+      "result": "passed",
+      "notes": "35 tests passed in an isolated copy of the supplied package."
+    },
+    {
+      "check": "JavaScriptCore bridge",
+      "result": "passed",
+      "notes": "15 complete campaigns, 120 decisions and save/restore after every phase on macOS."
+    },
+    {
+      "check": "Application model and local persistence",
+      "result": "passed",
+      "notes": "Simulation season, repeated decisions, reload after every screen, completed history, November restart and a situation change; existing 365 persistence assertions and scripted campaign checks passed."
+    },
+    {
+      "check": "Simulator",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2: situation selection confirmation and separate engine switch, first simulated decision, continue and switch back. A full simulated season and reloads were checked in the app model, not end-to-end in the simulator."
+    },
+    {
+      "check": "Physical iPhone and iOS 18",
+      "result": "not_run",
+      "notes": "Owner deferred physical device and minimum iOS checks."
+    },
+    {
+      "check": "Xcode simulator build",
+      "result": "passed",
+      "notes": "Debug iPhone simulator build with bundled engine and Swift bridge."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial iPhone simulator switch test",
+      "result": "failed",
+      "reason": "The selected engine did not refresh the app when preference storage was attached to the App object.",
+      "resolution": "Moved selection to a SwiftUI host view and reran the simulator test."
+    },
+    {
+      "attempt": "Initial sandboxed Xcode build",
+      "result": "failed",
+      "reason": "Simulator services and package fetching were blocked in the restricted environment.",
+      "resolution": "Reran the simulator build with access to Xcode and package dependencies."
+    }
+  ],
+  "files": [
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Allow contract decimal values and bridge errors without truncation.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/JavaScriptEngine.swift",
+      "change": "Add a JSON adapter using JavaScriptCore to call the supplied simulation.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/rushhour-engine.js",
+      "change": "Bundle the compiled teammate engine for offline app use.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Handle repeated decision stops, completion, safe month checkpoints and separate engine data.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Provide engine switching, scenario controls and simulation-aware decisions and labels.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourApp.swift",
+      "change": "Construct the selected engine and present a recovery path if it cannot load.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/CampaignData.swift",
+      "change": "Separate teammate and scripted save locations, including debug profiles.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/LocalArchive.swift",
+      "change": "Persist optional month-start snapshots without invalidating existing saves.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Compile the bridge and bundle its engine resource.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Exercise engine switching and an engine-provided decision in simulator.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_teammate_engine.sh",
+      "change": "Compile and run repeatable bridge and app-model checks.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/JavaScriptEngineChecks.swift",
+      "change": "Exercise all 15 situations and phase-by-phase serialized state through the bridge.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/TeammateCampaignChecks.swift",
+      "change": "Exercise a full simulated season, reloads, history, restart and situation change.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/rushhour-engine-v1.zip",
+      "change": "Archive the owner-supplied engine source and distribution unchanged.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/README.md",
+      "change": "Record engine provenance, hashes, build instructions and unconfirmed license.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Explain both game engines and current limitations.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the active work and engine status.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Describe engine selection, isolated saves and current scope.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/EXPANDED_SCOPE.md",
+      "change": "Document simulation situation selection and month restart.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe the JavaScriptCore bridge and save boundary.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record the teammate engine\u2019s unknown license and private-use provenance.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-006.json",
+      "change": "Record each file change and verification.",
+      "why": "Connect the supplied engine without overwriting existing progress.",
+      "goal": "Provide a playable, testable simulation alongside the original.",
+      "verification": "See the recorded engine, persistence, Xcode, simulator and documentation checks.",
+      "result": "passed"
+    }
+  ],
+  "outcome": "The teammate simulation is available alongside the original engine with separate local saves, scenario selection, multiple monthly decisions and earlier-month restart.",
+  "next_action": "Verify simulation balancing, additional choices and physical-device behavior when requested; agree engine licensing and any future migration with the teammate."
+}
