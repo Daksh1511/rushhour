@@ -237,7 +237,29 @@ struct AppShell: View {
         case .forecast:
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
-                    StoryCard { RushHourEyebrow(text: "What to watch"); ForEach(model.forecast?.risks ?? [], id: \.self) { Text($0) } }
+                    StoryCard {
+                        RushHourEyebrow(text: "What to watch")
+                        if let forecast = model.forecast {
+                            ForEach(Array(forecast.knownEvents.dropFirst().enumerated()), id: \.offset) { _, event in
+                                Text(event).accessibilityIdentifier("forecast-event")
+                            }
+                            if forecast.risks.isEmpty {
+                                Text("No specific risks flagged in this forecast.").accessibilityIdentifier("forecast-no-risks")
+                            } else {
+                                ForEach(Array(forecast.risks.enumerated()), id: \.offset) { _, risk in
+                                    Text(risk).accessibilityIdentifier("forecast-risk")
+                                }
+                            }
+                            ForEach(Array(forecast.commitmentsDue.enumerated()), id: \.offset) { _, commitment in
+                                Text("Due this month: \(commitment.title)")
+                            }
+                            Text("Expected demand: \(forecast.expectedLoadPct)% of current capacity.")
+                                .accessibilityIdentifier("forecast-capacity")
+                        } else {
+                            Text("Forecast details are unavailable. You can still make a plan.")
+                                .accessibilityIdentifier("forecast-unavailable")
+                        }
+                    }
                     Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                 }
         case .planning:

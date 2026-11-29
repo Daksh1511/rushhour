@@ -411,3 +411,24 @@ extension NavigationTests {
         XCTAssertFalse(app.otherElements["save-recovery"].exists)
     }
 }
+
+extension NavigationTests {
+    @MainActor
+    func testForecastShowsEmptyAndFlaggedRisks() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app); tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["forecast-no-risks"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["forecast-event"].exists)
+        XCTAssertTrue(app.staticTexts["forecast-capacity"].exists)
+        app.terminate(); app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        tapPrimary(app); tapPrimary(app)
+        let risk = app.staticTexts["forecast-risk"]
+        XCTAssertTrue(risk.waitForExistence(timeout: 15)); XCTAssertEqual(risk.label, "Supplier reliability")
+        XCTAssertFalse(app.staticTexts["forecast-no-risks"].exists)
+    }
+}
