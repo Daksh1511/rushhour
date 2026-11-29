@@ -50,7 +50,7 @@ The owner asked to defer the intermittent simulator first-frame blank issue; nei
 
 ## Additional sign-in and accessibility checks
 
-On November 28, an iPhone 18 Pro simulator running iOS 27.2 requested a real email sign-in link for the project owner. The app displayed its link-sent message; actual delivery, callback, session restoration and sign-out remain unverified. The temporary test used in-memory game state and no sign-in link or private email address is recorded here.
+On November 28, an iPhone 18 Pro simulator running iOS 27.2 requested a real email sign-in link for the project owner. The app displayed its link-sent message, and the owner later confirmed the email arrived. Opening the link in the requesting simulator, callback, session restoration and sign-out remain unverified. The temporary test used in-memory game state and no sign-in link or private email address is recorded here.
 
 An automated campaign audit passed for sufficient element descriptions and traits at the initial positions of welcome, scenario, forecast, planning, service, decision, feedback, review and final results, following one scripted route. It does not establish VoiceOver navigation, every scroll position, every situation, or contrast. A separate strict hit-area audit passed welcome but failed on the scenario screen: XCTest reported a small `_UIButtonBarButton`; the Settings accessibility frame measured about 36 by 36 points. A trial 44-point SwiftUI label widened the measured area but its height remained about 36 points, so the trial was not applied; the exact flagged control and real-world impact remain to be confirmed. Full hit-area coverage remains open.
 
