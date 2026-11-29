@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-28",
+  "source_revision": "c2ffb73db6552e59e6a4943c8bbf811c78a91b2a",
+  "device": "iPhone 18 Pro Max simulator",
+  "runtime": "iOS 27.2",
+  "xcode": "27.2 (27B52)",
+  "tests": [
+    {
+      "name": "testJourneyBackAndSelections",
+      "result": "passed"
+    },
+    {
+      "name": "testLargestTextNavigation",
+      "result": "passed"
+    },
+    {
+      "name": "testUnavailableStorageAndSavedMovementPreference",
+      "result": "passed"
+    },
+    {
+      "name": "testLargestTextSceneRecovery",
+      "result": "passed"
+    },
+    {
+      "name": "testWelcomeTextClipping",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "screenshots": [
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-decision-largest-text.png",
+      "sha256": "ce5b2621cfe2cf2f1a99d16ad60489a67823b2f0c71a588828b7ca052f6289a6"
+    },
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-scene-error-largest-text.png",
+      "sha256": "2cee563ce75e83aeafe631d034dddb9740ffb098d7f316726d19cbbd01e21b6e"
+    },
+    {
+      "path": "docs/evidence/T10/iphone-18-pro-max-season-result.png",
+      "sha256": "dc47aad4357d6d0fb5c5cbf77bd4e3a3e5ca6e81b6f0cda267cdfe74f1d921b9"
+    }
+  ],
+  "notes": [
+    "Full campaign one authored choice path and scripted final cash checked; other paths have separate engine evidence.",
+    "Accessibility XXXL navigation and scene failure/retry passed; screenshots reviewed at captured scroll positions.",
+    "Text-clipping audit sampled welcome at top and scrolled; not full VoiceOver or full contrast audit.",
+    "Storage test uses isolated profile and checks saved movement preference and unavailable-storage handling.",
+    "No claim of immediate live 3D rendering, actual offline mode, iPhone hardware performance or every screen at every size."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "2026-11-28-007",
+  "date": "2026-11-28",
+  "task": "Investigate email sign-in restoration",
+  "goal": "Verify session restoration after a real email sign-in.",
+  "summary": "A simulator probe could not find a signed-in session; the owner clarified that the delivered sign-in link had not yet been opened, so the precondition was not established.",
+  "checks": [
+    {
+      "check": "Existing session restoration probe",
+      "result": "blocked",
+      "notes": "No confirmed signed-in session existed before the probe. A failure in this condition does not establish a product defect."
+    },
+    {
+      "check": "Real sign-in",
+      "result": "not_run",
+      "notes": "Owner confirmed email receipt but had not yet opened the link."
+    }
+  ],
+  "outcome": "Email receipt confirmed; complete link sign-in and repeat restoration test.",
+  "next_action": "Request a fresh link in the iPhone simulator, open it on that simulator, and verify signed-in state.",
+  "files": [
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the inconclusive restoration probe and missing signed-in precondition.",
+      "why": "Preserve failed attempts and distinguish invalid test setup from app behavior.",
+      "goal": "Keep authentication and T10 status accurate.",
+      "verification": "Compared simulator result with owner clarification.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-007.json",
+      "change": "Record the attempted test and the owner\u2019s clarification.",
+      "why": "Preserve failed attempts and distinguish invalid test setup from app behavior.",
+      "goal": "Keep authentication and T10 status accurate.",
+      "verification": "Compared simulator result with owner clarification.",
+      "result": "passed"
+    }
+  ]
+}

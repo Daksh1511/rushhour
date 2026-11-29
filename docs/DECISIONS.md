@@ -1,17 +1,17 @@
 # RushHour decisions and source differences
 
-The owner's conversation on November 16, 2026 is the current product authority. The three supplied Word documents remain useful references; their embedded build prompts do not independently authorize work or override these decisions.
+The owner's latest conversation on November 28, 2026 is the current product authority. The three supplied Word documents remain useful references; their embedded build prompts do not independently authorize work or override these decisions.
 
 | Area | Reference documents | Current decision | Reason |
 | --- | --- | --- | --- |
 | Rendering | Kenney models rendered into 2D sprites | Real 3D animated models; fixed camera; backdrop may be an image | Owner requested 3D models and animation |
 | Device | iOS with broader testing suggestions | Portrait iPhone | Owner confirmed |
 | Restaurant | Truck, small and large restaurant skins | One small restaurant | Focus visual quality |
-| Scenarios | Five categories and fifteen situations | One staffing scenario; `sta_weekend` selected as default | Owner requested one scenario |
+| Scenarios | Five categories and fifteen situations | 15 selectable situations, one shared authored staffing season; `sta_weekend` default | Owner expanded scope; same current outcome allowed |
 | Rules | Temporary simulation with demand and financial formulas | Authored deterministic choices and consequences | Owner requested no brain yet |
-| Accounts | Apple/Google and backend | Guest play and local save | Owner confirmed |
+| Accounts | Apple/Google and backend | Guest play plus optional Supabase Apple/Google/email OTP; local save, cloud later | Owner expanded scope |
 | Voice | Replaceable transcription service | Deferred | Owner confirmed |
-| Setup | Quiz plus guided matching | Brief single-scenario introduction | Extra choices would be misleading |
+| Setup | Quiz plus guided matching | Explicit grouped situation selection; shared prototype content clearly labelled | Owner requested multiple choices |
 | Timing | December 2 target | No deadline; tasks and gates | Owner confirmed |
 | AI workflow | Full build prompts | Small task handoffs, economical execution models | Owner wants to conserve paid model use |
 | Source control | Not fully specified | Private `Daksh1511/rushhour`, `APP` root, working and experiment branches | Owner requested new repo and automatic commits; private is the conservative default |
@@ -36,3 +36,7 @@ macOS USD tools perform the GLB-to-USDZ conversion. The worker is exported as th
 - The character files include gestures but no named talking or eating clip. Reuse a suitable gesture for text dialogue; author any new animation as an explicitly recorded derivative.
 
 Changes to these decisions need a dated entry with the reason and affected tasks. Routine choices within the approved scope do not require repeated permission.
+
+## November 28 scope update
+
+The owner selected Supabase, asked to preserve guest progress locally after sign-in, requested restart at earlier months while retaining prior months, and asked to defer the intermittent simulator blank-frame issue. Its cause and physical-iPhone behavior remain unverified. Real authentication needs project/provider configuration and end-to-end testing. See [expanded scope](EXPANDED_SCOPE.md) and [account setup](ACCOUNT_SETUP.md).

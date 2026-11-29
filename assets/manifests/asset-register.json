@@ -444,26 +444,33 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113"
+          "sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
-          "sha256": "5edf1016d70f52570eb6d00e04edde33e0fe264e5db69d94b6d1905b7c1969f7"
+          "sha256": "b71a5353cd8e1c8a3897b1b3cc92ca26b882f8470f2578c09d773a8b4ef5e5f7"
+        },
+        {
+          "path": "ios/RushHour/AuthScreen.swift",
+          "sha256": "a16b1c83203b8364ad902e0cd1258710b7e6e39f69d879c7bf39806ef249ebe2"
         }
       ],
       "modifications": [
         "T03 original SwiftUI implementation; no external design/art dependency",
         "T07 connects campaign screens and feedback/review/results; no imported visual resources",
         "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue",
-        "T09 original local-save recovery overlay, history cards/details and saved-status copy"
+        "T09 original local-save recovery overlay, history cards/details and saved-status copy",
+        "T10 flexible scene-error panel for large text",
+        "T10 natural welcome title wrapping and removed uppercase label tracking to address text clipping audit",
+        "Guest/account entry, grouped situation selection, restart confirmation and open-source notices"
       ],
-      "change_record": "docs/changes/2026-11-26-002.json",
+      "change_record": "docs/changes/2026-11-28-003.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
+      "source_sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "883dc7e729b5763cf6743dbc7f8ca05d702e0331c19b44cdc5dc18e8c4aea113",
+      "output_sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e",
       "conversion_tool": null,
-      "verification": "T09 simulator and persistence checks; docs/evidence/T09/validation.json"
+      "verification": "T09A simulator evidence; docs/evidence/T09A/validation.json"
     },
     {
       "id": "mini-characters--character-male-d",
@@ -756,6 +763,110 @@
       ],
       "verification": "docs/evidence/T09/validation.json",
       "change_record": "docs/changes/2026-11-26-002.json"
+    },
+    {
+      "id": "rushhour--t10-error-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshot containing registered Kenney CC0 art and Apple system resources; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review large-text scene-error layout",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/large-text-error-simulator.png",
+          "sha256": "7b29af86c93e08afc86f7ff9c76102d87a75af86b767244922abc8d4573a28ee"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshot"
+      ],
+      "verification": "docs/SIMULATOR_QA.md",
+      "change_record": "docs/changes/2026-11-27-001.json"
+    },
+    {
+      "id": "rushhour--t10-soak-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshot containing registered Kenney CC0 art and Apple system resources; composite not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review service room at end of ten-minute simulator session",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/iphone-17e-service-ten-minutes.png",
+          "sha256": "64720ec93823a56b552ec899478a44d9c0b9a480032b1c11e09e8e6860b77ff3"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshot"
+      ],
+      "verification": "docs/evidence/T10/service-soak-2026-11-28.json",
+      "change_record": "docs/changes/2026-11-28-001.json"
+    },
+    {
+      "id": "rushhour--t10-large-iphone-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshots containing registered Kenney CC0 art and Apple system resources; composites not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review large-iPhone campaign, large text and error recovery",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-decision-largest-text.png",
+          "sha256": "ce5b2621cfe2cf2f1a99d16ad60489a67823b2f0c71a588828b7ca052f6289a6"
+        },
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-scene-error-largest-text.png",
+          "sha256": "2cee563ce75e83aeafe631d034dddb9740ffb098d7f316726d19cbbd01e21b6e"
+        },
+        {
+          "path": "docs/evidence/T10/iphone-18-pro-max-season-result.png",
+          "sha256": "dc47aad4357d6d0fb5c5cbf77bd4e3a3e5ca6e81b6f0cda267cdfe74f1d921b9"
+        }
+      ],
+      "modifications": [
+        "Unedited XCTest screenshots"
+      ],
+      "verification": "docs/evidence/T10/large-iphone-qa-2026-11-28.json",
+      "change_record": "docs/changes/2026-11-28-002.json"
+    },
+    {
+      "id": "rushhour--t09a-simulator-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshots containing registered Kenney CC0 art and Apple system resources; composites not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review guest entry, situation selection, restart and 3D service screens",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T09A/guest-entry.png",
+          "sha256": "2bbb8233b36569f384c4935a49656c4a08641f903a798dc69a8c5d2c40945fe2"
+        },
+        {
+          "path": "docs/evidence/T09A/situation-selection.png",
+          "sha256": "e58b34251871f6dfec087c75f79fb0cabb2497578a382a804cd50a13e17f5df2"
+        },
+        {
+          "path": "docs/evidence/T09A/restart-confirmation.png",
+          "sha256": "75b65e5b5d2c8ed6462753fcc379376432bcec28a6b2849e927317a6fe66c79d"
+        },
+        {
+          "path": "docs/evidence/T09A/large-service.png",
+          "sha256": "77fd16f788a43c1b2928babb50158e7ab91bad929ef610c2421e9a08c0607b79"
+        },
+        {
+          "path": "docs/evidence/T09A/large-feedback.png",
+          "sha256": "f17ad62725b32ef2f195421eec75aa5e8c1eae6ab6a2f37c63bab0b6decf1cb6"
+        }
+      ],
+      "modifications": [
+        "Unedited XCUITest screenshots"
+      ],
+      "verification": "docs/evidence/T09A/validation.json",
+      "change_record": "docs/changes/2026-11-28-003.json"
     }
   ]
 }

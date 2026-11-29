@@ -1,0 +1,542 @@
+{
+  "id": "2026-11-28-003",
+  "date": "2026-11-28",
+  "task": "T09A accounts, situations and month restart",
+  "goal": "Add optional Supabase sign-in, multiple situation choices, earlier-month restart and post-integration simulator checks",
+  "summary": "Implement optional sign-in flows and guest entry; 15 situation labels share the scripted season; earlier-month replay preserves earlier decisions and completed history. Live provider setup remains pending.",
+  "checks": [
+    {
+      "check": "Scripted engine",
+      "result": "passed",
+      "notes": "19,354 assertions; 15 situation replays, 256 fixture paths, earlier-month replay and serialization."
+    },
+    {
+      "check": "Local persistence",
+      "result": "passed",
+      "notes": "359 assertions; rewind and relaunch, replacement choice, choosing a different situation after completion, preserved history and interrupted writes."
+    },
+    {
+      "check": "Small iPhone simulator",
+      "result": "passed",
+      "notes": "Guest unconfigured, situation/restart, bundled notices, large text recovery and settled 3D service/feedback in focused tests. The Apple control disabled state was fixed and retested."
+    },
+    {
+      "check": "Configured email fixture",
+      "result": "passed",
+      "notes": "Harmless fake URL/publishable key; invalid email rejected locally without sending OTP; fixture removed; guest-only build subsequently passed."
+    },
+    {
+      "check": "Large iPhone simulator",
+      "result": "passed",
+      "notes": "Guest, situation/restart, motion-off and settled service/feedback passed before final Apple-control presentation polish and callback-scheme change."
+    },
+    {
+      "check": "Post-integration T10 sample",
+      "result": "passed",
+      "notes": "Small simulator movement-off, animated service/decision/background return, welcome strict audit at initial position, controls and welcome clipping passed. Not a full VoiceOver or device audit."
+    },
+    {
+      "check": "Release simulator build and local config expansion",
+      "result": "passed",
+      "notes": "Release simulator build succeeded; custom callback scheme verified, no account configuration in release build. Xcode correctly expands nonsecret dummy public config."
+    },
+    {
+      "check": "Live Apple, Google and OTP authentication",
+      "result": "not_run",
+      "notes": "Supabase project and provider configuration not yet created; no real code delivery or account sign-in was attempted."
+    },
+    {
+      "check": "Physical iPhone, real offline, account deletion, minimum iOS and full accessibility",
+      "result": "not_run",
+      "notes": "Remain open; owner chose simulator for now. Cloud sync deferred."
+    },
+    {
+      "check": "Simulator initial blank frame",
+      "result": "not_run",
+      "notes": "Owner requested deprioritizing this known intermittent issue; cause and physical-device behavior are not verified."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged change coverage, skill parity, native asset integrity and whitespace checks."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial situation Picker UI test",
+      "result": "failed",
+      "reason": "The 15-item menu did not expose the first option in the test; it was awkward to navigate.",
+      "resolution": "Replaced with grouped, scrollable situation list; retested on small and large simulators."
+    },
+    {
+      "attempt": "Apple system button disabled accessibility",
+      "result": "failed",
+      "reason": "UIKit button appeared enabled to accessibility when service was unconfigured.",
+      "resolution": "Applied SwiftUI disabled state and not-enabled accessibility trait; guest test passed."
+    },
+    {
+      "attempt": "Early app build",
+      "result": "failed",
+      "reason": "ForEach situation item did not conform to Identifiable.",
+      "resolution": "Specified the stable situation id and rebuilt successfully."
+    },
+    {
+      "attempt": "Initial staged whitespace check",
+      "result": "failed",
+      "reason": "Original upstream license and notice text contains trailing/ending whitespace.",
+      "resolution": "Preserved exact bytes and scoped Git whitespace attributes to those notices; rechecked project changes."
+    }
+  ],
+  "outcome": "Scenario selection, month restart, guest flow, SDK integration and simulator checks are implemented; real account sign-in and full T10 device/accessibility gates remain unverified.",
+  "next_action": "Create/configure Supabase and Apple/Google providers, verify real OTP and sign-ins, add account deletion before release, then finish remaining T10 gates.",
+  "files": [
+    {
+      "path": ".agents/skills/rushhour-task/SKILL.md",
+      "change": "Update the reusable task workflow for optional accounts and multiple situations.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": ".claude/skills/rushhour-task/SKILL.md",
+      "change": "Synchronize the Claude task workflow with the canonical project skill.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": ".gitignore",
+      "change": "Exclude the developer-local authentication configuration.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "AGENTS.md",
+      "change": "Update the shared project scope to reflect the owner’s new choices.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Update build, account setup, situation and restart guidance.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Update interface source hashes and register new screenshot provenance.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/dependencies.json",
+      "change": "Register each resolved dependency, exact revision, license and original notice hashes.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ACCOUNT_SETUP.md",
+      "change": "Document project, OAuth, OTP, callback, key safety and untested release gates.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change": "Describe the account, package and optional rewind boundaries.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "change": "Record the owner’s current account, scenario, restart and simulator decisions.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/EXPANDED_SCOPE.md",
+      "change": "Explain situation data, shared outcomes, replay-based restart and integration limits.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/GAME_PLAN.md",
+      "change": "Revise the game plan for shared-script situation choices and optional accounts.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Record the new optional restart seam and scenario/contract limitations.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record Supabase and dependency notices plus screenshot provenance.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LOCAL_SAVES.md",
+      "change": "Document rewind history and local progress across account sign-in.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/NATIVE_BUILD.md",
+      "change": "Update Xcode package resolution and guest build instructions.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Record scope of scenario, persistence, simulator and remaining provider checks.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document post-integration rendering, accessibility and deferred blank-frame scope.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update current branch, implementation status and remaining blockers.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SYSTEM_PROMPT.md",
+      "change": "Update the reusable assistant prompt for the expanded approved scope.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Add an economical-model task for the expanded scope and pending auth setup.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/guest-entry.png",
+      "change": "Preserve an unedited simulator screenshot of the expanded interface.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/large-feedback.png",
+      "change": "Preserve an unedited simulator screenshot of the expanded interface.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/large-service.png",
+      "change": "Preserve an unedited simulator screenshot of the expanded interface.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/restart-confirmation.png",
+      "change": "Preserve an unedited simulator screenshot of the expanded interface.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/situation-selection.png",
+      "change": "Preserve an unedited simulator screenshot of the expanded interface.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T09A/validation.json",
+      "change": "Record tested source hashes, simulator checks, screenshots and limitations.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/supabase-swift-LICENSE",
+      "change": "Preserve the exact upstream license or notice for supabase-swift-LICENSE.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-asn1-LICENSE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-asn1-LICENSE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-asn1-NOTICE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-asn1-NOTICE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-clocks-LICENSE",
+      "change": "Preserve the exact upstream license or notice for swift-clocks-LICENSE.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-concurrency-extras-LICENSE",
+      "change": "Preserve the exact upstream license or notice for swift-concurrency-extras-LICENSE.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-crypto-LICENSE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-crypto-LICENSE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-crypto-NOTICE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-crypto-NOTICE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-http-types-LICENSE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-http-types-LICENSE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-http-types-NOTICE.txt",
+      "change": "Preserve the exact upstream license or notice for swift-http-types-NOTICE.txt.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/swift-issue-reporting-LICENSE",
+      "change": "Preserve the exact upstream license or notice for swift-issue-reporting-LICENSE.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/licenses/auth/xctest-dynamic-overlay-LICENSE",
+      "change": "Preserve the exact upstream license or notice for xctest-dynamic-overlay-LICENSE.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Manage selected situation, restart earlier months and retain completed history.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add grouped situation selection, restart confirmation, guest/account entry and license notices.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Auth.local.xcconfig.example",
+      "change": "Provide a safe public-key configuration template.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Auth.xcconfig",
+      "change": "Provide empty defaults and optional ignored local Supabase configuration.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AuthManager.swift",
+      "change": "Implement Supabase OAuth, email code, session restoration and local sign-out without touching saves.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks. Live provider authentication not yet run.",
+      "result": "not_run"
+    },
+    {
+      "path": "ios/RushHour/AuthScreen.swift",
+      "change": "Provide Apple, Google, email and guest entry with disabled unconfigured state.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks. Live provider authentication not yet run.",
+      "result": "not_run"
+    },
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Declare an optional native earlier-month restart capability.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Info.plist",
+      "change": "Register the authentication callback scheme and build-time public project settings.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScriptedEngine.swift",
+      "change": "Add 15 validated situation choices and deterministic replay to an earlier month.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ThirdPartyNotices.txt",
+      "change": "Bundle exact upstream license and notice texts for display in Settings.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register app sources, auth resources, build configuration and pinned Supabase Swift package.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "change": "Lock the SDK and transitive dependencies to verified revisions.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Add guest, disabled-provider, email validation, notices, situation and restart interaction tests.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineChecks.swift",
+      "change": "Validate scenario catalog, deterministic replays and earlier-month state reconstruction.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/PersistenceChecks.swift",
+      "change": "Verify selected situations, rewind, choosing another situation, relaunch and completed-history preservation.",
+      "why": "Implement, verify or document the owner-approved expanded scope.",
+      "goal": "Provide honest account setup, deterministic scenario selection and safe earlier-month restart.",
+      "verification": "Simulator/engine checks, source or exact-license hash review and staged coverage; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-003.json",
+      "change": "Record every changed file, actual tests and remaining setup.",
+      "why": "Keep the requested per-file change history.",
+      "goal": "Make the checkpoint reviewable.",
+      "verification": "Reviewed test logs, hashes and staged coverage.",
+      "result": "passed"
+    },
+    {
+      "path": ".gitattributes",
+      "change": "Preserve nested upstream license and bundled notice whitespace byte-for-byte.",
+      "why": "Upstream license files include trailing and ending whitespace that must remain exact.",
+      "goal": "Keep original license notices while retaining whitespace checks for project code.",
+      "verification": "Compared saved notices with upstream SHA-256; staged whitespace check run after narrowly scoped attributes.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Correct the welcome accessibility audit comment to describe its actual limited scope.",
+      "why": "The sampled welcome audit passed after layout changes; full campaign and VoiceOver remain separate.",
+      "goal": "Prevent future readers from mistaking either result for a complete audit.",
+      "verification": "Compared the comment with the passing post-integration test log and staged diff.",
+      "result": "passed"
+    }
+  ]
+}

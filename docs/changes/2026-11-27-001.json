@@ -1,0 +1,153 @@
+{
+  "id": "2026-11-27-001",
+  "date": "2026-11-27",
+  "task": "T10 simulator QA checkpoint",
+  "goal": "Improve large-text error recovery and identify loading and accessibility defects",
+  "summary": "Add flexible error panel and focused simulator tests; retain unresolved 3D first-frame and strict text findings.",
+  "checks": [
+    {
+      "check": "Simulator recovery and control audits",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2; final source run in checkpoint-small log."
+    },
+    {
+      "check": "Immediate rendered frame",
+      "result": "failed",
+      "notes": "Snapshot-based readiness experiment failed service re-entry pixel check; reverted to original loader. Existing loader also reports Ready before visible scene; reproduce and fix."
+    },
+    {
+      "check": "Strict accessibility text audit",
+      "result": "failed",
+      "notes": "Reported clipping on uppercase label and welcome title; some findings involved occlusion. Further diagnosis required."
+    },
+    {
+      "check": "Campaign and choreography regression",
+      "result": "passed",
+      "notes": "Campaign model and 18,664 pose/clock checks passed; largest-text navigation and movement-off UI passed on earlier test build."
+    },
+    {
+      "check": "Large simulator, 10-minute soak, physical iPhone, VoiceOver, offline, iOS 18",
+      "result": "not_run",
+      "notes": "Remaining T10 gates."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged change coverage, asset integrity, skill parity and whitespace verified before commit."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Snapshot and settled-frame readiness probe",
+      "result": "failed",
+      "reason": "Live screen was still blank after Ready during repeated service entry despite content-bearing snapshots.",
+      "resolution": "Removed probe and restored original scene loader; retained pixel test and finding."
+    },
+    {
+      "attempt": "Strict text audit",
+      "result": "failed",
+      "reason": "Clipped text findings persisted after layout adjustments; some text also lay beneath pinned chrome.",
+      "resolution": "Retained strict audit and documented open issue; scoped control audits separate."
+    }
+  ],
+  "outcome": "Large-text error recovery and scoped control checks pass; scene readiness and complete accessibility remain open.",
+  "next_action": "Fix live scene readiness and strict text findings, then complete simulator and device gates.",
+  "files": [
+    {
+      "path": "docs/QA.md",
+      "change": "Link current QA checkpoint.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update milestone, failure and next action.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document observed simulator results, reproduction and open gates.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record screenshot and code provenance.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Link partial T10 evidence.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "assets/manifests/asset-register.json",
+      "change": "Update interface hash and register screenshot provenance.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Make scene-error text wrap and panel grow; identify viewport for pixel checks.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/RushHourTheme.swift",
+      "change": "Allow uppercase labels to use natural multiline height.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register quality UI test source.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add first-frame, control/text audit, recovery and ten-minute service tests.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/evidence/T10/large-text-error-simulator.png",
+      "change": "Capture the expanded error card at accessibility XXXL.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-001.json",
+      "change": "Record all files, checks and failed attempts.",
+      "why": "Advance T10 validation and preserve truthful evidence.",
+      "goal": "Make simulator findings reproducible and improve recovery.",
+      "verification": "Reviewed change; see checks and simulator QA.",
+      "result": "passed"
+    }
+  ]
+}

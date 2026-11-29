@@ -1,0 +1,60 @@
+{
+  "id": "2026-11-28-008",
+  "date": "2026-11-28",
+  "task": "Record email-link sign-in",
+  "goal": "Record the owner-confirmed simulator sign-in and preserve remaining checks.",
+  "summary": "The owner confirmed email-link sign-in in the simulator and that the account stayed signed in after reopening the app.",
+  "checks": [
+    {
+      "check": "Email-link sign-in in simulator",
+      "result": "passed",
+      "notes": "Owner reported the link opened RushHour and Settings showed Signed in."
+    },
+    {
+      "check": "Session restoration after reopening",
+      "result": "passed",
+      "notes": "Owner reported Settings remained signed in after closing and reopening the simulator app."
+    },
+    {
+      "check": "Sign-out",
+      "result": "not_run",
+      "notes": "Requires separate verification."
+    }
+  ],
+  "outcome": "Owner confirmed email-link sign-in and session restoration; sign-out, T10 and other account checks remain open.",
+  "next_action": "Check sign-out and continue remaining simulator QA.",
+  "files": [
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record owner-confirmed simulator email sign-in.",
+      "why": "Keep the project record consistent with the owner\u2019s confirmation.",
+      "goal": "Distinguish verified sign-in from remaining account tests.",
+      "verification": "Compared documentation with the owner\u2019s report.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ACCOUNT_SETUP.md",
+      "change": "Update email-link setup status while keeping session checks open.",
+      "why": "Keep the project record consistent with the owner\u2019s confirmation.",
+      "goal": "Distinguish verified sign-in from remaining account tests.",
+      "verification": "Compared documentation with the owner\u2019s report.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the owner\u2019s end-to-end sign-in confirmation.",
+      "why": "Keep the project record consistent with the owner\u2019s confirmation.",
+      "goal": "Distinguish verified sign-in from remaining account tests.",
+      "verification": "Compared documentation with the owner\u2019s report.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-008.json",
+      "change": "Record the documentation changes and verification.",
+      "why": "Keep the project record consistent with the owner\u2019s confirmation.",
+      "goal": "Distinguish verified sign-in from remaining account tests.",
+      "verification": "Compared documentation with the owner\u2019s report.",
+      "result": "passed"
+    }
+  ]
+}

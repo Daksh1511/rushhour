@@ -1,0 +1,55 @@
+{
+  "id": "2026-11-28-009",
+  "date": "2026-11-28",
+  "task": "Record account sign-out verification",
+  "goal": "Record the basic simulator sign-out and guest progress result.",
+  "summary": "The owner confirmed sign-out returned to guest mode and local game progress remained available.",
+  "checks": [
+    {
+      "check": "Account sign-out and local progress",
+      "result": "passed",
+      "notes": "Owner reported guest mode and retained progress in the simulator."
+    },
+    {
+      "check": "Cross-device sync and multi-account isolation",
+      "result": "not_run",
+      "notes": "Cloud saves are deferred; local progress is shared on the device."
+    }
+  ],
+  "outcome": "Basic email sign-in, session restoration and sign-out were confirmed by the owner; broader account and T10 checks remain open.",
+  "next_action": "Continue remaining simulator accessibility and offline checks; verify physical-device behavior when available.",
+  "files": [
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record owner-confirmed sign-out and retained local progress.",
+      "why": "Keep the project record consistent with the owner\u2019s report.",
+      "goal": "Document the account check and its limits.",
+      "verification": "Compared documentation with the owner\u2019s response.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ACCOUNT_SETUP.md",
+      "change": "Update verified account checks.",
+      "why": "Keep the project record consistent with the owner\u2019s report.",
+      "goal": "Document the account check and its limits.",
+      "verification": "Compared documentation with the owner\u2019s response.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the sign-out and local-progress result.",
+      "why": "Keep the project record consistent with the owner\u2019s report.",
+      "goal": "Document the account check and its limits.",
+      "verification": "Compared documentation with the owner\u2019s response.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-009.json",
+      "change": "Record each documentation change and its verification.",
+      "why": "Keep the project record consistent with the owner\u2019s report.",
+      "goal": "Document the account check and its limits.",
+      "verification": "Compared documentation with the owner\u2019s response.",
+      "result": "passed"
+    }
+  ]
+}

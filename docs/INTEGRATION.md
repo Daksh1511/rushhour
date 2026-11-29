@@ -30,7 +30,7 @@ The UI takes options from the adapter catalog. In this version it exposes one ch
 
 ## Contract checks versus simulation checks
 
-Share tests for shapes, phases, purity, error handling, stable replay, restart and save round trips. The old brain test list includes production content completeness and balance expectations that deliberately do not apply to the one-scenario scripted prototype. Keep those in a separate real-engine suite. Do not make the prototype fabricate fifteen scenarios to satisfy the wrong test category.
+Share tests for shapes, phases, purity, error handling, stable replay, restart and save round trips. The catalog now exposes 15 owner-requested situation labels, but they share one scripted staffing season. Keep production content-completeness and balance checks separate; do not claim scenario-specific behavior is implemented.
 
 ## Teammate handoff
 
@@ -54,3 +54,7 @@ Log proposed contract revisions with both affected parties and tests. The owner 
 ## T09 persistence boundary
 
 The app envelope and completed-season identities are separate from the frozen engine contract. Engine campaign/private data travels through `serialize`/`deserialize`; validation rejects unsupported engine, contract, content or app-schema versions without resetting files. Scripted saves live in `RushHour/scripted-v1`. A teammate adapter must select a separate namespace or supply a tested migration before it can open those saves. History preserves engine-owned completed states plus validated result projections. See [local saves](LOCAL_SAVES.md).
+
+## Situation selection and earlier-month restart
+
+The catalog contains 15 original situation IDs, currently backed by the same authored story and outcomes. `EarlierMonthRestarting` is an optional native capability outside the frozen TypeScript contract; the scripted adapter reconstructs prior committed months. A future engine must explicitly support this capability and agree on checkpoint/migration behavior before the UI offers it. No UI reads a teammate engine’s private state. See [expanded scope](EXPANDED_SCOPE.md).

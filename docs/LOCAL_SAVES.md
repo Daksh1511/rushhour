@@ -35,3 +35,7 @@ There is no delete-history or erase-save action in this milestone. No deletion c
 `PersistenceTests` uses unique DEBUG-only `--save-profile` directories under `RushHourTestRuns`, isolated from the player’s files. It terminates/relaunches the app throughout October, finishes a season, starts another, opens history/details, backgrounds/resumes, tests recovery and retains movement preferences. Invalid-file fixtures only seed explicitly named test profiles. Legacy navigation tests and demo recordings use `--memory-only`. Release builds ignore all these fixture arguments.
 
 See [T09 validation](evidence/T09/validation.json) for actual runs, screenshots and limitations. The teammate engine must use a new compatible namespace or an explicit migration; changing the engine factory alone must not reinterpret existing scripted saves. The frozen TypeScript contract is unchanged. Physical-device storage pressure, power loss and minimum-OS coverage remain separate gates.
+
+## Earlier-month restart and account boundaries
+
+The owner may restart a previous month after explicit confirmation. The scripted adapter rebuilds earlier committed months, discards the selected and later choices, and saves the resulting current session. Rewinding a completed season retains its archived entry and creates a distinct session. Accounts do not upload, partition or sync local files; signing in or out leaves guest progress on this iPhone. See [expanded scope](EXPANDED_SCOPE.md).

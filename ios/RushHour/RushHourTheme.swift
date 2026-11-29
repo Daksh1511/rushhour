@@ -38,7 +38,8 @@ struct RushHourPrimaryButton: ButtonStyle {
 struct RushHourEyebrow: View {
     let text: String
     var body: some View {
-        Text(text.uppercased()).font(.caption.weight(.bold)).tracking(1.8)
+        Text(text.uppercased()).font(.caption.weight(.bold))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(RushHourTheme.muted)
     }
 }

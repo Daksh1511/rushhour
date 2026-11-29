@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-28",
+  "base_revision": "e82269a18ead698f990ed9cc95908912aca0e96e",
+  "source_hashes": {
+    "ios/RushHour/EngineTypes.swift": "0fb0b06e293efba2662813a18546972bd90d716051fa0539326c026a1689e758",
+    "ios/RushHour/ScriptedEngine.swift": "4d152ed58d41f51e0e4fcbad6358c608ab39c52140427553eaaa4b44579dd085",
+    "ios/RushHour/AppModel.swift": "abfab80b67fdbc414e063231596bf3509f9c68cc801361fe24cf0bc50059800b",
+    "ios/RushHour/AppShell.swift": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e",
+    "ios/RushHour/AuthManager.swift": "d4c1f14c0742391f118b60cf30ecafcb0f9024d42886577562ceb1bfadaf85af",
+    "ios/RushHour/AuthScreen.swift": "a16b1c83203b8364ad902e0cd1258710b7e6e39f69d879c7bf39806ef249ebe2",
+    "ios/RushHour.xcodeproj/project.pbxproj": "849596f75314e5b4502a2744abd60094ff99e7a771c3540f7253cc8ec033dda5",
+    "ios/RushHourUITests/NavigationTests.swift": "9a662de7588e27669705894f9afa672b9ce7a4f303a8563fc2daf05a87a34703",
+    "tools/tests/PersistenceChecks.swift": "56bb157aa6fd040469b7ec71af0ef76de711e758e5568c97b1b4a6529ae30bab",
+    "tools/tests/EngineChecks.swift": "6dff796c9b5545cb39dbd1d9eff39e3af228ba2ad402047e9f0ab7ca56f6198c"
+  },
+  "toolchain": "Xcode 27.2 (27B52), iOS 27.2 simulator, Swift 5 language mode",
+  "engine": "19354 assertions, including 15 situation round trips/replays and 256 paths",
+  "persistence": "359 assertions, including earlier-month save/relaunch, different-situation replay and completed-history preservation",
+  "small_iphone": "Guest without configuration, grouped selection/restart, notices, large-text scene recovery and settled 3D service/feedback passed in focused runs. Apple disabled-control accessibility passed after correction.",
+  "large_iphone": "Guest, scenario/restart, motion-off and settled service/feedback passed in a run preceding final Apple-button appearance and optional-protocol cleanup; screenshots reviewed.",
+  "screenshots": [
+    {
+      "path": "docs/evidence/T09A/guest-entry.png",
+      "sha256": "2bbb8233b36569f384c4935a49656c4a08641f903a798dc69a8c5d2c40945fe2"
+    },
+    {
+      "path": "docs/evidence/T09A/situation-selection.png",
+      "sha256": "e58b34251871f6dfec087c75f79fb0cabb2497578a382a804cd50a13e17f5df2"
+    },
+    {
+      "path": "docs/evidence/T09A/restart-confirmation.png",
+      "sha256": "75b65e5b5d2c8ed6462753fcc379376432bcec28a6b2849e927317a6fe66c79d"
+    },
+    {
+      "path": "docs/evidence/T09A/large-service.png",
+      "sha256": "77fd16f788a43c1b2928babb50158e7ab91bad929ef610c2421e9a08c0607b79"
+    },
+    {
+      "path": "docs/evidence/T09A/large-feedback.png",
+      "sha256": "f17ad62725b32ef2f195421eec75aa5e8c1eae6ab6a2f37c63bab0b6decf1cb6"
+    }
+  ],
+  "post_integration_t10": "iPhone 17e service choreography, movement-off dialogue, welcome strict audit at initial position, welcome/settings control audit and welcome clipping passed.",
+  "configuration_fixture": "Dummy project URL and publishable key verified Xcode configuration and invalid email rejection; no OTP sent or real login attempted.",
+  "limits": [
+    "Supabase project/provider credentials unavailable; live OTP, Apple, Google, provider linking and account deletion not tested.",
+    "Owner requested deferring simulator first-frame blank; not proven on a real iPhone and cause not established.",
+    "Physical device, minimum OS, real offline, full VoiceOver and remaining contrast findings remain open.",
+    "All situations currently share one scripted story and result fixtures; no distinct simulation."
+  ]
+}

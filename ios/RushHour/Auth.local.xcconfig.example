@@ -1,0 +1,3 @@
+// Copy to Auth.local.xcconfig. In xcconfig syntax, write // as /$()/ to avoid comments.
+RUSHHOUR_SUPABASE_URL = https:/$()/YOUR_PROJECT.supabase.co
+RUSHHOUR_SUPABASE_PUBLISHABLE_KEY = YOUR_PUBLISHABLE_KEY

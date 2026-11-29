@@ -20,3 +20,6 @@ __pycache__/
 *.xcuserstate
 xcuserdata/
 *.local.json
+
+# Per-developer public project configuration; never commit credentials.
+ios/RushHour/Auth.local.xcconfig

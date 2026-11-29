@@ -1,9 +1,15 @@
 import SwiftUI
 
 struct AppShell: View {
+    @StateObject private var auth = AuthManager()
+    @AppStorage("rushhour.auth.choiceMade") private var authChoiceMade = false
+    @State private var showAuth = false
     @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource(), engine: AppServices.makeEngine(), store: AppServices.makeSaveStore())
     @State private var showDesignPreview = false
     @State private var selectedHistory: ArchivedSeason?
+    @State private var restartMonth: String?
+    @State private var showSituations = false
+    @State private var showNotices = false
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
 
@@ -14,11 +20,18 @@ struct AppShell: View {
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         Button("History", systemImage: "clock.arrow.circlepath") { model.open(.history) }
-                        Button("Settings", systemImage: "gearshape") { model.open(.settings) }
+                        settingsButton
                     }
                 }
                 .navigationDestination(for: AppRoute.self) { route in
                     destination(route).navigationTitle(route.title).navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            if route != .settings {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    settingsButton
+                                }
+                            }
+                        }
                         .navigationBarBackButtonHidden([.feedback, .review, .results].contains(route))
                 }
         }.tint(RushHourTheme.tomato)
@@ -52,10 +65,66 @@ struct AppShell: View {
                     if backgroundSave == token && token != .invalid { UIApplication.shared.endBackgroundTask(token); backgroundSave = .invalid }
                 }
             }
-            .task { await model.load() }
+            .task {
+                await model.load(); await auth.restore()
+                #if DEBUG
+                let args = ProcessInfo.processInfo.arguments
+                let isFixture = args.contains("--memory-only") || args.contains("--fixture") || args.contains("--save-profile")
+                if args.contains("--auth-preview") || (!isFixture && !authChoiceMade && auth.email == nil) { showAuth = true }
+                #else
+                if !authChoiceMade && auth.email == nil { showAuth = true }
+                #endif
+            }
+            .onOpenURL { url in
+                Task {
+                    if await auth.completeEmailLink(url) {
+                        authChoiceMade = true; showAuth = false
+                    }
+                }
+            }
             .alert("We couldn’t continue", isPresented: Binding(get: { model.commandError != nil }, set: { _ in })) {
                 Button("Return home") { model.returnHome() }
             } message: { Text(model.commandError ?? "Please try again.") }
+            .confirmationDialog("Restart \(AppModel.displayMonth(restartMonth ?? ""))?", isPresented: Binding(
+                get: { restartMonth != nil }, set: { if !$0 { restartMonth = nil } }), titleVisibility: .visible) {
+                Button("Restart month", role: .destructive) {
+                    if let month = restartMonth { model.restartEarlierMonth(month) }; restartMonth = nil
+                }
+                Button("Cancel", role: .cancel) { restartMonth = nil }
+            } message: { Text("Earlier months stay. Choices from this month onward will be replaced.") }
+            .sheet(isPresented: $showAuth) {
+                AuthScreen(auth: auth) { auth.resetCode(); authChoiceMade = true; showAuth = false }
+            }
+            .sheet(isPresented: $showNotices) {
+                NavigationStack {
+                    ScrollView {
+                        Text((Bundle.main.url(forResource: "ThirdPartyNotices", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) }) ?? "Notices are unavailable.")
+                            .font(.footnote).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding()
+                    }.navigationTitle("Open-source notices").navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showNotices = false } } }
+                }
+            }
+            .sheet(isPresented: $showSituations) {
+                NavigationStack {
+                    List {
+                        Text("Every situation currently plays the same scripted season and outcomes.").font(.subheadline)
+                        ForEach(model.situationCategories, id: \.id) { category in
+                            Section(category.label) {
+                                ForEach(model.situations.filter { $0.challenge == category.id }, id: \.id) { situation in
+                                    Button {
+                                        model.selectedSituationID = situation.id; showSituations = false
+                                    } label: {
+                                        HStack { Text(situation.title); Spacer(); if model.selectedSituationID == situation.id { Image(systemName: "checkmark") } }
+                                    }.accessibilityIdentifier("situation-\(situation.id)")
+                                }
+                            }
+                        }
+                    }.scrollContentBackground(.hidden).background(RushHourTheme.cream)
+                        .tint(RushHourTheme.tomato)
+                        .navigationTitle("Choose a situation").navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSituations = false } } }
+                }
+            }
             .sheet(item: $selectedHistory) { entry in historyDetail(entry) }
             .sheet(isPresented: $showDesignPreview) {
                 NavigationStack {
@@ -64,6 +133,12 @@ struct AppShell: View {
                     }
                 }
             }
+    }
+
+    private var settingsButton: some View {
+        Button { model.open(.settings) } label: {
+            Image(systemName: "gearshape").frame(width: 48, height: 48).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel("Settings")
     }
 
     @ViewBuilder private var home: some View {
@@ -86,10 +161,20 @@ struct AppShell: View {
                     StoryCard { Text("Come back when a restaurant is ready to welcome you.") }
                 }
         case .ready:
-            ScreenLayout(eyebrow: "One restaurant. Your story.", title: "A little place.\nA big first season.",
+            ScreenLayout(eyebrow: "One restaurant. Your story.", title: "A little place. A big first season.",
                 subtitle: "Good food, a busy room, and a few decisions that make all the difference.",
                 action: model.campaign == nil ? "Start season" : "Continue season", perform: model.startPreview) {
                     RestaurantCard(movement: model.restaurantMovement)
+                    if model.campaign == nil {
+                        StoryCard {
+                            Text("Choose your situation").font(.headline)
+                            Button { showSituations = true } label: {
+                                HStack { Text(model.situationTitle); Spacer(); Text("Change") }
+                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            }.accessibilityIdentifier("situation-picker")
+                            Text("For now, every situation plays the same scripted season and outcomes.").font(.caption)
+                        }
+                    }
                     StoryCard {
                         RushHourEyebrow(text: "October → January")
                         Text("Make room for your first rush.").font(.headline)
@@ -120,7 +205,7 @@ struct AppShell: View {
         case .scenario:
             ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.chapter?.title ?? "Little Table",
                 subtitle: model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
-                    StoryCard { Text("One small team. A season of choices.").font(.headline); Text("Your plan and your response to Sam shape this month.") }
+                    StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text("Your plan and your response to Sam shape this month.") }
                     previewNote
                 }
         case .forecast:
@@ -191,6 +276,7 @@ struct AppShell: View {
                         ForEach(result.monthlyProfit, id: \.month) { item in
                             StoryCard { Text(item.month.uppercased()).font(.headline); Text("Profit $\(item.profit) · Cash $\(item.cashEnd)") }
                         }
+                        Button("Choose another situation", action: model.chooseAnotherSituation).frame(minHeight: 44)
                         Button("Back to the restaurant", action: model.returnHome).frame(minHeight: 44)
                         previewNote
                     }
@@ -247,14 +333,33 @@ struct AppShell: View {
                 Text("Your preference saves on this iPhone. Your iPhone’s Reduce Motion setting is always respected.")
                     .font(.caption).foregroundStyle(RushHourTheme.muted)
             }
+            if !model.earlierMonths.isEmpty {
+                StoryCard {
+                    Text("Restart an earlier month").font(.headline)
+                    Text("Keep earlier months and choose again from the month you select.").font(.subheadline)
+                    ForEach(model.earlierMonths, id: \.self) { month in
+                        Button("Restart \(AppModel.displayMonth(month))") { restartMonth = month }
+                            .frame(minHeight: 44).accessibilityIdentifier("restart-\(month)")
+                    }
+                }
+            }
             StoryCard {
-                Text("Playing as a guest").font(.headline)
-                Text(model.savingEnabled ? "No sign-in needed. Progress and completed seasons save on this iPhone." : "Playing without saving. This session will be lost when you close the app.")
+                Text(auth.email == nil ? "Playing as a guest" : "Signed in").font(.headline)
+                if let email = auth.email {
+                    Text(email).font(.subheadline)
+                    Button("Sign out") { Task { await auth.signOut() } }.frame(minHeight: 44).disabled(auth.busy)
+                } else {
+                    Button("Connect an account") { showAuth = true }.frame(minHeight: 44)
+                }
+                Text(model.savingEnabled ? "Progress and completed seasons save on this iPhone. Account sync is not enabled yet." : "Playing without saving. This session will be lost when you close the app.")
                     .font(.subheadline)
+                if let error = auth.errorMessage { Text(error).foregroundStyle(RushHourTheme.tomato) }
             }
             StoryCard {
                 Text("Made with Kenney art").font(.headline)
                 Text("Food Kit, Furniture Kit, and Mini Characters · CC0 1.0. Thank you, Kenney.").font(.subheadline)
+                Text("Account sign-in uses the Supabase Swift SDK and its dependencies.").font(.caption)
+                Button("Open-source notices") { showNotices = true }.frame(minHeight: 44)
                 Text("Apple system typography and controls. RushHour’s room details and interface are original project work.")
                     .font(.caption).foregroundStyle(RushHourTheme.muted)
             }

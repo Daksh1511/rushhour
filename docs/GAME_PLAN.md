@@ -4,14 +4,14 @@ Build a small, convincing restaurant experience before expanding the simulation.
 
 ## Confirmed scope
 
-The owner confirmed portrait iPhone only, one restaurant appearance, one scenario, guest play, local saves, no voice, and task-based progress without a deadline. Real 3D characters and animations replace the original documents' sprite-rendering proposal. Keep the warm cream, espresso and tomato palette as a reversible default because no replacement palette was requested.
+The owner confirmed portrait iPhone only, one restaurant appearance, 15 selectable situations sharing one scripted story, guest play, optional Supabase sign-in, local saves, no voice, and task-based progress without a deadline. Real 3D characters and animations replace the original documents' sprite-rendering proposal. Keep the warm cream, espresso and tomato palette as a reversible default because no replacement palette was requested.
 
-Use the existing `sta_weekend` scenario, “Weekend chaos,” as the initial content choice. It makes queues, staff movement and mid-month decisions visible. The small restaurant and moderate volatility are fixed for this prototype; do not show empty menus for unavailable scenarios or imply the player can choose unsupported options.
+The default is `sta_weekend` (“Weekend chaos”). All 15 original situation labels are selectable; their current story and outcomes are deliberately shared and labelled as a prototype. The small restaurant and scripted volatility remain fixed.
 
 ## Player journey
 
 1. Welcome with a restaurant view, Start season, and Continue when a save exists.
-2. A brief introduction: restaurant name, the staffing problem, the four months, and how choices work. Skip the original six-question matching quiz while only one scenario exists.
+2. A brief introduction: restaurant name, the staffing problem, the four months, and how choices work. Choose from the grouped list; the guided quiz is deferred.
 3. October forecast, followed by a small monthly plan panel with a few meaningful authored choices.
 4. Service scene: customers arrive, queue, sit, receive orders and leave. A small date label, cash, reviews and the current objective explain the action.
 5. A character appears for a decision. Service pauses. Read the text and choose a response; no microphone, voice synthesis or lip-sync requirement.
@@ -21,7 +21,7 @@ Use the existing `sta_weekend` scenario, “Weekend chaos,” as the initial con
 
 ```mermaid
 flowchart LR
-  Welcome --> Setup[One scenario introduction]
+  Welcome --> Setup[Situation selection and introduction]
   Setup --> Forecast
   Forecast --> Plan
   Plan --> Service[Animated 3D service]
@@ -77,4 +77,4 @@ Begin with a configurable target of 60–120 seconds per month including choices
 
 The first playable is complete when a new player can finish all four months, restart and reproduce an outcome, change an answer and see an appropriate different consequence, close and reopen without losing a committed choice, and use all controls in portrait on a real iPhone. The scene must contain actual animated 3D models. A browser-only demo or screenshots do not satisfy the iOS acceptance gate.
 
-Login, cloud sync, voice, extra scenarios, extra restaurant skins, sound packs, production balancing and TestFlight release are separate tasks after this gate. Keep their integration boundaries without implementing them prematurely.
+Live login configuration, cloud sync, voice, scenario-specific outcomes, extra restaurant skins, sound packs, production balancing and TestFlight release remain separate gates. Keep their integration boundaries without implementing them prematurely.

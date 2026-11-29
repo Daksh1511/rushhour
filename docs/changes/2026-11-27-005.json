@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-27-005",
+  "date": "2026-11-27",
+  "task": "T10 live 3D rendering investigation",
+  "goal": "Test whether releasing offscreen RealityKit views resolves blank frames",
+  "summary": "Temporary offscreen ARView removal and scene-entity cleanup did not pass the immediate frame test; discarded.",
+  "checks": [
+    {
+      "check": "Immediate scene frame",
+      "result": "failed",
+      "notes": "iPhone 17e iOS 27.2; blank at first service entry with temporary cleanup."
+    },
+    {
+      "check": "Ten-second service re-entry",
+      "result": "passed",
+      "notes": "Three entries passed once with temporary cleanup; insufficient to establish reliability or a fix."
+    },
+    {
+      "check": "Physical device, memory profiling and complete accessibility",
+      "result": "not_run",
+      "notes": "Open T10 gates."
+    },
+    {
+      "check": "Repository guards",
+      "result": "passed",
+      "notes": "Staged coverage, skill parity and whitespace verified."
+    }
+  ],
+  "outcome": "Immediate blank frame remains unresolved; no experimental code shipped.",
+  "next_action": "Investigate actual live renderer presentation and resource lifecycle; do not replace readiness with a fixed delay.",
+  "files": [
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document the offscreen-view cleanup experiment and its limits.",
+      "why": "Preserve the tested result and avoid repeating unsuccessful experiments.",
+      "goal": "Guide a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the unresolved rendering diagnosis.",
+      "why": "Preserve the tested result and avoid repeating unsuccessful experiments.",
+      "goal": "Guide a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-27-005.json",
+      "change": "Record the experiment and file changes.",
+      "why": "Preserve the tested result and avoid repeating unsuccessful experiments.",
+      "goal": "Guide a reliable rendering fix.",
+      "verification": "Reviewed simulator logs and staged coverage.",
+      "result": "passed"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "2026-11-28-006",
+  "date": "2026-11-28",
+  "task": "Record sign-in email delivery",
+  "goal": "Record verified email receipt without overstating full authentication.",
+  "summary": "The owner confirmed the simulator-requested sign-in email arrived. Opening the link and verifying the signed-in session remain pending.",
+  "checks": [
+    {
+      "check": "Email receipt",
+      "result": "passed",
+      "notes": "Owner confirmed receipt in chat following the simulator request."
+    },
+    {
+      "check": "Open link and complete sign-in",
+      "result": "not_run",
+      "notes": "Awaiting confirmation in the requesting iPhone simulator."
+    }
+  ],
+  "outcome": "Delivery confirmed; end-to-end sign-in and T10 remain open.",
+  "next_action": "Open the sign-in link in the requesting simulator and check account state, then verify session restore and sign-out.",
+  "files": [
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record owner-confirmed receipt while retaining the incomplete sign-in gate.",
+      "why": "Keep the project record accurate after the owner\u2019s confirmation.",
+      "goal": "Distinguish email delivery from a completed sign-in.",
+      "verification": "Compared the owner\u2019s response with prior simulator test notes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Update the email test result with the owner\u2019s receipt confirmation.",
+      "why": "Keep the project record accurate after the owner\u2019s confirmation.",
+      "goal": "Distinguish email delivery from a completed sign-in.",
+      "verification": "Compared the owner\u2019s response with prior simulator test notes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/ACCOUNT_SETUP.md",
+      "change": "Clarify which part of email-link sign-in has been verified.",
+      "why": "Keep the project record accurate after the owner\u2019s confirmation.",
+      "goal": "Distinguish email delivery from a completed sign-in.",
+      "verification": "Compared the owner\u2019s response with prior simulator test notes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-28-006.json",
+      "change": "Record all documentation changes and their verification.",
+      "why": "Keep the project record accurate after the owner\u2019s confirmation.",
+      "goal": "Distinguish email delivery from a completed sign-in.",
+      "verification": "Compared the owner\u2019s response with prior simulator test notes.",
+      "result": "passed"
+    }
+  ]
+}

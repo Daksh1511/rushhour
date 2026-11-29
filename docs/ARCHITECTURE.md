@@ -84,4 +84,8 @@ If a backdrop is introduced later, match its camera, floor and lighting and reta
 
 Missing models or animations produce a readable retry state rather than a silent blank scene. The preview uses native buttons, text and toggle labels. T02 checks largest-text layout and interaction in the three preview states on two simulator sizes. Full-campaign accessibility, VoiceOver and Reduce Motion device QA are still pending. Campaign information must remain understandable without motion or color.
 
-No third-party runtime software is installed. Apple SDK frameworks, fonts and symbols are recorded in the dependency register; Kenney assets retain their original notices. Optional macOS USD authoring tools are outside the Xcode build. New dependencies require recorded purpose, version, license source and validation before use.
+Supabase Swift and resolved dependencies support optional account sign-in; see [account setup](ACCOUNT_SETUP.md) and the dependency register. Apple SDK frameworks, fonts and symbols are recorded in the dependency register; Kenney assets retain their original notices. Optional macOS USD authoring tools are outside the Xcode build. New dependencies require recorded purpose, version, license source and validation before use.
+
+## Expanded scope, November 28
+
+`AuthManager` contains Supabase OAuth/email OTP and its Keychain-backed session; `AuthScreen` offers guest play and does not change campaign files. Provider setup/live verification are pending. Situation selection is catalog data; all currently share the same authored story. `EarlierMonthRestarting` is an optional native capability, with scripted replay implemented by the current adapter. No TypeScript contract change is assumed. See [expanded scope](EXPANDED_SCOPE.md).

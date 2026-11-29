@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-28",
+  "source_revision": "8420175da790e05c7c5083fcc9a4ab03c650d8b4",
+  "device": "iPhone 17e simulator",
+  "runtime": "iOS 27.2",
+  "xcode": "27.2 (27B52)",
+  "test": "QualityTests/testTenMinuteServiceSession",
+  "result": "passed",
+  "service_seconds": 603.1985,
+  "checkpoints": 20,
+  "background_return": "passed",
+  "mid_and_end_screenshot_review": "Scene, characters and service summary visible at two captured instants; does not prove continuous rendering or motion.",
+  "screenshot": "docs/evidence/T10/iphone-17e-service-ten-minutes.png",
+  "screenshot_sha256": "64720ec93823a56b552ec899478a44d9c0b9a480032b1c11e09e8e6860b77ff3",
+  "host_rss_samples": [
+    {
+      "seconds_after_service_start": 22.7,
+      "host_rss_kib": 451568
+    },
+    {
+      "seconds_after_service_start": 52.9,
+      "host_rss_kib": 384352
+    },
+    {
+      "seconds_after_service_start": 83.1,
+      "host_rss_kib": 359280
+    },
+    {
+      "seconds_after_service_start": 113.4,
+      "host_rss_kib": 368544
+    },
+    {
+      "seconds_after_service_start": 143.6,
+      "host_rss_kib": 368448
+    },
+    {
+      "seconds_after_service_start": 173.8,
+      "host_rss_kib": 368800
+    },
+    {
+      "seconds_after_service_start": 204.0,
+      "host_rss_kib": 321568
+    },
+    {
+      "seconds_after_service_start": 234.3,
+      "host_rss_kib": 295888
+    },
+    {
+      "seconds_after_service_start": 264.5,
+      "host_rss_kib": 315200
+    },
+    {
+      "seconds_after_service_start": 294.7,
+      "host_rss_kib": 297376
+    },
+    {
+      "seconds_after_service_start": 324.9,
+      "host_rss_kib": 327408
+    },
+    {
+      "seconds_after_service_start": 355.2,
+      "host_rss_kib": 298240
+    },
+    {
+      "seconds_after_service_start": 385.5,
+      "host_rss_kib": 287904
+    },
+    {
+      "seconds_after_service_start": 415.7,
+      "host_rss_kib": 291056
+    },
+    {
+      "seconds_after_service_start": 445.9,
+      "host_rss_kib": 289280
+    },
+    {
+      "seconds_after_service_start": 476.1,
+      "host_rss_kib": 297200
+    },
+    {
+      "seconds_after_service_start": 506.3,
+      "host_rss_kib": 280096
+    },
+    {
+      "seconds_after_service_start": 536.5,
+      "host_rss_kib": 274976
+    },
+    {
+      "seconds_after_service_start": 566.7,
+      "host_rss_kib": 277792
+    },
+    {
+      "seconds_after_service_start": 596.9,
+      "host_rss_kib": 291664
+    }
+  ],
+  "memory_limit": "macOS process RSS only, sampled about every 30 seconds; excludes simulator GPU/other processes and is not iPhone footprint or leak proof.",
+  "unverified": [
+    "frame rate",
+    "continuous animation",
+    "physical device",
+    "temperature",
+    "repeated navigation memory",
+    "first visible frame"
+  ]
+}

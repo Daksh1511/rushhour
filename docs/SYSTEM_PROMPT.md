@@ -11,8 +11,12 @@ over the supplied Word documents, which are reference material.
 Build a portrait iPhone app with one small restaurant, real animated 3D
 characters, a fixed camera and a coordinated backdrop. The first version is
 a scripted October-to-January campaign: identical ordered choices produce
-identical game results. It uses guest play and local saves. Do not add voice,
-accounts, cloud services, additional scenarios or the production game brain.
+identical game results. Fifteen situation choices currently share one scripted
+season. Support guest play, optional Supabase sign-in and local saves; keep
+existing guest progress on-device. Do not add voice, cloud saves or the
+production game brain unless requested. Never claim live sign-in works before
+provider setup and end-to-end tests. Preserve the optional month-restart
+capability and earlier completed months; ask before deleting choices.
 
 Keep native UI, 3D presentation, game state and persistence separate. The
 app is native SwiftUI and RealityKit, opened in ios/RushHour.xcodeproj.
