@@ -1,0 +1,68 @@
+{
+  "id": "2026-11-29-002",
+  "date": "2026-11-29",
+  "task": "Update T10 VoiceOver scope",
+  "goal": "Remove manual VoiceOver review from T10 at the owner\u2019s request and accurately preserve other remaining checks.",
+  "summary": "Removed the manual VoiceOver test from the current T10 checklist and deferred the transient History-control finding. Existing accessibility functionality and automated tests are unchanged; VoiceOver remains unverified.",
+  "checks": [
+    {
+      "check": "Documentation scope and consistency",
+      "result": "passed",
+      "notes": "Reviewed current task and QA status; historical simulator results remain preserved."
+    },
+    {
+      "check": "VoiceOver compatibility",
+      "result": "not_run",
+      "notes": "Manual test removed from T10 by owner; no compatibility claim."
+    },
+    {
+      "check": "Other T10 checks",
+      "result": "not_run",
+      "notes": "Visual accessibility, offline, iOS 18 and physical-device checks remain open."
+    }
+  ],
+  "outcome": "Manual VoiceOver review is no longer a T10 gate; other T10 work remains.",
+  "next_action": "Continue non-VoiceOver T10 checks, starting with offline and visual accessibility; physical-device work when available.",
+  "files": [
+    {
+      "path": "docs/STATUS.md",
+      "change": "Remove the manual VoiceOver gate and update remaining T10 status.",
+      "why": "Reflect the owner\u2019s requested T10 scope without claiming unperformed testing.",
+      "goal": "Keep the project checklist and history clear.",
+      "verification": "Reviewed the changed checklist and recorded results.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Update T10 checklist to reflect the owner\u2019s request.",
+      "why": "Reflect the owner\u2019s requested T10 scope without claiming unperformed testing.",
+      "goal": "Keep the project checklist and history clear.",
+      "verification": "Reviewed the changed checklist and recorded results.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Adjust the current QA checklist and correct email sign-in status.",
+      "why": "Reflect the owner\u2019s requested T10 scope without claiming unperformed testing.",
+      "goal": "Keep the project checklist and history clear.",
+      "verification": "Reviewed the changed checklist and recorded results.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the owner\u2019s decision while preserving historical findings.",
+      "why": "Reflect the owner\u2019s requested T10 scope without claiming unperformed testing.",
+      "goal": "Keep the project checklist and history clear.",
+      "verification": "Reviewed the changed checklist and recorded results.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-002.json",
+      "change": "Record each changed file and verification.",
+      "why": "Reflect the owner\u2019s requested T10 scope without claiming unperformed testing.",
+      "goal": "Keep the project checklist and history clear.",
+      "verification": "Reviewed the changed checklist and recorded results.",
+      "result": "passed"
+    }
+  ]
+}

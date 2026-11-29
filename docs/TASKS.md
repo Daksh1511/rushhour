@@ -96,7 +96,7 @@ The owner requested 15 selectable original situations sharing the existing scrip
 
 In progress: [simulator QA and open findings](SIMULATOR_QA.md). First-frame rendering and strict text audit remain unresolved; physical-device gates remain open.
 
-Test small and large portrait layouts, VoiceOver, large text, Reduce Motion, offline launch, loading errors, repeated taps, ten-minute 3D sessions and memory after repeated scene entry/exit. Record hardware and build versions. Recheck the 30 FPS target with the complete scene; do not rely on the earlier small experiment. Fix defects in the smallest relevant task branches. TestFlight and App Store distribution are separate from this first playable gate.
+Test small and large portrait layouts, large text, Reduce Motion, offline launch, loading errors, repeated taps, ten-minute 3D sessions and memory after repeated scene entry/exit. The owner removed manual VoiceOver testing from T10 and deferred the transient History-control finding; do not represent VoiceOver as tested. Record hardware and build versions. Recheck the 30 FPS target with the complete scene; do not rely on the earlier small experiment. Fix defects in the smallest relevant task branches. TestFlight and App Store distribution are separate from this first playable gate.
 
 ## T11 Deliver the first playable
 
