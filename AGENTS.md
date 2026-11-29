@@ -5,7 +5,7 @@ Read `docs/STATUS.md` and the relevant task in `docs/TASKS.md`. Load other refer
 ## Product boundaries
 
 - Work inside `APP`, the repository root. Preserve the owner's source packs and Word files in the parent directory.
-- First version: portrait iPhone, one small restaurant, one scripted staffing scenario, October–January, guest play and local saves, real 3D animated characters with a fixed camera. No voice, account service, or production simulation.
+- First version: portrait iPhone, one small restaurant, 15 selectable situations sharing one scripted October–January season, guest play and optional Supabase account sign-in, local saves and real 3D animated characters with a fixed camera. No voice, cloud save or production simulation. Account configuration and live provider tests are still required.
 - The same setup, content version and ordered choices must give the same game result. Render timing, wall clock and decorative motion cannot determine outcomes.
 - Keep the UI independent of the engine. Build with SwiftUI and RealityKit in `ios/RushHour.xcodeproj`. Use a Swift engine protocol and one adapter selection point once implemented; TypeScript is a preserved integration reference, not directly importable Swift. Preserve `src/contract/rushhour-contract.ts`; record interface gaps in `docs/INTEGRATION.md` before proposing coordinated changes to the teammate.
 - A static 2D image is a backdrop, not a substitute for the requested animated 3D models. Validate actual iOS rendering before expanding the app.

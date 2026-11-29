@@ -1,6 +1,6 @@
 # RushHour third party licenses
 
-This register distinguishes inspected source material from resources actually included in the app. Updated November 23, 2026 (session date). The native preview bundles selected Kenney derivatives and uses Apple system APIs. No third-party runtime software packages are installed.
+This register distinguishes inspected source material from resources actually included in the app. Updated November 28, 2026. The app bundles selected Kenney derivatives, uses Apple system APIs, and resolves the Supabase Swift SDK and dependencies for account sign-in.
 
 | Resource | Version from supplied license | License stated in supplied file | Preserved notice | State |
 | --- | --- | --- | --- | --- |
@@ -45,3 +45,7 @@ T10 adds original scene-error layout and test code plus a simulator screenshot. 
 The November 28 T10 simulator evidence screenshot is an original app capture containing previously registered Kenney CC0 assets and Apple system resources; the composite is not designated CC0. No new app asset or runtime dependency was added.
 
 November 28 large-iPhone simulator screenshots are original app captures with previously registered Kenney CC0 assets and Apple system resources; composites are not designated CC0. No new art, animation, font, sound or app library was added.
+
+## Account SDK and dependency notices
+
+Supabase Swift 2.55.6 (MIT) and the pinned SwiftPM dependencies are recorded with revision, license and exact preserved source notices in `assets/manifests/dependencies.json` and `docs/licenses/auth/`. `ios/RushHour/ThirdPartyNotices.txt` combines those notices and is accessible in Settings. Apple AuthenticationServices provides the Apple-branded system button; it is covered by the existing Apple SDK agreement. Simulator screenshots use the previously registered Kenney CC0 art and Apple resources. No new model, animation, sound or font was added.

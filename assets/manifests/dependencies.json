@@ -83,6 +83,166 @@
         "fork.knife",
         "play.fill"
       ]
+    },
+    {
+      "name": "supabase-swift",
+      "version": "2.55.6",
+      "revision": "63fa5a8c650fad12a14543186024bd3214a65d9c",
+      "purpose": "Supabase authentication SDK",
+      "source": "https://github.com/supabase/supabase-swift.git",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "MIT",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/supabase-swift-LICENSE",
+          "sha256": "216a661b5399e973126f6b5ebe9867541ebc9d4bea23d216774c0e672acf55eb"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-asn1",
+      "version": "1.7.5",
+      "revision": "97fd57437fc94cfa6b62f2b8f84c50f433534e17",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/apple/swift-asn1.git",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "Apache-2.0 with NOTICE",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-asn1-LICENSE.txt",
+          "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+        },
+        {
+          "path": "docs/licenses/auth/swift-asn1-NOTICE.txt",
+          "sha256": "11dd3b3b783e6ec26098dd38ebc962986ea109b85447e28e62867b83bd0f8c5b"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-clocks",
+      "version": "1.1.1",
+      "revision": "82440fa0a8b1c381a6d1e8e0fc7bbba53ec63204",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/pointfreeco/swift-clocks",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "MIT",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-clocks-LICENSE",
+          "sha256": "b89df9ea00d0d73c599e85f168de84180c1bee4771f19c0beca7630ceb5a42c6"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-concurrency-extras",
+      "version": "1.4.3",
+      "revision": "8a4260f7373493435bd21194585c95b72bfdd401",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/pointfreeco/swift-concurrency-extras",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "MIT",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-concurrency-extras-LICENSE",
+          "sha256": "72565151804cdc168937ccc70e4c30c5afff92ff314bb9d504780a3ad1c1f868"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-crypto",
+      "version": "4.5.2",
+      "revision": "da9d28d69ebe3894b18376c8f2395c2f37b8448f",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/apple/swift-crypto.git",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "Apache-2.0 with NOTICE",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-crypto-LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "docs/licenses/auth/swift-crypto-NOTICE.txt",
+          "sha256": "b3ddc2ae068e76b3beb71be03c0400f90090f9469aa491bf7b1ac42320af37b8"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-http-types",
+      "version": "1.8.0",
+      "revision": "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/apple/swift-http-types.git",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "Apache-2.0 with NOTICE",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-http-types-LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "docs/licenses/auth/swift-http-types-NOTICE.txt",
+          "sha256": "eb79190094094bb6ce2b177a7ba7708f50bf873b9a2c5e6e1936a5f391b5ec0f"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "swift-issue-reporting",
+      "version": "2.1.2",
+      "revision": "b23bb4493c439d3e05152bc167014235ba3d47fc",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/pointfreeco/swift-issue-reporting",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "MIT",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/swift-issue-reporting-LICENSE",
+          "sha256": "e26e14493356d7abf33f426942a1c451832a8a4a309297d44c5b8a03af1d9ea1"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "xctest-dynamic-overlay",
+      "version": "1.13.1",
+      "revision": "d9308ad679143c26a30dec52daefe82f54af2b82",
+      "purpose": "Resolved Supabase Swift dependency; target linkage determined by SwiftPM",
+      "source": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+      "distribution": "Pinned by Package.resolved; Xcode resolves SwiftPM source packages; notices bundled in Settings",
+      "license": "MIT",
+      "preserved_notices": [
+        {
+          "path": "docs/licenses/auth/xctest-dynamic-overlay-LICENSE",
+          "sha256": "e26e14493356d7abf33f426942a1c451832a8a4a309297d44c5b8a03af1d9ea1"
+        }
+      ],
+      "modifications": "none",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "name": "AuthenticationServices and Security",
+      "version": "System framework/resources from iOS SDK 27.2; deployment target 18.0",
+      "purpose": "Apple-provided sign-in control, secure browser authentication and SDK Keychain storage",
+      "distribution": "Referenced through Apple system APIs; no separately copied framework, symbol or font binaries",
+      "license": "Apple Xcode and Apple SDKs Agreement, EA2002 (GM)",
+      "license_source": "https://www.apple.com/legal/sla/docs/xcode.pdf",
+      "preserved_notice": "docs/licenses/apple-xcode-sdk.rtf",
+      "notice_sha256": "38fd1750b4806544d8b8591aa9eef489c50b559272b8127e68c3fa483641559d",
+      "modifications": "none",
+      "checked_on": "2026-11-28"
     }
   ],
   "superseded": [

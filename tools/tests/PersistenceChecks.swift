@@ -60,6 +60,41 @@ import Foundation
         model.newSeason(); try await roundTrip(); check(model.history.count == 2, "new season retains history")
         model.returnHome(); try await roundTrip(); model.startPreview(); try await roundTrip()
 
+        // A different situation and earlier-month restart must survive a real file round trip.
+        let rewindDir = folder("restart-month")
+        var rewinder = makeModel(rewindDir); await rewinder.load()
+        rewinder.selectedSituationID = "sup_unreliable"; rewinder.newSeason(); await rewinder.waitForSave()
+        for index in 0..<3 {
+            rewinder.open(.forecast); await rewinder.waitForSave()
+            rewinder.open(.planning); await rewinder.waitForSave()
+            rewinder.selectPlan(index == 0 ? "steady_floor" : "support_pickup"); await rewinder.waitForSave()
+            rewinder.open(.service); await rewinder.waitForSave()
+            rewinder.open(.decision); await rewinder.waitForSave()
+            rewinder.selectChoice(index == 0 ? "keep_stations" : "help_pickup"); await rewinder.waitForSave()
+            rewinder.open(.feedback); await rewinder.waitForSave()
+            rewinder.open(.review); await rewinder.waitForSave()
+            rewinder.open(.scenario); await rewinder.waitForSave()
+        }
+        let beforeRewind = rewinder.campaign!
+        rewinder.restartEarlierMonth("nov"); await rewinder.waitForSave()
+        check(rewinder.saveIssue == nil && rewinder.campaign?.month == "nov", "restart saved")
+        check(rewinder.campaign?.monthReviews == Array(beforeRewind.monthReviews.prefix(1)), "kept only earlier review")
+        check(rewinder.campaign?.decisionHistory == Array(beforeRewind.decisionHistory.prefix(1)), "kept only earlier choice")
+        let expectedRewind = rewinder.campaign
+        rewinder = makeModel(rewindDir); await rewinder.load()
+        check(rewinder.saveIssue == nil && rewinder.campaign == expectedRewind && rewinder.path == [.scenario], "restart survives relaunch")
+        check(rewinder.selectedSituationID == "sup_unreliable", "selected situation survives relaunch")
+        rewinder.open(.forecast); await rewinder.waitForSave()
+        rewinder.open(.planning); await rewinder.waitForSave()
+        rewinder.selectPlan("steady_floor"); await rewinder.waitForSave()
+        rewinder.open(.service); await rewinder.waitForSave()
+        rewinder.open(.decision); await rewinder.waitForSave()
+        rewinder.selectChoice("keep_stations"); await rewinder.waitForSave()
+        rewinder.open(.feedback); await rewinder.waitForSave()
+        rewinder.open(.review); await rewinder.waitForSave()
+        check(rewinder.saveIssue == nil && rewinder.campaign?.decisionHistory.count == 2, "new choice committed once")
+        check(rewinder.campaign?.decisionHistory.last?.choiceId == "keep_stations", "restarted month uses replacement choice")
+
         // Recovery never overwrites corrupt/future data silently; original bytes are retained.
         let current = directory.appendingPathComponent("current.json"), backup = directory.appendingPathComponent("backup.json")
         let backupData = try Data(contentsOf: backup)
@@ -82,6 +117,37 @@ import Foundation
         model = makeModel(directory); await model.load(); check(model.saveIssue == .invalid, "wrong route rejected as invalid state")
         let unavailable = folder("not-a-directory"); try Data("x".utf8).write(to: unavailable)
         model = makeModel(unavailable); await model.load(); check(model.saveIssue == .unavailable, "storage failure distinct from invalid state")
+
+        // Rewinding a completed season keeps the archived run and creates a distinct new session.
+        let completeDir = folder("completed-rewind")
+        var completed = makeModel(completeDir); await completed.load(); completed.newSeason(); await completed.waitForSave()
+        for index in 0..<4 {
+            completed.open(.forecast); await completed.waitForSave()
+            completed.open(.planning); await completed.waitForSave()
+            completed.selectPlan("support_pickup"); await completed.waitForSave()
+            completed.open(.service); await completed.waitForSave()
+            completed.open(.decision); await completed.waitForSave()
+            completed.selectChoice("help_pickup"); await completed.waitForSave()
+            completed.open(.feedback); await completed.waitForSave()
+            completed.open(.review); await completed.waitForSave()
+            if index < 3 { completed.open(.scenario); await completed.waitForSave() }
+        }
+        check(completed.history.count == 1 && completed.campaign?.phase == "complete", "completed season archived")
+        let archivedResult = completed.history[0]
+        let chooseDir = folder("choose-another-situation")
+        try FileManager.default.copyItem(at: completeDir, to: chooseDir)
+        var chooser = makeModel(chooseDir); await chooser.load()
+        chooser.chooseAnotherSituation(); await chooser.waitForSave()
+        check(chooser.saveIssue == nil && chooser.campaign == nil && chooser.history == [archivedResult], "choose another preserves history")
+        chooser.selectedSituationID = "sta_turnover"; chooser.newSeason(); await chooser.waitForSave()
+        let chosenState = chooser.campaign
+        chooser = makeModel(chooseDir); await chooser.load()
+        check(chooser.saveIssue == nil && chooser.campaign == chosenState && chooser.selectedSituationID == "sta_turnover", "new situation survives relaunch")
+        check(chooser.history == [archivedResult], "new situation does not erase completed history")
+        completed.restartEarlierMonth("dec"); await completed.waitForSave()
+        check(completed.saveIssue == nil && completed.campaign?.month == "dec", "completed run can be rewound")
+        completed = makeModel(completeDir); await completed.load()
+        check(completed.saveIssue == nil && completed.history == [archivedResult] && completed.campaign?.month == "dec", "archived run and replay branch survive relaunch")
 
         // Corrupt backups are preserved separately before a healthy primary can rotate over them.
         let backupFolder = folder("bad-backup")

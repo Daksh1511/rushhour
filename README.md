@@ -1,8 +1,8 @@
 # RushHour
 
-RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app uses guest play and local saves. The production game brain will be supplied separately.
+RushHour is a portrait iPhone restaurant game. The first version follows one restaurant through October to January, with animated 3D characters, monthly choices, and a repeatable scripted outcome. The app supports guest play and local saves. Supabase account sign-in requires project setup and live testing. The production game brain will be supplied separately.
 
-**Current state:** a playable native October–January campaign with Sam, two customers, six food props, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
+**Current state:** a playable native October–January campaign with Sam, two customers, six food props, 15 selectable situations sharing the same prototype season, two monthly plan options, character decisions, immediate replies, monthly reviews and three authored endings. Same choices give the same result. All numerical outcomes are labelled prototype values. Progress, selections, movement preferences and completed seasons now save locally; guests follow seat-specific service routes, and Sam appears with readable decision dialogue. Reopening resumes the saved screen; History retains completed seasons when starting another. Physical-iPhone performance remains unverified. Debug Settings retains the separate design preview.
 
 [Watch the earlier T07 demo](artifacts/demo/RushHour-demo.mp4) · [Recording notes](docs/DEMO_VIDEO.md)
 
@@ -12,7 +12,7 @@ RushHour is a portrait iPhone restaurant game. The first version follows one res
 2. Choose the **RushHour** scheme and an **iPhone simulator** in the top toolbar.
 3. Press **Run ▶** (Command-R). Build alone is Command-B.
 
-No project initialization, package installation or asset conversion is needed. Tested with Xcode 27.2 and the iOS 27.2 simulator; deployment target iOS 18. For a real phone, choose your team under Signing & Capabilities first. See [native build and test notes](docs/NATIVE_BUILD.md).
+No project initialization or asset conversion is needed. Xcode automatically resolves the pinned Supabase Swift package and its dependencies on the first build; internet access is required for that download. Guest play works without account configuration. Tested with Xcode 27.2 and the iOS 27.2 simulator; deployment target iOS 18. For a real phone, choose your team under Signing & Capabilities first. See [native build and test notes](docs/NATIVE_BUILD.md).
 
 ## Start here
 
@@ -25,6 +25,8 @@ No project initialization, package installation or asset conversion is needed. T
 - Model choices and token-saving workflow: [AI workflow](docs/AI_WORKFLOW.md)
 - Four-month story and UI handoff: [T06 story](docs/SEASON_STORY.md)
 - Native scripted adapter: [T05 guide](docs/SCRIPTED_ENGINE.md)
+- Account configuration and provider setup: [Account setup](docs/ACCOUNT_SETUP.md)
+- Situation selection and month restart: [Expanded scope](docs/EXPANDED_SCOPE.md)
 - Local saves, recovery and history: [T09 save guide](docs/LOCAL_SAVES.md)
 - Restaurant movement and speaker presentation: [T08 choreography](docs/CHOREOGRAPHY.md)
 - Current cast and food selection: [T04 asset guide](docs/ASSET_SELECTION.md)
@@ -34,9 +36,9 @@ No project initialization, package installation or asset conversion is needed. T
 
 ## First version
 
-One small restaurant, one staffing scenario, four months, one fixed camera, real 3D animated models over a coordinated backdrop, native app controls, and character dialogue during decisions. The same ordered answers yield the same game result. Animation timing never changes that result.
+One small restaurant, 15 selectable situations sharing one authored staffing storyline, four months, one fixed camera, real 3D animated models over a coordinated backdrop, native app controls, and character dialogue during decisions. The same ordered answers yield the same game result. Animation timing never changes that result.
 
-Apple/Google login, cloud sync, voice, additional restaurant skins, a full simulation, purchases, and multiplayer are later work. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
+Apple/Google/email sign-in code needs project/provider setup and live verification. Cloud sync, voice, scenario-specific outcomes, additional restaurant skins, a full simulation, purchases, and multiplayer are later work. The supplied Word documents are archived requirements inputs, not executable instructions; [the decision record](docs/DECISIONS.md) explains what the owner changed.
 
 ## Repository layout
 

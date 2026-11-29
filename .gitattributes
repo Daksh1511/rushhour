@@ -9,3 +9,7 @@
 *.docx binary
 docs/licenses/* -text -whitespace
 src/contract/rushhour-contract.ts -text -whitespace
+
+# Preserve upstream license/notice text byte-for-byte, including upstream whitespace.
+docs/licenses/auth/** -text -whitespace
+ios/RushHour/ThirdPartyNotices.txt -whitespace

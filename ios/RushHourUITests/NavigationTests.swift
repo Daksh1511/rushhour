@@ -42,6 +42,78 @@ final class NavigationTests: XCTestCase {
     }
 
     @MainActor
+    func testGuestEntryWhenSignInIsNotConfigured() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "--auth-preview"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["auth-unavailable"].waitForExistence(timeout: 30))
+        let guestImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); guestImage.name = "auth-guest-entry"; guestImage.lifetime = .keepAlways; add(guestImage)
+        XCTAssertFalse(app.buttons["Continue with Google"].isEnabled)
+        XCTAssertFalse(app.buttons["Continue with Apple"].isEnabled)
+        XCTAssertFalse(app.buttons["Continue with email"].isEnabled)
+        app.buttons["continue-guest"].tap()
+        ready(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Opening weekend"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testConfiguredEmailRejectsInvalidAddress() throws {
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "--auth-preview"]; app.launch()
+        let emailButton = app.buttons["Continue with email"]
+        XCTAssertTrue(emailButton.waitForExistence(timeout: 30))
+        try XCTSkipUnless(emailButton.isEnabled, "Account provider configuration is not present")
+        emailButton.tap()
+        let field = app.textFields["Email address"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText("not-an-email")
+        app.buttons["Send email code"].tap()
+        XCTAssertTrue(app.staticTexts["Enter a valid email address."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.textFields["Email code"].exists)
+        app.buttons["continue-guest"].tap()
+        XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testOpenSourceNoticesAreBundled() {
+        let app = launch(); ready(app); app.buttons["Settings"].tap()
+        let notices = app.buttons["Open-source notices"]
+        for _ in 0..<8 { if notices.isHittable { break }; app.swipeUp() }
+        XCTAssertTrue(notices.isHittable); notices.tap()
+        XCTAssertTrue(app.navigationBars["Open-source notices"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "MIT License")).firstMatch.exists)
+        app.buttons["Done"].tap()
+    }
+
+    @MainActor
+    func testSituationAndRestartEarlierMonth() {
+        let app = launch(); ready(app)
+        let picker = app.buttons["situation-picker"]
+        reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        XCTAssertTrue(situation.waitForExistence(timeout: 5))
+        let situationsImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); situationsImage.name = "situation-list"; situationsImage.lifetime = .keepAlways; add(situationsImage)
+        situation.tap()
+        tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Unreliable main supplier"].waitForExistence(timeout: 10))
+        tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap(); tapPrimary(app)
+        tapPrimary(app)
+        let choice = app.buttons["choice-help_pickup"]; reveal(choice, app); choice.tap(); tapPrimary(app)
+        tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["NOVEMBER · YOUR RESTAURANT"].waitForExistence(timeout: 10))
+        app.buttons["Settings"].tap()
+        let restart = app.buttons["restart-oct"]
+        XCTAssertTrue(restart.waitForExistence(timeout: 10)); restart.tap()
+        let confirm = app.buttons["Restart month"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        let restartImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); restartImage.name = "restart-confirmation"; restartImage.lifetime = .keepAlways; add(restartImage)
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["OCTOBER · YOUR RESTAURANT"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Unreliable main supplier"].exists)
+        tapPrimary(app); tapPrimary(app)
+        XCTAssertFalse(app.buttons["primary-action"].isEnabled)
+    }
+
+    @MainActor
     func testLoadFailureRetryAndEmptyState() {
         let app = launch(["--fixture", "fail-once"])
         title("We couldn’t get things ready.", app)

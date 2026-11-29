@@ -6,7 +6,7 @@
 2. Choose the **RushHour** scheme and an **iPhone simulator**, such as iPhone 18 Pro.
 3. Click **Run ▶** or press **Command-R**. Command-B builds without launching.
 
-All models are bundled. No npm, CocoaPods, API key, account service or Blender step is required. The first simulator boot or shader load may take longer than subsequent launches. If the selected destination is a real phone, switch to a simulator for the simplest first run.
+All models are bundled. No npm, CocoaPods, account configuration or Blender step is required for guest play. Xcode resolves the Supabase Swift package on the first build. The first simulator boot or shader load may take longer than subsequent launches. If the selected destination is a real phone, switch to a simulator for the simplest first run.
 
 For a physical iPhone later, select the RushHour target, **Signing & Capabilities**, then your own development team. Connect and trust the phone and follow Xcode's device setup. The repository intentionally contains no personal team ID, signing certificate or provisioning profile.
 
@@ -16,7 +16,7 @@ Use **Start season** to play October through January. Select a plan, hear Sam’
 
 ## T04 current cast and food
 
-The room now shows Sam in a vest/shirt, two distinct customers, burgers/fries/pizza, plates, a takeaway bag and a frappe. Four existing furniture assets are retained. Nineteen USDZ files are bundled and three old construction-worker files are retired. Xcode still needs no asset conversion or package installation.
+The room now shows Sam in a vest/shirt, two distinct customers, burgers/fries/pizza, plates, a takeaway bag and a frappe. Four existing furniture assets are retained. Nineteen USDZ files are bundled and three old construction-worker files are retired. Xcode needs no asset conversion; it automatically resolves the pinned Swift package on first build.
 
 In Debug Settings → Open design preview → Preview, test Idle / Walk / Sit and three/six actors. The Scene check lists loaded assets and cast count. `AssetTests` automates these controls, pause/resume and reload. See [asset selection](ASSET_SELECTION.md) and [T04 evidence](evidence/T04/validation.json). Historical T01–T03 evidence below describes those checkpoints, not the current asset count.
 
@@ -47,7 +47,7 @@ xcodebuild -project ios/RushHour.xcodeproj -scheme RushHour \
 python3 tools/convert_native_assets.py --check
 ```
 
-Use a simulator installed on your Mac if that named device is unavailable. The shared scheme includes `RushHourUITests`. In Xcode, **Command-U** runs the two UI checks on the selected simulator. From `APP`, change the build command's final `build` to `test` to run them from the terminal. The tests walk through both sample replies, wait for real models, check actions at the largest Dynamic Type size, and save screenshots/frame attachments. They are preview interaction tests, not campaign tests.
+Use a simulator installed on your Mac if that named device is unavailable. The shared scheme includes `RushHourUITests`. In Xcode, **Command-U** runs the UI test target on the selected simulator, including long-running and known-failing checks; select individual tests in the Test navigator for focused runs. From `APP`, change the build command's final `build` to `test` to run the full target from the terminal. It includes campaign, persistence, accessibility and preview tests; the ten-minute service test is deliberately long, and first-frame checks may still fail on simulator.
 
 ## T02 portrait checks
 
@@ -77,3 +77,5 @@ Use `--check` for fast integrity verification without conversion. If adding a ne
 Screenshot: [simulator preview](evidence/T01/simulator-preview.png). A local screen recording is retained at `APP/artifacts/local/T01-walk-simulator.mp4` (ignored by Git to avoid a large binary). The recording is simulator evidence only. The screenshot includes the actual app, not a generated mockup.
 
 T01's simulator deliverable is usable. Its physical-device gate is still open; T02 portrait design can proceed independently.
+
+For optional account configuration see [account setup](ACCOUNT_SETUP.md). With no Supabase project the app builds and offers guest play; provider sign-in is unavailable. A real iPhone still needs signing and device validation.

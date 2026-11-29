@@ -307,6 +307,11 @@ enum EngineErrorCode: String, Codable { case invalidSetup = "INVALID_SETUP", inv
 struct EngineFailure: Error, Equatable { let code: EngineErrorCode; let message: String }
 typealias EngineResult<T> = Result<T, EngineFailure>
 
+/// Optional capability; the frozen external engine contract does not yet define month rewind.
+protocol EarlierMonthRestarting {
+    func restartMonth(state: CampaignState, month: String) -> EngineResult<CampaignState>
+}
+
 protocol RushHourEngine {
     var contractVersion: String { get }
     var engineVersion: String { get }

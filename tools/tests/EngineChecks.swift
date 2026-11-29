@@ -13,8 +13,9 @@ import Foundation
             let json = try engine.serialize(state: s, history: [], savedAtIso: "2026-11-24T00:00:00Z")
             check(try engine.deserialize(json: json).get().state == s, "Save changed campaign")
         }
-        func play(_ bits: Int, seed: UInt32? = nil) throws -> CampaignState {
+        func play(_ bits: Int, seed: UInt32? = nil, situation: SituationInfo? = nil) throws -> CampaignState {
             var setup = ScriptedEngine.defaultSetup; setup.seed = seed
+            if let situation { setup.situationId = situation.id; setup.challenge = situation.challenge }
             var s = try engine.createCampaign(setup: setup).get()
             for month in 0..<4 {
                 try roundTrip(s)
@@ -70,6 +71,29 @@ import Foundation
         }
         // Every combination of eight binary plan/decision points must terminate and round-trip.
         for path in 0..<256 { _ = try play(path) }
+        let catalog = engine.getCatalog()
+        check(catalog.situations.count == 15 && Set(catalog.situations.map(\.id)).count == 15, "Expected the original 15 unique situations")
+        for situation in catalog.situations {
+            var setup = ScriptedEngine.defaultSetup
+            setup.situationId = situation.id; setup.challenge = situation.challenge
+            let state = try engine.createCampaign(setup: setup).get()
+            check(state.setup.situationId == situation.id && state.metrics == ScriptedEngine.initial, "Situation selection or shared fixture changed")
+            try roundTrip(state)
+            let first = try play(0, situation: situation), repeated = try play(0, situation: situation)
+            check(first == repeated && first.metrics.cash == 5480 && first.decisionHistory.count == 4, "Situation replay changed shared outcome")
+            var mismatched = setup; mismatched.challenge = "not-the-situation-category"
+            error(engine.createCampaign(setup: mismatched), .invalidSetup)
+        }
+        let complete = try play(204)
+        for (index, month) in ScriptedEngine.months.prefix(3).enumerated() {
+            let rewind = try engine.restartMonth(state: complete, month: month).get()
+            check(rewind.phase == "forecast" && rewind.month == month, "Wrong restart point")
+            check(rewind.monthReviews == Array(complete.monthReviews.prefix(index)), "Earlier reviews changed")
+            check(rewind.decisionHistory == Array(complete.decisionHistory.prefix(index)), "Earlier decisions changed")
+            try roundTrip(rewind)
+        }
+        error(engine.restartMonth(state: complete, month: "jan"), .wrongPhase)
+        error(engine.restartMonth(state: complete, month: "bogus"), .wrongPhase)
         let initial = try engine.createCampaign(setup: ScriptedEngine.defaultSetup).get()
         error(engine.getSeasonResult(state: initial), .wrongPhase)
         error(engine.continueToNextMonth(state: initial), .wrongPhase)

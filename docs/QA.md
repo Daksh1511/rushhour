@@ -72,3 +72,7 @@ Run `sh tools/check_persistence.sh` for the actual file store/model round trips,
 ## T10 simulator checkpoint
 
 See [simulator QA](SIMULATOR_QA.md) for the large-text scene-error fix, new reproducible checks and unresolved first-frame and text-audit findings. T10 is not complete.
+
+## T09A expanded scope checks
+
+The scripted engine and persistence checks cover all 15 situation IDs, deterministic shared outcomes, earlier-month replay, save/relaunch and preserved completed history. iPhone simulator UI checks cover guest entry without config, grouped situation selection, restart confirmation, notice display and 3D screens. Actual Apple/Google/email sign-in, account deletion, system VoiceOver, actual offline mode and physical-device performance remain open. See [account setup](ACCOUNT_SETUP.md), [expanded scope](EXPANDED_SCOPE.md) and [simulator QA](SIMULATOR_QA.md).

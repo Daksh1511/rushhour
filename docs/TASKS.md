@@ -16,6 +16,7 @@ Model choices below are recommendations based on official guidance checked Novem
 | T07 | Complete campaign screens | T02, T03, T05, T06 | Sol, medium | Sonnet 5.5 | Either; retain the model already holding the relevant context |
 | T08 | Restaurant choreography and decision performance | T04, T07 | Sol, high | Sonnet 5.5 | OpenAI current tool access; escalate a specific graphics issue only |
 | T09 | Local save, resume, replay and history | T05, T07 | Sol, medium | Sonnet 5.5 | Either; require corruption and interrupted-save checks |
+| T09A | Optional Supabase sign-in, situation selection and earlier-month restart | T09, owner scope update | Sol, high | Sonnet 5.5 | Either for UI; use a security-focused review for auth and credential setup |
 | T10 | Accessibility, physical-device QA and polish | T08, T09 | Terra, high | Sonnet 5.5 | OpenAI Terra for visual/device inspection where tools support it |
 | T11 | First playable handoff | T10 | Luna, medium | Haiku 5.5 | Either for evidence and documentation; no premium model needed |
 | T12 | Teammate engine integration, later | Teammate package, T11 | Sol, high | Sonnet 5.5 | Use the environment that can run both contract and iOS tests |
@@ -86,6 +87,10 @@ Implemented with [versioned local saves](LOCAL_SAVES.md), backup recovery, disti
 Use local versioned JSON, a serialized write queue, a temporary file and verified atomic-write/replace behavior using Foundation file APIs. Save after accepted state changes and the current presentation checkpoint. Keep a last-known-good backup. Handle corrupt or unsupported saves without overwriting them. Resume an unanswered decision; do not apply a confirmed choice twice. Store completed runs before reset, preserve history, and require confirmation only for user-triggered destructive data deletion.
 
 Exit: kill/relaunch at each transition, interrupt a write, background/resume, retry an identical answer sequence, and inspect history. Tests must distinguish unavailable storage from invalid game state.
+
+## T09A Accounts, situations and month restart
+
+The owner requested 15 selectable original situations sharing the existing scripted story, optional Supabase Apple/Google/email-code sign-in with guest play, and restart from earlier months while retaining earlier decisions. [Expanded scope](EXPANDED_SCOPE.md) and [account setup](ACCOUNT_SETUP.md) describe current implementation and open external setup. Provider sign-in and account deletion remain unverified/pending until project and platform credentials exist; cloud saves remain deferred. Preserve all existing saves and completed history. Do not claim a simulator blank-frame cause without device evidence; owner permits deferring that simulator issue.
 
 ## T10 Validate the actual app
 

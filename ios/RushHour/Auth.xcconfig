@@ -1,0 +1,4 @@
+// Public project URL and publishable key belong in the ignored local file.
+RUSHHOUR_SUPABASE_URL =
+RUSHHOUR_SUPABASE_PUBLISHABLE_KEY =
+#include? "Auth.local.xcconfig"

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Authored season content and prototype outcomes; independent from rendering.
-struct ScriptedEngine: RushHourEngine {
+struct ScriptedEngine: RushHourEngine, EarlierMonthRestarting {
     let contractVersion = "1.0.0"
     let engineVersion = "scripted-swift-1"
     static let contentVersion = SeasonStory.version
@@ -15,22 +15,47 @@ struct ScriptedEngine: RushHourEngine {
     private var weights: ScoringWeights { ScoringWeights(reviews: 0.25, profit: 0.25, popularity: 0.25, goal: 0.25) }
     static var defaultSetup: ScenarioSetup { ScenarioSetup(contractVersion: "1.0.0", situationId: "sta_weekend", challenge: "staffing_capacity", cuisineLabel: "Neighborhood food", goal: "service_quality", constraint: "staff", volatility: "steady", skin: "small_restaurant", seed: nil) }
 
+    /// The 15 labels follow the original game plan; all currently use the same authored season.
+    static let situationChoices: [SituationInfo] = [
+        ("sup_unreliable", "supply_inventory", "Unreliable main supplier"),
+        ("sup_spoilage", "supply_inventory", "Spoilage after a big stock-up"),
+        ("sup_single", "supply_inventory", "Single supplier, no backup"),
+        ("pro_quiet_weekdays", "promotion_demand", "Quiet weekdays"),
+        ("pro_discount_habit", "promotion_demand", "Discount dependence"),
+        ("pro_unknown", "promotion_demand", "Great food, few people know"),
+        ("sta_peak_slow", "staffing_capacity", "Peak-hour slowdown"),
+        ("sta_turnover", "staffing_capacity", "High staff turnover"),
+        ("sta_weekend", "staffing_capacity", "Weekend chaos"),
+        ("pri_cost_rise", "pricing_profit", "Ingredient costs rising"),
+        ("pri_underpriced", "pricing_profit", "Underpriced best-seller"),
+        ("pri_sensitive", "pricing_profit", "Price-sensitive neighbourhood"),
+        ("exp_slow_service", "experience_reputation", "Good food, slow service"),
+        ("exp_inconsistent", "experience_reputation", "Inconsistent quality"),
+        ("exp_low_repeat", "experience_reputation", "Few repeat customers")
+    ].map { SituationInfo(id: $0.0, challenge: $0.1, title: $0.2,
+        summary: "A shared scripted restaurant story while scenario-specific content is being prepared.",
+        keywords: [], startingHighlights: ["Shared prototype story", "Same choices, same outcome"]) }
+
     func getCatalog() -> Catalog {
         Catalog(contractVersion: contractVersion,
-            challenges: [EngineOption(id: "staffing_capacity", label: "A small team", keywords: ["staff", "capacity"])],
-            situations: [SituationInfo(id: "sta_weekend", challenge: "staffing_capacity", title: "A small team. A busy weekend.", summary: "An authored staffing preview, October to January.", keywords: ["weekend"], startingHighlights: ["Prototype values", "Same choices, same outcome"])],
+            challenges: [EngineOption(id: "supply_inventory", label: "Supply and inventory"),
+                EngineOption(id: "promotion_demand", label: "Promotion and customer demand"),
+                EngineOption(id: "staffing_capacity", label: "Staffing and service"),
+                EngineOption(id: "pricing_profit", label: "Pricing and profitability"),
+                EngineOption(id: "experience_reputation", label: "Customer experience")],
+            situations: Self.situationChoices,
             goals: [EngineOption(id: "service_quality", label: "Care for service")],
             constraints: [EngineOption(id: "staff", label: "Small staff")],
             volatilities: [EngineOption(id: "steady", label: "Scripted season")], scoringWeights: weights)
     }
     private func failure<T>(_ code: EngineErrorCode, _ message: String) -> EngineResult<T> { .failure(EngineFailure(code: code, message: message)) }
     private func supports(_ s: ScenarioSetup) -> Bool {
-        s.contractVersion == contractVersion && s.situationId == "sta_weekend" && s.challenge == "staffing_capacity" && s.goal == "service_quality" && s.constraint == "staff" && s.volatility == "steady" && ["food_truck", "small_restaurant", "large_restaurant"].contains(s.skin)
+        s.contractVersion == contractVersion && Self.situationChoices.contains { $0.id == s.situationId && $0.challenge == s.challenge } && s.goal == "service_quality" && s.constraint == "staff" && s.volatility == "steady" && ["food_truck", "small_restaurant", "large_restaurant"].contains(s.skin)
     }
     private func hash(_ text: String) -> UInt32 { text.utf8.reduce(2166136261) { ($0 ^ UInt32($1)) &* 16777619 } }
     func createCampaign(setup: ScenarioSetup) -> EngineResult<CampaignState> {
         guard setup.contractVersion == contractVersion else { return failure(.unsupportedVersion, "Unsupported contract version.") }
-        guard supports(setup) else { return failure(.invalidSetup, "Choose the catalog's scripted staffing situation.") }
+        guard supports(setup) else { return failure(.invalidSetup, "Choose a situation from the scripted catalog.") }
         let seed = setup.seed ?? hash([setup.situationId, setup.challenge, setup.cuisineLabel, setup.goal, setup.constraint, setup.volatility, setup.skin].joined(separator: "|"))
         return .success(CampaignState(contractVersion: contractVersion, campaignId: "scripted-\(seed)", runNumber: 1, setup: setup, seed: seed, rngCursor: 0, month: "oct", week: 1, day: 1, phase: "forecast", metrics: Self.initial, commitments: [], ledger: [], decisionHistory: [], availableAdjustments: [], monthReviews: [], internal: .object(["contentVersion": .string(Self.contentVersion)])))
     }
@@ -138,6 +163,36 @@ struct ScriptedEngine: RushHourEngine {
         guard replayMatches(file.campaign) else { return failure(.corruptSave, "Save does not match a valid scripted replay.") }
         return .success(RestoredCampaign(state: file.campaign, history: file.history))
     }
+    /// Rebuild a previous month through public transitions. No future choices survive.
+    func restartMonth(state: CampaignState, month: String) -> EngineResult<CampaignState> {
+        guard replayMatches(state), let target = Self.months.firstIndex(of: month),
+              let current = Self.months.firstIndex(of: state.month), target < current else {
+            return failure(.wrongPhase, "Choose an earlier month in the current season.")
+        }
+        do {
+            var replay = try createCampaign(setup: state.setup).get()
+            replay.runNumber = state.runNumber
+            guard case .object(let original) = state.internal else { return failure(.corruptSave, "Missing replay data.") }
+            for index in 0..<target {
+                guard case .array(let plans) = original["plans"], plans.indices.contains(index),
+                      case .string(let planID) = plans[index], let plan = Self.plan(for: planID),
+                      state.decisionHistory.indices.contains(index), state.monthReviews.indices.contains(index) else { return failure(.corruptSave, "Missing earlier choices.") }
+                replay = try beginPlanning(state: replay).get()
+                replay = try submitMonthlyPlan(state: replay, plan: plan).get()
+                replay = try advance(state: replay, until: "next_stop").get().state
+                let choice = state.decisionHistory[index]
+                replay = try resolveChoice(state: replay, eventId: choice.eventId, choiceId: choice.choiceId).get()
+                replay = try advance(state: replay, until: "next_stop").get().state
+                guard replay.monthReviews.last == state.monthReviews[index] else { return failure(.corruptSave, "Earlier month does not match.") }
+                replay = try continueToNextMonth(state: replay).get()
+            }
+            guard case .object(var rebuilt) = replay.internal else { return failure(.corruptSave, "Missing replay data.") }
+            for (key, value) in original where key != "contentVersion" && key != "plans" { rebuilt[key] = value }
+            replay.internal = .object(rebuilt)
+            return .success(replay)
+        } catch { return failure(.corruptSave, "Unable to restore the earlier month.") }
+    }
+
     private func replayMatches(_ state: CampaignState) -> Bool {
         guard valid(state), state.decisionHistory.count <= 4, state.monthReviews.count <= 4 else { return false }
         do {

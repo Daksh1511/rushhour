@@ -4,7 +4,7 @@ The iPhone 17e simulator used Xcode 27.2 (27B52), iOS 27.2. The app's scene erro
 
 The test target includes `QualityTests`: `testRenderedFramesAndRepeatedEntry` takes immediate screenshots and checks visible viewport pixels through five service re-entries; `testFullTextAccessibilityAudit` runs the strict text audit; `testTenMinuteServiceSession` is available for a sustained check. Run individual methods from Xcode's Test navigator, or use `xcodebuild test -project ios/RushHour.xcodeproj -scheme RushHour -destination 'platform=iOS Simulator,name=iPhone 17e' -only-testing:RushHourUITests/QualityTests/testRenderedFramesAndRepeatedEntry`.
 
-## Open findings
+## Initial open findings (historical)
 
 - A rendered-snapshot readiness experiment still produced a blank live scene at Ready after service re-entry. It was removed rather than shipped. The original loader still reports model readiness before the live view is guaranteed visible. The pixel assertion remains to reproduce and verify a future fix. The failed experiment is documented in the change record.
 - Strict accessibility text auditing reported clipped uppercase text and the large welcome title. The audit also found text underneath the pinned footer. Fix and rerun without suppressing findings; manually check VoiceOver throughout the campaign.
@@ -43,3 +43,7 @@ A separate temporary build waited for three completed GPU command buffers after 
 ## Large-iPhone campaign and recovery
 
 On November 28, five selected checks passed on the iPhone 18 Pro Max simulator (iOS 27.2): a complete four-month authored path and result, largest-text navigation, scene failure and retry at largest text, welcome text clipping at two scroll positions, and isolated unavailable-storage/saved-movement recovery. See [validation](evidence/T10/large-iphone-qa-2026-11-28.json), [largest-text decision](evidence/T10/iphone-18-pro-max-decision-largest-text.png), [scene error](evidence/T10/iphone-18-pro-max-scene-error-largest-text.png), and [season result](evidence/T10/iphone-18-pro-max-season-result.png). At large text the interface scrolls; these captures show selected positions, not every position. The immediate blank-frame defect, full contrast/VoiceOver audit and real-device performance remain open. A static source scan found no direct networking/sign-in API use, but network-disabled launch and play were not tested.
+
+## Post-integration simulator checks, November 28
+
+The owner asked to defer the intermittent simulator first-frame blank issue; neither its cause nor real-iPhone behavior is proven. After the scenario, restart and account UI changes, sampled iPhone simulator checks passed for 3D service/feedback, service choreography, movement-off dialogue, background return, guest entry, situation/restart, bundled notices and large-text error recovery. The strict text audit passed on the welcome screen at its initial position, with a separate welcome clipping check after scrolling; this does not cover full VoiceOver or contrast across all screens. Live account-provider checks, actual offline behavior and physical device tests remain open.

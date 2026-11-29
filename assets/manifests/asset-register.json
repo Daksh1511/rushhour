@@ -444,11 +444,15 @@
       "source_files": [
         {
           "path": "ios/RushHour/AppShell.swift",
-          "sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb"
+          "sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e"
         },
         {
           "path": "ios/RushHour/ScreenComponents.swift",
           "sha256": "b71a5353cd8e1c8a3897b1b3cc92ca26b882f8470f2578c09d773a8b4ef5e5f7"
+        },
+        {
+          "path": "ios/RushHour/AuthScreen.swift",
+          "sha256": "a16b1c83203b8364ad902e0cd1258710b7e6e39f69d879c7bf39806ef249ebe2"
         }
       ],
       "modifications": [
@@ -457,15 +461,16 @@
         "T08 seat-aware presentation, per-table food groups, speaker camera and accessible optional typed dialogue",
         "T09 original local-save recovery overlay, history cards/details and saved-status copy",
         "T10 flexible scene-error panel for large text",
-        "T10 natural welcome title wrapping and removed uppercase label tracking to address text clipping audit"
+        "T10 natural welcome title wrapping and removed uppercase label tracking to address text clipping audit",
+        "Guest/account entry, grouped situation selection, restart confirmation and open-source notices"
       ],
-      "change_record": "docs/changes/2026-11-27-003.json",
+      "change_record": "docs/changes/2026-11-28-003.json",
       "source_path": "ios/RushHour/AppShell.swift",
-      "source_sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb",
+      "source_sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e",
       "output_path": "ios/RushHour/AppShell.swift",
-      "output_sha256": "668788d77ee781591ec79485552e7f80aa9b7b322384a7dba1c380c6e4374ccb",
+      "output_sha256": "2a45ff45647677c0fbe2361db9fc6140579fcf07ed26be1d2698af3ac3e2ec5e",
       "conversion_tool": null,
-      "verification": "iPhone 17e unfiltered visible text-clipping audit and largest-text navigation; docs/SIMULATOR_QA.md"
+      "verification": "T09A simulator evidence; docs/evidence/T09A/validation.json"
     },
     {
       "id": "mini-characters--character-male-d",
@@ -826,6 +831,42 @@
       ],
       "verification": "docs/evidence/T10/large-iphone-qa-2026-11-28.json",
       "change_record": "docs/changes/2026-11-28-002.json"
+    },
+    {
+      "id": "rushhour--t09a-simulator-evidence",
+      "pack": "original-project",
+      "status": "used",
+      "runtime_used": false,
+      "license": "Original simulator screenshots containing registered Kenney CC0 art and Apple system resources; composites not designated CC0",
+      "license_notice": "docs/LICENSES.md",
+      "purpose": "Review guest entry, situation selection, restart and 3D service screens",
+      "derivatives": [
+        {
+          "path": "docs/evidence/T09A/guest-entry.png",
+          "sha256": "2bbb8233b36569f384c4935a49656c4a08641f903a798dc69a8c5d2c40945fe2"
+        },
+        {
+          "path": "docs/evidence/T09A/situation-selection.png",
+          "sha256": "e58b34251871f6dfec087c75f79fb0cabb2497578a382a804cd50a13e17f5df2"
+        },
+        {
+          "path": "docs/evidence/T09A/restart-confirmation.png",
+          "sha256": "75b65e5b5d2c8ed6462753fcc379376432bcec28a6b2849e927317a6fe66c79d"
+        },
+        {
+          "path": "docs/evidence/T09A/large-service.png",
+          "sha256": "77fd16f788a43c1b2928babb50158e7ab91bad929ef610c2421e9a08c0607b79"
+        },
+        {
+          "path": "docs/evidence/T09A/large-feedback.png",
+          "sha256": "f17ad62725b32ef2f195421eec75aa5e8c1eae6ab6a2f37c63bab0b6decf1cb6"
+        }
+      ],
+      "modifications": [
+        "Unedited XCUITest screenshots"
+      ],
+      "verification": "docs/evidence/T09A/validation.json",
+      "change_record": "docs/changes/2026-11-28-003.json"
     }
   ]
 }

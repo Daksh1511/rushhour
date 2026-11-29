@@ -59,8 +59,8 @@ final class QualityTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Opening weekend"].waitForExistence(timeout: 10))
     }
 
-    /// Known open T10 gate: currently reports clipped title/eyebrow text. Keep this
-    /// independent of the functional/control checks, and do not call it a passing audit.
+    /// Strict audit of the initially visible welcome screen only; full campaign
+    /// accessibility and VoiceOver coverage are separate gates.
     @MainActor func testFullTextAccessibilityAudit() throws {
         let app = launch(); room(app)
         try app.performAccessibilityAudit(for: [.contrast, .textClipped, .dynamicType])

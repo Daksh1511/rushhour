@@ -33,6 +33,7 @@ final class AppModel: ObservableObject {
     }
     @Published private(set) var loadState: LoadState = .loading
     @Published private(set) var preview: CampaignPreviewData?
+    @Published var selectedSituationID = "sta_weekend"
     @Published private(set) var selectedPlanID: String?
     @Published private(set) var selectedChoiceID: String?
     @Published var restaurantMovement = true {
@@ -68,6 +69,23 @@ final class AppModel: ObservableObject {
 
     init(source: any CampaignDataSource, engine: any RushHourEngine, store: LocalSaveStore? = nil) {
         self.source = source; self.engine = engine; self.store = store; savingEnabled = store != nil
+    }
+    var situations: [SituationInfo] { engine.getCatalog().situations }
+    var situationCategories: [EngineOption] { engine.getCatalog().challenges }
+    var situationTitle: String { situations.first { $0.id == (campaign?.setup.situationId ?? selectedSituationID) }?.title ?? "Your restaurant" }
+    var earlierMonths: [String] {
+        guard engine is any EarlierMonthRestarting, let month = campaign?.month, let index = ScriptedEngine.months.firstIndex(of: month) else { return [] }
+        return Array(ScriptedEngine.months.prefix(index))
+    }
+    static func displayMonth(_ id: String) -> String { ["oct": "October", "nov": "November", "dec": "December", "jan": "January"][id] ?? id }
+    func restartEarlierMonth(_ month: String) {
+        guard canEdit, let state = campaign, let restartable = engine as? any EarlierMonthRestarting else { return }
+        accept(restartable.restartMonth(state: state, month: month)) { restored in
+            // Completed seasons stay in History; an edited branch gets a new session identity.
+            if state.phase == "complete" { sessionID = UUID().uuidString }
+            campaign = restored; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+            show(.scenario, reset: true); saveProgress()
+        }
     }
     var monthName: String { ["oct": "October", "nov": "November", "dec": "December", "jan": "January"][campaign?.month ?? "oct"]! }
     var chapter: StoryMonth? { campaign.flatMap { SeasonStory.month($0.month) } }
@@ -107,12 +125,22 @@ final class AppModel: ObservableObject {
     func newSeason() {
         guard preview != nil, canEdit, campaign == nil || campaign?.phase == "complete" else { return }
         archiveCompletedSeason()
-        accept(engine.createCampaign(setup: ScriptedEngine.defaultSetup)) { state in
+        var setup = ScriptedEngine.defaultSetup
+        guard let choice = situations.first(where: { $0.id == selectedSituationID }) else { return }
+        setup.situationId = choice.id; setup.challenge = choice.challenge
+        accept(engine.createCampaign(setup: setup)) { state in
             sessionID = UUID().uuidString
             campaign = state; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
             show(.scenario, reset: true)
             saveProgress()
         }
+    }
+    func chooseAnotherSituation() {
+        guard canEdit, campaign?.phase == "complete" else { return }
+        archiveCompletedSeason()
+        campaign = nil; sessionID = nil; checkpoints = [:]; selectedPlanID = nil; selectedChoiceID = nil
+        restoring = true; path = []; restoring = false
+        saveProgress()
     }
     func selectPlan(_ id: String) {
         guard canEdit, path.last == .planning, campaign?.phase == "planning", ScriptedEngine.plan(for: id) != nil else { return }
@@ -251,6 +279,7 @@ final class AppModel: ObservableObject {
         campaign = nil; sessionID = nil; checkpoints = [:]; selectedPlanID = nil; selectedChoiceID = nil; path = []
         if let session = archive.session {
             campaign = try state(from: session.engineSave); sessionID = session.id
+            selectedSituationID = campaign?.setup.situationId ?? "sta_weekend"
             checkpoints = try Dictionary(uniqueKeysWithValues: session.checkpoints.map { (AppRoute(rawValue: $0.key)!, try state(from: $0.value)) })
             resumeRoute = AppRoute(rawValue: session.resumeRoute)!
             selectedPlanID = session.selectedPlanID; selectedChoiceID = session.selectedChoiceID
