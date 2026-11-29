@@ -56,3 +56,8 @@ The T11 [first-playable demo](DEMO_VIDEO.md) and its four screenshots are origin
 ## Teammate-supplied game engine
 
 The private repository includes the owner-supplied `vendor/rushhour-engine-v1.zip` and a generated JavaScript bundle. No explicit license was found in the supplied package. Its use here is based on the owner’s integration request; do not represent it as open source or redistribute it publicly without confirming rights with its author. See `vendor/README.md` for hashes and build provenance.
+
+
+## RushHour app icon
+
+`ios/RushHour/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` is a restaurant illustration generated for this project with the image-generation tool on November 29, 2026 and resized to the iOS icon dimensions. It is a new project image; it does not incorporate the Kenney model files. The project has not selected a public license for its original materials.

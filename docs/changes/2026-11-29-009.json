@@ -1,0 +1,76 @@
+{
+  "id": "2026-11-29-009",
+  "date": "2026-11-29",
+  "task": "Add iPhone app icon",
+  "goal": "Give RushHour a recognizable restaurant-themed Home Screen icon.",
+  "summary": "Generated a warm cream and red restaurant icon, placed it in an Xcode app icon catalog and preserved the owner\u2019s local signing changes.",
+  "checks": [
+    {
+      "check": "Icon asset",
+      "result": "passed",
+      "notes": "Generated image inspected; PNG is 1024\u00d71024 with no alpha channel."
+    },
+    {
+      "check": "Xcode simulator builds",
+      "result": "passed",
+      "notes": "Both local-signing and shareable project variants built successfully. Generated app Info.plist references AppIcon and the compiled icon file is present."
+    },
+    {
+      "check": "Physical iPhone icon",
+      "result": "not_run",
+      "notes": "The owner can see the icon after building and running the updated project on the phone."
+    }
+  ],
+  "outcome": "The Xcode project includes the new iPhone app icon.",
+  "next_action": "Run the app again on the desired iPhone or simulator.",
+  "files": [
+    {
+      "path": "ios/RushHour.xcodeproj/project.pbxproj",
+      "change": "Register the iOS asset catalog and set AppIcon as the app icon, preserving local signing settings.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Assets.xcassets/Contents.json",
+      "change": "Add the Xcode asset catalog metadata.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "change": "Register the universal iOS app icon.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "change": "Add the generated 1024-pixel restaurant icon, SHA-256 dd5ad58a73bcc25f3acf15b66a218280db690d3f534f149747d4a183f750c447.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record the icon\u2019s image-generation provenance.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-009.json",
+      "change": "Record the icon files and build verification.",
+      "why": "The owner requested an image for the game icon.",
+      "goal": "Show a recognizable RushHour icon on the iPhone Home Screen.",
+      "verification": "See icon and Xcode build checks.",
+      "result": "passed"
+    }
+  ]
+}
