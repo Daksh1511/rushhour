@@ -123,13 +123,22 @@ final class AppModel: ObservableObject {
         newSeason()
     }
     func newSeason() {
-        guard preview != nil, canEdit, campaign == nil || campaign?.phase == "complete" else { return }
-        archiveCompletedSeason()
+        guard campaign == nil || campaign?.phase == "complete" else { return }
+        startSituation(selectedSituationID)
+    }
+    /// Called only after the player confirms replacing an active season.
+    func changeSituation(_ id: String) {
+        guard campaign != nil else { return }
+        startSituation(id)
+    }
+    private func startSituation(_ id: String) {
+        guard preview != nil, canEdit, let choice = situations.first(where: { $0.id == id }) else { return }
         var setup = ScriptedEngine.defaultSetup
-        guard let choice = situations.first(where: { $0.id == selectedSituationID }) else { return }
         setup.situationId = choice.id; setup.challenge = choice.challenge
+        // Keep the current session and History intact if the engine rejects the new setup.
         accept(engine.createCampaign(setup: setup)) { state in
-            sessionID = UUID().uuidString
+            archiveCompletedSeason()
+            selectedSituationID = id; sessionID = UUID().uuidString
             campaign = state; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
             show(.scenario, reset: true)
             saveProgress()

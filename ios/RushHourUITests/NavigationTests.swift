@@ -86,6 +86,24 @@ final class NavigationTests: XCTestCase {
     }
 
     @MainActor
+    func testChangeSituationInSettings() {
+        let app = launch(); ready(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Opening weekend"].waitForExistence(timeout: 10))
+        app.buttons["Settings"].tap()
+        let change = app.buttons["settings-change-situation"]
+        XCTAssertTrue(change.waitForExistence(timeout: 10)); change.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        let confirm = app.buttons["Start new season"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(situation.waitForExistence(timeout: 5))
+        situation.tap(); XCTAssertTrue(confirm.waitForExistence(timeout: 5)); confirm.tap()
+        XCTAssertTrue(app.staticTexts["Unreliable main supplier"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["OCTOBER · YOUR RESTAURANT"].exists)
+    }
+
+    @MainActor
     func testSituationAndRestartEarlierMonth() {
         let app = launch(); ready(app)
         let picker = app.buttons["situation-picker"]

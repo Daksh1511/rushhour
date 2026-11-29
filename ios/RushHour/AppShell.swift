@@ -9,6 +9,7 @@ struct AppShell: View {
     @State private var selectedHistory: ArchivedSeason?
     @State private var restartMonth: String?
     @State private var showSituations = false
+    @State private var pendingSituationID: String?
     @State private var showNotices = false
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
@@ -112,7 +113,11 @@ struct AppShell: View {
                             Section(category.label) {
                                 ForEach(model.situations.filter { $0.challenge == category.id }, id: \.id) { situation in
                                     Button {
-                                        model.selectedSituationID = situation.id; showSituations = false
+                                        if model.campaign != nil && situation.id != model.campaign?.setup.situationId {
+                                            pendingSituationID = situation.id
+                                        } else {
+                                            model.selectedSituationID = situation.id; showSituations = false
+                                        }
                                     } label: {
                                         HStack { Text(situation.title); Spacer(); if model.selectedSituationID == situation.id { Image(systemName: "checkmark") } }
                                     }.accessibilityIdentifier("situation-\(situation.id)")
@@ -122,6 +127,17 @@ struct AppShell: View {
                     }.scrollContentBackground(.hidden).background(RushHourTheme.cream)
                         .tint(RushHourTheme.tomato)
                         .navigationTitle("Choose a situation").navigationBarTitleDisplayMode(.inline)
+                        .disabled(!model.canEdit)
+                        .alert("Start a new season?", isPresented: Binding(
+                            get: { pendingSituationID != nil }, set: { if !$0 { pendingSituationID = nil } })) {
+                            Button("Start new season", role: .destructive) {
+                                if let id = pendingSituationID { model.changeSituation(id) }
+                                pendingSituationID = nil; showSituations = false
+                            }
+                            Button("Cancel", role: .cancel) { pendingSituationID = nil }
+                        } message: {
+                            Text("Your current season and its unfinished choices will be replaced. Completed seasons stay in History.")
+                        }
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSituations = false } } }
                 }
             }
@@ -327,6 +343,16 @@ struct AppShell: View {
 
     private var settings: some View {
         ScreenLayout(eyebrow: "Make yourself at home", title: "A few small comforts.") {
+            if model.preview != nil {
+                StoryCard {
+                    Text("Your situation").font(.headline)
+                    Text(model.situationTitle).font(.subheadline)
+                    Button("Change situation") { showSituations = true }
+                        .frame(minHeight: 44).accessibilityIdentifier("settings-change-situation")
+                    Text(model.campaign == nil ? "Choose a situation before starting your season." : "Changing situations starts a new season after you confirm.")
+                        .font(.caption)
+                }
+            }
             StoryCard {
                 Text("Restaurant movement").font(.headline)
                 Toggle("Animate the restaurant", isOn: $model.restaurantMovement).accessibilityIdentifier("movement-toggle")
