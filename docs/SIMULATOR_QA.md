@@ -77,3 +77,7 @@ A separate audit that waited three seconds after each navigation before sampling
 ## Owner update: VoiceOver review
 
 On November 29 the owner removed the manual VoiceOver test from the T10 checklist because it was not working on their Mac, and deferred the transient History-control finding. VoiceOver compatibility remains unverified; existing app accessibility behavior and automated checks are retained. This update supersedes historical checklist references above without changing earlier test results. Other T10 checks remain open, including visual accessibility, actual offline behavior, iOS 18 and physical-device performance.
+
+## Owner-accepted T10 scope, November 29
+
+The owner reports checking true offline launch and play, large text, contrast, touch targets across remaining screens, and the system Reduce Motion setting in the simulator. These are owner-reported checks; this record has no device, OS, steps or independent test artifacts for them. The owner removed iOS 18 and physical-iPhone performance, memory and storage checks from T10. Manual VoiceOver and the intermittent blank frame were already deferred. T10 is complete under this revised scope; these decisions do not establish compatibility, frame rate, memory behavior or storage performance on physical devices or iOS 18. Prior findings and test outcomes above remain historical evidence.

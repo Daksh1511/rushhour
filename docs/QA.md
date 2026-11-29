@@ -71,8 +71,8 @@ Run `sh tools/check_persistence.sh` for the actual file store/model round trips,
 
 ## T10 simulator checkpoint
 
-See [simulator QA](SIMULATOR_QA.md) for the large-text scene-error fix, new reproducible checks and unresolved first-frame and text-audit findings. T10 is not complete.
+See [simulator QA](SIMULATOR_QA.md) for historical evidence and deferred findings. T10 is complete under the owner-approved simulator scope; offline, large text, contrast, touch targets and system Reduce Motion were confirmed by owner report, not independently reproduced. iOS 18 and physical-iPhone testing were removed from T10 and remain unverified.
 
 ## T09A expanded scope checks
 
-The scripted engine and persistence checks cover all 15 situation IDs, deterministic shared outcomes, earlier-month replay, save/relaunch and preserved completed history. iPhone simulator UI checks cover guest entry without config, grouped situation selection, restart confirmation, notice display and 3D screens. Apple/Google sign-in, account deletion, actual offline mode and physical-device performance remain open. The owner confirmed simulator email-link sign-in, restoration and sign-out; manual VoiceOver review was removed from T10 and remains unverified. See [account setup](ACCOUNT_SETUP.md), [expanded scope](EXPANDED_SCOPE.md) and [simulator QA](SIMULATOR_QA.md).
+The scripted engine and persistence checks cover all 15 situation IDs, deterministic shared outcomes, earlier-month replay, save/relaunch and preserved completed history. iPhone simulator UI checks cover guest entry without config, grouped situation selection, restart confirmation, notice display and 3D screens. Apple/Google sign-in and account deletion remain open. Offline simulator play was checked by owner report; physical-device performance was removed from T10 and remains unverified. The owner confirmed simulator email-link sign-in, restoration and sign-out; manual VoiceOver review was removed from T10 and remains unverified. See [account setup](ACCOUNT_SETUP.md), [expanded scope](EXPANDED_SCOPE.md) and [simulator QA](SIMULATOR_QA.md).

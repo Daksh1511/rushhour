@@ -17,7 +17,7 @@ Model choices below are recommendations based on official guidance checked Novem
 | T08 | Restaurant choreography and decision performance | T04, T07 | Sol, high | Sonnet 5.5 | OpenAI current tool access; escalate a specific graphics issue only |
 | T09 | Local save, resume, replay and history | T05, T07 | Sol, medium | Sonnet 5.5 | Either; require corruption and interrupted-save checks |
 | T09A | Optional Supabase sign-in, situation selection and earlier-month restart | T09, owner scope update | Sol, high | Sonnet 5.5 | Either for UI; use a security-focused review for auth and credential setup |
-| T10 | Accessibility, physical-device QA and polish | T08, T09 | Terra, high | Sonnet 5.5 | OpenAI Terra for visual/device inspection where tools support it |
+| T10 | Simulator QA and polish | T08, T09 | Terra, high | Sonnet 5.5 | OpenAI Terra for visual/device inspection where tools support it |
 | T11 | First playable handoff | T10 | Luna, medium | Haiku 5.5 | Either for evidence and documentation; no premium model needed |
 | T12 | Teammate engine integration, later | Teammate package, T11 | Sol, high | Sonnet 5.5 | Use the environment that can run both contract and iOS tests |
 | M01 | Routine small edits, change records and checkpoints | Any active task | Luna, low | Haiku 5.5 | Cheapest available; tools perform inventory and diff checks |
@@ -94,9 +94,9 @@ The owner requested 15 selectable original situations sharing the existing scrip
 
 ## T10 Validate the actual app
 
-In progress: [simulator QA and open findings](SIMULATOR_QA.md). First-frame rendering and strict text audit remain unresolved; physical-device gates remain open.
+Complete under the owner-approved scope: [simulator QA and open findings](SIMULATOR_QA.md). The owner reports checking offline launch/play, large text, contrast, touch targets and system Reduce Motion in the simulator. Earlier records include simulator navigation, recovery, large layouts and a ten-minute service session. These owner-reported checks are not independently reproduced by the agent.
 
-Test small and large portrait layouts, large text, Reduce Motion, offline launch, loading errors, repeated taps, ten-minute 3D sessions and memory after repeated scene entry/exit. The owner removed manual VoiceOver testing from T10 and deferred the transient History-control finding; do not represent VoiceOver as tested. Record hardware and build versions. Recheck the 30 FPS target with the complete scene; do not rely on the earlier small experiment. Fix defects in the smallest relevant task branches. TestFlight and App Store distribution are separate from this first playable gate.
+The owner removed manual VoiceOver, iOS 18 and physical-iPhone tests from T10 and deferred the intermittent blank first frame and transient History-control finding. Do not claim those tests passed, or that real-device FPS, memory, storage or minimum-iOS behavior were verified. TestFlight, App Store readiness and later device verification are separate from this owner-approved checkpoint.
 
 ## T11 Deliver the first playable
 
