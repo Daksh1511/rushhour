@@ -22,11 +22,19 @@ import Foundation
     let restored = try engine.deserialize(json:saved).get(); precondition(restored.state == state)
    }
    precondition(state.phase=="complete" && state.monthReviews.count==4)
-   _=try engine.getSeasonResult(state:state).get()
+   let result=try engine.getSeasonResult(state:state).get()
+   let assessment=try engine.getSeasonAssessment(state:state).get()
+   precondition(!assessment.headline.isEmpty && !assessment.missionLabel.isEmpty && !assessment.mission.criteria.isEmpty)
+   precondition(assessment.mission.criteria.allSatisfy { !$0.display.isEmpty && !$0.meaning.isEmpty && !$0.action.isEmpty && $0.met != nil })
+   guard let scoring=assessment.score else { fatalError("completed season missing scoring") }
+   precondition(scoring.displayScore == Int(result.score.total.rounded()))
+   precondition(abs(scoring.parts.reduce(0) { $0 + $1.points } - scoring.capDeduction - result.score.total) < 0.001, "score parts must explain total")
   }
   let supplier = catalog.situations.first { $0.id == "sup_unreliable" }!
   let setup = ScenarioSetup(contractVersion: "1.0.0", situationId: supplier.id, challenge: supplier.challenge, cuisineLabel: "Neighborhood food", goal: "service_quality", constraint: "staff", volatility: "steady", skin: "small_restaurant", seed: nil)
   var state = try engine.createCampaign(setup: setup).get()
+  let progress = try engine.getMissionProgress(state: state)
+  precondition(progress.daysCompleted == 0 && !progress.criteria.isEmpty)
   let brief = try engine.getBriefing(state: state)
   precondition(!brief.body.isEmpty && !brief.mission.isEmpty && !brief.startingCondition.isEmpty && !brief.watch.isEmpty)
   state = try engine.beginPlanning(state: state).get(); state = try engine.submitMonthlyPlan(state: state, plan: plan).get()

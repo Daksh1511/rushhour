@@ -234,7 +234,7 @@ struct AppShell: View {
                 subtitle: model.usesTeammateEngine ? model.situations.first(where: { $0.id == model.campaign?.setup.situationId })?.summary : model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
                     if let brief = model.briefing {
                         StoryCard {
-                            RushHourEyebrow(text: "Your mission")
+                            RushHourEyebrow(text: "Situation focus")
                             Text(brief.body).font(.subheadline)
                             Text(brief.mission).font(.headline)
                             Text(brief.startingCondition).font(.subheadline)
@@ -244,6 +244,7 @@ struct AppShell: View {
                     } else {
                         StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text(model.usesTeammateEngine ? "Your plan and decisions shape the season." : "Your plan and your response to Sam shape this month.") }
                     }
+                    missionTracker
                     previewNote
                 }
         case .forecast:
@@ -272,12 +273,14 @@ struct AppShell: View {
                                 .accessibilityIdentifier("forecast-unavailable")
                         }
                     }
+                    missionTracker
                     Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                 }
         case .planning:
             ScreenLayout(eyebrow: "\(month) · Before service", title: "Give your team a plan.",
                 action: "Open for service", actionEnabled: model.canSubmitPlan, perform: { model.open(.service) }) {
                     if model.usesTeammateEngine {
+                        missionTracker
                         monthlyPlanEditor
                     } else {
                         ForEach(model.plans, id: \.id) { plan in
@@ -311,21 +314,10 @@ struct AppShell: View {
                             .accessibilityIdentifier("decision-context")
                     }
                     ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
-                        OptionCard(title: choice.label, detail: choice.detail, selected: model.selectedChoiceID == choice.id,
-                            enabled: choice.enabled, reason: choice.disabledReason, hints: model.usesTeammateEngine ? choice.hints : []) { model.selectChoice(choice.id) }
-                            .accessibilityIdentifier("choice-\(choice.id)")
+                        ChoiceOptionCard(choice: choice, selected: model.selectedChoiceID == choice.id,
+                            preview: { model.choicePreview(for: choice.id) }) { model.selectChoice(choice.id) }
                     }
-                    if model.usesTeammateEngine, model.selectedChoice != nil {
-                        StoryCard {
-                            RushHourEyebrow(text: "Before you confirm")
-                            if let preview = model.choicePreview {
-                                Text(preview.summary).font(.subheadline).accessibilityIdentifier("decision-preview")
-                                Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
-                            } else {
-                                Text("Immediate effects are unavailable. Review the option details before confirming.").font(.subheadline)
-                            }
-                        }
-                    }
+                    Text("Tap the info button beside an option to see its details and immediate effects.").font(.caption)
                     Text(model.usesTeammateEngine ? "Service is paused while you decide." : "Service is paused. Confirming commits your reply for this month.").font(.caption)
                 }
         case .feedback:
@@ -334,11 +326,13 @@ struct AppShell: View {
                     RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: !model.usesTeammateEngine)
                     Text(model.campaign?.decisionHistory.last?.choiceLabel ?? "").font(.headline)
                     DialogueCard(text: "“\(model.campaign?.decisionHistory.last?.resultSummary ?? "")”", movement: model.restaurantMovement, identifier: "choice-response")
+                    missionTracker
                 }
         case .review:
             ScreenLayout(eyebrow: "\(month) · Monthly review", title: "One month. A little wiser.",
                 action: model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? "See season results" : "Continue to next month",
                 perform: { model.open(model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? .results : .scenario) }) {
+                    missionTracker
                     if let review = model.campaign?.monthReviews.last {
                         StoryCard { ForEach(review.explanations, id: \.id) { Text($0.summary) } }
                         StoryCard {
@@ -351,9 +345,46 @@ struct AppShell: View {
                 }
         case .results:
             if let result = model.seasonResult {
-                ScreenLayout(eyebrow: "October → January · Season complete", title: result.goalOutcome.headline,
+                ScreenLayout(eyebrow: "October → January · Season complete", title: model.seasonAssessment?.headline ?? result.goalOutcome.headline,
                     action: "Start a new season", perform: model.newSeason) {
-                        StoryCard { ForEach(result.goalOutcome.details, id: \.self) { Text($0) } }
+                        if let report = model.seasonAssessment {
+                            StoryCard {
+                                RushHourEyebrow(text: "Business and mission")
+                                Text(report.summary).font(.subheadline)
+                                Text("Older completed seasons keep their original results in History. Mission assessments here use the current game version.").font(.caption).foregroundStyle(RushHourTheme.muted)
+                                Text(report.missionLabel).font(.headline).accessibilityIdentifier("mission-result")
+                                ForEach(report.mission.criteria, id: \.id) { item in
+                                    Text(item.display).font(.subheadline)
+                                    Text(item.meaning).font(.caption).foregroundStyle(RushHourTheme.muted)
+                                    if item.met == false { Text("Next time: " + item.action).font(.caption) }
+                                }
+                                if let note = report.mission.targetNote { Text(note).font(.caption) }
+                            }
+                            if let score = report.score {
+                                StoryCard {
+                                    RushHourEyebrow(text: "How your score was calculated")
+                                    Text("Overall: \(score.displayScore) / 100").font(.headline)
+                                    ForEach(score.parts, id: \.id) { part in
+                                        Text("\(part.label): \(part.points, specifier: "%.1f") / \(part.maximumPoints, specifier: "%.0f") points")
+                                    }
+                                    if score.cashCrisisCap { Text("Cash-crisis cap reduced the score by \(score.capDeduction, specifier: "%.1f") points.") }
+                                    Text("Displayed points are rounded; totals use unrounded values.").font(.caption)
+                                }.accessibilityIdentifier("score-breakdown")
+                            }
+                            StoryCard {
+                                RushHourEyebrow(text: "What to learn")
+                                ForEach(Array(report.strengths.enumerated()), id: \.offset) { _, item in Text(item) }
+                                ForEach(Array(report.risks.enumerated()), id: \.offset) { _, item in Text(item) }
+                                ForEach(Array(report.lessons.enumerated()), id: \.offset) { _, lesson in
+                                    Text(lesson.observation).font(.subheadline.weight(.semibold))
+                                    Text(lesson.implication).font(.caption)
+                                    Text("Next season: " + lesson.nextSeason).font(.caption)
+                                }
+                                Text(report.financial.cashVsProfit).font(.caption)
+                            }
+                        } else {
+                            StoryCard { ForEach(result.goalOutcome.details, id: \.self) { Text($0) } }
+                        }
                         StoryCard {
                             Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                             Text("Final cash: $\(result.final.cash)").font(.headline).accessibilityIdentifier("final-cash")
@@ -369,6 +400,24 @@ struct AppShell: View {
                     }
             }
         case .history, .settings: EmptyView()
+        }
+    }
+
+    @ViewBuilder private var missionTracker: some View {
+        if let mission = model.missionProgress {
+            StoryCard {
+                RushHourEyebrow(text: "Your mission")
+                Text(mission.title).font(.headline)
+                Text(mission.summary).font(.subheadline)
+                ForEach(mission.criteria, id: \.id) { item in Text(item.display).font(.subheadline) }
+                if let note = mission.targetNote { Text(note).font(.caption) }
+                Text("Day \(mission.daysCompleted) of \(mission.totalDays). Progress can change as the season continues.").font(.caption)
+                DisclosureGroup("Why these targets matter") {
+                    ForEach(mission.criteria, id: \.id) { item in
+                        VStack(alignment: .leading, spacing: 4) { Text(item.meaning); Text(item.action) }.font(.caption).padding(.vertical, 4)
+                    }
+                }
+            }.accessibilityIdentifier("mission-tracker")
         }
     }
 
@@ -389,35 +438,35 @@ struct AppShell: View {
                     Stepper(value: planBinding(\.staffingHours, default: 3), in: 1...5) {
                         Text("Staffing level: \(plan.staffingHours) of 5").font(.subheadline.weight(.semibold))
                     }.accessibilityIdentifier("plan-staffing")
-                    Text("Higher levels can serve more meals but increase weekly wages. Busy-day demand can still exceed capacity.").font(.caption)
+                    InfoTip(title: "staffing", detail: "Higher levels can serve more meals but increase weekly wages. Busy-day demand can still exceed capacity.")
                     Toggle("Train the team", isOn: planBinding(\.training, default: false)).accessibilityIdentifier("plan-training")
-                    Text("Training costs $300 upfront. Its capacity and quality benefits begin after this month.").font(.caption)
+                    InfoTip(title: "training", detail: "Training costs $300 upfront. Its capacity and quality benefits begin after the training month.")
                 }
                 StoryCard {
                     Text("Inventory and suppliers").font(.headline)
                     Picker("Inventory", selection: planBinding(\.purchasing, default: "standard")) {
                         Text("Lean").tag("lean"); Text("Standard").tag("standard"); Text("Extra").tag("stock_up")
                     }.pickerStyle(.segmented).accessibilityIdentifier("plan-inventory")
-                    Text(plan.purchasing == "lean" ? "Lean targets 85% of base weekly demand: less cash tied up, but more shortage risk." : plan.purchasing == "stock_up" ? "Extra targets 135% of base weekly demand: a larger buffer, but more cash tied up and greater spoilage risk." : "Standard targets 105% of base weekly demand: a small buffer, but a rush can still exhaust stock.").font(.caption)
+                    InfoTip(title: "inventory", detail: plan.purchasing == "lean" ? "Lean targets 85% of base weekly demand: less cash tied up, but more shortage risk." : plan.purchasing == "stock_up" ? "Extra targets 135% of base weekly demand: a larger buffer, but more cash tied up and greater spoilage risk." : "Standard targets 105% of base weekly demand: a small buffer, but a rush can still exhaust stock.")
                     Toggle("Arrange backup supplier", isOn: planBinding(\.backupSupplier, default: false)).accessibilityIdentifier("plan-backup")
-                    Text("Backup reduces delivery-delay risk. It costs $250 per month and increases ingredient unit cost by 4%; once arranged, it stays active.").font(.caption)
+                    InfoTip(title: "backup supplier", detail: "Backup reduces delivery-delay risk. It costs $250 per month and increases ingredient unit cost by 4%; once arranged, it stays active.")
                 }
                 DisclosureGroup("More options: pricing, promotion and reserve", isExpanded: $showAdvancedPlan) {
                     VStack(alignment: .leading, spacing: 16) {
                         Stepper(value: planBinding(\.priceAdjustPct, default: 0), in: -10...15) {
                             Text("Menu price change: \(plan.priceAdjustPct)%")
                         }.accessibilityIdentifier("plan-price")
-                        Text("Higher prices earn more per sale but may reduce demand and reviews. Lower prices earn less per meal.").font(.caption)
+                        InfoTip(title: "pricing", detail: "Higher prices earn more per sale but may reduce demand and reviews. Lower prices earn less per meal.")
                         Picker("Promotion", selection: planBinding(\.promotion, default: "none")) {
                             Text("None").tag("none"); Text("Weekday deal").tag("weekday_deal"); Text("Loyalty stamps").tag("loyalty_stamp"); Text("Local ads").tag("local_ads")
                         }.accessibilityIdentifier("plan-promotion")
-                        Text(plan.promotion == "weekday_deal" ? "A weekday deal can attract demand but discounts weekday orders by 10%." : plan.promotion == "loyalty_stamp" ? "Loyalty stamps can build demand gradually; make sure stock and staff can keep up." : plan.promotion == "local_ads" ? "Local ads can increase awareness and demand; make sure stock and staff can keep up." : "No paid promotion is selected.").font(.caption)
+                        InfoTip(title: "promotion", detail: plan.promotion == "weekday_deal" ? "A weekday deal can attract demand but discounts weekday orders by 10%." : plan.promotion == "loyalty_stamp" ? "Loyalty stamps can build demand gradually; make sure stock and staff can keep up." : plan.promotion == "local_ads" ? "Local ads can increase awareness and demand; make sure stock and staff can keep up." : "No paid promotion is selected.")
                         if plan.promotion != "none" {
                             Stepper(value: planBinding(\.promotionBudget, default: 0), in: 0...2000, step: 100) { Text("Promotion budget: $\(plan.promotionBudget)") }.accessibilityIdentifier("plan-promotion-budget")
-                            Text("This budget is spent upfront. Modeled demand lift reaches its maximum at $1,000; more spend does not increase it.").font(.caption)
+                            InfoTip(title: "promotion budget", detail: "This budget is spent upfront. Modeled demand lift reaches its maximum at $1,000; more spend does not increase it.")
                         }
                         Stepper(value: planBinding(\.cashReserve, default: 0), in: 0...max(0, model.campaign?.metrics.cash ?? 0), step: 100) { Text("Cash reserve: $\(plan.cashReserve)") }.accessibilityIdentifier("plan-reserve")
-                        Text("The reserve limits discretionary purchases. It is not a fee and does not prevent mandatory rent or wages.").font(.caption)
+                        InfoTip(title: "cash reserve", detail: "The reserve limits discretionary purchases. It is not a fee and does not prevent mandatory rent or wages.")
                     }.padding(.top, 12)
                 }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
                 StoryCard {
@@ -434,6 +483,7 @@ struct AppShell: View {
                             Text("Week \(week.week): expected \(week.expectedMeals) meals (range \(week.lowerDemand)–\(week.upperDemand)); capacity \(week.capacityMeals). Peak: \(week.peakDay), \(week.peakLoadPct)% of capacity.")
                                 .font(.subheadline)
                         }
+                        ForEach(Array((preview.missionImplications ?? []).enumerated()), id: \.offset) { _, item in Text(item).font(.caption) }
                         ForEach(Array(preview.warnings.enumerated()), id: \.offset) { _, warning in Text(warning).font(.caption).foregroundStyle(RushHourTheme.tomato) }
                         Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
                     case .failure(let error):

@@ -448,10 +448,17 @@ extension NavigationTests {
         tapPrimary(app); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["decision-context"].waitForExistence(timeout: 15))
         let choice=app.buttons["choice-choice_0"]; reveal(choice,app)
-        XCTAssertTrue(choice.label.localizedCaseInsensitiveContains("ingredients"), choice.label)
-        choice.tap()
-        let preview=app.staticTexts["decision-preview"]; reveal(preview,app)
+        let detail=app.staticTexts["choice-detail-choice_0"]
+        let info=app.buttons["choice-info-choice_0"]
+        XCTAssertFalse(detail.exists)
+        reveal(info,app); info.tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        XCTAssertTrue(detail.label.localizedCaseInsensitiveContains("ingredients"), detail.label)
+        let preview=app.staticTexts["decision-preview-choice_0"]; reveal(preview,app)
         XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("cash"), preview.label)
+        XCTAssertFalse(app.buttons["primary-action"].isEnabled)
+        reveal(info,app); info.tap(); XCTAssertFalse(detail.exists)
+        reveal(choice,app); choice.tap(); XCTAssertFalse(detail.exists)
         tapPrimary(app)
         let receipt=app.descendants(matching: .any)["choice-response"]
         XCTAssertTrue(receipt.waitForExistence(timeout: 15))

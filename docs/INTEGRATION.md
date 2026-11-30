@@ -2,9 +2,15 @@
 
 The teammate engine planning screen edits a local `MonthlyPlan` draft and calls its read-only `guidance.previewPlan` for upfront costs, spendable cash, wages, stock, demand, capacity, warnings and assumptions. Confirmation is disabled when the engine rejects a plan or the preview is unavailable. Estimated demand bands are not guarantees. The draft is saved in the app envelope and is not committed to the engine until service starts. Legacy saves without drafts use their stored preset or a default when resuming planning. The original scripted engine retains its two authored plan choices. Historical integration notes below describe earlier milestones.
 
-# Player guidance update 1.0.1
+# Mission assessment update 1.0.2
 
-The active teammate engine is 1.0.1. It adds scenario briefings, readable decision context, option trade-offs and hints, read-only immediate previews, and observed decision receipts. The Swift adapter calls the additive guidance API without changing the frozen contract. The selected-choice preview resolves a copy and does not advance time or commit a choice. Existing 1.0.0 saves are accepted; earlier pending cards and generated reviews can retain old wording. New saves use engine version 1.0.1; downgrade to 1.0.0 is not a supported save migration. The optional expanded review guide, glossary and tutorial API are not connected yet. See `vendor/README.md` for archive provenance and reproducible checks.
+The owner-supplied 1.0.2 engine is active. Mission progress shows the current criteria, measured values and targets throughout the season. The completed-season assessment separates business performance from the mission outcome, explains each criterion and corrective action, and shows the score components and any cash-crisis cap. Plan previews include mission implications. Players open an option’s information button to see its description, hints and immediate preview; opening it does not select the option or commit the decision. Monthly planning explanations likewise open on demand.
+
+The app retains an isolated 1.0.1 scoring evaluator only for validating archived 1.0.0 and 1.0.1 results, so historical records remain unchanged even when new assessment rules differ. Current completed-season assessments use the new rules. Existing saves are checked rather than discarded. Optional comparison, replay and extended review guidance are not connected. See `vendor/README.md` for provenance.
+
+# Previous player guidance update 1.0.1
+
+The previous teammate engine was 1.0.1. It adds scenario briefings, readable decision context, option trade-offs and hints, read-only immediate previews, and observed decision receipts. The Swift adapter calls the additive guidance API without changing the frozen contract. The selected-choice preview resolves a copy and does not advance time or commit a choice. Existing 1.0.0 saves are accepted; earlier pending cards and generated reviews can retain old wording. New saves use engine version 1.0.1; downgrade to 1.0.0 is not a supported save migration. The optional expanded review guide, glossary and tutorial API are not connected yet. See `vendor/README.md` for archive provenance and reproducible checks.
 
 # Current teammate engine integration
 

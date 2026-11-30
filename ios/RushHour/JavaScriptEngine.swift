@@ -2,9 +2,9 @@ import Foundation
 import JavaScriptCore
 
 /// Isolated JavaScriptCore adapter for the teammate's pure engine. It has no native/network callbacks.
-final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
+final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding, LegacySeasonEvaluating {
     let contractVersion = "1.0.0"
-    let engineVersion = "1.0.1"
+    let engineVersion = "1.0.2"
     private let context: JSContext
     private let catalog: Catalog
     private let encoder = JSONEncoder()
@@ -23,8 +23,9 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
         function rushHourInvoke(name, encoded) {
           try {
             const guide = name.startsWith('guidance.');
-            const target = guide ? RushHourModule.guidance : RushHourModule.engine;
-            const method = guide ? name.slice('guidance.'.length) : name;
+            const legacy = name.startsWith('legacy.');
+            const target = guide ? RushHourModule.guidance : legacy ? RushHourLegacyModule.engine : RushHourModule.engine;
+            const method = guide ? name.slice('guidance.'.length) : legacy ? name.slice('legacy.'.length) : name;
             return JSON.stringify({ok:true,value:target[method](...JSON.parse(encoded))});
           }
           catch (_) { return JSON.stringify({ok:false,error:{code:'BRIDGE_ERROR',message:'Game engine request failed.'}}); }
@@ -40,6 +41,9 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
         encoder.outputFormatting = [.sortedKeys]
     }
     func getCatalog() -> Catalog { catalog }
+    func getMissionProgress(state: CampaignState) throws -> MissionProgress { try invoke("guidance.getMissionProgress", [json(state)]) }
+    func getSeasonAssessment(state: CampaignState) -> EngineResult<SeasonAssessment> { result("guidance.getSeasonAssessment") { [try json(state)] } }
+    func getLegacySeasonResult(state: CampaignState) -> EngineResult<SeasonResult> { result("legacy.getSeasonResult") { [try json(state)] } }
     func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview> { result("guidance.previewPlan") { [try json(state), try json(plan)] } }
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing { try invoke("guidance.getBriefing", [json(state)]) }
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview> { result("guidance.previewChoice") { [try json(state), choiceId] } }

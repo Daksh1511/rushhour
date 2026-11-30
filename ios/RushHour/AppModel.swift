@@ -133,6 +133,18 @@ final class AppModel: ObservableObject {
         return try? guidance.previewChoice(state: state, choiceId: id).get()
     }
     var seasonResult: SeasonResult? { campaign.flatMap { try? engine.getSeasonResult(state: $0).get() } }
+    var missionProgress: MissionProgress? {
+        guard usesTeammateEngine, let state = campaign, let guide = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guide.getMissionProgress(state: state)
+    }
+    var seasonAssessment: SeasonAssessment? {
+        guard usesTeammateEngine, let state = campaign, let guide = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guide.getSeasonAssessment(state: state).get()
+    }
+    func choicePreview(for choiceID: String) -> DecisionPreview? {
+        guard usesTeammateEngine, let state = campaign, let guide = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guide.previewChoice(state: state, choiceId: choiceID).get()
+    }
     var lockedRoute: Bool { path.last.map { [.feedback, .review, .results].contains($0) } ?? false }
 
     func load(retry: Bool = false) async {
@@ -292,13 +304,24 @@ final class AppModel: ObservableObject {
         case .failure(let failure): throw failure.code == .unsupportedVersion ? SaveProblem.unsupported : SaveProblem.invalid
         }
     }
+    /// Historical scores must be checked with the engine that created them. Version
+    /// 1.0.2 changes mission wording and high-start rating targets.
+    private func matchesArchivedResult(_ item: ArchivedSeason, state: CampaignState) -> Bool {
+        struct Header: Decodable { let engineVersion: String }
+        guard let data = item.engineSave.data(using: .utf8), let header = try? JSONDecoder().decode(Header.self, from: data) else { return false }
+        if usesTeammateEngine && ["1.0.0", "1.0.1"].contains(header.engineVersion) {
+            guard let legacy = engine as? any LegacySeasonEvaluating else { return false }
+            return (try? legacy.getLegacySeasonResult(state: state).get()) == item.result
+        }
+        return (try? engine.getSeasonResult(state: state).get()) == item.result
+    }
     private func validate(_ data: Data) throws -> LocalArchive {
         let archive = try LocalArchive.decode(data)
         guard Set(archive.history.map(\.id)).count == archive.history.count else { throw SaveProblem.invalid }
         for item in archive.history {
             guard UUID(uuidString: item.id) != nil, ISO8601DateFormatter().date(from: item.completedAt) != nil else { throw SaveProblem.invalid }
             let saved = try state(from: item.engineSave)
-            guard (try? engine.getSeasonResult(state: saved).get()) == item.result else { throw SaveProblem.invalid }
+            guard matchesArchivedResult(item, state: saved) else { throw SaveProblem.invalid }
         }
         guard let session = archive.session else { return archive }
         guard UUID(uuidString: session.id) != nil, let route = AppRoute(rawValue: session.resumeRoute),
@@ -356,7 +379,7 @@ final class AppModel: ObservableObject {
         if current.phase != "complete", archive.history.contains(where: { $0.id == session.id }) { throw SaveProblem.invalid }
         if current.phase == "complete" {
             guard let archived = archive.history.first(where: { $0.id == session.id }), try state(from: archived.engineSave) == current else { throw SaveProblem.invalid }
-            guard archive.history.contains(where: { $0.id == session.id && $0.result == (try? engine.getSeasonResult(state: current).get()) }) else { throw SaveProblem.invalid }
+            guard matchesArchivedResult(archived, state: current) else { throw SaveProblem.invalid }
         }
         return archive
     }

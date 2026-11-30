@@ -81,6 +81,69 @@ struct OptionCard: View {
     }
 }
 
+/// Discloses option details only when the player taps the info button.
+struct ChoiceOptionCard: View {
+    let choice: DecisionChoice
+    let selected: Bool
+    let preview: () -> DecisionPreview?
+    let action: () -> Void
+    @State private var expanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 8) {
+                Button(action: action) {
+                    HStack {
+                        Text(selected ? "●" : "○").accessibilityHidden(true)
+                        Text(choice.label).font(.headline).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                }.buttonStyle(.plain).disabled(!choice.enabled)
+                    .accessibilityIdentifier("choice-\(choice.id)")
+                    .accessibilityValue(selected ? "Selected" : choice.enabled ? "Not selected" : "Unavailable")
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                Button { expanded.toggle() } label: {
+                    Image(systemName: expanded ? "info.circle.fill" : "info.circle")
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
+                    .accessibilityLabel(expanded ? "Hide details for \(choice.label)" : "Show details for \(choice.label)")
+                    .accessibilityIdentifier("choice-info-\(choice.id)")
+            }
+            if let reason = choice.disabledReason, !choice.enabled { Text(reason).font(.caption).foregroundStyle(RushHourTheme.muted) }
+            if expanded {
+                Text(choice.detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                    .accessibilityIdentifier("choice-detail-\(choice.id)")
+                ForEach(Array(choice.hints.enumerated()), id: \.offset) { _, hint in Text(hint).font(.caption) }
+                if choice.enabled, let result = preview() {
+                    Text("Immediate preview").font(.caption.weight(.semibold))
+                    Text(result.summary).font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
+                    Text(result.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
+                } else if choice.enabled {
+                    Text("Immediate preview unavailable; review the description above.").font(.caption)
+                }
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
+            .background(selected ? RushHourTheme.cream : RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(selected ? RushHourTheme.tomato : RushHourTheme.line, lineWidth: selected ? 2 : 1))
+    }
+}
+
+struct InfoTip: View {
+    let title: String
+    let detail: String
+    @State private var expanded = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button { expanded.toggle() } label: {
+                Label(expanded ? "Hide \(title) details" : "About \(title)", systemImage: expanded ? "info.circle.fill" : "info.circle")
+                    .font(.caption.weight(.semibold)).frame(minHeight: 44, alignment: .leading)
+            }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
+                .accessibilityIdentifier("plan-info-\(title)")
+            if expanded { Text(detail).font(.caption).foregroundStyle(RushHourTheme.muted) }
+        }
+    }
+}
+
 struct RestaurantCard: View {
     @StateObject private var scene: RestaurantScene
     @Environment(\.scenePhase) private var phase

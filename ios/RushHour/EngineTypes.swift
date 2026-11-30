@@ -347,10 +347,65 @@ struct PlanningPreview: Decodable {
     let otherFixedCosts: Int
     let firstWeekStock: PlanningStock
     let weeks: [PlanningWeek]
+    let missionImplications: [String]?
     let warnings: [String]
     let assumptions: String
 }
+struct MissionCriterion: Decodable {
+    let id: String
+    let display: String
+    let meaning: String
+    let action: String
+    let met: Bool?
+}
+struct MissionProgress: Decodable {
+    let title: String
+    let summary: String
+    let targetNote: String?
+    let criteria: [MissionCriterion]
+    let daysCompleted: Int
+    let totalDays: Int
+}
+struct ScorePart: Decodable {
+    let id: String
+    let label: String
+    let points: Double
+    let maximumPoints: Double
+}
+struct AssessmentScore: Decodable {
+    let displayScore: Int
+    let parts: [ScorePart]
+    let capDeduction: Double
+    let cashCrisisCap: Bool
+}
+struct AssessmentFinancial: Decodable {
+    let cash: Int
+    let profit: Int
+    let cashVsProfit: String
+}
+struct AssessmentLesson: Decodable {
+    let topic: String
+    let observation: String
+    let implication: String
+    let nextSeason: String
+}
+struct SeasonAssessment: Decodable {
+    let headline: String
+    let summary: String
+    let missionLabel: String
+    let mission: MissionProgress
+    let financial: AssessmentFinancial
+    let score: AssessmentScore?
+    let strengths: [String]
+    let risks: [String]
+    let lessons: [AssessmentLesson]
+}
+protocol LegacySeasonEvaluating {
+    func getLegacySeasonResult(state: CampaignState) -> EngineResult<SeasonResult>
+}
 protocol PlayerGuidanceProviding {
+    func getMissionProgress(state: CampaignState) throws -> MissionProgress
+    func getSeasonAssessment(state: CampaignState) -> EngineResult<SeasonAssessment>
     func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview>
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview>
