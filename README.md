@@ -83,3 +83,5 @@ The native app uses Apple frameworks and the pinned Supabase Swift package; all 
 Repository: [Daksh1511/rushhour](https://github.com/Daksh1511/rushhour), private. Use `develop` for current work, `feature/<task>-<name>` for isolated features, and `experiment/<task>-<name>` for trials. `main` contains accepted checkpoints; a foundation commit does not imply a released app.
 
 No open-source license has been selected for original project code. Third-party assets retain their own licenses. Kenney license originals are preserved under `docs/licenses/`. Do not label the entire app CC0.
+
+Season and monthly screens present key figures as metric cards and labeled bars. Tap ⓘ for the supporting explanation, score details and planning assumptions.

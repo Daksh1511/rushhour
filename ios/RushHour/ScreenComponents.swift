@@ -50,6 +50,80 @@ struct StoryCard<Content: View>: View {
     }
 }
 
+/// A compact, tappable explanation that leaves the important number or status visible.
+struct VisualInfoCard<Content: View>: View {
+    let title: String
+    let symbol: String
+    let details: [String]
+    let identifier: String
+    @ViewBuilder var content: () -> Content
+    @State private var expanded = false
+
+    var body: some View {
+        StoryCard {
+            HStack(spacing: 10) {
+                Image(systemName: symbol).font(.headline).foregroundStyle(RushHourTheme.tomato)
+                    .frame(width: 34, height: 34).background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityHidden(true)
+                Text(title).font(.headline)
+                Spacer(minLength: 0)
+                Button { expanded.toggle() } label: {
+                    Image(systemName: expanded ? "info.circle.fill" : "info.circle")
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
+                    .accessibilityLabel(expanded ? "Hide details for \(title)" : "Show details for \(title)")
+                    .accessibilityIdentifier("info-\(identifier)")
+            }
+            content()
+            if expanded {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array(details.enumerated()), id: \.offset) { index, detail in
+                        Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("details-\(identifier)-\(index)")
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct MetricTile: View {
+    let title: String
+    let value: String
+    let symbol: String
+    var identifier: String = ""
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: symbol).foregroundStyle(RushHourTheme.tomato).accessibilityHidden(true)
+            Text(value).font(.system(.title3, design: .rounded, weight: .bold))
+                .minimumScaleFactor(0.7).accessibilityIdentifier(identifier)
+            Text(title).font(.caption).foregroundStyle(RushHourTheme.muted)
+        }.frame(maxWidth: .infinity, minHeight: 88, alignment: .leading).padding(12)
+            .background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+/// The bar is clamped visually, while the exact, potentially negative number is always shown.
+struct MetricBar: View {
+    let title: String
+    let value: String
+    let fraction: Double
+    var negative = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack { Text(title).font(.subheadline); Spacer(); Text(value).font(.subheadline.weight(.semibold)) }
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(RushHourTheme.line.opacity(0.55))
+                    Capsule().fill(negative ? RushHourTheme.tomato : RushHourTheme.sage)
+                        .frame(width: geometry.size.width * CGFloat(min(1, max(0, fraction))))
+                }
+            }.frame(height: 8).accessibilityHidden(true)
+        }
+    }
+}
+
 struct OptionCard: View {
     let title: String
     let detail: String
@@ -131,6 +205,7 @@ struct ChoiceOptionCard: View {
 struct InfoTip: View {
     let title: String
     let detail: String
+    var identifier: String? = nil
     @State private var expanded = false
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -138,7 +213,7 @@ struct InfoTip: View {
                 Label(expanded ? "Hide \(title) details" : "About \(title)", systemImage: expanded ? "info.circle.fill" : "info.circle")
                     .font(.caption.weight(.semibold)).frame(minHeight: 44, alignment: .leading)
             }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
-                .accessibilityIdentifier("plan-info-\(title)")
+                .accessibilityIdentifier("plan-info-\(identifier ?? title)")
             if expanded { Text(detail).font(.caption).foregroundStyle(RushHourTheme.muted) }
         }
     }

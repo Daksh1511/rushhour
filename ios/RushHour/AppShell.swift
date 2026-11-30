@@ -202,10 +202,12 @@ struct AppShell: View {
                             Text(model.usesTeammateEngine ? "Your selected situation starts a simulated season." : "For now, every situation plays the same scripted season and outcomes.").font(.caption)
                         }
                     }
-                    StoryCard {
-                        RushHourEyebrow(text: "October → January")
-                        Text("Make room for your first rush.").font(.headline)
-                        Text("Guide one small team from October to January.").font(.subheadline)
+                    VisualInfoCard(title: "Your season", symbol: "calendar", details: ["Guide one small team from October to January. Your planning and decisions shape the season."], identifier: "season-start") {
+                        HStack {
+                            MetricTile(title: "Months", value: "4", symbol: "calendar")
+                            MetricTile(title: "Restaurant", value: "1", symbol: "storefront")
+                        }
+                        Text("October  →  November  →  December  →  January").font(.caption.weight(.semibold)).foregroundStyle(RushHourTheme.muted)
                     }
                     previewNote
                 }
@@ -233,13 +235,14 @@ struct AppShell: View {
             ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.usesTeammateEngine ? model.situationTitle : (model.chapter?.title ?? "Little Table"),
                 subtitle: model.usesTeammateEngine ? model.situations.first(where: { $0.id == model.campaign?.setup.situationId })?.summary : model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
                     if let brief = model.briefing {
-                        StoryCard {
-                            RushHourEyebrow(text: "Situation focus")
-                            Text(brief.body).font(.subheadline)
+                        VisualInfoCard(title: "Situation focus", symbol: "sparkles", details: [brief.body, brief.startingCondition, "Watch: " + brief.watch.joined(separator: ", "), brief.goal], identifier: "situation") {
                             Text(brief.mission).font(.headline)
-                            Text(brief.startingCondition).font(.subheadline)
-                            Text("Watch: " + brief.watch.joined(separator: ", ")).font(.subheadline)
-                            Text(brief.goal).font(.subheadline)
+                            if let state = model.campaign {
+                                HStack {
+                                    MetricTile(title: "Available cash", value: money(state.metrics.cash), symbol: "banknote")
+                                    MetricTile(title: "Guest rating", value: String(format: "%.1f / 5", state.metrics.reviews), symbol: "star")
+                                }
+                            }
                         }.accessibilityIdentifier("scenario-briefing")
                     } else {
                         StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text(model.usesTeammateEngine ? "Your plan and decisions shape the season." : "Your plan and your response to Sam shape this month.") }
@@ -250,31 +253,20 @@ struct AppShell: View {
         case .forecast:
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
-                    StoryCard {
-                        RushHourEyebrow(text: "What to watch")
-                        if let forecast = model.forecast {
-                            ForEach(Array(forecast.knownEvents.dropFirst().enumerated()), id: \.offset) { _, event in
-                                Text(event).accessibilityIdentifier("forecast-event")
+                    if let forecast = model.forecast {
+                        VisualInfoCard(title: "What to watch", symbol: "binoculars.fill", details: Array(forecast.knownEvents.dropFirst()) + (forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks) + forecast.commitmentsDue.map { "Due this month: " + $0.title }, identifier: "forecast") {
+                            HStack {
+                                MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye")
+                                MetricTile(title: "Due this month", value: "\(forecast.commitmentsDue.count)", symbol: "calendar")
                             }
-                            if forecast.risks.isEmpty {
-                                Text("No specific risks flagged in this forecast.").accessibilityIdentifier("forecast-no-risks")
-                            } else {
-                                ForEach(Array(forecast.risks.enumerated()), id: \.offset) { _, risk in
-                                    Text(risk).accessibilityIdentifier("forecast-risk")
-                                }
-                            }
-                            ForEach(Array(forecast.commitmentsDue.enumerated()), id: \.offset) { _, commitment in
-                                Text("Due this month: \(commitment.title)")
-                            }
-                            Text("Expected demand: \(forecast.expectedLoadPct)% of current capacity.")
+                            MetricBar(title: "Expected demand / capacity", value: "\(forecast.expectedLoadPct)%", fraction: Double(forecast.expectedLoadPct) / 100, negative: forecast.expectedLoadPct > 100)
                                 .accessibilityIdentifier("forecast-capacity")
-                        } else {
-                            Text("Forecast details are unavailable. You can still make a plan.")
-                                .accessibilityIdentifier("forecast-unavailable")
+                            InfoTip(title: "forecast capacity", detail: "Expected demand is compared with the team's current capacity. Above 100% means demand may exceed what the team can serve.")
                         }
+                    } else {
+                        StoryCard { Text("Forecast details are unavailable. You can still make a plan.").accessibilityIdentifier("forecast-unavailable") }
                     }
                     missionTracker
-                    Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                 }
         case .planning:
             ScreenLayout(eyebrow: "\(month) · Before service", title: "Give your team a plan.",
@@ -334,12 +326,12 @@ struct AppShell: View {
                 perform: { model.open(model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? .results : .scenario) }) {
                     missionTracker
                     if let review = model.campaign?.monthReviews.last {
-                        StoryCard { ForEach(review.explanations, id: \.id) { Text($0.summary) } }
-                        StoryCard {
-                            Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
-                            Text("Cash: $\(review.cashEnd)").font(.headline).accessibilityIdentifier("review-cash")
-                            Text("Month profit: $\(review.profit)")
-                            Text("Guest review: \(review.reviewsEnd, specifier: "%.1f") / 5")
+                        VisualInfoCard(title: "Month at a glance", symbol: "chart.bar.fill", details: review.explanations.map(\.summary) + ["Cash is money available at the end of the month; profit compares revenue and recognized costs."], identifier: "monthly-review") {
+                            HStack {
+                                MetricTile(title: "Cash", value: money(review.cashEnd), symbol: "banknote", identifier: "review-cash")
+                                MetricTile(title: "Month profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis")
+                            }
+                            MetricBar(title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), fraction: review.reviewsEnd / 5)
                         }
                     }
                 }
@@ -348,51 +340,54 @@ struct AppShell: View {
                 ScreenLayout(eyebrow: "October → January · Season complete", title: model.seasonAssessment?.headline ?? result.goalOutcome.headline,
                     action: "Start a new season", perform: model.newSeason) {
                         if let report = model.seasonAssessment {
-                            StoryCard {
-                                RushHourEyebrow(text: "Business and mission")
-                                Text(report.summary).font(.subheadline)
-                                Text("Older completed seasons keep their original results in History. Mission assessments here use the current game version.").font(.caption).foregroundStyle(RushHourTheme.muted)
+                            VisualInfoCard(title: "Mission result", symbol: "flag.checkered", details: [report.summary, "Older completed seasons keep their original results in History. Mission assessments here use the current game version."] + (report.mission.targetNote.map { [$0] } ?? []), identifier: "mission-result") {
                                 Text(report.missionLabel).font(.headline).accessibilityIdentifier("mission-result")
                                 ForEach(report.mission.criteria, id: \.id) { item in
-                                    Text(item.display).font(.subheadline)
-                                    Text(item.meaning).font(.caption).foregroundStyle(RushHourTheme.muted)
-                                    if item.met == false { Text("Next time: " + item.action).font(.caption) }
+                                    HStack(alignment: .top, spacing: 10) {
+                                        Image(systemName: item.met == true ? "checkmark.circle.fill" : item.met == false ? "xmark.circle.fill" : "circle.dashed")
+                                            .foregroundStyle(item.met == true ? RushHourTheme.sage : RushHourTheme.tomato)
+                                            .accessibilityLabel(item.met == true ? "Met" : item.met == false ? "Not met" : "Not yet measured")
+                                        Text(item.display).font(.subheadline)
+                                    }
+                                    InfoTip(title: "this target", detail: item.meaning + " " + item.action, identifier: "mission-\(item.id)")
                                 }
-                                if let note = report.mission.targetNote { Text(note).font(.caption) }
                             }
                             if let score = report.score {
-                                StoryCard {
-                                    RushHourEyebrow(text: "How your score was calculated")
-                                    Text("Overall: \(score.displayScore) / 100").font(.headline)
-                                    ForEach(score.parts, id: \.id) { part in
-                                        Text("\(part.label): \(part.points, specifier: "%.1f") / \(part.maximumPoints, specifier: "%.0f") points")
+                                VisualInfoCard(title: "Your score", symbol: "chart.bar.xaxis", details: ["Each bar shows points earned out of the available points. Displayed points are rounded; the total uses unrounded values."] + (score.cashCrisisCap ? [String(format: "The cash-crisis cap reduced the score by %.1f points.", score.capDeduction)] : []), identifier: "score") {
+                                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                                        Text("\(score.displayScore)").font(.system(size: 44, weight: .bold, design: .rounded))
+                                        Text("/ 100").font(.headline).foregroundStyle(RushHourTheme.muted)
                                     }
-                                    if score.cashCrisisCap { Text("Cash-crisis cap reduced the score by \(score.capDeduction, specifier: "%.1f") points.") }
-                                    Text("Displayed points are rounded; totals use unrounded values.").font(.caption)
+                                    ForEach(score.parts, id: \.id) { part in
+                                        MetricBar(title: part.label, value: String(format: "%.1f / %.0f", part.points, part.maximumPoints), fraction: part.maximumPoints > 0 ? part.points / part.maximumPoints : 0)
+                                    }
+                                    if score.cashCrisisCap { Text(String(format: "Cash-crisis cap: −%.1f points", score.capDeduction)).font(.caption.weight(.semibold)).foregroundStyle(RushHourTheme.tomato) }
                                 }.accessibilityIdentifier("score-breakdown")
                             }
-                            StoryCard {
-                                RushHourEyebrow(text: "What to learn")
-                                ForEach(Array(report.strengths.enumerated()), id: \.offset) { _, item in Text(item) }
-                                ForEach(Array(report.risks.enumerated()), id: \.offset) { _, item in Text(item) }
-                                ForEach(Array(report.lessons.enumerated()), id: \.offset) { _, lesson in
-                                    Text(lesson.observation).font(.subheadline.weight(.semibold))
-                                    Text(lesson.implication).font(.caption)
-                                    Text("Next season: " + lesson.nextSeason).font(.caption)
+                            VisualInfoCard(title: "What to learn", symbol: "lightbulb.fill", details: report.strengths + report.risks + report.lessons.flatMap { [$0.observation, $0.implication, "Next season: " + $0.nextSeason] }, identifier: "lessons") {
+                                HStack {
+                                    MetricTile(title: "Strengths", value: "\(report.strengths.count)", symbol: "hand.thumbsup")
+                                    MetricTile(title: "Areas to watch", value: "\(report.risks.count)", symbol: "eye")
+                                    MetricTile(title: "Lessons", value: "\(report.lessons.count)", symbol: "lightbulb")
                                 }
-                                Text(report.financial.cashVsProfit).font(.caption)
                             }
                         } else {
-                            StoryCard { ForEach(result.goalOutcome.details, id: \.self) { Text($0) } }
+                            VisualInfoCard(title: "Mission result", symbol: "flag.checkered", details: result.goalOutcome.details, identifier: "mission-result") {
+                                Text(result.goalOutcome.headline).font(.headline)
+                                MetricBar(title: "Overall score", value: String(format: "%.0f / 100", result.score.total), fraction: result.score.total / 100)
+                            }
                         }
-                        StoryCard {
-                            Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
-                            Text("Final cash: $\(result.final.cash)").font(.headline).accessibilityIdentifier("final-cash")
-                            Text("Season profit: $\(result.final.profitSeason)")
-                            Text("Score: \(result.score.total, specifier: "%.0f") / 100")
+                        VisualInfoCard(title: "Season finances", symbol: "banknote", details: [model.seasonAssessment?.financial.cashVsProfit ?? "Cash is the money available; season profit compares revenue and recognized costs."], identifier: "finances") {
+                            HStack {
+                                MetricTile(title: "Final cash", value: money(result.final.cash), symbol: "banknote", identifier: "final-cash")
+                                MetricTile(title: "Season profit", value: money(result.final.profitSeason), symbol: "chart.line.uptrend.xyaxis")
+                            }
                         }
-                        ForEach(result.monthlyProfit, id: \.month) { item in
-                            StoryCard { Text(item.month.uppercased()).font(.headline); Text("Profit $\(item.profit) · Cash $\(item.cashEnd)") }
+                        VisualInfoCard(title: "Monthly profit", symbol: "chart.bar.fill", details: ["Each bar compares the size of that month's profit or loss with the largest absolute monthly result. Red indicates a loss. Cash is shown separately because it is different from profit."] + result.monthlyProfit.map { "\($0.month.uppercased()): profit \(money($0.profit)); cash \(money($0.cashEnd))." }, identifier: "monthly-profit") {
+                            let largest = max(1, result.monthlyProfit.map { abs(Double($0.profit)) }.max() ?? 1)
+                            ForEach(result.monthlyProfit, id: \.month) { item in
+                                MetricBar(title: item.month.uppercased(), value: money(item.profit), fraction: abs(Double(item.profit)) / largest, negative: item.profit < 0)
+                            }
                         }
                         Button("Choose another situation", action: model.chooseAnotherSituation).frame(minHeight: 44)
                         Button("Back to the restaurant", action: model.returnHome).frame(minHeight: 44)
@@ -405,20 +400,22 @@ struct AppShell: View {
 
     @ViewBuilder private var missionTracker: some View {
         if let mission = model.missionProgress {
-            StoryCard {
-                RushHourEyebrow(text: "Your mission")
+            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []) + mission.criteria.flatMap { [$0.meaning, $0.action] }, identifier: "mission-progress") {
                 Text(mission.title).font(.headline)
-                Text(mission.summary).font(.subheadline)
-                ForEach(mission.criteria, id: \.id) { item in Text(item.display).font(.subheadline) }
-                if let note = mission.targetNote { Text(note).font(.caption) }
-                Text("Day \(mission.daysCompleted) of \(mission.totalDays). Progress can change as the season continues.").font(.caption)
-                DisclosureGroup("Why these targets matter") {
-                    ForEach(mission.criteria, id: \.id) { item in
-                        VStack(alignment: .leading, spacing: 4) { Text(item.meaning); Text(item.action) }.font(.caption).padding(.vertical, 4)
+                MetricBar(title: "Season progress", value: "\(mission.daysCompleted) / \(mission.totalDays) days", fraction: mission.totalDays > 0 ? Double(mission.daysCompleted) / Double(mission.totalDays) : 0)
+                ForEach(mission.criteria, id: \.id) { item in
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: item.met == true ? "checkmark.circle" : item.met == false ? "circle" : "circle.dashed")
+                            .foregroundStyle(item.met == true ? RushHourTheme.sage : RushHourTheme.muted)
+                        Text(item.display).font(.subheadline)
                     }
                 }
             }.accessibilityIdentifier("mission-tracker")
         }
+    }
+
+    private func money(_ value: Int) -> String {
+        value < 0 ? "−$\(value.magnitude.formatted())" : "$\(value.formatted())"
     }
 
     private func planBinding<T>(_ key: WritableKeyPath<MonthlyPlan, T>, default fallback: T) -> Binding<T> {
@@ -469,31 +466,28 @@ struct AppShell: View {
                         InfoTip(title: "cash reserve", detail: "The reserve limits discretionary purchases. It is not a fee and does not prevent mandatory rent or wages.")
                     }.padding(.top, 12)
                 }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
-                StoryCard {
-                    RushHourEyebrow(text: "Plan preview")
-                    switch model.planPreview {
-                    case .success(let preview):
-                        Text("Upfront cost: $\(preview.upfrontCost) · Cash afterward: $\(preview.cashAfterUpfront)").font(.headline).accessibilityIdentifier("plan-upfront")
-                        Text("Available after reserve: $\(preview.spendableCashAfterUpfront)")
-                        Text("Estimated monthly wages: $\(preview.estimatedMonthlyWages)").accessibilityIdentifier("plan-estimated-wages")
-                        Text("Monthly rent: $\(preview.monthlyRent) · Other fixed costs: $\(preview.otherFixedCosts)")
-                        Text("Menu price: $\(preview.menuPrice, specifier: "%.2f") · Delivery delay risk: \(preview.deliveryDelayRiskPct)%")
-                        Text("First-week stock: target \(preview.firstWeekStock.targetMeals) meals; affordable purchase \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated $\(preview.firstWeekStock.estimatedPurchaseCost).")
-                        ForEach(preview.weeks, id: \.week) { week in
-                            Text("Week \(week.week): expected \(week.expectedMeals) meals (range \(week.lowerDemand)–\(week.upperDemand)); capacity \(week.capacityMeals). Peak: \(week.peakDay), \(week.peakLoadPct)% of capacity.")
-                                .font(.subheadline)
+                switch model.planPreview {
+                case .success(let preview):
+                    VisualInfoCard(title: "Plan preview", symbol: "chart.bar.xaxis", details: ["Available after reserve: \(money(preview.spendableCashAfterUpfront)).", "Monthly rent: \(money(preview.monthlyRent)); other fixed costs: \(money(preview.otherFixedCosts)).", String(format: "Menu price: $%.2f; delivery delay risk: %d%%.", preview.menuPrice, preview.deliveryDelayRiskPct), "First-week stock target: \(preview.firstWeekStock.targetMeals) meals; affordable purchase: \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated \(money(preview.firstWeekStock.estimatedPurchaseCost))."] + preview.weeks.map { "Week \($0.week): expected \($0.expectedMeals) meals (range \($0.lowerDemand)–\($0.upperDemand)); capacity \($0.capacityMeals). Peak: \($0.peakDay), \($0.peakLoadPct)% of capacity." } + (preview.missionImplications ?? []) + preview.warnings + [preview.assumptions], identifier: "plan-preview") {
+                        HStack {
+                            MetricTile(title: "Upfront cost", value: money(preview.upfrontCost), symbol: "cart", identifier: "plan-upfront")
+                            MetricTile(title: "Cash afterward", value: money(preview.cashAfterUpfront), symbol: "banknote")
                         }
-                        ForEach(Array((preview.missionImplications ?? []).enumerated()), id: \.offset) { _, item in Text(item).font(.caption) }
-                        ForEach(Array(preview.warnings.enumerated()), id: \.offset) { _, warning in Text(warning).font(.caption).foregroundStyle(RushHourTheme.tomato) }
-                        Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
-                    case .failure(let error):
-                        Text(error.message).foregroundStyle(RushHourTheme.tomato)
-                        Text("Adjust your reserve, training, supplier or promotion budget, then review the preview again.").font(.caption)
-                    case nil:
-                        Text("The preview is unavailable. Try reopening this screen.").font(.subheadline)
+                        HStack {
+                            MetricTile(title: "Monthly wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", identifier: "plan-estimated-wages")
+                            MetricTile(title: "Delivery risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox")
+                        }
+                        if !preview.warnings.isEmpty {
+                            ForEach(Array(preview.warnings.enumerated()), id: \.offset) { _, warning in
+                                Label(warning, systemImage: "exclamationmark.triangle.fill").font(.caption.weight(.semibold)).foregroundStyle(RushHourTheme.tomato)
+                            }
+                        }
                     }
+                case .failure(let error):
+                    StoryCard { Text(error.message).foregroundStyle(RushHourTheme.tomato); Text("Adjust your reserve, training, supplier or promotion budget, then review the preview again.").font(.caption) }
+                case nil:
+                    StoryCard { Text("The preview is unavailable. Try reopening this screen.").font(.subheadline) }
                 }
-                Text("These are estimates, not guaranteed outcomes. Your decisions and demand will change the actual result.").font(.caption)
             }
         }
     }
@@ -523,12 +517,12 @@ struct AppShell: View {
     private func historyDetail(_ entry: ArchivedSeason) -> some View {
         NavigationStack {
             ScreenLayout(eyebrow: "Saved season", title: entry.result.goalOutcome.headline) {
-                StoryCard {
-                    Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
-                    Text("Final cash: $\(entry.result.final.cash)").font(.headline).accessibilityIdentifier("history-final-cash")
-                    Text("Season profit: $\(entry.result.final.profitSeason)")
-                    Text("Score: \(entry.result.score.total, specifier: "%.0f") / 100")
-                    ForEach(entry.result.goalOutcome.details, id: \.self) { Text($0) }
+                VisualInfoCard(title: "Season at a glance", symbol: "chart.bar.fill", details: entry.result.goalOutcome.details, identifier: "history-result") {
+                    HStack {
+                        MetricTile(title: "Final cash", value: money(entry.result.final.cash), symbol: "banknote", identifier: "history-final-cash")
+                        MetricTile(title: "Season profit", value: money(entry.result.final.profitSeason), symbol: "chart.line.uptrend.xyaxis")
+                    }
+                    MetricBar(title: "Score", value: String(format: "%.0f / 100", entry.result.score.total), fraction: entry.result.score.total / 100)
                 }
                 ForEach(model.historyChoices(entry), id: \.eventId) { choice in
                     StoryCard { RushHourEyebrow(text: choice.month); Text(choice.choiceLabel).font(.headline); Text(choice.resultSummary) }

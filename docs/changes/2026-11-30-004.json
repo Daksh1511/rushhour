@@ -1,0 +1,105 @@
+{
+  "id": "2026-11-30-004",
+  "date": "2026-11-30",
+  "task": "Make season and monthly results visual",
+  "goal": "Make key game information easy to scan and reveal detailed explanations using info controls.",
+  "summary": "Add visual metrics, labeled bars and on-demand explanations using real engine values; retain important warnings and remove repeated value and estimate footers.",
+  "checks": [
+    {
+      "check": "Xcode simulator build",
+      "result": "passed",
+      "notes": "Built successfully for iPhone simulator."
+    },
+    {
+      "check": "Full scripted season and planning persistence",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2: complete four-month journey, info buttons, results and saved monthly draft."
+    },
+    {
+      "check": "Teammate forecast",
+      "result": "passed",
+      "notes": "iPhone 18 Pro iOS 27.2: forecast info opens with actual supplier risk and hides it before opening."
+    },
+    {
+      "check": "Teammate full-season UI assessment",
+      "result": "blocked",
+      "notes": "An attempted automated run stalled at an October decision and was stopped; the redesigned assessment was not verified end to end in that mode."
+    },
+    {
+      "check": "Campaign model",
+      "result": "passed",
+      "notes": "Four-month lifecycle and navigation checks."
+    },
+    {
+      "check": "Physical iPhone",
+      "result": "not_run",
+      "notes": "Deferred by owner."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial visual simulator checks",
+      "result": "failed",
+      "reason": "Expanded SwiftUI text identifiers were attached to a container, and the forecast test expected a single matching risk.",
+      "resolution": "Moved identifiers onto the text elements and matched the supplier risk specifically; rerunning the relevant checks."
+    },
+    {
+      "attempt": "Full teammate-engine UI season",
+      "result": "blocked",
+      "reason": "The simulator test stalled during the October decision after several minutes.",
+      "resolution": "Stopped the incomplete run; teammate-engine result screen still needs a full UI verification."
+    }
+  ],
+  "outcome": "Visual metrics and expandable explanations are implemented; a full teammate-engine UI run remains unverified.",
+  "next_action": "Run the updated Xcode project on the iPhone simulator.",
+  "files": [
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Replace lengthy opening, mission, forecast, planning preview, month review, season result and history content with visual metrics and expandable explanations; retain critical warnings and remove repeated footer lines.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Add reusable information cards, labeled metrics and bounded visual bars, with accessible info buttons.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Verify expansion, forecast, planning persistence and a complete scripted season.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Describe visual metrics and information controls.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record the updated UI and its scope.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-30-004.json",
+      "change": "Record every changed file, goals and verification.",
+      "why": "The owner requested visual game information and on-demand descriptions.",
+      "goal": "Show meaningful values clearly while keeping explanations accessible.",
+      "verification": "See checks above.",
+      "result": "passed"
+    }
+  ]
+}
