@@ -1,0 +1,73 @@
+{
+  "id": "2026-11-29-003",
+  "date": "2026-11-29",
+  "task": "Accept revised T10 scope",
+  "goal": "Reflect the owner\u2019s simulator checks and remove unwanted minimum-OS and physical-device gates.",
+  "summary": "Owner reports checking offline simulator play, large text, contrast, touch targets and system Reduce Motion; owner removed iOS 18 and physical-iPhone testing. T10 is complete under the revised scope.",
+  "checks": [
+    {
+      "check": "Offline, large text, contrast, touch targets and system Reduce Motion in simulator",
+      "result": "passed",
+      "notes": "Owner reported checking these; no independent artifacts, device or OS details were supplied."
+    },
+    {
+      "check": "iOS 18 and physical iPhone",
+      "result": "not_run",
+      "notes": "Removed from T10 by the owner; real-device performance, memory and storage are not verified."
+    },
+    {
+      "check": "Manual VoiceOver, transition and blank first frame",
+      "result": "not_run",
+      "notes": "Previously deferred or removed by owner; do not claim fixed or verified."
+    },
+    {
+      "check": "Documentation consistency",
+      "result": "passed",
+      "notes": "Reviewed revised task and historical evidence; no app or engine changes."
+    }
+  ],
+  "outcome": "T10 complete under owner-approved scope; T11 remains to be completed.",
+  "next_action": "Proceed to T11 first-playable handoff, explicitly documenting deferred checks and limitations.",
+  "files": [
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record owner-reported simulator checks, revised T10 scope and next task.",
+      "why": "Respect the owner\u2019s reported checks and requested scope.",
+      "goal": "Keep T10 completion and limitations accurately documented.",
+      "verification": "Reviewed the owner\u2019s message and project evidence.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "change": "Mark T10 complete under owner-approved simulator scope and preserve unverified device limitations.",
+      "why": "Respect the owner\u2019s reported checks and requested scope.",
+      "goal": "Keep T10 completion and limitations accurately documented.",
+      "verification": "Reviewed the owner\u2019s message and project evidence.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/QA.md",
+      "change": "Update the current T10 checkpoint and distinguish owner reports from independent evidence.",
+      "why": "Respect the owner\u2019s reported checks and requested scope.",
+      "goal": "Keep T10 completion and limitations accurately documented.",
+      "verification": "Reviewed the owner\u2019s message and project evidence.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Record the owner\u2019s checks and scope decision without rewriting historical evidence.",
+      "why": "Respect the owner\u2019s reported checks and requested scope.",
+      "goal": "Keep T10 completion and limitations accurately documented.",
+      "verification": "Reviewed the owner\u2019s message and project evidence.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-003.json",
+      "change": "Record changed files, checks, decisions and limitations.",
+      "why": "Respect the owner\u2019s reported checks and requested scope.",
+      "goal": "Keep T10 completion and limitations accurately documented.",
+      "verification": "Reviewed the owner\u2019s message and project evidence.",
+      "result": "passed"
+    }
+  ]
+}

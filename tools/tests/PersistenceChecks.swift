@@ -118,6 +118,23 @@ import Foundation
         let unavailable = folder("not-a-directory"); try Data("x".utf8).write(to: unavailable)
         model = makeModel(unavailable); await model.load(); check(model.saveIssue == .unavailable, "storage failure distinct from invalid state")
 
+        // A confirmed situation change replaces only the active season and survives relaunch.
+        let switchDir = folder("change-situation")
+        var switcher = makeModel(switchDir); await switcher.load()
+        switcher.newSeason(); await switcher.waitForSave()
+        switcher.open(.forecast); await switcher.waitForSave()
+        switcher.open(.planning); await switcher.waitForSave()
+        switcher.selectPlan("support_pickup"); await switcher.waitForSave()
+        let priorState = switcher.campaign
+        switcher.changeSituation("unknown"); await switcher.waitForSave()
+        check(switcher.campaign == priorState && switcher.selectedSituationID == "sta_weekend", "invalid situation leaves current season intact")
+        switcher.changeSituation("sup_unreliable"); await switcher.waitForSave()
+        check(switcher.saveIssue == nil && switcher.campaign?.setup.situationId == "sup_unreliable", "changed situation saved")
+        check(switcher.campaign?.month == "oct" && switcher.campaign?.decisionHistory.isEmpty == true && switcher.selectedPlanID == nil, "changed situation starts a fresh October")
+        let switchedState = switcher.campaign
+        switcher = makeModel(switchDir); await switcher.load()
+        check(switcher.saveIssue == nil && switcher.campaign == switchedState && switcher.path == [.scenario], "changed situation survives relaunch")
+
         // Rewinding a completed season keeps the archived run and creates a distinct new session.
         let completeDir = folder("completed-rewind")
         var completed = makeModel(completeDir); await completed.load(); completed.newSeason(); await completed.waitForSave()
@@ -137,11 +154,19 @@ import Foundation
         let chooseDir = folder("choose-another-situation")
         try FileManager.default.copyItem(at: completeDir, to: chooseDir)
         var chooser = makeModel(chooseDir); await chooser.load()
+        chooser.changeSituation("sta_turnover"); await chooser.waitForSave()
+        check(chooser.saveIssue == nil && chooser.campaign?.setup.situationId == "sta_turnover" && chooser.history == [archivedResult], "changing completed season keeps history")
+        chooser = makeModel(chooseDir); await chooser.load()
+        check(chooser.campaign?.setup.situationId == "sta_turnover" && chooser.history == [archivedResult], "changed completed season survives relaunch")
+        // Reload the completed fixture to retain existing choose-another coverage.
+        let chooser2Dir = folder("choose-another-situation-original")
+        try FileManager.default.copyItem(at: completeDir, to: chooser2Dir)
+        chooser = makeModel(chooser2Dir); await chooser.load()
         chooser.chooseAnotherSituation(); await chooser.waitForSave()
         check(chooser.saveIssue == nil && chooser.campaign == nil && chooser.history == [archivedResult], "choose another preserves history")
         chooser.selectedSituationID = "sta_turnover"; chooser.newSeason(); await chooser.waitForSave()
         let chosenState = chooser.campaign
-        chooser = makeModel(chooseDir); await chooser.load()
+        chooser = makeModel(chooser2Dir); await chooser.load()
         check(chooser.saveIssue == nil && chooser.campaign == chosenState && chooser.selectedSituationID == "sta_turnover", "new situation survives relaunch")
         check(chooser.history == [archivedResult], "new situation does not erase completed history")
         completed.restartEarlierMonth("dec"); await completed.waitForSave()

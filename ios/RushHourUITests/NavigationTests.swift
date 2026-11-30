@@ -44,7 +44,7 @@ final class NavigationTests: XCTestCase {
     @MainActor
     func testGuestEntryWhenSignInIsNotConfigured() {
         let app = XCUIApplication()
-        app.launchArguments = ["--memory-only", "--auth-preview"]
+        app.launchArguments = ["--memory-only", "--auth-preview", "-rushhour.game.brain", "scripted"]
         app.launch()
         XCTAssertTrue(app.staticTexts["auth-unavailable"].waitForExistence(timeout: 30))
         let guestImage = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); guestImage.name = "auth-guest-entry"; guestImage.lifetime = .keepAlways; add(guestImage)
@@ -58,7 +58,7 @@ final class NavigationTests: XCTestCase {
 
     @MainActor
     func testConfiguredEmailRejectsInvalidAddress() throws {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "--auth-preview"]; app.launch()
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "--auth-preview", "-rushhour.game.brain", "scripted"]; app.launch()
         let emailButton = app.buttons["Continue with email"]
         XCTAssertTrue(emailButton.waitForExistence(timeout: 30))
         try XCTSkipUnless(emailButton.isEnabled, "Account provider configuration is not present")
@@ -83,6 +83,24 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Open-source notices"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "MIT License")).firstMatch.exists)
         app.buttons["Done"].tap()
+    }
+
+    @MainActor
+    func testChangeSituationInSettings() {
+        let app = launch(); ready(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["Opening weekend"].waitForExistence(timeout: 10))
+        app.buttons["Settings"].tap()
+        let change = app.buttons["settings-change-situation"]
+        XCTAssertTrue(change.waitForExistence(timeout: 10)); change.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        let confirm = app.buttons["Start new season"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(situation.waitForExistence(timeout: 5))
+        situation.tap(); XCTAssertTrue(confirm.waitForExistence(timeout: 5)); confirm.tap()
+        XCTAssertTrue(app.staticTexts["Unreliable main supplier"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["OCTOBER · YOUR RESTAURANT"].exists)
     }
 
     @MainActor
@@ -124,7 +142,7 @@ final class NavigationTests: XCTestCase {
         tapPrimary(app)
         ready(app)
         app.terminate()
-        app.launchArguments = ["--fixture", "empty"]
+        app.launchArguments = ["--fixture", "empty", "-rushhour.game.brain", "scripted"]
         app.launch()
         title("The tables are waiting.", app)
         capture("empty-content", app)
@@ -262,8 +280,8 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["review-cash"].label.replacingOccurrences(of: ",", with: "").contains("5120"))
     }
 
-    @MainActor private func launch(_ arguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + arguments; app.launch(); return app
+    @MainActor private func launch(_ arguments: [String] = [], useScriptedFixture: Bool = true) -> XCUIApplication {
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + (useScriptedFixture ? ["-rushhour.game.brain", "scripted"] : []) + arguments; app.launch(); return app
     }
     @MainActor private func title(_ value: String, _ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts[value].waitForExistence(timeout: 10), value)
@@ -320,5 +338,123 @@ final class NavigationTests: XCTestCase {
         if action.exists { frames += " primary=\(action.frame) enabled=\(action.isEnabled)" }
         let data = XCTAttachment(string: frames)
         data.name = "navigation-" + name + "-frames"; data.lifetime = .keepAlways; add(data)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testTeammateEngineDefaultAndLaterChoice() {
+        let app = XCUIApplication()
+        // Simulate an installation that has not yet received the one-time default update.
+        app.launchArguments = ["--memory-only", "-rushhour.game.teammateDefaultApplied", "NO"]
+        app.launch(); ready(app); app.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["Playing with your teammate’s simulation"].waitForExistence(timeout: 15))
+        let toggle = app.buttons["switch-game-engine"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        toggle.tap(); app.buttons["Switch engine"].tap(); ready(app)
+        app.terminate(); app.launchArguments = ["--memory-only"]; app.launch(); ready(app)
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["Playing the original scripted season"].waitForExistence(timeout: 15))
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        toggle.tap(); app.buttons["Switch engine"].tap(); ready(app)
+    }
+    @MainActor
+    func testSwitchToTeammateEngineAndPlayDecision() {
+        let app = launch(useScriptedFixture: false); ready(app)
+        app.buttons["Settings"].tap()
+        let toggle = app.buttons["switch-game-engine"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        if toggle.label == "Switch to original game" {
+            toggle.tap(); app.buttons["Switch engine"].tap(); ready(app); app.buttons["Settings"].tap()
+            for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        }
+        toggle.tap()
+        XCTAssertTrue(app.buttons["Switch engine"].waitForExistence(timeout: 5)); app.buttons["Switch engine"].tap()
+        XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
+        tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-steady_floor"]; reveal(plan, app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        let choice = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice-'")).firstMatch
+        reveal(choice, app); XCTAssertTrue(choice.waitForExistence(timeout: 15)); choice.tap()
+        tapPrimary(app); title("Your decision", app)
+        tapPrimary(app)
+        XCTAssertFalse(app.alerts["We couldn’t continue"].exists)
+        app.buttons["Settings"].tap()
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10)); toggle.tap()
+        app.buttons["Switch engine"].tap()
+        XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testSimulationDecisionChangingPlanSavesAndContinues() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--save-profile", UUID().uuidString, "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        let first = app.buttons["choice-choice_0"]; reveal(first, app); first.tap(); tapPrimary(app)
+        title("Your decision", app); tapPrimary(app)
+        let cutHours = app.buttons["choice-choice_1"]; reveal(cutHours, app)
+        XCTAssertTrue(cutHours.waitForExistence(timeout: 15)); cutHours.tap(); tapPrimary(app)
+        title("Your decision", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+        tapPrimary(app); title("One month. A little wiser.", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testForecastShowsEmptyAndFlaggedRisks() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app); tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.staticTexts["forecast-no-risks"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["forecast-event"].exists)
+        XCTAssertTrue(app.staticTexts["forecast-capacity"].exists)
+        app.terminate(); app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_unreliable"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
+        tapPrimary(app); tapPrimary(app)
+        let risk = app.staticTexts["forecast-risk"]
+        XCTAssertTrue(risk.waitForExistence(timeout: 15)); XCTAssertTrue(risk.label.localizedCaseInsensitiveContains("supplier"))
+        XCTAssertFalse(app.staticTexts["forecast-no-risks"].exists)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testUpdatedEngineExplainsDecisionAndPreview() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker=app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation=app.buttons["situation-sup_unreliable"]
+        XCTAssertTrue(situation.waitForExistence(timeout: 15)); situation.tap(); tapPrimary(app)
+        XCTAssertTrue(app.descendants(matching: .any)["scenario-briefing"].waitForExistence(timeout: 15))
+        tapPrimary(app); tapPrimary(app)
+        let plan=app.buttons["plan-steady_floor"]; reveal(plan,app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.descendants(matching: .any)["decision-context"].waitForExistence(timeout: 15))
+        let choice=app.buttons["choice-choice_0"]; reveal(choice,app)
+        XCTAssertTrue(choice.label.localizedCaseInsensitiveContains("ingredients"), choice.label)
+        choice.tap()
+        let preview=app.staticTexts["decision-preview"]; reveal(preview,app)
+        XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("cash"), preview.label)
+        tapPrimary(app)
+        let receipt=app.descendants(matching: .any)["choice-response"]
+        XCTAssertTrue(receipt.waitForExistence(timeout: 15))
+        XCTAssertTrue(receipt.label.localizedCaseInsensitiveContains("cash"), receipt.label)
     }
 }

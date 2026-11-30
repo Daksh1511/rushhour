@@ -49,3 +49,18 @@ November 28 large-iPhone simulator screenshots are original app captures with pr
 ## Account SDK and dependency notices
 
 Supabase Swift 2.55.6 (MIT) and the pinned SwiftPM dependencies are recorded with revision, license and exact preserved source notices in `assets/manifests/dependencies.json` and `docs/licenses/auth/`. `ios/RushHour/ThirdPartyNotices.txt` combines those notices and is accessible in Settings. Apple AuthenticationServices provides the Apple-branded system button; it is covered by the existing Apple SDK agreement. Simulator screenshots use the previously registered Kenney CC0 art and Apple resources. No new model, animation, sound or font was added.
+
+The T11 [first-playable demo](DEMO_VIDEO.md) and its four screenshots are original simulator captures of the current app. They include the same Kenney CC0 models, original UI/story, and Apple system controls; underlying notices remain in this document and the app. The composite is not designated CC0. No new third-party media was added. Provenance and SHA-256 hashes are in `artifacts/demo/t11/metadata.json` and the asset register.
+
+
+## Teammate-supplied game engine
+
+The private repository includes the owner-supplied `vendor/rushhour-engine-v1.zip` and a generated JavaScript bundle. No explicit license was found in the supplied package. Its use here is based on the owner’s integration request; do not represent it as open source or redistribute it publicly without confirming rights with its author. See `vendor/README.md` for hashes and build provenance.
+
+
+## RushHour app icon
+
+`ios/RushHour/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` is a restaurant illustration generated for this project with the image-generation tool on November 29, 2026 and resized to the iOS icon dimensions. It is a new project image; it does not incorporate the Kenney model files. The project has not selected a public license for its original materials.
+
+
+The owner-supplied teammate engine 1.0.1 is retained in `vendor/rushhour-engine-v1.0.1.zip`; no explicit license was found in the supplied package. Confirm rights before public redistribution. The prior 1.0.0 bundle is also retained as a compatibility-test fixture.

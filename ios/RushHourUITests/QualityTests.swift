@@ -39,6 +39,34 @@ final class QualityTests: XCTestCase {
         primary(app); try audit("results")
     }
 
+    @MainActor func testSettledCampaignControlAudits() throws {
+        let app = launch(); room(app)
+        func audit(_ screen: String) throws {
+            print("T10_AUDIT " + screen)
+            // This samples settled screens; the separate transition finding remains open.
+            Thread.sleep(forTimeInterval: 3)
+            try app.performAccessibilityAudit(for: [.hitRegion, .sufficientElementDescription, .trait])
+        }
+        try audit("welcome")
+        primary(app); try audit("scenario")
+        primary(app); try audit("forecast")
+        primary(app); try audit("planning")
+        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        primary(app); room(app); try audit("service")
+        primary(app); room(app); try audit("decision")
+        let choice = app.buttons["choice-help_pickup"]; reveal(choice, app); choice.tap()
+        primary(app); room(app); try audit("feedback")
+        primary(app); try audit("review")
+        for _ in 0..<3 {
+            primary(app); primary(app); primary(app)
+            let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+            primary(app); primary(app)
+            let choice = app.buttons["choice-help_pickup"]; reveal(choice, app); choice.tap()
+            primary(app); primary(app)
+        }
+        primary(app); try audit("results")
+    }
+
     @MainActor func testRenderedFramesAndRepeatedEntry() {
         let app = launch()
         room(app); captureRoom("welcome-first-ready", app)
@@ -134,7 +162,7 @@ final class QualityTests: XCTestCase {
     }
 
     @MainActor private func launch(_ extra: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = ["--memory-only"] + extra; app.launch(); return app
+        let app = XCUIApplication(); app.launchArguments = ["--memory-only", "-rushhour.game.brain", "scripted"] + extra; app.launch(); return app
     }
     @MainActor private func room(_ app: XCUIApplication) {
         let captions = app.descendants(matching: .any).matching(identifier: "app-restaurant-caption")

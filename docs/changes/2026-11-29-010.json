@@ -1,0 +1,42 @@
+{
+  "id": "2026-11-29-010",
+  "date": "2026-11-29",
+  "task": "Show complete forecast details",
+  "goal": "Ensure the forecast always explains what to watch without inventing risks.",
+  "summary": "The engine sometimes returns no risks. Display that explicitly and show its additional known events, commitments and expected demand; distinguish an unavailable forecast.",
+  "checks": [
+    {
+      "check": "iPhone 17e simulator forecast checks",
+      "result": "passed",
+      "notes": "Verified no-risk text, an additional known event and expected demand in the default situation, and Supplier reliability risk in the unreliable-supplier situation."
+    }
+  ],
+  "outcome": "The forecast presents engine information and no longer displays an empty What to watch card.",
+  "next_action": "Run the app in Xcode and review the forecast.",
+  "files": [
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Show a clear empty-risk message, other forecast events, commitments and expected demand; handle unavailable forecasts.",
+      "why": "The owner found the forecast card empty.",
+      "goal": "Make available forecast information clear and avoid implying that missing data is safe.",
+      "verification": "See simulator forecast checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Check that forecasts display both an empty-risk message and an actual supplier risk.",
+      "why": "The owner found the forecast card empty.",
+      "goal": "Make available forecast information clear and avoid implying that missing data is safe.",
+      "verification": "See simulator forecast checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-010.json",
+      "change": "Record the forecast change and its verification.",
+      "why": "The owner found the forecast card empty.",
+      "goal": "Make available forecast information clear and avoid implying that missing data is safe.",
+      "verification": "See simulator forecast checks.",
+      "result": "passed"
+    }
+  ]
+}

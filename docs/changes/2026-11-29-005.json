@@ -1,0 +1,105 @@
+{
+  "id": "2026-11-29-005",
+  "date": "2026-11-29",
+  "task": "Change situation from Settings",
+  "goal": "Allow changing any situation during a season, with explicit confirmation before replacing unfinished progress.",
+  "summary": "Settings offers the situation catalog; confirmed changes start a new season, cancel keeps the current season and completed History remains.",
+  "checks": [
+    {
+      "check": "iPhone 17e simulator Settings flow",
+      "result": "passed",
+      "notes": "Selected another situation, cancelled, reopened confirmation, confirmed and reached the new October scenario."
+    },
+    {
+      "check": "Existing scenario/month restart",
+      "result": "passed",
+      "notes": "The existing simulator regression passed in the initial two-test run."
+    },
+    {
+      "check": "Persistence",
+      "result": "passed",
+      "notes": "365 assertions including changed situation, invalid ID, completed history and relaunch."
+    },
+    {
+      "check": "Physical device, teammate engine integration",
+      "result": "not_run",
+      "notes": "Owner supplied a separate engine after this change; integration is a separate ongoing task."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Use a confirmation dialog in the situation sheet",
+      "result": "failed",
+      "reason": "The iPhone presentation did not expose the expected Cancel control.",
+      "resolution": "Use an explicit alert; the simulator cancellation and confirmation check passed."
+    }
+  ],
+  "outcome": "Settings situation switching is implemented for the current scripted engine.",
+  "next_action": "Integrate the teammate engine separately while preserving save compatibility and the Settings flow.",
+  "files": [
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Start a selected situation atomically after confirmation, preserving completed History and old state on rejected setup.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add situation selection in Settings and an explicit confirmation before replacing an active season.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Check choosing, cancelling and confirming a situation from Settings.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/PersistenceChecks.swift",
+      "change": "Verify fresh October, invalid IDs, saved state, completed History and relaunch.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/EXPANDED_SCOPE.md",
+      "change": "Document the Settings selection and replacement behavior.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Explain situation changes in the first-playable guide.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update current functionality and working branch.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-005.json",
+      "change": "Record each file and its verification.",
+      "why": "Let the player change situations without silently discarding progress.",
+      "goal": "Provide a safe, visible Settings flow.",
+      "verification": "Simulator, isolated persistence checks or documentation review; see checks.",
+      "result": "passed"
+    }
+  ]
+}

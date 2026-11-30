@@ -40,7 +40,7 @@ struct Segment: Decodable { let name: String; let start: Double; let duration: D
         NSColor(calibratedRed: 1, green: 0.97, blue: 0.91, alpha: 1).setFill()
         parent.bounds.fill()
         let paragraph = NSMutableParagraphStyle(); paragraph.alignment = .center; paragraph.lineSpacing = 12
-        let title = NSAttributedString(string: "RUSHHOUR\nPrototype demo\n\nOne restaurant · October–January\nAuthored outcomes\nProgress is not saved after closing\n\nRecorded in the iPhone simulator", attributes: [.font: NSFont.systemFont(ofSize: 34, weight: .semibold), .foregroundColor: NSColor(calibratedRed: 0.25, green: 0.18, blue: 0.14, alpha: 1), .paragraphStyle: paragraph])
+        let title = NSAttributedString(string: "RUSHHOUR\nPrototype demo\n\nOne restaurant · October–January\nAuthored outcomes\nLocal saves · demo uses temporary data\n\nRecorded in the iPhone simulator", attributes: [.font: NSFont.systemFont(ofSize: 34, weight: .semibold), .foregroundColor: NSColor(calibratedRed: 0.25, green: 0.18, blue: 0.14, alpha: 1), .paragraphStyle: paragraph])
         title.draw(in: CGRect(x: 50, y: target.height / 2 - 270, width: target.width - 100, height: 540))
         NSGraphicsContext.restoreGraphicsState()
         closing.contents = bitmap.cgImage

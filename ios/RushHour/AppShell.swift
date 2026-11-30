@@ -4,11 +4,18 @@ struct AppShell: View {
     @StateObject private var auth = AuthManager()
     @AppStorage("rushhour.auth.choiceMade") private var authChoiceMade = false
     @State private var showAuth = false
-    @StateObject private var model = AppModel(source: AppServices.makeCampaignDataSource(), engine: AppServices.makeEngine(), store: AppServices.makeSaveStore())
+    @StateObject private var model: AppModel
+    private let switchBrain: (String) -> Void
+    @State private var showBrainSwitch = false
+    init(engine: any RushHourEngine, usesTeammateEngine: Bool, switchBrain: @escaping (String) -> Void) {
+        self.switchBrain = switchBrain
+        _model = StateObject(wrappedValue: AppModel(source: AppServices.makeCampaignDataSource(), engine: engine, store: AppServices.makeSaveStore(usesTeammateEngine: usesTeammateEngine), usesTeammateEngine: usesTeammateEngine))
+    }
     @State private var showDesignPreview = false
     @State private var selectedHistory: ArchivedSeason?
     @State private var restartMonth: String?
     @State private var showSituations = false
+    @State private var pendingSituationID: String?
     @State private var showNotices = false
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
@@ -92,6 +99,10 @@ struct AppShell: View {
                 }
                 Button("Cancel", role: .cancel) { restartMonth = nil }
             } message: { Text("Earlier months stay. Choices from this month onward will be replaced.") }
+            .alert("Switch game engine?", isPresented: $showBrainSwitch) {
+                Button("Switch engine") { switchBrain(model.usesTeammateEngine ? "scripted" : "teammate") }
+                Button("Cancel", role: .cancel) { }
+            } message: { Text("Each engine keeps its own saved season and history on this iPhone. You can switch back here at any time.") }
             .sheet(isPresented: $showAuth) {
                 AuthScreen(auth: auth) { auth.resetCode(); authChoiceMade = true; showAuth = false }
             }
@@ -107,12 +118,16 @@ struct AppShell: View {
             .sheet(isPresented: $showSituations) {
                 NavigationStack {
                     List {
-                        Text("Every situation currently plays the same scripted season and outcomes.").font(.subheadline)
+                        Text(model.usesTeammateEngine ? "Each situation starts a new simulated season." : "Every situation currently plays the same scripted season and outcomes.").font(.subheadline)
                         ForEach(model.situationCategories, id: \.id) { category in
                             Section(category.label) {
                                 ForEach(model.situations.filter { $0.challenge == category.id }, id: \.id) { situation in
                                     Button {
-                                        model.selectedSituationID = situation.id; showSituations = false
+                                        if model.campaign != nil && situation.id != model.campaign?.setup.situationId {
+                                            pendingSituationID = situation.id
+                                        } else {
+                                            model.selectedSituationID = situation.id; showSituations = false
+                                        }
                                     } label: {
                                         HStack { Text(situation.title); Spacer(); if model.selectedSituationID == situation.id { Image(systemName: "checkmark") } }
                                     }.accessibilityIdentifier("situation-\(situation.id)")
@@ -122,6 +137,17 @@ struct AppShell: View {
                     }.scrollContentBackground(.hidden).background(RushHourTheme.cream)
                         .tint(RushHourTheme.tomato)
                         .navigationTitle("Choose a situation").navigationBarTitleDisplayMode(.inline)
+                        .disabled(!model.canEdit)
+                        .alert("Start a new season?", isPresented: Binding(
+                            get: { pendingSituationID != nil }, set: { if !$0 { pendingSituationID = nil } })) {
+                            Button("Start new season", role: .destructive) {
+                                if let id = pendingSituationID { model.changeSituation(id) }
+                                pendingSituationID = nil; showSituations = false
+                            }
+                            Button("Cancel", role: .cancel) { pendingSituationID = nil }
+                        } message: {
+                            Text("Your current season and its unfinished choices will be replaced. Completed seasons stay in History.")
+                        }
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSituations = false } } }
                 }
             }
@@ -172,7 +198,7 @@ struct AppShell: View {
                                 HStack { Text(model.situationTitle); Spacer(); Text("Change") }
                                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                             }.accessibilityIdentifier("situation-picker")
-                            Text("For now, every situation plays the same scripted season and outcomes.").font(.caption)
+                            Text(model.usesTeammateEngine ? "Your selected situation starts a simulated season." : "For now, every situation plays the same scripted season and outcomes.").font(.caption)
                         }
                     }
                     StoryCard {
@@ -203,16 +229,49 @@ struct AppShell: View {
         let month = model.monthName
         switch route {
         case .scenario:
-            ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.chapter?.title ?? "Little Table",
-                subtitle: model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
-                    StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text("Your plan and your response to Sam shape this month.") }
+            ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.usesTeammateEngine ? model.situationTitle : (model.chapter?.title ?? "Little Table"),
+                subtitle: model.usesTeammateEngine ? model.situations.first(where: { $0.id == model.campaign?.setup.situationId })?.summary : model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
+                    if let brief = model.briefing {
+                        StoryCard {
+                            RushHourEyebrow(text: "Your mission")
+                            Text(brief.body).font(.subheadline)
+                            Text(brief.mission).font(.headline)
+                            Text(brief.startingCondition).font(.subheadline)
+                            Text("Watch: " + brief.watch.joined(separator: ", ")).font(.subheadline)
+                            Text(brief.goal).font(.subheadline)
+                        }.accessibilityIdentifier("scenario-briefing")
+                    } else {
+                        StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text(model.usesTeammateEngine ? "Your plan and decisions shape the season." : "Your plan and your response to Sam shape this month.") }
+                    }
                     previewNote
                 }
         case .forecast:
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
-                    StoryCard { RushHourEyebrow(text: "What to watch"); ForEach(model.forecast?.risks ?? [], id: \.self) { Text($0) } }
-                    Text(SeasonStory.prototypeLabel).font(.caption)
+                    StoryCard {
+                        RushHourEyebrow(text: "What to watch")
+                        if let forecast = model.forecast {
+                            ForEach(Array(forecast.knownEvents.dropFirst().enumerated()), id: \.offset) { _, event in
+                                Text(event).accessibilityIdentifier("forecast-event")
+                            }
+                            if forecast.risks.isEmpty {
+                                Text("No specific risks flagged in this forecast.").accessibilityIdentifier("forecast-no-risks")
+                            } else {
+                                ForEach(Array(forecast.risks.enumerated()), id: \.offset) { _, risk in
+                                    Text(risk).accessibilityIdentifier("forecast-risk")
+                                }
+                            }
+                            ForEach(Array(forecast.commitmentsDue.enumerated()), id: \.offset) { _, commitment in
+                                Text("Due this month: \(commitment.title)")
+                            }
+                            Text("Expected demand: \(forecast.expectedLoadPct)% of current capacity.")
+                                .accessibilityIdentifier("forecast-capacity")
+                        } else {
+                            Text("Forecast details are unavailable. You can still make a plan.")
+                                .accessibilityIdentifier("forecast-unavailable")
+                        }
+                    }
+                    Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                 }
         case .planning:
             ScreenLayout(eyebrow: "\(month) · Before service", title: "Give your team a plan.",
@@ -221,41 +280,56 @@ struct AppShell: View {
                         OptionCard(title: plan.title, detail: plan.detail, selected: model.selectedPlanID == plan.id) { model.selectPlan(plan.id) }
                             .accessibilityIdentifier("plan-\(plan.id)")
                     }
-                    Text("You can change your plan before confirming a reply to Sam.").font(.caption)
+                    Text(model.usesTeammateEngine ? "Confirm your plan to begin service." : "You can change your plan before confirming a reply to Sam.").font(.caption)
                 }
         case .service:
             ScreenLayout(eyebrow: "\(month) · Service", title: "The team is on the floor.",
-                action: "Hear Sam’s request", perform: { model.open(.decision) }) {
+                action: model.usesTeammateEngine ? "Continue service" : "Hear Sam’s request", perform: { model.open(.decision) }) {
                     RestaurantCard(movement: model.restaurantMovement, serving: true)
                     StoryCard { RushHourEyebrow(text: "Your focus"); Text(model.selectedPlan?.title ?? "").font(.headline); Text(model.selectedPlan?.detail ?? "") }
                 }
         case .decision:
-            ScreenLayout(eyebrow: "\(month) · Team decision", title: "Your team needs you.",
+            ScreenLayout(eyebrow: "\(month) · Team decision", title: model.usesTeammateEngine ? (model.campaign?.pendingDecision?.title ?? "A decision") : "Your team needs you.",
                 action: "Confirm reply", actionEnabled: model.selectedChoice != nil, perform: { model.open(.feedback) }) {
-                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: true)
+                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: !model.usesTeammateEngine)
                     DialogueCard(text: model.campaign?.pendingDecision?.body ?? "", movement: model.restaurantMovement)
+                    if model.usesTeammateEngine, let why = model.campaign?.pendingDecision?.whyNow, !why.isEmpty {
+                        StoryCard { RushHourEyebrow(text: "Why this matters"); Text(why).font(.subheadline) }
+                            .accessibilityIdentifier("decision-context")
+                    }
                     ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
                         OptionCard(title: choice.label, detail: choice.detail, selected: model.selectedChoiceID == choice.id,
-                            enabled: choice.enabled, reason: choice.disabledReason) { model.selectChoice(choice.id) }
+                            enabled: choice.enabled, reason: choice.disabledReason, hints: model.usesTeammateEngine ? choice.hints : []) { model.selectChoice(choice.id) }
                             .accessibilityIdentifier("choice-\(choice.id)")
                     }
-                    Text("Service is paused. Confirming commits your reply for this month.").font(.caption)
+                    if model.usesTeammateEngine, model.selectedChoice != nil {
+                        StoryCard {
+                            RushHourEyebrow(text: "Before you confirm")
+                            if let preview = model.choicePreview {
+                                Text(preview.summary).font(.subheadline).accessibilityIdentifier("decision-preview")
+                                Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
+                            } else {
+                                Text("Immediate effects are unavailable. Review the option details before confirming.").font(.subheadline)
+                            }
+                        }
+                    }
+                    Text(model.usesTeammateEngine ? "Service is paused while you decide." : "Service is paused. Confirming commits your reply for this month.").font(.caption)
                 }
         case .feedback:
-            ScreenLayout(eyebrow: "\(month) · Sam’s response", title: "A moment with your team.",
-                action: "Review the month", perform: { model.open(.review) }) {
-                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: true)
+            ScreenLayout(eyebrow: model.usesTeammateEngine ? "\(month) · Decision" : "\(month) · Sam’s response", title: model.usesTeammateEngine ? "Your decision" : "A moment with your team.",
+                action: model.usesTeammateEngine ? "Continue service" : "Review the month", perform: { model.open(.review) }) {
+                    RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: !model.usesTeammateEngine)
                     Text(model.campaign?.decisionHistory.last?.choiceLabel ?? "").font(.headline)
                     DialogueCard(text: "“\(model.campaign?.decisionHistory.last?.resultSummary ?? "")”", movement: model.restaurantMovement, identifier: "choice-response")
                 }
         case .review:
             ScreenLayout(eyebrow: "\(month) · Monthly review", title: "One month. A little wiser.",
-                action: model.campaign?.phase == "complete" ? "See season results" : "Continue to next month",
-                perform: { model.open(model.campaign?.phase == "complete" ? .results : .scenario) }) {
+                action: model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? "See season results" : "Continue to next month",
+                perform: { model.open(model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? .results : .scenario) }) {
                     if let review = model.campaign?.monthReviews.last {
                         StoryCard { ForEach(review.explanations, id: \.id) { Text($0.summary) } }
                         StoryCard {
-                            Text(SeasonStory.prototypeLabel).font(.caption)
+                            Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                             Text("Cash: $\(review.cashEnd)").font(.headline).accessibilityIdentifier("review-cash")
                             Text("Month profit: $\(review.profit)")
                             Text("Guest review: \(review.reviewsEnd, specifier: "%.1f") / 5")
@@ -268,10 +342,10 @@ struct AppShell: View {
                     action: "Start a new season", perform: model.newSeason) {
                         StoryCard { ForEach(result.goalOutcome.details, id: \.self) { Text($0) } }
                         StoryCard {
-                            Text(SeasonStory.prototypeLabel).font(.caption)
+                            Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                             Text("Final cash: $\(result.final.cash)").font(.headline).accessibilityIdentifier("final-cash")
                             Text("Season profit: $\(result.final.profitSeason)")
-                            Text("Prototype score: \(result.score.total) / 100")
+                            Text("Score: \(result.score.total, specifier: "%.0f") / 100")
                         }
                         ForEach(result.monthlyProfit, id: \.month) { item in
                             StoryCard { Text(item.month.uppercased()).font(.headline); Text("Profit $\(item.profit) · Cash $\(item.cashEnd)") }
@@ -311,10 +385,10 @@ struct AppShell: View {
         NavigationStack {
             ScreenLayout(eyebrow: "Saved season", title: entry.result.goalOutcome.headline) {
                 StoryCard {
-                    Text(SeasonStory.prototypeLabel).font(.caption)
+                    Text(model.usesTeammateEngine ? "Simulated values" : SeasonStory.prototypeLabel).font(.caption)
                     Text("Final cash: $\(entry.result.final.cash)").font(.headline).accessibilityIdentifier("history-final-cash")
                     Text("Season profit: $\(entry.result.final.profitSeason)")
-                    Text("Prototype score: \(entry.result.score.total) / 100")
+                    Text("Score: \(entry.result.score.total, specifier: "%.0f") / 100")
                     ForEach(entry.result.goalOutcome.details, id: \.self) { Text($0) }
                 }
                 ForEach(model.historyChoices(entry), id: \.eventId) { choice in
@@ -327,6 +401,23 @@ struct AppShell: View {
 
     private var settings: some View {
         ScreenLayout(eyebrow: "Make yourself at home", title: "A few small comforts.") {
+            if model.preview != nil {
+                StoryCard {
+                    Text("Your situation").font(.headline)
+                    Text(model.situationTitle).font(.subheadline)
+                    Button("Change situation") { showSituations = true }
+                        .frame(minHeight: 44).accessibilityIdentifier("settings-change-situation")
+                    Text(model.campaign == nil ? "Choose a situation before starting your season." : "Changing situations starts a new season after you confirm.")
+                        .font(.caption)
+                }
+            }
+            StoryCard {
+                Text("Game engine").font(.headline)
+                Text(model.usesTeammateEngine ? "Playing with your teammate’s simulation" : "Playing the original scripted season").font(.subheadline)
+                Button(model.usesTeammateEngine ? "Switch to original game" : "Switch to teammate’s game engine") { showBrainSwitch = true }
+                    .frame(minHeight: 44).accessibilityIdentifier("switch-game-engine")
+                Text("Each engine keeps its own saved season and history on this iPhone.").font(.caption)
+            }
             StoryCard {
                 Text("Restaurant movement").font(.headline)
                 Toggle("Animate the restaurant", isOn: $model.restaurantMovement).accessibilityIdentifier("movement-toggle")

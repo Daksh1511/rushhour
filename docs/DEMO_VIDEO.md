@@ -1,5 +1,13 @@
 # RushHour demo video
 
+## Current first-playable demo
+
+[Watch the T11 simulator demo](../artifacts/demo/t11/RushHour-first-playable.mp4). Screenshots: [welcome](../artifacts/demo/t11/welcome.png), [service](../artifacts/demo/t11/service.png), [decision](../artifacts/demo/t11/decision.png), [results](../artifacts/demo/t11/results.png). The [first-playable handoff](FIRST_PLAYABLE_HANDOFF.md) explains how to run and use the app.
+
+Recorded November 29 from the current native app at source commit `b16c8b436a1739503d19713120ab32bbe2f661e6` on an iPhone 17e simulator (iOS 27.2). A real UI test played October–January; the 74-second silent edit shows October in detail and later months briefly. It uses in-memory game data, so the recording says progress will not persist in that test; normal guest play saves locally. No external music or new art was added. The runtime Swift and bundled USDZ files matched the source checkout; checks, provenance and hashes are in [metadata](../artifacts/demo/t11/metadata.json). The room appears in sampled service and decision frames, but two sampled service frames showed no material scene pixel difference; the capture does not establish continuous animation or physical-device performance. The first attempted capture showed a blank service scene, so a second capture waited for visible viewport content; this does not resolve the owner-deferred intermittent rendering issue.
+
+## Earlier T07 demo
+
 [Watch the portrait demo](../artifacts/demo/RushHour-demo.mp4).
 
 Recorded from the real native app at commit `c1f7dc84340ccda323108bdbc2d78015e838c338`, using an iPhone 17e simulator on iOS 27.2. The video shows welcome, planning, 3D service, a decision, Sam’s response, monthly reviews and the January ending. October is shown in detail; later months are shortened into a montage. All four months were actually played through the UI, choosing pickup support and helping Sam each time. The resulting final cash is $5,480 and authored season profit is $480.

@@ -84,7 +84,7 @@ struct MonthlyPlan: Codable, Equatable, Sendable {
 
 struct Metrics: Codable, Equatable, Sendable {
     var cash: Int
-    var popularity: Int
+    var popularity: Double
     var reviews: Double
     var profitMonth: Int
     var profitSeason: Int
@@ -181,8 +181,8 @@ struct MonthReview: Codable, Equatable, Sendable {
     var profit: Int
     var cashStart: Int
     var cashEnd: Int
-    var popularityStart: Int
-    var popularityEnd: Int
+    var popularityStart: Double
+    var popularityEnd: Double
     var reviewsStart: Double
     var reviewsEnd: Double
     var explanations: [Explanation]
@@ -249,11 +249,11 @@ struct MonthlyProfit: Codable, Equatable, Sendable {
 }
 
 struct SeasonScore: Codable, Equatable, Sendable {
-    var total: Int
-    var reviews: Int
-    var profit: Int
-    var popularity: Int
-    var goal: Int
+    var total: Double
+    var reviews: Double
+    var profit: Double
+    var popularity: Double
+    var goal: Double
     var weights: ScoringWeights
     var cappedByCashCrisis: Bool
 }
@@ -303,11 +303,30 @@ struct RestoredCampaign: Codable, Equatable, Sendable {
     var history: [RunSummary]
 }
 
-enum EngineErrorCode: String, Codable { case invalidSetup = "INVALID_SETUP", invalidPlan = "INVALID_PLAN", wrongPhase = "WRONG_PHASE", unknownChoice = "UNKNOWN_CHOICE", unknownAdjustment = "UNKNOWN_ADJUSTMENT", unsupportedVersion = "UNSUPPORTED_VERSION", corruptSave = "CORRUPT_SAVE" }
+enum EngineErrorCode: String, Codable { case bridgeError = "BRIDGE_ERROR", invalidSetup = "INVALID_SETUP", invalidPlan = "INVALID_PLAN", wrongPhase = "WRONG_PHASE", unknownChoice = "UNKNOWN_CHOICE", unknownAdjustment = "UNKNOWN_ADJUSTMENT", unsupportedVersion = "UNSUPPORTED_VERSION", corruptSave = "CORRUPT_SAVE" }
 struct EngineFailure: Error, Equatable { let code: EngineErrorCode; let message: String }
 typealias EngineResult<T> = Result<T, EngineFailure>
 
 /// Optional capability; the frozen external engine contract does not yet define month rewind.
+/// Optional, read-only presentation guidance; not part of the frozen engine contract.
+struct ScenarioBriefing: Decodable {
+    let body: String
+    let startingCondition: String
+    let mission: String
+    let watch: [String]
+    let goal: String
+    let constraint: String
+    let volatility: String
+}
+struct DecisionPreview: Decodable {
+    let summary: String
+    let assumptions: String
+}
+protocol PlayerGuidanceProviding {
+    func getBriefing(state: CampaignState) throws -> ScenarioBriefing
+    func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview>
+}
+
 protocol EarlierMonthRestarting {
     func restartMonth(state: CampaignState, month: String) -> EngineResult<CampaignState>
 }
@@ -317,7 +336,7 @@ protocol RushHourEngine {
     var engineVersion: String { get }
     func getCatalog() -> Catalog
     func createCampaign(setup: ScenarioSetup) -> EngineResult<CampaignState>
-    func getForecast(state: CampaignState) -> Forecast
+    func getForecast(state: CampaignState) throws -> Forecast
     func beginPlanning(state: CampaignState) -> EngineResult<CampaignState>
     func submitMonthlyPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<CampaignState>
     func advance(state: CampaignState, until: String) -> EngineResult<AdvanceResult>

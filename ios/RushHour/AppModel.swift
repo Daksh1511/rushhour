@@ -62,25 +62,37 @@ final class AppModel: ObservableObject {
     @Published private(set) var commandError: String?
     private let engine: any RushHourEngine
     private var checkpoints: [AppRoute: CampaignState] = [:]
+    private var monthStarts: [String: CampaignState] = [:]
+    let usesTeammateEngine: Bool
     private var resumeRoute: AppRoute = .scenario
     private let source: any CampaignDataSource
     private var loading = false
     private var hasLoaded = false
 
-    init(source: any CampaignDataSource, engine: any RushHourEngine, store: LocalSaveStore? = nil) {
+    init(source: any CampaignDataSource, engine: any RushHourEngine, store: LocalSaveStore? = nil, usesTeammateEngine: Bool = false) {
+        self.usesTeammateEngine = usesTeammateEngine
         self.source = source; self.engine = engine; self.store = store; savingEnabled = store != nil
     }
     var situations: [SituationInfo] { engine.getCatalog().situations }
     var situationCategories: [EngineOption] { engine.getCatalog().challenges }
     var situationTitle: String { situations.first { $0.id == (campaign?.setup.situationId ?? selectedSituationID) }?.title ?? "Your restaurant" }
     var earlierMonths: [String] {
-        guard engine is any EarlierMonthRestarting, let month = campaign?.month, let index = ScriptedEngine.months.firstIndex(of: month) else { return [] }
+        guard let month = campaign?.month, let index = ScriptedEngine.months.firstIndex(of: month) else { return [] }
+        if usesTeammateEngine { return ScriptedEngine.months.prefix(index).filter { monthStarts[$0] != nil } }
+        guard engine is any EarlierMonthRestarting else { return [] }
         return Array(ScriptedEngine.months.prefix(index))
     }
     static func displayMonth(_ id: String) -> String { ["oct": "October", "nov": "November", "dec": "December", "jan": "January"][id] ?? id }
     func restartEarlierMonth(_ month: String) {
-        guard canEdit, let state = campaign, let restartable = engine as? any EarlierMonthRestarting else { return }
-        accept(restartable.restartMonth(state: state, month: month)) { restored in
+        guard canEdit, let state = campaign else { return }
+        let result: EngineResult<CampaignState>
+        if usesTeammateEngine, earlierMonths.contains(month), let saved = monthStarts[month] { result = .success(saved) }
+        else if let restartable = engine as? any EarlierMonthRestarting { result = restartable.restartMonth(state: state, month: month) }
+        else { return }
+        accept(result) { restored in
+            if usesTeammateEngine, let index = ScriptedEngine.months.firstIndex(of: month) {
+                monthStarts = monthStarts.filter { ScriptedEngine.months.firstIndex(of: $0.key).map { $0 <= index } ?? false }
+            }
             // Completed seasons stay in History; an edited branch gets a new session identity.
             if state.phase == "complete" { sessionID = UUID().uuidString }
             campaign = restored; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
@@ -89,10 +101,22 @@ final class AppModel: ObservableObject {
     }
     var monthName: String { ["oct": "October", "nov": "November", "dec": "December", "jan": "January"][campaign?.month ?? "oct"]! }
     var chapter: StoryMonth? { campaign.flatMap { SeasonStory.month($0.month) } }
-    var plans: [StoryPlan] { SeasonStory.plans(month: campaign?.month ?? "oct") }
+    var plans: [StoryPlan] {
+        if usesTeammateEngine { return [StoryPlan(id: "steady_floor", title: "Standard staffing", detail: "Use standard purchasing and staffing, with no promotion or training."), StoryPlan(id: "support_pickup", title: "Add staff training", detail: "Use the standard plan and include staff training.")] }
+        return SeasonStory.plans(month: campaign?.month ?? "oct")
+    }
     var selectedPlan: StoryPlan? { plans.first { $0.id == selectedPlanID } }
     var selectedChoice: DecisionChoice? { campaign?.pendingDecision?.choices.first { $0.id == selectedChoiceID } }
-    var forecast: Forecast? { campaign.map { engine.getForecast(state: $0) } }
+    var forecast: Forecast? { campaign.flatMap { try? engine.getForecast(state: $0) } }
+    var briefing: ScenarioBriefing? {
+        guard usesTeammateEngine, let state = campaign, let guidance = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guidance.getBriefing(state: state)
+    }
+    var choicePreview: DecisionPreview? {
+        guard usesTeammateEngine, let state = campaign, let id = selectedChoiceID,
+              let guidance = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guidance.previewChoice(state: state, choiceId: id).get()
+    }
     var seasonResult: SeasonResult? { campaign.flatMap { try? engine.getSeasonResult(state: $0).get() } }
     var lockedRoute: Bool { path.last.map { [.feedback, .review, .results].contains($0) } ?? false }
 
@@ -123,14 +147,24 @@ final class AppModel: ObservableObject {
         newSeason()
     }
     func newSeason() {
-        guard preview != nil, canEdit, campaign == nil || campaign?.phase == "complete" else { return }
-        archiveCompletedSeason()
+        guard campaign == nil || campaign?.phase == "complete" else { return }
+        startSituation(selectedSituationID)
+    }
+    /// Called only after the player confirms replacing an active season.
+    func changeSituation(_ id: String) {
+        guard campaign != nil else { return }
+        startSituation(id)
+    }
+    private func startSituation(_ id: String) {
+        guard preview != nil, canEdit, let choice = situations.first(where: { $0.id == id }) else { return }
         var setup = ScriptedEngine.defaultSetup
-        guard let choice = situations.first(where: { $0.id == selectedSituationID }) else { return }
         setup.situationId = choice.id; setup.challenge = choice.challenge
+        // Keep the current session and History intact if the engine rejects the new setup.
         accept(engine.createCampaign(setup: setup)) { state in
-            sessionID = UUID().uuidString
+            archiveCompletedSeason()
+            selectedSituationID = id; sessionID = UUID().uuidString
             campaign = state; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+            monthStarts = usesTeammateEngine ? [state.month: state] : [:]
             show(.scenario, reset: true)
             saveProgress()
         }
@@ -138,7 +172,7 @@ final class AppModel: ObservableObject {
     func chooseAnotherSituation() {
         guard canEdit, campaign?.phase == "complete" else { return }
         archiveCompletedSeason()
-        campaign = nil; sessionID = nil; checkpoints = [:]; selectedPlanID = nil; selectedChoiceID = nil
+        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; selectedChoiceID = nil
         restoring = true; path = []; restoring = false
         saveProgress()
     }
@@ -178,16 +212,31 @@ final class AppModel: ObservableObject {
             guard let id = selectedPlanID, let plan = ScriptedEngine.plan(for: id) else { return }
             accept(engine.submitMonthlyPlan(state: state, plan: plan)) { campaign = $0; show(route) }
         case (.service, .decision):
-            accept(engine.advance(state: state, until: "next_stop")) { campaign = $0.state; show(route) }
+            accept(engine.advance(state: state, until: "next_stop")) {
+                campaign = $0.state; selectedChoiceID = nil
+                if $0.state.phase == "month_review" { checkpoints = [:]; show(.review, reset: true) }
+                else { show(route) }
+            }
         case (.decision, .feedback):
             guard let id = selectedChoiceID, let event = state.pendingDecision?.eventId else { return }
             accept(engine.resolveChoice(state: state, eventId: event, choiceId: id)) { campaign = $0; checkpoints = [:]; show(route, reset: true) }
         case (.feedback, .review):
-            accept(engine.advance(state: state, until: "next_stop")) { campaign = $0.state; checkpoints = [:]; show(route, reset: true) }
+            accept(engine.advance(state: state, until: "next_stop")) {
+                campaign = $0.state; selectedChoiceID = nil; checkpoints = [:]
+                show($0.state.phase == "awaiting_choice" ? .decision : route, reset: true)
+            }
         case (.review, .scenario):
-            accept(engine.continueToNextMonth(state: state)) { campaign = $0; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]; show(route, reset: true) }
+            accept(engine.continueToNextMonth(state: state)) {
+                campaign = $0; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+                if usesTeammateEngine { monthStarts[$0.month] = $0 }
+                show(route, reset: true)
+            }
         case (.review, .results):
-            accept(engine.getSeasonResult(state: state)) { _ in show(route, reset: true) }
+            if state.phase == "month_review" && state.month == "jan" {
+                accept(engine.continueToNextMonth(state: state)) { completed in
+                    accept(engine.getSeasonResult(state: completed)) { _ in campaign = completed; checkpoints = [:]; show(route, reset: true) }
+                }
+            } else { accept(engine.getSeasonResult(state: state)) { _ in show(route, reset: true) } }
         default: return
         }
         if commandError == nil { saveProgress() }
@@ -209,7 +258,8 @@ final class AppModel: ObservableObject {
             session = StoredSession(id: sessionID, engineSave: try engine.serialize(state: campaign, history: [], savedAtIso: date),
                 path: path.map(\.rawValue), resumeRoute: resumeRoute.rawValue,
                 selectedPlanID: selectedPlanID, selectedChoiceID: selectedChoiceID,
-                checkpoints: try Dictionary(uniqueKeysWithValues: checkpoints.map { ($0.key.rawValue, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }))
+                checkpoints: try Dictionary(uniqueKeysWithValues: checkpoints.map { ($0.key.rawValue, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }),
+                monthStarts: usesTeammateEngine ? try Dictionary(uniqueKeysWithValues: monthStarts.map { ($0.key, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }) : nil)
         }
         return LocalArchive(session: session, history: history, restaurantMovement: restaurantMovement)
     }
@@ -233,6 +283,13 @@ final class AppModel: ObservableObject {
               ![.history, .settings].contains(route), session.path.count <= 12,
               session.path.allSatisfy({ AppRoute(rawValue: $0) != nil }) else { throw SaveProblem.invalid }
         let current = try state(from: session.engineSave)
+        if usesTeammateEngine {
+            guard let snapshots = session.monthStarts, let index = ScriptedEngine.months.firstIndex(of: current.month), Set(snapshots.keys) == Set(ScriptedEngine.months.prefix(index + 1)) else { throw SaveProblem.invalid }
+            for (month, json) in snapshots {
+                let start = try state(from: json)
+                guard start.phase == "forecast", start.month == month, start.campaignId == current.campaignId, start.runNumber == current.runNumber, start.setup == current.setup, current.decisionHistory.starts(with: start.decisionHistory), current.monthReviews.starts(with: start.monthReviews) else { throw SaveProblem.invalid }
+            }
+        }
         let phases: [AppRoute: [String]] = [.scenario: ["forecast"], .forecast: ["forecast"], .planning: ["planning"], .service: ["running"], .decision: ["awaiting_choice"], .feedback: ["running"], .review: ["month_review", "complete"], .results: ["complete"]]
         guard phases[route]?.contains(current.phase) == true else { throw SaveProblem.invalid }
         if route == .service && current.pendingDecision != nil { throw SaveProblem.invalid }
@@ -262,7 +319,12 @@ final class AppModel: ObservableObject {
               routePath.allSatisfy({ session.checkpoints[$0.rawValue] != nil }) else { throw SaveProblem.invalid }
         if let plan = session.selectedPlanID, ScriptedEngine.plan(for: plan) == nil { throw SaveProblem.invalid }
         if [.service, .decision, .feedback, .review, .results].contains(route) {
-            guard let id = session.selectedPlanID, ScriptedEngine.plan(for: id) == current.plan else { throw SaveProblem.invalid }
+            guard let id = session.selectedPlanID, let submittedPlan = ScriptedEngine.plan(for: id), let currentPlan = current.plan else { throw SaveProblem.invalid }
+            // The simulation may update the active plan after a decision. The service
+            // checkpoint is immediately after submission, before any such changes.
+            if !usesTeammateEngine || route == .service {
+                guard submittedPlan == currentPlan else { throw SaveProblem.invalid }
+            }
         }
         if route == .decision, let choice = session.selectedChoiceID,
            current.pendingDecision?.choices.contains(where: { $0.id == choice && $0.enabled }) != true { throw SaveProblem.invalid }
@@ -276,11 +338,12 @@ final class AppModel: ObservableObject {
     private func apply(_ archive: LocalArchive) throws {
         restoring = true; defer { restoring = false }
         restaurantMovement = archive.restaurantMovement; history = archive.history
-        campaign = nil; sessionID = nil; checkpoints = [:]; selectedPlanID = nil; selectedChoiceID = nil; path = []
+        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; selectedChoiceID = nil; path = []
         if let session = archive.session {
             campaign = try state(from: session.engineSave); sessionID = session.id
             selectedSituationID = campaign?.setup.situationId ?? "sta_weekend"
             checkpoints = try Dictionary(uniqueKeysWithValues: session.checkpoints.map { (AppRoute(rawValue: $0.key)!, try state(from: $0.value)) })
+            monthStarts = try Dictionary(uniqueKeysWithValues: (session.monthStarts ?? [:]).map { ($0.key, try state(from: $0.value)) })
             resumeRoute = AppRoute(rawValue: session.resumeRoute)!
             selectedPlanID = session.selectedPlanID; selectedChoiceID = session.selectedChoiceID
             path = session.path.compactMap(AppRoute.init(rawValue:))

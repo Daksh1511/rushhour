@@ -4,7 +4,7 @@ final class PersistenceTests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
     @MainActor private func launch(fixture: String? = nil, largestText: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--save-profile", UUID().uuidString]
+        app.launchArguments = ["--save-profile", UUID().uuidString, "-rushhour.game.brain", "scripted"]
         if let fixture { app.launchArguments += ["--save-fixture", fixture] }
         if largestText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
         app.launch(); return app

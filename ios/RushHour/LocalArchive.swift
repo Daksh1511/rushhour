@@ -8,6 +8,7 @@ struct StoredSession: Codable, Equatable, Sendable {
     var selectedPlanID: String?
     var selectedChoiceID: String?
     var checkpoints: [String: String]
+    var monthStarts: [String: String]? = nil
 }
 struct ArchivedSeason: Codable, Equatable, Identifiable, Sendable {
     var id: String // App session identity; identical replays are separate history entries.

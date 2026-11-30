@@ -1,0 +1,65 @@
+{
+  "id": "2026-11-29-001",
+  "date": "2026-11-29",
+  "task": "T10 small-iPhone accessibility audit",
+  "goal": "Extend the touch-area and accessibility audit through the campaign on the smaller iPhone simulator.",
+  "summary": "The initial audit flagged a small navigation control during transition. A separate settled-screen audit passed for one campaign route; the transition finding remains open.",
+  "checks": [
+    {
+      "check": "Immediate campaign touch-area audit",
+      "result": "failed",
+      "notes": "iPhone 17e iOS 27.2 flagged a small UIKit navigation control entering the opening scenario."
+    },
+    {
+      "check": "Scenario navigation after transition",
+      "result": "passed",
+      "notes": "After three seconds Back and Settings accessibility frames measured 44 by 44 and 48 by 48 points; scenario hit-area audit passed."
+    },
+    {
+      "check": "Settled campaign accessibility audit",
+      "result": "passed",
+      "notes": "One route, initial positions, touch area, sufficient element description and trait across welcome through results; 3-second delay before audits."
+    },
+    {
+      "check": "Manual VoiceOver, during-transition audit, contrast, offline, iOS 18 and physical iPhone",
+      "result": "not_run",
+      "notes": "Remain open; the initial transition finding is not resolved by waiting."
+    }
+  ],
+  "outcome": "Settled-screen accessibility audit passed for one route; transient navigation finding and broader T10/T11 checks remain open.",
+  "next_action": "Investigate the transition behavior and complete manual VoiceOver, offline, minimum-OS and physical-device checks.",
+  "files": [
+    {
+      "path": "ios/RushHourUITests/QualityTests.swift",
+      "change": "Add a repeatable settled-screen campaign audit covering touch areas, descriptions and traits.",
+      "why": "Make the simulator findings repeatable and accurately record their scope.",
+      "goal": "Advance T10 without overstating coverage.",
+      "verification": "Reviewed simulator test reports and source changes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Record the passing settled audit and remaining transition finding; correct stale email status.",
+      "why": "Make the simulator findings repeatable and accurately record their scope.",
+      "goal": "Advance T10 without overstating coverage.",
+      "verification": "Reviewed simulator test reports and source changes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/SIMULATOR_QA.md",
+      "change": "Document the initial failure, transition measurements, settled-screen pass and limitations.",
+      "why": "Make the simulator findings repeatable and accurately record their scope.",
+      "goal": "Advance T10 without overstating coverage.",
+      "verification": "Reviewed simulator test reports and source changes.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-29-001.json",
+      "change": "Record the tests and each changed file.",
+      "why": "Make the simulator findings repeatable and accurately record their scope.",
+      "goal": "Advance T10 without overstating coverage.",
+      "verification": "Reviewed simulator test reports and source changes.",
+      "result": "passed"
+    }
+  ]
+}
