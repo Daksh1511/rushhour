@@ -308,6 +308,25 @@ struct EngineFailure: Error, Equatable { let code: EngineErrorCode; let message:
 typealias EngineResult<T> = Result<T, EngineFailure>
 
 /// Optional capability; the frozen external engine contract does not yet define month rewind.
+/// Optional, read-only presentation guidance; not part of the frozen engine contract.
+struct ScenarioBriefing: Decodable {
+    let body: String
+    let startingCondition: String
+    let mission: String
+    let watch: [String]
+    let goal: String
+    let constraint: String
+    let volatility: String
+}
+struct DecisionPreview: Decodable {
+    let summary: String
+    let assumptions: String
+}
+protocol PlayerGuidanceProviding {
+    func getBriefing(state: CampaignState) throws -> ScenarioBriefing
+    func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview>
+}
+
 protocol EarlierMonthRestarting {
     func restartMonth(state: CampaignState, month: String) -> EngineResult<CampaignState>
 }

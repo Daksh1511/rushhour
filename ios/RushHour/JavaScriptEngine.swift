@@ -2,9 +2,9 @@ import Foundation
 import JavaScriptCore
 
 /// Isolated JavaScriptCore adapter for the teammate's pure engine. It has no native/network callbacks.
-final class JavaScriptEngine: RushHourEngine {
+final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
     let contractVersion = "1.0.0"
-    let engineVersion = "1.0.0"
+    let engineVersion = "1.0.1"
     private let context: JSContext
     private let catalog: Catalog
     private let encoder = JSONEncoder()
@@ -21,7 +21,12 @@ final class JavaScriptEngine: RushHourEngine {
         guard context.exception == nil else { throw BridgeIssue(message: "Game engine could not load.") }
         context.evaluateScript("""
         function rushHourInvoke(name, encoded) {
-          try { return JSON.stringify({ok:true,value:RushHourModule.engine[name](...JSON.parse(encoded))}); }
+          try {
+            const guide = name.startsWith('guidance.');
+            const target = guide ? RushHourModule.guidance : RushHourModule.engine;
+            const method = guide ? name.slice('guidance.'.length) : name;
+            return JSON.stringify({ok:true,value:target[method](...JSON.parse(encoded))});
+          }
           catch (_) { return JSON.stringify({ok:false,error:{code:'BRIDGE_ERROR',message:'Game engine request failed.'}}); }
         }
         """)
@@ -35,6 +40,8 @@ final class JavaScriptEngine: RushHourEngine {
         encoder.outputFormatting = [.sortedKeys]
     }
     func getCatalog() -> Catalog { catalog }
+    func getBriefing(state: CampaignState) throws -> ScenarioBriefing { try invoke("guidance.getBriefing", [json(state)]) }
+    func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview> { result("guidance.previewChoice") { [try json(state), choiceId] } }
     private func json<T: Encodable>(_ object: T) throws -> Any {
         try JSONSerialization.jsonObject(with: encoder.encode(object), options: [.fragmentsAllowed])
     }

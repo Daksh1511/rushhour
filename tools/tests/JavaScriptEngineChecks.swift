@@ -24,6 +24,20 @@ import Foundation
    precondition(state.phase=="complete" && state.monthReviews.count==4)
    _=try engine.getSeasonResult(state:state).get()
   }
+  let supplier = catalog.situations.first { $0.id == "sup_unreliable" }!
+  let setup = ScenarioSetup(contractVersion: "1.0.0", situationId: supplier.id, challenge: supplier.challenge, cuisineLabel: "Neighborhood food", goal: "service_quality", constraint: "staff", volatility: "steady", skin: "small_restaurant", seed: nil)
+  var state = try engine.createCampaign(setup: setup).get()
+  let brief = try engine.getBriefing(state: state)
+  precondition(!brief.body.isEmpty && !brief.mission.isEmpty && !brief.startingCondition.isEmpty && !brief.watch.isEmpty)
+  state = try engine.beginPlanning(state: state).get(); state = try engine.submitMonthlyPlan(state: state, plan: plan).get()
+  state = try engine.advance(state: state, until: "next_stop").get().state
+  guard let card = state.pendingDecision, let choice = card.choices.first(where: { $0.enabled }) else { fatalError("missing decision") }
+  precondition(!card.whyNow.isEmpty && !choice.detail.isEmpty && !choice.hints.isEmpty)
+  let original = state; let preview = try engine.previewChoice(state: state, choiceId: choice.id).get()
+  precondition(!preview.summary.isEmpty && !preview.assumptions.isEmpty && state == original)
+  let resolved = try engine.resolveChoice(state: state, eventId: card.eventId, choiceId: choice.id).get()
+  precondition(resolved.decisionHistory.last?.resultSummary == preview.summary, "preview must match actual immediate receipt")
+  print("PASS: briefing, decision context and hints, read-only preview and matching feedback")
   print("PASS: 15 JavaScriptCore adapter campaigns; \(decisionCount) decisions and per-phase save round trips")
  }
 }

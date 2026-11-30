@@ -1,0 +1,1660 @@
+"use strict";
+var RushHourModule = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // dist/src/index.js
+  var index_exports = {};
+  __export(index_exports, {
+    engine: () => engine
+  });
+
+  // dist/src/data.js
+  var b = {
+    "cash": 12e3,
+    "demand": 420,
+    "ticket": 14,
+    "cost": 0.35,
+    "capacity": 480,
+    "wages": 1625,
+    "rent": 3e3,
+    "fixed": 1e3,
+    "season": [
+      [
+        0.8,
+        0.84,
+        0.87,
+        0.89
+      ],
+      [
+        0.95,
+        1.02,
+        1.08,
+        1.15
+      ],
+      [
+        1.25,
+        1.35,
+        1.42,
+        1.38
+      ],
+      [
+        0.9,
+        0.78,
+        0.68,
+        0.64
+      ]
+    ],
+    "days": [
+      0.1,
+      0.1,
+      0.11,
+      0.12,
+      0.18,
+      0.22,
+      0.17
+    ],
+    "capacityFactors": [
+      0.7,
+      0.85,
+      1,
+      1.15,
+      1.28
+    ],
+    "wageFactors": [
+      0.72,
+      0.86,
+      1,
+      1.2,
+      1.4
+    ],
+    "sigma": [
+      0.05,
+      0.12,
+      0.22
+    ],
+    "cover": [
+      0.85,
+      1.05,
+      1.35
+    ],
+    "eventImpact": [
+      0.7,
+      1,
+      1.5
+    ],
+    "positiveShare": [
+      0.35,
+      0.4,
+      0.45
+    ],
+    "eventCosts": {
+      "emergencyStock": 600,
+      "substituteCover": 0.5,
+      "standardResponse": 250
+    },
+    "backupFee": 250,
+    "backupCostMultiplier": 1.04,
+    "trainingCost": 300,
+    "tempWeeklyWages": 250,
+    "tempDurationDays": 21,
+    "tempCapacityMultiplier": 1.15,
+    "trainingCapacityMultiplier": 1.05,
+    "overdraftFee": 100,
+    "spoilageRate": 0.08,
+    "perishableShare": 0.6,
+    "supplierDelay": [
+      0.1,
+      0.3
+    ],
+    "supplierVolatility": [
+      0.6,
+      1,
+      1.5
+    ],
+    "backupDelayMultiplier": 0.3,
+    "priceElasticity": 1.2,
+    "sensitiveElasticity": 1.8,
+    "popularityBase": 0.7,
+    "popularityMultiplier": 0.6,
+    "weekdayDealLift": 0.12,
+    "weekdayDealDiscount": 0.1,
+    "loyaltyLift": [
+      0.04,
+      0.06,
+      0.08,
+      0.1
+    ],
+    "localAdsLift": 0.1,
+    "promoFullBudget": 1e3,
+    "promoWeeklyPopularity": 2,
+    "queueLimit": 40,
+    "walkAwayShare": 0.5,
+    "baseWait": 8,
+    "waitFactor": 40,
+    "waitThreshold": 0.8,
+    "waitExponent": 1.5,
+    "fatigueCapacityFactor": 0.5,
+    "fatigueChange": 0.04,
+    "utilisationThreshold": 1.05,
+    "trainingReviewBonus": 0.1,
+    "satisfactionBase": 4.6,
+    "waitPenalty": 0.035,
+    "stockoutPenalty": 1.2,
+    "qualityPenalty": 0.8,
+    "fairPriceThreshold": 5,
+    "highPricePenalty": 0.04,
+    "discountFairness": 0.02,
+    "reviewSmoothing": 0.25,
+    "popularityReviewFactor": 4,
+    "popularityReviewNeutral": 3.5,
+    "popularityReviewScale": 1.5,
+    "popularityDecay": 1,
+    "moralePenalty": 6,
+    "moraleBonus": 3,
+    "moraleBonusUtilisation": 0.95,
+    "trustGain": 3,
+    "scoreWeights": {
+      "reviews": 0.3,
+      "profit": 0.3,
+      "popularity": 0.25,
+      "goal": 0.15
+    },
+    "goalThresholds": {
+      "reserve": 2e3,
+      "wait": 15,
+      "reviewServiceGain": 0.3,
+      "growth": 15,
+      "utilisation": 1.05,
+      "waste": 6,
+      "reviewWasteTolerance": 0.1,
+      "reviewGain": 0.5
+    },
+    "scoreProfitMargin": 0.15,
+    "scoreReviewMin": 2.5,
+    "scoreReviewMax": 4.8,
+    "scorePopularityOffset": 15,
+    "scorePopularityRange": 45,
+    "crisisScoreCap": 60
+  };
+  var situations = [
+    {
+      "id": "sup_unreliable",
+      "title": "Unreliable main supplier",
+      "summary": "supplierTrust 45; delay chance 30%",
+      "opening": "Delivery warning before the first busy weekend",
+      "challenge": "supply_inventory",
+      "keywords": [
+        "unreliable",
+        "main",
+        "supplier"
+      ],
+      "startingHighlights": [
+        "supplierTrust 45; delay chance 30%"
+      ],
+      "openingTemplateId": "supplier_delay_warning",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "sup_spoilage",
+      "title": "Spoilage after a big stock-up",
+      "summary": "$3,500 extra aging stock; cash -$2,500",
+      "opening": "Stock is ageing; sell, discount or hold?",
+      "challenge": "supply_inventory",
+      "keywords": [
+        "spoilage",
+        "after",
+        "a",
+        "big",
+        "stock-up"
+      ],
+      "startingHighlights": [
+        "$3,500 extra aging stock; cash -$2,500"
+      ],
+      "openingTemplateId": "spoilage_risk",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "sup_single",
+      "title": "Single supplier, no backup",
+      "summary": "backup unavailable until month 2 unless bought",
+      "opening": "Supplier raises prices with short notice",
+      "challenge": "supply_inventory",
+      "keywords": [
+        "single",
+        "supplier,",
+        "no",
+        "backup"
+      ],
+      "startingHighlights": [
+        "backup unavailable until month 2 unless bought"
+      ],
+      "openingTemplateId": "supplier_price_hike",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "pro_quiet_weekdays",
+      "title": "Quiet weekdays",
+      "summary": "Mon to Thu demand x0.75; staff idle",
+      "opening": "Offer to test a weekday deal",
+      "challenge": "promotion_demand",
+      "keywords": [
+        "quiet",
+        "weekdays"
+      ],
+      "startingHighlights": [
+        "Mon to Thu demand x0.75; staff idle"
+      ],
+      "openingTemplateId": "weekday_slump",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "pro_discount_habit",
+      "title": "Discount dependence",
+      "summary": "popularity 60; margin thin; promoMult sensitive",
+      "opening": "Regulars only come on deal days",
+      "challenge": "promotion_demand",
+      "keywords": [
+        "discount",
+        "dependence"
+      ],
+      "startingHighlights": [
+        "popularity 60; margin thin; promoMult sensitive"
+      ],
+      "openingTemplateId": "discount_regret",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "pro_unknown",
+      "title": "Great food, few people know",
+      "summary": "popularity 25; reviews 4.5",
+      "opening": "A local blogger wants a visit",
+      "challenge": "promotion_demand",
+      "keywords": [
+        "great",
+        "food,",
+        "few",
+        "people",
+        "know"
+      ],
+      "startingHighlights": [
+        "popularity 25; reviews 4.5"
+      ],
+      "openingTemplateId": "viral_local_mention",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "sta_peak_slow",
+      "title": "Peak-hour slowdown",
+      "summary": "capacity -10%; utilisation near 1.0 in weekends",
+      "opening": "Friday queue passes 30 minutes",
+      "challenge": "staffing_capacity",
+      "keywords": [
+        "peak-hour",
+        "slowdown"
+      ],
+      "startingHighlights": [
+        "capacity -10%; utilisation near 1.0 in weekends"
+      ],
+      "openingTemplateId": "promo_success_overload",
+      "openingDay": 5,
+      "openingChoices": []
+    },
+    {
+      "id": "sta_turnover",
+      "title": "High staff turnover",
+      "summary": "morale 40; wage +5%",
+      "opening": "Two staff hand in notice",
+      "challenge": "staffing_capacity",
+      "keywords": [
+        "high",
+        "staff",
+        "turnover"
+      ],
+      "startingHighlights": [
+        "morale 40; wage +5%"
+      ],
+      "openingTemplateId": "staff_absence",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "sta_weekend",
+      "title": "Weekend chaos",
+      "summary": "day weights shift +20% to Fri to Sun",
+      "opening": "Saturday booking collides with a staff gap",
+      "challenge": "staffing_capacity",
+      "keywords": [
+        "weekend",
+        "chaos"
+      ],
+      "startingHighlights": [
+        "day weights shift +20% to Fri to Sun"
+      ],
+      "openingTemplateId": "group_booking_walkin",
+      "openingDay": 6,
+      "openingChoices": []
+    },
+    {
+      "id": "pri_cost_rise",
+      "title": "Ingredient costs rising",
+      "summary": "ingredient cost 39%; elasticity 1.2",
+      "opening": "Supplier notice of another increase",
+      "challenge": "pricing_profit",
+      "keywords": [
+        "ingredient",
+        "costs",
+        "rising"
+      ],
+      "startingHighlights": [
+        "ingredient cost 39%; elasticity 1.2"
+      ],
+      "openingTemplateId": "cost_rise_notice",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "pri_underpriced",
+      "title": "Underpriced best-seller",
+      "summary": "best-seller 30% of orders at margin 45% of normal",
+      "opening": "Regulars love the dish; raise its price?",
+      "challenge": "pricing_profit",
+      "keywords": [
+        "underpriced",
+        "best-seller"
+      ],
+      "startingHighlights": [
+        "best-seller 30% of orders at margin 45% of normal"
+      ],
+      "openingTemplateId": "price_complaint",
+      "openingDay": 3,
+      "openingChoices": [
+        "Raise best-seller price",
+        "Keep price",
+        "Reduce portion"
+      ]
+    },
+    {
+      "id": "pri_sensitive",
+      "title": "Price-sensitive neighbourhood",
+      "summary": "elasticity 1.8; reviews 4.2",
+      "opening": "Neighbouring spot cuts prices",
+      "challenge": "pricing_profit",
+      "keywords": [
+        "price-sensitive",
+        "neighbourhood"
+      ],
+      "startingHighlights": [
+        "elasticity 1.8; reviews 4.2"
+      ],
+      "openingTemplateId": "rival_promo",
+      "openingDay": 3,
+      "openingChoices": []
+    },
+    {
+      "id": "exp_slow_service",
+      "title": "Good food, slow service",
+      "summary": "reviews 3.7 mostly from waits; capacity -5%",
+      "opening": "A review mentions a 40-minute wait",
+      "challenge": "experience_reputation",
+      "keywords": [
+        "good",
+        "food,",
+        "slow",
+        "service"
+      ],
+      "startingHighlights": [
+        "reviews 3.7 mostly from waits; capacity -5%"
+      ],
+      "openingTemplateId": "review_blowup",
+      "openingDay": 3,
+      "openingChoices": [
+        "Adjust staffing",
+        "Simplify menu",
+        "Apologize"
+      ]
+    },
+    {
+      "id": "exp_inconsistent",
+      "title": "Inconsistent quality",
+      "summary": "qualityIssueShare 12% until training",
+      "opening": "A dish comes out wrong for a regular",
+      "challenge": "experience_reputation",
+      "keywords": [
+        "inconsistent",
+        "quality"
+      ],
+      "startingHighlights": [
+        "qualityIssueShare 12% until training"
+      ],
+      "openingTemplateId": "review_blowup",
+      "openingDay": 3,
+      "openingChoices": [
+        "Retrain staff",
+        "Replace dish",
+        "Apologize"
+      ]
+    },
+    {
+      "id": "exp_low_repeat",
+      "title": "Few repeat customers",
+      "summary": "loyalty low: popularity decays 2 per week",
+      "opening": "Loyalty stamp idea from a customer",
+      "challenge": "experience_reputation",
+      "keywords": [
+        "few",
+        "repeat",
+        "customers"
+      ],
+      "startingHighlights": [
+        "loyalty low: popularity decays 2 per week"
+      ],
+      "openingTemplateId": "loyal_regulars_feedback",
+      "openingDay": 3,
+      "openingChoices": [
+        "Start loyalty stamps",
+        "Ask for a referral",
+        "Keep current plan"
+      ]
+    }
+  ];
+  var events = [
+    {
+      "id": "supplier_delay_warning",
+      "condition": "Trust low, no backup",
+      "choices": [
+        "Emergency stock",
+        "simplify menu",
+        "sign backup"
+      ],
+      "followup": "backup_supplier_offer"
+    },
+    {
+      "id": "supplier_price_hike",
+      "condition": "Nov or Dec, no fixed-price contract",
+      "choices": [
+        "Lock price now",
+        "absorb",
+        "switch"
+      ],
+      "followup": "cost_rise_notice"
+    },
+    {
+      "id": "backup_supplier_offer",
+      "condition": "After 1 resolved without backup",
+      "choices": [
+        "Sign",
+        "decline"
+      ],
+      "followup": "supplier_trust change"
+    },
+    {
+      "id": "supplier_early_payment_demand",
+      "condition": "Cash low after a stock-up or contract",
+      "choices": [
+        "Pay now",
+        "negotiate",
+        "reduce order"
+      ],
+      "followup": "overdraft risk"
+    },
+    {
+      "id": "spoilage_risk",
+      "condition": "Stock above 1.3x demand in a quiet week",
+      "choices": [
+        "Discount",
+        "donate",
+        "hold"
+      ],
+      "followup": "waste entries"
+    },
+    {
+      "id": "delivery_substitute_offer",
+      "condition": "Delay occurs",
+      "choices": [
+        "Accept substitute at small saving"
+      ],
+      "followup": "review effect"
+    },
+    {
+      "id": "staff_absence",
+      "condition": "Morale below 50 or random",
+      "choices": [
+        "Cover shifts",
+        "temp worker",
+        "close early"
+      ],
+      "followup": "burnout"
+    },
+    {
+      "id": "staff_burnout",
+      "condition": "Utilisation >1.05 for 2 weeks",
+      "choices": [
+        "Rest day",
+        "bonus",
+        "ignore"
+      ],
+      "followup": "turnover"
+    },
+    {
+      "id": "temp_staff_offer",
+      "condition": "December or after 7/8",
+      "choices": [
+        "Hire temp for 3 weeks"
+      ],
+      "followup": "hire_cost_regret"
+    },
+    {
+      "id": "training_payoff",
+      "condition": "Training bought in October, December",
+      "choices": [
+        "Use in rush"
+      ],
+      "followup": "capacity bonus applies"
+    },
+    {
+      "id": "weekday_slump",
+      "condition": "Weekday utilisation < 0.6",
+      "choices": [
+        "Run weekday deal",
+        "cut hours"
+      ],
+      "followup": "discount_regret"
+    },
+    {
+      "id": "viral_local_mention",
+      "condition": "Random; higher weight when unpredictable",
+      "choices": [
+        "Lean in",
+        "stay steady"
+      ],
+      "followup": "promo_success_overload"
+    },
+    {
+      "id": "promo_success_overload",
+      "condition": "Promotion lift pushes utilisation >1.1",
+      "choices": [
+        "Limit orders",
+        "add staff",
+        "push on"
+      ],
+      "followup": "review blowup"
+    },
+    {
+      "id": "discount_regret",
+      "condition": "Discount orders >35% of weekday orders",
+      "choices": [
+        "End deal",
+        "keep",
+        "swap to loyalty"
+      ],
+      "followup": "popularity change"
+    },
+    {
+      "id": "catering_booking_offer",
+      "condition": "Nov or Dec, capacity headroom or not",
+      "choices": [
+        "Accept",
+        "negotiate smaller",
+        "decline"
+      ],
+      "followup": "catering_deposit_due, catering_delivery_day"
+    },
+    {
+      "id": "group_booking_walkin",
+      "condition": "Random, weekend",
+      "choices": [
+        "Accept group",
+        "decline"
+      ],
+      "followup": "kitchen backlog"
+    },
+    {
+      "id": "rival_promo",
+      "condition": "Rule-based rival reacts to your prices",
+      "choices": [
+        "Match",
+        "ignore",
+        "differentiate"
+      ],
+      "followup": "rival_copies_offering"
+    },
+    {
+      "id": "rival_copies_offering",
+      "condition": "After premium or loyalty move",
+      "choices": [
+        "Respond",
+        "hold"
+      ],
+      "followup": "market share"
+    },
+    {
+      "id": "price_complaint",
+      "condition": "priceAdjustPct > 8 and reviews falling",
+      "choices": [
+        "Hold",
+        "roll back",
+        "explain value"
+      ],
+      "followup": "review effect"
+    },
+    {
+      "id": "cost_rise_notice",
+      "condition": "Ingredient cost up",
+      "choices": [
+        "Raise prices",
+        "shrink portions",
+        "absorb"
+      ],
+      "followup": "price_complaint"
+    },
+    {
+      "id": "review_blowup",
+      "condition": "Reviews drop 0.3+ in 2 weeks",
+      "choices": [
+        "Respond",
+        "compensate",
+        "ignore"
+      ],
+      "followup": "popularity change"
+    },
+    {
+      "id": "loyal_regulars_feedback",
+      "condition": "Reviews >= 4.3",
+      "choices": [
+        "Ask for a referral",
+        "thank only"
+      ],
+      "followup": "popularity gain"
+    },
+    {
+      "id": "holiday_party_rush",
+      "condition": "December week 2 to 3",
+      "choices": [
+        "Take bookings",
+        "cap at capacity"
+      ],
+      "followup": "kitchen backlog"
+    },
+    {
+      "id": "january_cash_squeeze",
+      "condition": "January, cash low, commitments open",
+      "choices": [
+        "Cut hours",
+        "negotiate",
+        "use reserve"
+      ],
+      "followup": "hire_cost_regret"
+    },
+    {
+      "id": "stock_clearance_choice",
+      "condition": "January, excess stock",
+      "choices": [
+        "Special menu",
+        "donate",
+        "hold"
+      ],
+      "followup": "waste entries"
+    },
+    {
+      "id": "hire_cost_regret",
+      "condition": "January, December hires still on payroll",
+      "choices": [
+        "End temp",
+        "keep",
+        "retrain"
+      ],
+      "followup": "wage commitments"
+    },
+    {
+      "id": "weekly_cost_check",
+      "condition": "A routine review of the next stock order is due. No new supplier failure is implied.",
+      "choices": [
+        "Keep purchasing",
+        "Move to lean purchasing",
+        "Move to standard purchasing"
+      ],
+      "followup": "Next weekly purchase"
+    },
+    {
+      "id": "service_check",
+      "condition": "A routine service planning check is due. No new staffing failure is implied.",
+      "choices": [
+        "Keep staffing",
+        "Add hours",
+        "Reduce hours"
+      ],
+      "followup": "Next operating day"
+    }
+  ];
+  var text = {
+    "forecastRoles": [
+      "Prepare",
+      "Grow",
+      "Survive",
+      "Recover"
+    ],
+    "forecastEvents": [
+      [
+        "Opening challenge",
+        "Regular weekly deliveries"
+      ],
+      [
+        "Growing demand",
+        "Possible catering enquiries"
+      ],
+      [
+        "Holiday rush",
+        "Potential staff and kitchen pressure"
+      ],
+      [
+        "Post-holiday slowdown",
+        "Review outstanding commitments"
+      ]
+    ],
+    "highlights": {
+      "retry": "Try adjusting staffing and purchasing on your next run.",
+      "cateringMet": "A catering booking delivered on time, using reserved kitchen capacity.",
+      "cateringFailed": "A catering booking could not be delivered; the deposit was refunded.",
+      "cashCrisis": "At least one month ended with negative cash.",
+      "goalAchieved": "You achieved the selected season goal."
+    }
+  };
+
+  // dist/src/time.js
+  var months = ["oct", "nov", "dec", "jan"];
+  var vols = ["steady", "variable", "unpredictable"];
+  function currentDay(s) {
+    return (s.week - 1) * 7 + s.day;
+  }
+
+  // dist/src/rng.js
+  var hash = (x) => {
+    let h = 2166136261;
+    for (const c of x)
+      h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return h >>> 0;
+  };
+  function draw(s, key) {
+    const i = I(s);
+    let t = hash(`${s.seed}:${key}`) + Math.imul((i.streams[key] ?? 0) + 1, 1831565813) | 0;
+    i.streams[key] = (i.streams[key] ?? 0) + 1;
+    s.rngCursor++;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+
+  // dist/src/state.js
+  var goals = ["cash_stability", "service_quality", "controlled_growth", "reduce_waste", "better_reviews"];
+  var constraints = ["cash", "kitchen_capacity", "staff", "supplier_reliability", "customer_awareness"];
+  var skins = ["food_truck", "small_restaurant", "large_restaurant"];
+  var copy = (x) => JSON.parse(JSON.stringify(x));
+  var ok = (value) => ({ ok: true, value });
+  var err = (code, message) => ({ ok: false, error: { code, message } });
+  var wrong = () => err("WRONG_PHASE", "Action unavailable in this phase");
+  var clamp = (x, a = 0, z = 100) => Math.max(a, Math.min(z, x));
+  var I = (s) => s.internal;
+  var options = (a) => a.map((id) => ({ id, label: id.replaceAll("_", " ") }));
+  var catalog = { contractVersion: "1.0.0", situations: situations.map(({ id, challenge, title, summary, keywords, startingHighlights }) => ({ id, challenge, title, summary, keywords, startingHighlights })), challenges: options([...new Set(situations.map((x) => x.challenge))]).map((x) => ({ ...x, keywords: x.label.split(" ") })), goals: options(goals), constraints: options(constraints), volatilities: options(vols), scoringWeights: b.scoreWeights };
+  function create(setup) {
+    if (!setup || setup.contractVersion !== "1.0.0" || !situations.some((x) => x.id === setup.situationId && x.challenge === setup.challenge) || !vols.includes(setup.volatility) || !goals.includes(setup.goal) || !constraints.includes(setup.constraint) || !skins.includes(setup.skin) || typeof setup.cuisineLabel !== "string" || setup.seed !== void 0 && (!Number.isInteger(setup.seed) || setup.seed < 0 || setup.seed > 4294967295))
+      return err("INVALID_SETUP", "Invalid scenario");
+    const seed = setup.seed ?? hash(JSON.stringify([setup.contractVersion, setup.situationId, setup.challenge, setup.goal, setup.constraint, setup.volatility]));
+    const m = { cash: b.cash, popularity: 50, reviews: 4, profitMonth: 0, profitSeason: 0, stockServings: 0, staffMorale: 70, supplierTrust: 70, avgWaitMinutes: 0, wastePct: 0 };
+    const id = setup.situationId;
+    if (id === "sup_unreliable")
+      m.supplierTrust = 45;
+    if (id === "sup_spoilage") {
+      m.cash -= 2500;
+      m.stockServings = 714;
+    }
+    if (id === "pro_discount_habit")
+      m.popularity = 60;
+    if (id === "pro_unknown") {
+      m.popularity = 25;
+      m.reviews = 4.5;
+    }
+    if (id === "sta_turnover")
+      m.staffMorale = 40;
+    if (id === "pri_sensitive")
+      m.reviews = 4.2;
+    if (id === "exp_slow_service")
+      m.reviews = 3.7;
+    const internal = { start: copy(m), monthStart: copy(m), queue: 0, fatigue: 0, training: false, count: 0, days: 0, waits: 0, waste: 0, bought: 0, used: 0, initialStock: m.stockServings, shock: 0, crisis: false, minCash: m.cash, util: 0, streams: {}, seen: [], backup: false, costFactor: id === "pri_cost_rise" ? 0.39 : id === "pri_underpriced" ? 0.35 + 0.3 * 0.65 * 0.55 : b.cost, capacityFactor: id === "sta_peak_slow" ? 0.9 : id === "exp_slow_service" ? 0.95 : 1, demandFactor: 1, wageFactor: id === "sta_turnover" ? 1.05 : 1, quality: id === "exp_inconsistent" ? 0.12 : 0, weekWait: 0, weekStockouts: 0, weekUtil: 0, monthEvents: 0, remainder: 0, delay: false, tempUntil: 0, fixedPrice: false, discount: id === "pro_discount_habit", inventoryValue: id === "sup_spoilage" ? 3500 : 0, trainingMonth: -1, arrivalHistory: [], demandHistory: [], weeklyUtil: [], weeklyReviews: [m.reviews], capacityUntil: 0, capacityBoost: 0, promoUntil: 0, adjustmentUsed: [], eventTimes: {}, positiveEvents: 0, eventCount: 0, eventOccurrences: {}, cateringReserved: 0, deliveredWeek: false };
+    return ok({ contractVersion: "1.0.0", campaignId: `c_${seed.toString(16)}`, runNumber: 1, setup: copy(setup), seed, rngCursor: 0, month: "oct", week: 1, day: 1, phase: "forecast", metrics: m, commitments: [], ledger: [], decisionHistory: [], availableAdjustments: [], monthReviews: [], internal });
+  }
+
+  // dist/src/ledger.js
+  function ledger(s, kind, cash, profit, cause) {
+    cash = Math.round(cash) || 0;
+    profit = Math.round(profit) || 0;
+    s.ledger.push({ id: `l${s.ledger.length + 1}`, month: s.month, week: s.week, day: s.day, kind, cashDelta: cash, profitDelta: profit, cause });
+    s.metrics.cash += cash;
+    s.metrics.profitMonth += profit;
+    s.metrics.profitSeason += profit;
+    I(s).minCash = Math.min(I(s).minCash, s.metrics.cash);
+  }
+  var spend = (s) => Math.max(0, s.metrics.cash - (s.plan?.cashReserve ?? 0));
+
+  // dist/src/reputation.js
+  function activeTraining(s) {
+    return I(s).training && months.indexOf(s.month) > I(s).trainingMonth;
+  }
+  function revChange(s, x) {
+    s.metrics.reviews = Math.round(clamp(s.metrics.reviews + x, 1, 5) * 10) / 10;
+  }
+  function popChange(s, x) {
+    s.metrics.popularity = clamp(s.metrics.popularity + x);
+  }
+  function updateWeeklyReputation(s) {
+    const i = I(s), m = s.metrics, p = s.plan;
+    const satisfaction = b.satisfactionBase - b.waitPenalty * Math.max(0, i.weekWait / 7 - b.goalThresholds.wait) - b.stockoutPenalty * i.weekStockouts / 7 - b.qualityPenalty * (activeTraining(s) ? 0 : i.quality) + (activeTraining(s) ? b.trainingReviewBonus : 0) - b.highPricePenalty * Math.max(0, p.priceAdjustPct - b.fairPriceThreshold) + b.discountFairness * Math.max(0, -p.priceAdjustPct);
+    m.reviews = Math.round(clamp(m.reviews + b.reviewSmoothing * (satisfaction - m.reviews), 1, 5) * 10) / 10;
+    ledger(s, "event", 0, 0, `Weekly service: wait ${Math.round(i.weekWait / 7)} minutes, stockouts ${i.weekStockouts} days, reviews ${m.reviews}`);
+    i.weeklyReviews.push(m.reviews);
+    i.weeklyUtil.push(i.weekUtil / 7);
+    m.popularity = clamp(m.popularity + (p.promotion === "none" ? 0 : b.promoWeeklyPopularity * Math.min(1, p.promotionBudget / b.promoFullBudget)) + b.popularityReviewFactor * (m.reviews - b.popularityReviewNeutral) / b.popularityReviewScale - (s.setup.situationId === "exp_low_repeat" ? 2 * b.popularityDecay : b.popularityDecay));
+    m.staffMorale = clamp(m.staffMorale + (i.weekUtil / 7 > b.utilisationThreshold ? -b.moralePenalty : p.staffingHours >= 4 && i.weekUtil / 7 < b.moraleBonusUtilisation ? b.moraleBonus : 0));
+    m.supplierTrust = clamp(m.supplierTrust + (i.delay ? 0 : b.trustGain));
+    i.fatigue = clamp(i.fatigue + (i.weekUtil / 7 > b.utilisationThreshold ? b.fatigueChange : -b.fatigueChange), 0, 1);
+  }
+
+  // dist/src/inventory.js
+  var cost = (s) => b.ticket * I(s).costFactor * (I(s).backup ? b.backupCostMultiplier : 1);
+  function buy(s, n, cause = "Stock purchase", budget = spend(s)) {
+    const i = I(s);
+    const limit = Math.min(spend(s), budget), unitCost = cost(s);
+    n = Math.max(0, Math.min(Math.round(n), Math.floor((limit + 0.5) / unitCost)));
+    while (n > 0 && Math.round(n * unitCost) > limit)
+      n--;
+    const amount = Math.round(n * unitCost);
+    s.metrics.stockServings += n;
+    i.bought += n;
+    i.inventoryValue += amount;
+    ledger(s, "ingredients_bought", -amount, 0, cause);
+    return amount;
+  }
+  function consume(s, n, waste = false, cause = waste ? "Spoilage" : "Ingredients served") {
+    const i = I(s);
+    n = Math.min(s.metrics.stockServings, Math.max(0, Math.round(n)));
+    const amount = s.metrics.stockServings ? Math.round(i.inventoryValue * n / s.metrics.stockServings) : 0;
+    i.inventoryValue -= amount;
+    s.metrics.stockServings -= n;
+    if (waste)
+      i.waste += n;
+    else
+      i.used += n;
+    ledger(s, waste ? "waste" : "ingredients_used", 0, -amount, cause);
+  }
+
+  // dist/src/events/templates.js
+  var positiveIds = ["backup_supplier_offer", "delivery_substitute_offer", "temp_staff_offer", "training_payoff", "viral_local_mention", "catering_booking_offer", "group_booking_walkin", "loyal_regulars_feedback"];
+  function goalRelevant(s, id) {
+    return { cash_stability: /supplier|price|cost|cash|discount/, service_quality: /staff|training|overload|review/, controlled_growth: /promo|viral|rival|booking/, reduce_waste: /spoilage|stock|supplier/, better_reviews: /review|regulars|training|quality/ }[s.setup.goal].test(id);
+  }
+
+  // dist/src/demand.js
+  function demand(s) {
+    const p = s.plan, i = I(s);
+    return b.demand * b.season[months.indexOf(s.month)][s.week - 1] * Math.pow(1 + (p?.priceAdjustPct ?? 0) / 100, s.setup.situationId === "pri_sensitive" ? -b.sensitiveElasticity : -b.priceElasticity) * (b.popularityBase + b.popularityMultiplier * s.metrics.popularity / 100) * i.demandFactor;
+  }
+
+  // dist/src/events/eligibility.js
+  function eligible(s, id) {
+    const i = I(s), m = s.metrics, p = s.plan, avg = i.weekUtil / Math.max(1, s.day), last = i.weeklyReviews.at(-3) ?? i.start.reviews;
+    return !!{ supplier_delay_warning: ["oct", "nov", "dec"].includes(s.month) && m.supplierTrust < 65 && !i.backup, supplier_price_hike: ["nov", "dec"].includes(s.month) && !i.fixedPrice, backup_supplier_offer: i.seen.includes("supplier_delay_warning") && !i.backup, supplier_early_payment_demand: m.cash < 4e3 && (p.purchasing === "stock_up" || s.commitments.some((c) => c.status === "open" && c.kind === "supplier_contract")), spoilage_risk: m.stockServings > demand(s) * 1.3 && avg < 0.85, delivery_substitute_offer: i.delay, staff_absence: m.staffMorale < 50, staff_burnout: i.weeklyUtil.slice(-2).length === 2 && i.weeklyUtil.slice(-2).every((x) => x > 1.05), temp_staff_offer: s.month === "dec" || i.seen.includes("staff_absence") || i.seen.includes("staff_burnout"), training_payoff: i.trainingMonth === 0 && s.month === "dec", weekday_slump: s.day <= 4 && avg < 0.6, viral_local_mention: true, promo_success_overload: p.promotion !== "none" && avg > 1.1, discount_regret: i.discount || p.promotion === "weekday_deal" && p.promotionBudget > 0, catering_booking_offer: ["nov", "dec"].includes(s.month), group_booking_walkin: s.day >= 5, rival_promo: p.priceAdjustPct > 0, rival_copies_offering: p.promotion === "loyalty_stamp" || p.priceAdjustPct > 8, price_complaint: p.priceAdjustPct > 8 && m.reviews < i.monthStart.reviews, cost_rise_notice: i.costFactor > b.cost && !i.fixedPrice, review_blowup: last - m.reviews >= 0.3 - 1e-9, loyal_regulars_feedback: m.reviews >= 4.3, holiday_party_rush: s.month === "dec" && [2, 3].includes(s.week), january_cash_squeeze: s.month === "jan" && m.cash < 4e3 && s.commitments.some((c) => c.status === "open"), stock_clearance_choice: s.month === "jan" && m.stockServings > demand(s), hire_cost_regret: s.month === "jan" && i.tempUntil > i.days, weekly_cost_check: i.days >= 2, service_check: i.days >= 2 }[id];
+  }
+
+  // dist/src/events/quotes.js
+  function quoteChoice(s, id, label) {
+    const l = label.toLowerCase(), v = vols.indexOf(s.setup.volatility), i = I(s);
+    let units = 0, charge = 0, hint = "No immediate cash cost", reason;
+    if (/emergency stock/.test(l))
+      units = Math.floor(b.eventCosts.emergencyStock * b.eventImpact[v] / cost(s));
+    else if (id === "delivery_substitute_offer" && /accept substitute/.test(l))
+      units = Math.ceil(demand({ ...s, week: Math.floor((i.days - 1) % 28 / 7) + 1 }) * b.eventCosts.substituteCover);
+    else if (/sign|lock price|bonus|compensate|pay now|hire|add staff|temp worker/.test(l))
+      charge = b.eventCosts.standardResponse;
+    else if (/retrain staff/.test(l))
+      charge = b.trainingCost;
+    if (units > 0)
+      charge = Math.round(units * cost(s));
+    if (id === "supplier_delay_warning" && /sign/.test(l) && s.setup.situationId === "sup_single" && s.month === "oct" && !i.backup)
+      reason = "Backup supplier is not available yet";
+    if (/hire|add staff|temp worker/.test(l) && i.tempUntil > i.days)
+      reason = "Temporary staff already active";
+    if (charge > spend(s))
+      reason = "Not enough spendable cash";
+    if (charge)
+      hint = `Costs $${charge} now`;
+    const details = units > 0 ? `Adds ${units} servings to inventory.` : /hire|add staff|temp worker/.test(l) ? `Extra staffing for up to 3 weeks; $${b.tempWeeklyWages} per week.` : /sign/.test(l) ? `Backup supply reduces delivery risk; recurring monthly fee $${b.backupFee}.` : /retrain staff/.test(l) ? "Training improves capacity and quality after this month." : id === "catering_booking_offer" && /accept|negotiate/.test(l) ? `Deposit now, kitchen capacity reserved next month; balance on delivery.` : void 0;
+    return { charge, units, hint, details, enabled: !reason, reason };
+  }
+
+  // dist/src/events/director.js
+  function card(s) {
+    const i = I(s), v = vols.indexOf(s.setup.volatility), day = currentDay(s);
+    if (i.monthEvents >= v + 2)
+      return;
+    const situation = situations.find((x) => x.id === s.setup.situationId);
+    const openingId = situation.openingTemplateId;
+    const isOpening = s.month === "oct" && i.monthEvents === 0 && day === situation.openingDay;
+    let id;
+    if (isOpening) {
+      id = openingId;
+      if (id === "supplier_delay_warning" && i.backup)
+        id = void 0;
+      if (id === "supplier_price_hike" && i.fixedPrice)
+        id = void 0;
+    } else if (!(s.month === "oct" && day <= situation.openingDay) && day >= [8, 4, 2][v] && day % [10, 7, 5][v] === 0) {
+      const pool = events.filter((e2) => eligible(s, e2.id) && (i.eventOccurrences[e2.id] ?? 0) < (e2.id === "supplier_delay_warning" ? 3 : 28) && (i.eventTimes[e2.id] === void 0 || i.days - i.eventTimes[e2.id] >= (["weekly_cost_check", "service_check"].includes(e2.id) ? 7 : 42)) && (!i.seen.includes(e2.id) || ["viral_local_mention", "group_booking_walkin", "supplier_delay_warning", "weekly_cost_check", "service_check"].includes(e2.id)));
+      const pos = pool.filter((e2) => positiveIds.includes(e2.id)), neg = pool.filter((e2) => !positiveIds.includes(e2.id) && !["weekly_cost_check", "service_check"].includes(e2.id)), neutral = pool.filter((e2) => ["weekly_cost_check", "service_check"].includes(e2.id));
+      if (!pool.length)
+        return;
+      const drawValue = draw(s, "events");
+      const target = b.positiveShare[v];
+      const choosePositive = drawValue < target;
+      const preferred = choosePositive ? pos : neg;
+      const chosen = preferred.length ? preferred : neutral.length ? neutral : pool;
+      const frac = choosePositive ? drawValue / target : (drawValue - target) / (1 - target);
+      if (chosen.length) {
+        const weights = chosen.map((e2) => (e2.id === openingId ? 2 : 1) * (goalRelevant(s, e2.id) ? 1.5 : 1) * (i.seen.includes(e2.id) ? 0.5 : 1));
+        let position = frac * weights.reduce((a, b2) => a + b2, 0);
+        for (let k = 0; k < chosen.length; k++) {
+          position -= weights[k];
+          if (position <= 0 || k === chosen.length - 1) {
+            id = chosen[k].id;
+            break;
+          }
+        }
+      }
+    }
+    if (!id)
+      return;
+    if (isOpening)
+      draw(s, "events");
+    const e = events.find((x) => x.id === id);
+    if (!e)
+      return;
+    const labels = isOpening && situation.openingChoices.length ? situation.openingChoices : e.choices;
+    const choices = labels.map((label, k) => {
+      const q = quoteChoice(s, id, label);
+      return { id: `choice_${k}`, label, detail: q.details ?? (q.charge ? `Spend $${q.charge} to respond.` : "Change the operating approach."), hints: [q.hint, ...q.details ? [q.details] : []], enabled: q.enabled, ...q.reason ? { disabledReason: q.reason } : {} };
+    });
+    choices.push({ id: "hold", label: "Keep current plan", detail: "Accept the current risk.", hints: ["No immediate cash cost"], enabled: true });
+    s.availableAdjustments = [];
+    s.pendingDecision = { eventId: `e${i.days}_${id}`, templateId: id, title: id.replaceAll("_", " "), body: isOpening ? situations.find((x) => x.id === s.setup.situationId).opening : e.condition, whyNow: `${isOpening ? "Opening situation. " : ""}Current cash $${s.metrics.cash}; reviews ${s.metrics.reviews}.`, urgency: "important", choices };
+    i.seen.push(id);
+    i.eventTimes[id] = i.days;
+    i.monthEvents++;
+    i.eventCount++;
+    i.eventOccurrences[id] = (i.eventOccurrences[id] ?? 0) + 1;
+    i.positiveEvents += Number(positiveIds.includes(id));
+    s.phase = "awaiting_choice";
+  }
+
+  // dist/src/capacity.js
+  function dailyCapacity(s) {
+    const i = I(s), p = s.plan;
+    return Math.max(1, Math.floor(b.capacity / 7 * b.capacityFactors[p.staffingHours - 1] * i.capacityFactor * (1 - b.fatigueCapacityFactor * i.fatigue) * (activeTraining(s) ? b.trainingCapacityMultiplier : 1) * (i.tempUntil > i.days ? b.tempCapacityMultiplier : 1) * (i.capacityUntil > i.days ? 1 + i.capacityBoost : 1) * (1 - Math.min(0.5, s.commitments.filter((c) => c.kind === "catering_booking" && c.status === "open" && c.dueMonth === s.month && c.dueWeek === s.week).reduce((a, c) => a + c.capacityImpactPct / 100, 0)))));
+  }
+
+  // dist/src/finance.js
+  function recordOrderRevenue(s, served) {
+    const p = s.plan;
+    ledger(s, "revenue", served * b.ticket * (1 + p.priceAdjustPct / 100) * (p.promotion === "weekday_deal" && s.day <= 4 ? 1 - b.weekdayDealDiscount : 1), served * b.ticket * (1 + p.priceAdjustPct / 100) * (p.promotion === "weekday_deal" && s.day <= 4 ? 1 - b.weekdayDealDiscount : 1), "Customer orders");
+  }
+  function chargeWeeklyCosts(s) {
+    const i = I(s), p = s.plan, m = s.metrics;
+    ledger(s, "wages", -b.wages * b.wageFactors[p.staffingHours - 1] * i.wageFactor, -b.wages * b.wageFactors[p.staffingHours - 1] * i.wageFactor, "Weekly wages");
+    if (i.tempUntil >= i.days)
+      ledger(s, "wages", -b.tempWeeklyWages, -b.tempWeeklyWages, "Temporary staff wages");
+    if (s.week === 1)
+      ledger(s, "rent", -b.rent, -b.rent, "Monthly rent");
+    ledger(s, "other", -b.fixed / 4, -b.fixed / 4, "Other fixed costs");
+    if (m.cash < 0)
+      ledger(s, "other", -b.overdraftFee, -b.overdraftFee, "Overdraft fee");
+  }
+
+  // dist/src/scenes.js
+  function step(s) {
+    const i = I(s), m = s.metrics, p = s.plan, v = vols.indexOf(s.setup.volatility);
+    if (s.day === 1) {
+      const u = Math.max(1e-12, draw(s, "demand"));
+      i.shock = clamp(Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * draw(s, "demand")) * b.sigma[v], -2.5 * b.sigma[v], 2.5 * b.sigma[v]);
+      i.delay = draw(s, "supplier") < (s.setup.situationId === "sup_unreliable" ? b.supplierDelay[1] : b.supplierDelay[0]) * b.supplierVolatility[v] * (i.backup ? b.backupDelayMultiplier : 1);
+      i.cateringReserved = 0;
+      i.deliveredWeek = false;
+      const due = s.commitments.filter((c) => c.status === "open" && c.kind === "catering_booking" && c.dueMonth === s.month && c.dueWeek === s.week);
+      const cateringStock = due.reduce((a, c) => a + Math.round(c.capacityImpactPct * b.capacity / 100), 0);
+      if (!i.delay)
+        buy(s, demand(s) * b.cover[["lean", "standard", "stock_up"].indexOf(p.purchasing)] + cateringStock - m.stockServings);
+      i.cateringReserved = Math.min(cateringStock, m.stockServings);
+      i.weekWait = 0;
+      i.weekStockouts = 0;
+      i.weekUtil = 0;
+    }
+    i.demandHistory.push(demand(s) * (1 + i.shock));
+    let promo = p.promotion === "local_ads" ? b.localAdsLift : p.promotion === "loyalty_stamp" ? b.loyaltyLift[s.week - 1] : p.promotion === "weekday_deal" && s.day <= 4 ? b.weekdayDealLift : 0;
+    let weight = b.days[s.day - 1];
+    if (s.setup.situationId === "sta_weekend")
+      weight *= s.day >= 5 ? 1.2 : (1 - 0.57 * 1.2) / 0.43;
+    const raw = demand(s) * weight * (1 + i.shock) * (1 + promo * Math.min(1, p.promotionBudget / b.promoFullBudget) * (s.setup.situationId === "pro_discount_habit" ? 1.2 : 1) + (i.promoUntil > i.days ? 0.1 : 0)) * (s.setup.situationId === "pro_quiet_weekdays" && s.day <= 4 ? 0.75 : 1) + i.remainder;
+    const arrivals = Math.floor(raw);
+    i.arrivalHistory.push(arrivals);
+    i.remainder = raw - arrivals;
+    const load = arrivals + i.queue;
+    const cap = dailyCapacity(s);
+    const served = Math.min(load, cap, Math.max(0, m.stockServings - i.cateringReserved)), unserved = load - served;
+    const walk = Math.max(Math.round(unserved * b.walkAwayShare), unserved - b.queueLimit);
+    i.queue = unserved - walk;
+    const util = load / cap, wait = Math.round(b.baseWait + b.waitFactor * Math.max(0, util - b.waitThreshold) ** b.waitExponent);
+    i.weekUtil += util;
+    i.util += util;
+    i.weekWait += wait;
+    i.waits += wait;
+    i.days++;
+    i.weekStockouts += Number(m.stockServings - i.cateringReserved < load);
+    recordOrderRevenue(s, served);
+    consume(s, served);
+    m.avgWaitMinutes = Math.round(i.waits / i.days);
+    const snap = { month: s.month, week: s.week, day: s.day, arrivalGroups: Math.min(12, Math.ceil(arrivals / 5)), queueLength: i.queue, waitMinutes: wait, occupiedSlots: Math.min(12, Math.ceil(served / 6)), totalSlots: 12, unavailableDishes: m.stockServings === 0 ? ["Daily special"] : [], backlogStations: util > 1 ? ["cooking"] : [], departures: [{ reaction: "happy", count: served }, { reaction: "left_waiting", count: walk }] };
+    if (s.day === 7) {
+      for (const c of s.commitments.filter((c2) => c2.status === "open" && c2.dueMonth === s.month && c2.dueWeek === s.week)) {
+        if (c.kind === "catering_booking") {
+          const need = Math.round(c.capacityImpactPct * b.capacity / 100);
+          c.status = i.cateringReserved >= need && p.staffingHours >= 3 ? "met" : "failed";
+          if (c.status === "met") {
+            consume(s, need, false, "Catering ingredients");
+            i.cateringReserved -= need;
+            ledger(s, "revenue", c.cashImpact - Math.round(c.cashImpact * 0.25), c.cashImpact, c.title);
+          } else {
+            revChange(s, -0.3);
+            m.supplierTrust = clamp(m.supplierTrust - 5);
+            ledger(s, "event", -Math.round(c.cashImpact * 0.25), 0, "Refund catering deposit");
+          }
+        } else
+          c.status = "met";
+      }
+      i.cateringReserved = 0;
+      const spoiled = Math.round(m.stockServings * b.spoilageRate * b.perishableShare);
+      consume(s, spoiled, true);
+      m.wastePct = Math.round(100 * i.waste / Math.max(1, i.bought + i.initialStock));
+      chargeWeeklyCosts(s);
+      updateWeeklyReputation(s);
+    }
+    return snap;
+  }
+
+  // dist/src/explanations.js
+  function review(s) {
+    const i = I(s), m = s.metrics, entries = s.ledger.filter((x) => x.month === s.month);
+    const explanations = ["cash", "profit"].map((metric) => {
+      const key = metric === "cash" ? "cashDelta" : "profitDelta";
+      const groups = /* @__PURE__ */ new Map();
+      for (const e of entries)
+        if (e[key])
+          groups.set(e.cause, [...groups.get(e.cause) ?? [], e]);
+      const causes = [...groups].map(([label, es]) => ({ label, amount: es.reduce((a, e) => a + e[key], 0), ledgerIds: es.map((e) => e.id) })).sort((a, b2) => Math.abs(b2.amount) - Math.abs(a.amount)).slice(0, 3);
+      return { id: `${s.month}_${metric}`, metric, summary: `${metric === "cash" ? "Cash" : "Profit"} ${metric === "cash" ? m.cash - i.monthStart.cash >= 0 ? "rose" : "fell" : m.profitMonth >= 0 ? "was positive" : "was negative"} by $${Math.abs(metric === "cash" ? m.cash - i.monthStart.cash : m.profitMonth)}${causes.length ? " mainly reflecting " + causes.map((c) => c.label).join(", ") : ""}.`, causes };
+    });
+    for (const [metric, before, after, filter] of [
+      ["reviews", i.monthStart.reviews, m.reviews, (e) => e.cause.startsWith("Weekly service:")],
+      ["popularity", i.monthStart.popularity, m.popularity, (e) => e.kind === "promotion" || e.cause.startsWith("Weekly service:") || e.cause.startsWith("Decision:")],
+      ["waste", i.monthStart.wastePct, m.wastePct, (e) => e.kind === "waste"],
+      ["wait", i.monthStart.avgWaitMinutes, m.avgWaitMinutes, (e) => e.cause.startsWith("Weekly service:")]
+    ]) {
+      if (before === after)
+        continue;
+      const es = entries.filter(filter).slice(-3);
+      if (es.length)
+        explanations.push({ id: `${s.month}_${metric}`, metric, summary: `${metric} changed from ${before.toFixed(1)} to ${after.toFixed(1)}. Related recorded activity is shown below.`, causes: es.map((e) => ({ label: e.cause, ledgerIds: [e.id] })) });
+    }
+    s.monthReviews.push({ month: s.month, revenue: entries.filter((e) => e.kind === "revenue").reduce((a, e) => a + e.profitDelta, 0), profit: m.profitMonth, cashStart: i.monthStart.cash, cashEnd: m.cash, popularityStart: i.monthStart.popularity, popularityEnd: m.popularity, reviewsStart: i.monthStart.reviews, reviewsEnd: m.reviews, explanations, carriedForward: copy(s.commitments.filter((c) => c.status === "open")), nextMonthRisks: m.cash < 2e3 ? ["Low cash"] : [] });
+    i.crisis || (i.crisis = m.cash < 0);
+    s.availableAdjustments = [];
+    s.phase = "month_review";
+  }
+
+  // dist/src/events/effects.js
+  function resolveChoice(s, eventId, choiceId) {
+    if (s.phase !== "awaiting_choice")
+      return wrong();
+    const c = s.pendingDecision?.choices.find((c2) => c2.id === choiceId && c2.enabled);
+    if (!c || s.pendingDecision?.eventId !== eventId)
+      return err("UNKNOWN_CHOICE", "Invalid choice");
+    s = copy(s);
+    const d = s.pendingDecision, i = I(s), label = c.label.toLowerCase();
+    const quote = quoteChoice(s, d.templateId, c.label), charge = quote.charge;
+    if (!quote.enabled)
+      return err("UNKNOWN_CHOICE", "Insufficient cash");
+    const m = s.metrics, p = s.plan, id = d.templateId;
+    let actual = charge;
+    if (quote.units > 0) {
+      actual = buy(s, quote.units, /emergency stock/.test(label) ? "Emergency stock purchase" : "Substitute delivery", charge);
+    } else if (charge)
+      ledger(s, "event", -charge, -charge, c.label);
+    const impact = b.eventImpact[vols.indexOf(s.setup.volatility)];
+    const boost = (x, days = 7) => {
+      i.capacityBoost = x * impact;
+      i.capacityUntil = i.days + days;
+    };
+    const hire = () => {
+      i.tempUntil = Math.min(112, i.days + b.tempDurationDays);
+      const dueDay = i.tempUntil - 1;
+      const due = months[Math.floor(dueDay / 28)];
+      const dueWeek = Math.floor(dueDay % 28 / 7) + 1;
+      for (const c2 of s.commitments)
+        if (c2.kind === "hiring" && c2.status === "open")
+          c2.status = "cancelled";
+      s.commitments.push({ id: `hire_${i.days}`, kind: "hiring", title: "Temporary staff", dueMonth: due, dueWeek, cashImpact: -b.tempWeeklyWages * 3, capacityImpactPct: 0, status: "open" });
+    };
+    const backup = () => {
+      i.backup = true;
+      s.commitments.push({ id: `backup_${i.days}`, kind: "supplier_contract", title: "Backup supplier agreement", dueMonth: s.month, dueWeek: s.week, cashImpact: 0, capacityImpactPct: 0, status: "met" });
+    };
+    if (choiceId !== "hold" && d.whyNow.startsWith("Opening situation.") && s.setup.situationId === "pri_underpriced") {
+      if (label === "raise best-seller price") {
+        p.priceAdjustPct = Math.min(15, p.priceAdjustPct + 5);
+        i.costFactor = b.cost + 0.3 * 0.65 * 0.35;
+      } else if (label === "reduce portion") {
+        i.costFactor *= 0.97;
+        revChange(s, -0.1 * impact);
+      }
+    } else if (choiceId !== "hold" && d.whyNow.startsWith("Opening situation.") && s.setup.situationId === "exp_inconsistent") {
+      if (label === "retrain staff") {
+        if (!i.training)
+          i.trainingMonth = months.indexOf(s.month);
+        i.training = true;
+      } else if (label === "replace dish") {
+        if (m.stockServings > i.cateringReserved)
+          consume(s, 1, true, "Replacement dish");
+        revChange(s, 0.1 * impact);
+      } else if (label === "apologize")
+        revChange(s, 0.1 * impact);
+    } else if (choiceId !== "hold" && d.whyNow.startsWith("Opening situation.") && s.setup.situationId === "exp_low_repeat") {
+      if (label === "start loyalty stamps") {
+        p.promotion = "loyalty_stamp";
+        i.promoUntil = i.days + 7;
+        popChange(s, 2 * impact);
+      } else if (label === "ask for a referral")
+        popChange(s, 4 * impact);
+    } else if (choiceId !== "hold" && d.whyNow.startsWith("Opening situation.") && s.setup.situationId === "exp_slow_service") {
+      if (label === "adjust staffing")
+        p.staffingHours = Math.min(5, p.staffingHours + 1);
+      else if (label === "simplify menu") {
+        boost(0.05);
+        revChange(s, -0.1 * impact);
+      } else if (label === "apologize")
+        revChange(s, 0.1 * impact);
+    } else if (choiceId !== "hold")
+      switch (id) {
+        case "supplier_delay_warning":
+          if (/sign/.test(label))
+            backup();
+          if (/simplify/.test(label)) {
+            boost(0.05);
+            revChange(s, -0.1 * impact);
+          }
+          break;
+        case "supplier_price_hike":
+          if (/lock/.test(label)) {
+            i.fixedPrice = true;
+            s.commitments.push({ id: `fixed_${i.days}`, kind: "supplier_contract", title: "Fixed price agreement", dueMonth: "jan", dueWeek: 4, cashImpact: 0, capacityImpactPct: 0, status: "open" });
+          } else if (/switch/.test(label))
+            m.supplierTrust = clamp(m.supplierTrust - 5);
+          else
+            i.costFactor *= 1.05;
+          break;
+        case "backup_supplier_offer":
+          if (label === "sign")
+            backup();
+          break;
+        case "supplier_early_payment_demand":
+          if (label === "pay now")
+            m.supplierTrust = clamp(m.supplierTrust + 5);
+          else if (label === "negotiate")
+            m.supplierTrust = clamp(m.supplierTrust - 2);
+          else
+            p.purchasing = "lean";
+          break;
+        case "spoilage_risk":
+        case "stock_clearance_choice":
+          if (/donate/.test(label)) {
+            consume(s, Math.round(m.stockServings * 0.2), true, "Donated excess inventory");
+            popChange(s, 2 * impact);
+          } else if (/discount|special/.test(label)) {
+            p.promotion = "weekday_deal";
+            i.promoUntil = i.days + 7;
+            p.priceAdjustPct = Math.max(-10, p.priceAdjustPct - 5);
+          }
+          break;
+        case "delivery_substitute_offer":
+          revChange(s, -0.1 * impact);
+          break;
+        case "staff_absence":
+          if (/temp/.test(label))
+            hire();
+          else if (/cover/.test(label)) {
+            i.fatigue = clamp(i.fatigue + 0.1, 0, 1);
+            m.staffMorale = clamp(m.staffMorale - 5);
+          } else
+            boost(-0.15);
+          break;
+        case "staff_burnout":
+          if (/rest/.test(label)) {
+            boost(-0.1, 2);
+            i.fatigue = clamp(i.fatigue - 0.15, 0, 1);
+          } else if (/bonus/.test(label))
+            m.staffMorale = clamp(m.staffMorale + 10);
+          else
+            m.staffMorale = clamp(m.staffMorale - 8);
+          break;
+        case "temp_staff_offer":
+          hire();
+          break;
+        case "training_payoff":
+          boost(0.05);
+          break;
+        case "weekday_slump":
+          if (/deal/.test(label)) {
+            p.promotion = "weekday_deal";
+            i.promoUntil = i.days + 7;
+          } else
+            p.staffingHours = Math.max(1, p.staffingHours - 1);
+          break;
+        case "viral_local_mention":
+          popChange(s, (/lean/.test(label) ? 5 : 2) * impact);
+          if (/lean/.test(label))
+            i.promoUntil = i.days + 7;
+          break;
+        case "promo_success_overload":
+          if (/limit/.test(label)) {
+            i.promoUntil = 0;
+            p.promotion = "none";
+          } else if (/add/.test(label))
+            hire();
+          else
+            revChange(s, -0.2 * impact);
+          break;
+        case "discount_regret":
+          if (/end/.test(label)) {
+            p.promotion = "none";
+            i.discount = false;
+          } else if (/loyalty/.test(label)) {
+            p.promotion = "loyalty_stamp";
+            i.discount = false;
+          } else
+            i.discount = true;
+          break;
+        case "catering_booking_offer":
+          if (/accept|negotiate smaller/.test(label)) {
+            const due = months[Math.min(3, months.indexOf(s.month) + 1)];
+            const total = label === "accept" ? 2400 : 1200;
+            ledger(s, "event", Math.round(total * 0.25), 0, "Catering deposit");
+            s.commitments.push({ id: `booking_${i.days}`, kind: "catering_booking", title: "Catering delivery", dueMonth: due, dueWeek: 2, cashImpact: total, capacityImpactPct: label === "accept" ? 12 : 6, status: "open" });
+          }
+          break;
+        case "group_booking_walkin":
+          if (/accept/.test(label)) {
+            const n = Math.min(20, m.stockServings - i.cateringReserved);
+            if (n > 0) {
+              consume(s, n, false, "Group booking ingredients");
+              ledger(s, "revenue", n * b.ticket, n * b.ticket, "Group booking");
+              boost(-0.1, 2);
+            }
+          }
+          break;
+        case "rival_promo":
+          if (/match/.test(label))
+            p.priceAdjustPct = Math.max(-10, p.priceAdjustPct - 5);
+          else if (/differentiate/.test(label))
+            popChange(s, 3 * impact);
+          else
+            popChange(s, -2 * impact);
+          break;
+        case "rival_copies_offering":
+          popChange(s, (label === "respond" ? 2 : -2) * impact);
+          break;
+        case "price_complaint":
+          if (/roll back/.test(label))
+            p.priceAdjustPct = 0;
+          else
+            revChange(s, (/explain/.test(label) ? 0.1 : -0.1) * impact);
+          break;
+        case "cost_rise_notice":
+          if (/raise/.test(label))
+            p.priceAdjustPct = Math.min(15, p.priceAdjustPct + 5);
+          else if (/shrink/.test(label)) {
+            i.costFactor *= 0.97;
+            revChange(s, -0.2 * impact);
+          } else
+            i.costFactor *= 1.03;
+          break;
+        case "review_blowup":
+          if (/compensate|respond/.test(label))
+            revChange(s, (/compensate/.test(label) ? 0.2 : 0.1) * impact);
+          else
+            popChange(s, -3 * impact);
+          break;
+        case "loyal_regulars_feedback":
+          popChange(s, (/referral/.test(label) ? 4 : 1) * impact);
+          break;
+        case "holiday_party_rush":
+          if (/take/.test(label))
+            i.promoUntil = i.days + 7;
+          else
+            boost(0.05);
+          break;
+        case "january_cash_squeeze":
+          if (/cut/.test(label))
+            p.staffingHours = Math.max(1, p.staffingHours - 1);
+          else if (/reserve/.test(label))
+            p.cashReserve = 0;
+          else
+            m.supplierTrust = clamp(m.supplierTrust - 3);
+          break;
+        case "weekly_cost_check":
+          if (/lean/.test(label))
+            p.purchasing = "lean";
+          else if (/standard/.test(label))
+            p.purchasing = "standard";
+          break;
+        case "service_check":
+          if (/add hours/.test(label))
+            p.staffingHours = Math.min(5, p.staffingHours + 1);
+          else if (/reduce hours/.test(label))
+            p.staffingHours = Math.max(1, p.staffingHours - 1);
+          break;
+        case "hire_cost_regret":
+          if (/end/.test(label)) {
+            i.tempUntil = 0;
+            for (const c2 of s.commitments)
+              if (c2.kind === "hiring" && c2.status === "open")
+                c2.status = "cancelled";
+          } else if (/retrain/.test(label)) {
+            i.fatigue = clamp(i.fatigue - 0.1, 0, 1);
+          }
+          break;
+      }
+    ledger(s, "event", 0, 0, `Decision: ${c.label}`);
+    s.ledger[s.ledger.length - 1].sourceId = eventId;
+    s.decisionHistory.push({ eventId, templateId: d.templateId, month: s.month, week: s.week, choiceId, choiceLabel: c.label, resultSummary: actual ? `Spent $${actual}. ${c.label}.` : `${c.label}: operating decision applied.` });
+    delete s.pendingDecision;
+    s.phase = "running";
+    return ok(s);
+  }
+
+  // dist/src/scoring.js
+  function getSeasonResult(s) {
+    if (s.phase !== "complete")
+      return wrong();
+    const i = I(s), m = s.metrics, w = catalog.scoringWeights, revenue = s.monthReviews.reduce((a, r) => a + r.revenue, 0);
+    const reviews = clamp(100 * (m.reviews - b.scoreReviewMin) / (b.scoreReviewMax - b.scoreReviewMin)), profit = clamp(100 * m.profitSeason / Math.max(1, revenue) / b.scoreProfitMargin), popularity = clamp(100 * (m.popularity - i.start.popularity + b.scorePopularityOffset) / b.scorePopularityRange);
+    const achieved = { cash_stability: !i.crisis && i.minCash >= 2e3, service_quality: m.avgWaitMinutes <= 15 && m.reviews >= i.start.reviews + 0.3, controlled_growth: m.popularity >= i.start.popularity + 15 && i.util / i.days <= 1.05, reduce_waste: m.wastePct <= 6 && m.reviews >= i.start.reviews - 0.1, better_reviews: m.reviews >= i.start.reviews + 0.5 }[s.setup.goal];
+    const goal = achieved ? 100 : clamp(100 * { cash_stability: i.crisis ? 0 : clamp(i.minCash / 2e3, 0, 1), service_quality: 0.5 * clamp(15 / Math.max(15, m.avgWaitMinutes), 0, 1) + 0.5 * clamp((m.reviews - i.start.reviews) / 0.3, 0, 1), controlled_growth: 0.5 * clamp((m.popularity - i.start.popularity) / 15, 0, 1) + 0.5 * clamp(1.05 / Math.max(1.05, i.util / i.days), 0, 1), reduce_waste: 0.5 * clamp(6 / Math.max(6, m.wastePct), 0, 1) + 0.5 * clamp((m.reviews - i.start.reviews + 0.2) / 0.1, 0, 1), better_reviews: clamp((m.reviews - i.start.reviews) / 0.5, 0, 1) }[s.setup.goal]), total = Math.min(i.crisis ? b.crisisScoreCap : 100, reviews * w.reviews + profit * w.profit + popularity * w.popularity + goal * w.goal);
+    return ok({ campaignId: s.campaignId, runNumber: s.runNumber, seed: s.seed, setup: copy(s.setup), final: copy(m), monthlyProfit: s.monthReviews.map((r) => ({ month: r.month, profit: r.profit, cashEnd: r.cashEnd })), score: { total, reviews, profit, popularity, goal, weights: copy(w), cappedByCashCrisis: i.crisis }, goalOutcome: { achieved, headline: achieved ? "Goal achieved" : "Goal not achieved", details: [s.setup.goal] }, highlights: [...achieved ? [text.highlights.goalAchieved] : [], ...i.crisis ? [text.highlights.cashCrisis] : [], ...s.commitments.some((c) => c.kind === "catering_booking" && c.status === "met") ? [text.highlights.cateringMet] : [], ...s.commitments.some((c) => c.kind === "catering_booking" && c.status === "failed") ? [text.highlights.cateringFailed] : [], text.highlights.retry] });
+  }
+
+  // dist/src/schema.js
+  function matches(value, s) {
+    if (s.const !== void 0 && s.const !== value)
+      return false;
+    if (s.enum && !s.enum.includes(value))
+      return false;
+    if (s.type === "object") {
+      if (!value || typeof value !== "object" || Array.isArray(value))
+        return false;
+      const o = value;
+      if (s.required?.some((k) => !Object.prototype.hasOwnProperty.call(o, k)))
+        return false;
+      for (const [k, v] of Object.entries(o)) {
+        const p = s.properties?.[k];
+        if (!p && s.additionalProperties === false)
+          return false;
+        if (p && !matches(v, p))
+          return false;
+      }
+    } else if (s.type === "array") {
+      if (!Array.isArray(value) || value.length < (s.minItems ?? 0) || value.length > (s.maxItems ?? Infinity))
+        return false;
+      if (s.items && !value.every((v) => matches(v, s.items)))
+        return false;
+    } else if (s.type === "integer" || s.type === "number") {
+      if (typeof value !== "number" || !Number.isFinite(value) || s.type === "integer" && !Number.isInteger(value) || value < (s.minimum ?? -Infinity) || value > (s.maximum ?? Infinity))
+        return false;
+    } else if (s.type === "string") {
+      if (typeof value !== "string")
+        return false;
+      if (s.format === "date-time" && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i.test(value))
+        return false;
+    } else if (s.type === "boolean" && typeof value !== "boolean")
+      return false;
+    return true;
+  }
+
+  // dist/src/schemas-data.js
+  var SaveFileSchema = { "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "SaveFile", "type": "object", "properties": { "format": { "const": "rushhour-save" }, "contractVersion": { "const": "1.0.0" }, "engineVersion": { "const": "1.0.0" }, "savedAtIso": { "type": "string", "format": "date-time" }, "campaign": { "type": "object", "properties": { "contractVersion": { "const": "1.0.0" }, "campaignId": { "type": "string" }, "runNumber": { "type": "integer", "minimum": 1 }, "setup": { "type": "object", "properties": { "contractVersion": { "const": "1.0.0" }, "situationId": { "type": "string" }, "challenge": { "enum": ["supply_inventory", "promotion_demand", "staffing_capacity", "pricing_profit", "experience_reputation"] }, "cuisineLabel": { "type": "string" }, "goal": { "enum": ["cash_stability", "service_quality", "controlled_growth", "reduce_waste", "better_reviews"] }, "constraint": { "enum": ["cash", "kitchen_capacity", "staff", "supplier_reliability", "customer_awareness"] }, "volatility": { "enum": ["steady", "variable", "unpredictable"] }, "skin": { "enum": ["food_truck", "small_restaurant", "large_restaurant"] }, "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 } }, "required": ["contractVersion", "situationId", "challenge", "cuisineLabel", "goal", "constraint", "volatility", "skin"], "additionalProperties": false }, "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }, "rngCursor": { "type": "integer", "minimum": 0 }, "month": { "enum": ["oct", "nov", "dec", "jan"] }, "week": { "type": "integer", "minimum": 1, "maximum": 4 }, "day": { "type": "integer", "minimum": 1, "maximum": 7 }, "phase": { "enum": ["forecast", "planning", "running", "awaiting_choice", "month_review", "complete"] }, "metrics": { "type": "object", "properties": { "cash": { "type": "integer" }, "popularity": { "type": "number", "minimum": 0, "maximum": 100 }, "reviews": { "type": "number", "minimum": 1, "maximum": 5 }, "profitMonth": { "type": "integer" }, "profitSeason": { "type": "integer" }, "stockServings": { "type": "integer", "minimum": 0 }, "staffMorale": { "type": "number", "minimum": 0, "maximum": 100 }, "supplierTrust": { "type": "number", "minimum": 0, "maximum": 100 }, "avgWaitMinutes": { "type": "number", "minimum": 0 }, "wastePct": { "type": "number", "minimum": 0, "maximum": 100 } }, "required": ["cash", "popularity", "reviews", "profitMonth", "profitSeason", "stockServings", "staffMorale", "supplierTrust", "avgWaitMinutes", "wastePct"], "additionalProperties": false }, "plan": { "type": "object", "properties": { "purchasing": { "enum": ["lean", "standard", "stock_up"] }, "backupSupplier": { "type": "boolean" }, "staffingHours": { "type": "integer", "minimum": 1, "maximum": 5 }, "training": { "type": "boolean" }, "priceAdjustPct": { "type": "integer", "minimum": -10, "maximum": 15 }, "promotion": { "enum": ["none", "weekday_deal", "loyalty_stamp", "local_ads"] }, "promotionBudget": { "type": "integer", "minimum": 0, "maximum": 2e3 }, "cashReserve": { "type": "integer", "minimum": 0 } }, "required": ["purchasing", "backupSupplier", "staffingHours", "training", "priceAdjustPct", "promotion", "promotionBudget", "cashReserve"], "additionalProperties": false }, "commitments": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "kind": { "enum": ["supplier_contract", "catering_booking", "hiring", "loan", "promotion"] }, "title": { "type": "string" }, "dueMonth": { "enum": ["oct", "nov", "dec", "jan"] }, "dueWeek": { "type": "integer", "minimum": 1, "maximum": 4 }, "cashImpact": { "type": "integer" }, "capacityImpactPct": { "type": "number", "minimum": 0, "maximum": 100 }, "status": { "enum": ["open", "met", "failed", "cancelled"] } }, "required": ["id", "kind", "title", "dueMonth", "dueWeek", "cashImpact", "capacityImpactPct", "status"], "additionalProperties": false } }, "ledger": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "month": { "enum": ["oct", "nov", "dec", "jan"] }, "week": { "type": "integer", "minimum": 1, "maximum": 4 }, "day": { "type": "integer", "minimum": 1, "maximum": 7 }, "kind": { "enum": ["revenue", "ingredients_bought", "ingredients_used", "wages", "rent", "other", "promotion", "waste", "event", "reserve"] }, "cashDelta": { "type": "integer" }, "profitDelta": { "type": "integer" }, "cause": { "type": "string" }, "sourceId": { "type": "string" } }, "required": ["id", "month", "week", "day", "kind", "cashDelta", "profitDelta", "cause"], "additionalProperties": false } }, "decisionHistory": { "type": "array", "items": { "type": "object", "properties": { "eventId": { "type": "string" }, "templateId": { "type": "string" }, "month": { "enum": ["oct", "nov", "dec", "jan"] }, "week": { "type": "integer", "minimum": 1, "maximum": 4 }, "choiceId": { "type": "string" }, "choiceLabel": { "type": "string" }, "resultSummary": { "type": "string" } }, "required": ["eventId", "templateId", "month", "week", "choiceId", "choiceLabel", "resultSummary"], "additionalProperties": false } }, "pendingDecision": { "type": "object", "properties": { "eventId": { "type": "string" }, "templateId": { "type": "string" }, "title": { "type": "string" }, "body": { "type": "string" }, "urgency": { "enum": ["info", "important", "urgent"] }, "whyNow": { "type": "string" }, "choices": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "detail": { "type": "string" }, "hints": { "type": "array", "items": { "type": "string" } }, "enabled": { "type": "boolean" }, "disabledReason": { "type": "string" } }, "required": ["id", "label", "detail", "hints", "enabled"], "additionalProperties": false }, "minItems": 1 } }, "required": ["eventId", "templateId", "title", "body", "urgency", "whyNow", "choices"], "additionalProperties": false }, "availableAdjustments": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "effectSummary": { "type": "string" } }, "required": ["id", "label", "effectSummary"], "additionalProperties": false } }, "monthReviews": { "type": "array", "items": { "type": "object", "properties": { "month": { "enum": ["oct", "nov", "dec", "jan"] }, "revenue": { "type": "integer" }, "profit": { "type": "integer" }, "cashStart": { "type": "integer" }, "cashEnd": { "type": "integer" }, "popularityStart": { "type": "number", "minimum": 0, "maximum": 100 }, "popularityEnd": { "type": "number", "minimum": 0, "maximum": 100 }, "reviewsStart": { "type": "number", "minimum": 1, "maximum": 5 }, "reviewsEnd": { "type": "number", "minimum": 1, "maximum": 5 }, "explanations": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "metric": { "enum": ["cash", "profit", "reviews", "popularity", "waste", "wait"] }, "summary": { "type": "string" }, "causes": { "type": "array", "items": { "type": "object", "properties": { "label": { "type": "string" }, "amount": { "type": "number" }, "ledgerIds": { "type": "array", "items": { "type": "string" } } }, "required": ["label", "ledgerIds"], "additionalProperties": false } } }, "required": ["id", "metric", "summary", "causes"], "additionalProperties": false } }, "carriedForward": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "kind": { "enum": ["supplier_contract", "catering_booking", "hiring", "loan", "promotion"] }, "title": { "type": "string" }, "dueMonth": { "enum": ["oct", "nov", "dec", "jan"] }, "dueWeek": { "type": "integer", "minimum": 1, "maximum": 4 }, "cashImpact": { "type": "integer" }, "capacityImpactPct": { "type": "number", "minimum": 0, "maximum": 100 }, "status": { "enum": ["open", "met", "failed", "cancelled"] } }, "required": ["id", "kind", "title", "dueMonth", "dueWeek", "cashImpact", "capacityImpactPct", "status"], "additionalProperties": false } }, "nextMonthRisks": { "type": "array", "items": { "type": "string" } } }, "required": ["month", "revenue", "profit", "cashStart", "cashEnd", "popularityStart", "popularityEnd", "reviewsStart", "reviewsEnd", "explanations", "carriedForward", "nextMonthRisks"], "additionalProperties": false }, "maxItems": 4 }, "internal": { "type": "object" } }, "required": ["contractVersion", "campaignId", "runNumber", "setup", "seed", "rngCursor", "month", "week", "day", "phase", "metrics", "commitments", "ledger", "decisionHistory", "availableAdjustments", "monthReviews", "internal"], "additionalProperties": false }, "history": { "type": "array", "items": { "type": "object", "properties": { "runId": { "type": "string" }, "savedAtIso": { "type": "string" }, "result": { "type": "object", "properties": { "campaignId": { "type": "string" }, "runNumber": { "type": "integer", "minimum": 1 }, "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }, "setup": { "type": "object", "properties": { "contractVersion": { "const": "1.0.0" }, "situationId": { "type": "string" }, "challenge": { "enum": ["supply_inventory", "promotion_demand", "staffing_capacity", "pricing_profit", "experience_reputation"] }, "cuisineLabel": { "type": "string" }, "goal": { "enum": ["cash_stability", "service_quality", "controlled_growth", "reduce_waste", "better_reviews"] }, "constraint": { "enum": ["cash", "kitchen_capacity", "staff", "supplier_reliability", "customer_awareness"] }, "volatility": { "enum": ["steady", "variable", "unpredictable"] }, "skin": { "enum": ["food_truck", "small_restaurant", "large_restaurant"] }, "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 } }, "required": ["contractVersion", "situationId", "challenge", "cuisineLabel", "goal", "constraint", "volatility", "skin"], "additionalProperties": false }, "final": { "type": "object", "properties": { "cash": { "type": "integer" }, "popularity": { "type": "number", "minimum": 0, "maximum": 100 }, "reviews": { "type": "number", "minimum": 1, "maximum": 5 }, "profitMonth": { "type": "integer" }, "profitSeason": { "type": "integer" }, "stockServings": { "type": "integer", "minimum": 0 }, "staffMorale": { "type": "number", "minimum": 0, "maximum": 100 }, "supplierTrust": { "type": "number", "minimum": 0, "maximum": 100 }, "avgWaitMinutes": { "type": "number", "minimum": 0 }, "wastePct": { "type": "number", "minimum": 0, "maximum": 100 } }, "required": ["cash", "popularity", "reviews", "profitMonth", "profitSeason", "stockServings", "staffMorale", "supplierTrust", "avgWaitMinutes", "wastePct"], "additionalProperties": false }, "monthlyProfit": { "type": "array", "items": { "type": "object", "properties": { "month": { "enum": ["oct", "nov", "dec", "jan"] }, "profit": { "type": "integer" }, "cashEnd": { "type": "integer" } }, "required": ["month", "profit", "cashEnd"], "additionalProperties": false }, "minItems": 4, "maxItems": 4 }, "score": { "type": "object", "properties": { "total": { "type": "number", "minimum": 0, "maximum": 100 }, "reviews": { "type": "number", "minimum": 0, "maximum": 100 }, "profit": { "type": "number", "minimum": 0, "maximum": 100 }, "popularity": { "type": "number", "minimum": 0, "maximum": 100 }, "goal": { "type": "number", "minimum": 0, "maximum": 100 }, "weights": { "type": "object", "properties": { "reviews": { "type": "number", "minimum": 0, "maximum": 1 }, "profit": { "type": "number", "minimum": 0, "maximum": 1 }, "popularity": { "type": "number", "minimum": 0, "maximum": 1 }, "goal": { "type": "number", "minimum": 0, "maximum": 1 } }, "required": ["reviews", "profit", "popularity", "goal"], "additionalProperties": false }, "cappedByCashCrisis": { "type": "boolean" } }, "required": ["total", "reviews", "profit", "popularity", "goal", "weights", "cappedByCashCrisis"], "additionalProperties": false }, "goalOutcome": { "type": "object", "properties": { "achieved": { "type": "boolean" }, "headline": { "type": "string" }, "details": { "type": "array", "items": { "type": "string" } } }, "required": ["achieved", "headline", "details"], "additionalProperties": false }, "highlights": { "type": "array", "items": { "type": "string" } } }, "required": ["campaignId", "runNumber", "seed", "setup", "final", "monthlyProfit", "score", "goalOutcome", "highlights"], "additionalProperties": false } }, "required": ["runId", "result"], "additionalProperties": false } } }, "required": ["format", "contractVersion", "engineVersion", "savedAtIso", "campaign", "history"], "additionalProperties": false };
+
+  // dist/src/validate.js
+  function validState(s) {
+    if (!s || s.contractVersion !== "1.0.0" || !months.includes(s.month) || ![1, 2, 3, 4].includes(s.week) || ![1, 2, 3, 4, 5, 6, 7].includes(s.day) || !["forecast", "planning", "running", "awaiting_choice", "month_review", "complete"].includes(s.phase) || !Number.isInteger(s.seed) || s.seed < 0 || s.seed > 4294967295 || !Number.isInteger(s.runNumber) || s.runNumber < 1 || !Number.isInteger(s.rngCursor) || s.rngCursor < 0 || !s.metrics || !["cash", "popularity", "reviews", "profitMonth", "profitSeason", "stockServings", "staffMorale", "supplierTrust", "avgWaitMinutes", "wastePct"].every((k) => Number.isFinite(s.metrics[k])) || ["popularity", "staffMorale", "supplierTrust", "wastePct"].some((k) => s.metrics[k] < 0 || s.metrics[k] > 100) || !Number.isInteger(s.metrics.cash) || !Number.isInteger(s.metrics.profitSeason) || !Number.isInteger(s.metrics.profitMonth) || s.metrics.stockServings < 0 || !Number.isInteger(s.metrics.stockServings) || s.metrics.reviews < 1 || s.metrics.reviews > 5 || !Array.isArray(s.commitments) || !Array.isArray(s.ledger) || !Array.isArray(s.monthReviews) || !Array.isArray(s.decisionHistory) || !Array.isArray(s.availableAdjustments) || !s.internal)
+      return false;
+    const i = I(s);
+    if (!Number.isInteger(i.days) || i.days < 0 || i.days > 112 || !Number.isInteger(i.inventoryValue) || i.inventoryValue < 0 || i.initialStock + i.bought - i.used - i.waste !== s.metrics.stockServings || !i.streams || Object.values(i.streams).reduce((a, b2) => a + b2, 0) !== s.rngCursor || !Array.isArray(i.weeklyReviews) || !Array.isArray(i.arrivalHistory) || i.arrivalHistory.length !== i.days || !Array.isArray(i.demandHistory) || i.demandHistory.length !== i.days)
+      return false;
+    const canonical = create(s.setup);
+    if (!canonical.ok)
+      return false;
+    const defaults = I(canonical.value);
+    for (const [key, expected] of Object.entries(defaults)) {
+      const actual = i[key];
+      if (typeof expected !== typeof actual || typeof expected === "number" && !Number.isFinite(actual) || Array.isArray(expected) && !Array.isArray(actual) || expected && typeof expected === "object" && (!actual || typeof actual !== "object"))
+        return false;
+    }
+    if (!Object.values(i.streams).every((x) => Number.isInteger(x) && x >= 0) || i.queue < 0 || i.queue > 40 || i.fatigue < 0 || i.fatigue > 1 || i.costFactor <= 0 || i.capacityFactor <= 0 || i.cateringReserved < 0 || i.cateringReserved > s.metrics.stockServings || i.arrivalHistory.some((x) => !Number.isInteger(x) || x < 0) || i.demandHistory.some((x) => !Number.isFinite(x) || x < 0))
+      return false;
+    const monthIndex = months.indexOf(s.month), processed = monthIndex * 28 + (s.week - 1) * 7 + s.day - 1;
+    if (i.days !== processed + (s.phase === "month_review" || s.phase === "complete" ? 1 : 0) || s.monthReviews.length !== monthIndex + (s.phase === "month_review" || s.phase === "complete" ? 1 : 0))
+      return false;
+    if (s.pendingDecision && !s.pendingDecision.choices.some((c) => c.enabled))
+      return false;
+    if (new Set(s.commitments.map((c) => c.id)).size !== s.commitments.length || new Set(s.decisionHistory.map((c) => c.eventId)).size !== s.decisionHistory.length)
+      return false;
+    if (s.phase === "awaiting_choice" !== !!s.pendingDecision || s.phase === "complete" && (i.days !== 112 || s.monthReviews.length !== 4) || ["running", "awaiting_choice", "month_review", "complete"].includes(s.phase) && !s.plan)
+      return false;
+    if ((i.initialStock ? 3500 : 0) + s.ledger.filter((e) => e.kind === "ingredients_bought").reduce((a, e) => a - e.cashDelta, 0) + s.ledger.filter((e) => e.kind === "ingredients_used" || e.kind === "waste").reduce((a, e) => a + e.profitDelta, 0) !== i.inventoryValue)
+      return false;
+    if (s.ledger.filter((e) => e.month === s.month).reduce((a, e) => a + e.profitDelta, 0) !== s.metrics.profitMonth)
+      return false;
+    const initial = create(s.setup);
+    if (!initial.ok || initial.value.seed !== s.seed || initial.value.metrics.cash !== i.start.cash || initial.value.metrics.stockServings !== i.initialStock)
+      return false;
+    return s.ledger.every((e, k) => e.id === `l${k + 1}` && Number.isInteger(e.cashDelta) && Number.isInteger(e.profitDelta) && months.includes(e.month) && typeof e.cause === "string");
+  }
+
+  // dist/src/save.js
+  function serialize(s, history, savedAtIso) {
+    return JSON.stringify({ format: "rushhour-save", contractVersion: "1.0.0", engineVersion: "1.0.0", savedAtIso, campaign: s, history });
+  }
+  function deserialize(json) {
+    try {
+      const x = JSON.parse(json);
+      if (typeof x.contractVersion !== "string" || typeof x.engineVersion !== "string")
+        return err("CORRUPT_SAVE", "Missing version");
+      if (x.contractVersion.split(".")[0] !== "1" || x.engineVersion.split(".")[0] !== "1")
+        return err("UNSUPPORTED_VERSION", "Unsupported contract");
+      const s = x.campaign;
+      if (!matches(x, SaveFileSchema) || x.format !== "rushhour-save" || typeof x.savedAtIso !== "string" || !validState(s) || !Array.isArray(x.history) || !create(s.setup).ok || !Array.isArray(s.ledger) || I(s).start.cash + s.ledger.reduce((a, e) => a + e.cashDelta, 0) !== s.metrics.cash || s.ledger.reduce((a, e) => a + e.profitDelta, 0) !== s.metrics.profitSeason)
+        return err("CORRUPT_SAVE", "Invalid save");
+      return ok({ state: s, history: x.history });
+    } catch {
+      return err("CORRUPT_SAVE", "Invalid JSON or state");
+    }
+  }
+
+  // dist/src/restart.js
+  function restart(s, mode) {
+    if (!["retry_season", "new_version"].includes(mode))
+      return err("INVALID_SETUP", "Invalid restart mode");
+    const setup = copy(s.setup);
+    if (mode === "new_version")
+      setup.seed = hash(`${s.seed}:${s.runNumber + 1}`);
+    const r = create(setup);
+    if (r.ok)
+      r.value.runNumber = s.runNumber + 1;
+    return r;
+  }
+
+  // dist/src/index.js
+  var engine = {
+    contractVersion: "1.0.0",
+    engineVersion: "1.0.0",
+    getCatalog: () => copy(catalog),
+    createCampaign: create,
+    getForecast(s) {
+      return { month: s.month, role: text.forecastRoles[months.indexOf(s.month)], demandOutlook: ["low", "growing", "peak", "slowing"][months.indexOf(s.month)], expectedLoadPct: Math.round(b.demand * (b.season[months.indexOf(s.month)].reduce((a, z) => a + z, 0) / 4) * (b.popularityBase + b.popularityMultiplier * s.metrics.popularity / 100) / (b.capacity * I(s).capacityFactor * (activeTraining(s) ? b.trainingCapacityMultiplier : 1)) * 100), knownEvents: text.forecastEvents[months.indexOf(s.month)].slice(0, s.setup.volatility === "unpredictable" ? 1 : 2), risks: s.metrics.supplierTrust < 65 ? ["Supplier reliability"] : [], commitmentsDue: copy(s.commitments.filter((c) => c.status === "open" && c.dueMonth === s.month)), reliability: { steady: "high", variable: "medium", unpredictable: "low" }[s.setup.volatility] };
+    },
+    beginPlanning(s) {
+      return s.phase === "forecast" ? ok({ ...copy(s), phase: "planning" }) : wrong();
+    },
+    submitMonthlyPlan(s, p) {
+      if (s.phase !== "planning")
+        return wrong();
+      if (!p || !["lean", "standard", "stock_up"].includes(p.purchasing) || ![1, 2, 3, 4, 5].includes(p.staffingHours) || !["none", "weekday_deal", "loyalty_stamp", "local_ads"].includes(p.promotion) || typeof p.training !== "boolean" || typeof p.backupSupplier !== "boolean" || !Number.isInteger(p.priceAdjustPct) || p.priceAdjustPct < -10 || p.priceAdjustPct > 15 || !Number.isInteger(p.promotionBudget) || p.promotionBudget < 0 || p.promotionBudget > 2e3 || !Number.isInteger(p.cashReserve) || p.cashReserve < 0 || p.cashReserve > Math.max(0, s.metrics.cash))
+        return err("INVALID_PLAN", "Invalid monthly plan");
+      s = copy(s);
+      s.plan = copy(p);
+      if ((p.backupSupplier && !I(s).backup ? b.backupFee : 0) + (p.training ? b.trainingCost : 0) + (p.promotion === "none" ? 0 : p.promotionBudget) > spend(s))
+        return err("INVALID_PLAN", "Insufficient spendable cash");
+      I(s).backup = p.backupSupplier || I(s).backup;
+      if (I(s).backup)
+        ledger(s, "other", -b.backupFee, -b.backupFee, "Backup supplier");
+      if (p.training) {
+        ledger(s, "other", -b.trainingCost, -b.trainingCost, "Training");
+        if (!I(s).training)
+          I(s).trainingMonth = months.indexOf(s.month);
+        I(s).training = true;
+      }
+      if (p.promotion !== "none")
+        ledger(s, "promotion", -p.promotionBudget, -p.promotionBudget, "Promotion");
+      I(s).adjustmentUsed = [];
+      s.phase = "running";
+      return ok(s);
+    },
+    advance(s, r) {
+      if (s.phase !== "running")
+        return wrong();
+      if (!r || !["next_day", "next_week", "next_stop"].includes(r.until))
+        return err("INVALID_PLAN", "Invalid advance");
+      s = copy(s);
+      const snapshots = [];
+      let stoppedBecause = "day_done";
+      do {
+        const snap = step(s);
+        snapshots.push(snap);
+        const end = s.day === 7 && s.week === 4;
+        if (end) {
+          review(s);
+          stoppedBecause = "month_review";
+          break;
+        }
+        card(s);
+        if (s.day === 7) {
+          s.day = 1;
+          s.week = s.week + 1;
+          stoppedBecause = "week_done";
+        } else {
+          s.day = s.day + 1;
+          stoppedBecause = "day_done";
+        }
+        if (s.phase === "awaiting_choice") {
+          stoppedBecause = "decision";
+          break;
+        }
+        if (r.until === "next_day" || r.until === "next_week" && snap.day === 7)
+          break;
+      } while (s.phase === "running");
+      const observations = [];
+      s.availableAdjustments = [];
+      if (s.phase === "running") {
+        const i = I(s);
+        if (s.metrics.avgWaitMinutes > 20 && !i.adjustmentUsed.includes("extra_staff") && s.plan.staffingHours < 5) {
+          s.availableAdjustments.push({ id: "extra_staff", label: "Add staffing", effectSummary: "Increase staffing one level; weekly wages increase." });
+          observations.push({ id: `o${i.days}_wait`, month: s.month, week: s.week, text: "Queues are building.", severity: "warning", adjustmentId: "extra_staff" });
+        }
+        if (s.metrics.stockServings < 30 && spend(s) >= 50 && !i.adjustmentUsed.includes("top_up")) {
+          s.availableAdjustments.push({ id: "top_up", label: "Top up stock", effectSummary: "Buy up to $300 of stock without spending reserve." });
+          observations.push({ id: `o${i.days}_stock`, month: s.month, week: s.week, text: "Inventory is running low.", severity: "warning", adjustmentId: "top_up" });
+        }
+      }
+      return ok({ state: s, snapshots, observations, stoppedBecause });
+    },
+    applyAdjustment(s, id) {
+      if (s.phase !== "running")
+        return wrong();
+      if (!s.availableAdjustments.some((x) => x.id === id))
+        return err("UNKNOWN_ADJUSTMENT", `Unavailable adjustment ${id}`);
+      s = copy(s);
+      if (id === "extra_staff")
+        s.plan.staffingHours = Math.min(5, s.plan.staffingHours + 1);
+      else if (id === "top_up")
+        buy(s, Math.floor(300 / cost(s)), "Mid-month stock top-up", 300);
+      else
+        return err("UNKNOWN_ADJUSTMENT", "Unknown adjustment");
+      I(s).adjustmentUsed.push(id);
+      s.availableAdjustments = s.availableAdjustments.filter((x) => x.id !== id);
+      return ok(s);
+    },
+    resolveChoice,
+    continueToNextMonth(s) {
+      if (s.phase !== "month_review")
+        return wrong();
+      s = copy(s);
+      if (s.month === "jan") {
+        s.phase = "complete";
+        return ok(s);
+      }
+      s.month = months[months.indexOf(s.month) + 1];
+      s.week = 1;
+      s.day = 1;
+      s.phase = "forecast";
+      s.metrics.profitMonth = 0;
+      I(s).monthStart = copy(s.metrics);
+      I(s).monthEvents = 0;
+      delete s.plan;
+      return ok(s);
+    },
+    getSeasonResult,
+    summarizeRun(s, savedAtIso) {
+      const r = engine.getSeasonResult(s);
+      return r.ok ? ok({ runId: `${s.campaignId}_${s.runNumber}`, savedAtIso, result: r.value }) : r;
+    },
+    restart,
+    serialize,
+    deserialize
+  };
+  return __toCommonJS(index_exports);
+})();

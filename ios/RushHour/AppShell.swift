@@ -231,7 +231,18 @@ struct AppShell: View {
         case .scenario:
             ScreenLayout(eyebrow: "\(month) · Your restaurant", title: model.usesTeammateEngine ? model.situationTitle : (model.chapter?.title ?? "Little Table"),
                 subtitle: model.usesTeammateEngine ? model.situations.first(where: { $0.id == model.campaign?.setup.situationId })?.summary : model.chapter?.introduction, action: "See the forecast", perform: { model.open(.forecast) }) {
-                    StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text(model.usesTeammateEngine ? "Your plan and decisions shape the season." : "Your plan and your response to Sam shape this month.") }
+                    if let brief = model.briefing {
+                        StoryCard {
+                            RushHourEyebrow(text: "Your mission")
+                            Text(brief.body).font(.subheadline)
+                            Text(brief.mission).font(.headline)
+                            Text(brief.startingCondition).font(.subheadline)
+                            Text("Watch: " + brief.watch.joined(separator: ", ")).font(.subheadline)
+                            Text(brief.goal).font(.subheadline)
+                        }.accessibilityIdentifier("scenario-briefing")
+                    } else {
+                        StoryCard { Text(model.situationTitle).font(.headline); Text("One small team. A season of choices.").font(.headline); Text(model.usesTeammateEngine ? "Your plan and decisions shape the season." : "Your plan and your response to Sam shape this month.") }
+                    }
                     previewNote
                 }
         case .forecast:
@@ -282,10 +293,25 @@ struct AppShell: View {
                 action: "Confirm reply", actionEnabled: model.selectedChoice != nil, perform: { model.open(.feedback) }) {
                     RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: !model.usesTeammateEngine)
                     DialogueCard(text: model.campaign?.pendingDecision?.body ?? "", movement: model.restaurantMovement)
+                    if model.usesTeammateEngine, let why = model.campaign?.pendingDecision?.whyNow, !why.isEmpty {
+                        StoryCard { RushHourEyebrow(text: "Why this matters"); Text(why).font(.subheadline) }
+                            .accessibilityIdentifier("decision-context")
+                    }
                     ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
                         OptionCard(title: choice.label, detail: choice.detail, selected: model.selectedChoiceID == choice.id,
-                            enabled: choice.enabled, reason: choice.disabledReason) { model.selectChoice(choice.id) }
+                            enabled: choice.enabled, reason: choice.disabledReason, hints: model.usesTeammateEngine ? choice.hints : []) { model.selectChoice(choice.id) }
                             .accessibilityIdentifier("choice-\(choice.id)")
+                    }
+                    if model.usesTeammateEngine, model.selectedChoice != nil {
+                        StoryCard {
+                            RushHourEyebrow(text: "Before you confirm")
+                            if let preview = model.choicePreview {
+                                Text(preview.summary).font(.subheadline).accessibilityIdentifier("decision-preview")
+                                Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
+                            } else {
+                                Text("Immediate effects are unavailable. Review the option details before confirming.").font(.subheadline)
+                            }
+                        }
                     }
                     Text(model.usesTeammateEngine ? "Service is paused while you decide." : "Service is paused. Confirming commits your reply for this month.").font(.caption)
                 }

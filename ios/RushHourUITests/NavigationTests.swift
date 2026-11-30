@@ -428,7 +428,33 @@ extension NavigationTests {
         XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
         tapPrimary(app); tapPrimary(app)
         let risk = app.staticTexts["forecast-risk"]
-        XCTAssertTrue(risk.waitForExistence(timeout: 15)); XCTAssertEqual(risk.label, "Supplier reliability")
+        XCTAssertTrue(risk.waitForExistence(timeout: 15)); XCTAssertTrue(risk.label.localizedCaseInsensitiveContains("supplier"))
         XCTAssertFalse(app.staticTexts["forecast-no-risks"].exists)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testUpdatedEngineExplainsDecisionAndPreview() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker=app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation=app.buttons["situation-sup_unreliable"]
+        XCTAssertTrue(situation.waitForExistence(timeout: 15)); situation.tap(); tapPrimary(app)
+        XCTAssertTrue(app.descendants(matching: .any)["scenario-briefing"].waitForExistence(timeout: 15))
+        tapPrimary(app); tapPrimary(app)
+        let plan=app.buttons["plan-steady_floor"]; reveal(plan,app); plan.tap()
+        tapPrimary(app); tapPrimary(app)
+        XCTAssertTrue(app.descendants(matching: .any)["decision-context"].waitForExistence(timeout: 15))
+        let choice=app.buttons["choice-choice_0"]; reveal(choice,app)
+        XCTAssertTrue(choice.label.localizedCaseInsensitiveContains("ingredients"), choice.label)
+        choice.tap()
+        let preview=app.staticTexts["decision-preview"]; reveal(preview,app)
+        XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("cash"), preview.label)
+        tapPrimary(app)
+        let receipt=app.descendants(matching: .any)["choice-response"]
+        XCTAssertTrue(receipt.waitForExistence(timeout: 15))
+        XCTAssertTrue(receipt.label.localizedCaseInsensitiveContains("cash"), receipt.label)
     }
 }

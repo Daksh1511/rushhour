@@ -1,0 +1,214 @@
+{
+  "id": "2026-11-30-001",
+  "date": "2026-11-30",
+  "task": "Integrate teammate engine player guidance update",
+  "goal": "Make questions and options understandable while preserving existing player progress.",
+  "summary": "Integrate the owner-supplied v1.0.1 engine and show its briefings, decision context, hints, immediate previews and outcome receipts. Preserve old saves, the supplied source folders and local signing settings.",
+  "checks": [
+    {
+      "check": "Frozen contract",
+      "result": "passed",
+      "notes": "Both contract files have SHA-256 a9fb42b1473153bc565d910e50e3216ca83ef2af675e596fb379727942ba9867."
+    },
+    {
+      "check": "Supplied engine tests",
+      "result": "passed",
+      "notes": "43 of 43 supplied Node tests passed."
+    },
+    {
+      "check": "JavaScriptCore and save upgrade",
+      "result": "passed",
+      "notes": "15 campaigns, 120 decisions, new read-only guidance and receipt parity, plan changes, plus v1.0.0 saves checked at 36 screens including completed history and earlier-month restart."
+    },
+    {
+      "check": "Existing scripted tests",
+      "result": "passed",
+      "notes": "365 persistence assertions and campaign-model checks passed."
+    },
+    {
+      "check": "iPhone simulator",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2: descriptive situation and decision, read-only choice preview and receipt, forecast with and without risk, and plan-changing decision through month review."
+    },
+    {
+      "check": "Physical device",
+      "result": "not_run",
+      "notes": "Not checked in this change."
+    },
+    {
+      "check": "Presentation example",
+      "result": "passed",
+      "notes": "The previously documented October weekday-deal and cut-hours outcomes matched the new engine under the same setup and choices."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "First old-save compatibility probe",
+      "result": "failed",
+      "reason": "The temporary old bundle was empty because the command ran outside the Git checkout.",
+      "resolution": "Copied the unchanged old bundle into the isolated test and reran successfully."
+    },
+    {
+      "attempt": "Bundle using npx",
+      "result": "blocked",
+      "reason": "The command waited on the restricted package environment.",
+      "resolution": "Used the locally cached esbuild 0.25.12 executable instead."
+    }
+  ],
+  "outcome": "The updated engine and readable decision guidance are connected, with forward save compatibility checked.",
+  "next_action": "Play a new season to see all upgraded wording; consider integrating optional planning and review guidance later.",
+  "files": [
+    {
+      "path": "ios/RushHour/rushhour-engine.js",
+      "change": "Bundle the supplied game engine 1.0.1 and its player guidance API.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Add Swift types and an optional protocol for scenario briefings and decision previews.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/JavaScriptEngine.swift",
+      "change": "Expose the 1.0.1 engine and read-only player guidance through JavaScriptCore.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Provide scenario briefings and selected-choice previews to the UI without mutating game state.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Show choice hints and quoted costs inside each option card.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Show situation missions, decision context, option hints, an immediate preview and the actual result receipt.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Exercise descriptive decisions and previews; update forecast expectations for the new engine wording.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/JavaScriptEngineChecks.swift",
+      "change": "Check new briefing and choice guidance, preview purity and matching decision receipt.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineUpgradeChecks.swift",
+      "change": "Exercise v1.0.0 to v1.0.1 save compatibility at every phase, completed history and earlier-month restart.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_teammate_engine.sh",
+      "change": "Include the engine upgrade check in repeatable JavaScriptCore checks.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/fixtures/teammate-engine-v1.js",
+      "change": "Retain the previous engine bundle for offline save-upgrade regression tests.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/rushhour-engine-v1.0.1.zip",
+      "change": "Archive the owner-supplied engine 1.0.1 distribution unchanged.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/README.md",
+      "change": "Record the new package, hashes, license status, save compatibility and implemented guidance.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe the updated engine, optional guidance API and outstanding screens.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the current engine version, guidance and remaining work.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record the teammate engine 1.0.1 package and unconfirmed license.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Explain the improved decision screens and save upgrade behavior.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Document the updated default engine and decision guidance.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-30-001.json",
+      "change": "Record each changed file, tests and source provenance.",
+      "why": "The owner supplied an updated engine to make questions and options clearer.",
+      "goal": "Integrate descriptive guidance without losing saved progress.",
+      "verification": "See the source, compatibility and simulator checks.",
+      "result": "passed"
+    }
+  ]
+}

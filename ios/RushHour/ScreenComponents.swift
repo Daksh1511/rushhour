@@ -56,6 +56,7 @@ struct OptionCard: View {
     let selected: Bool
     var enabled = true
     var reason: String? = nil
+    var hints: [String] = []
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -65,6 +66,10 @@ struct OptionCard: View {
                     Text(title).font(.headline)
                 }
                 Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                ForEach(Array(hints.enumerated()), id: \.offset) { _, hint in
+                    Text(hint).font(.caption).foregroundStyle(RushHourTheme.ink)
+                        .accessibilityIdentifier("choice-hint")
+                }
                 if let reason { Text(reason).font(.caption).foregroundStyle(RushHourTheme.muted) }
             }.fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(18)

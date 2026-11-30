@@ -108,6 +108,15 @@ final class AppModel: ObservableObject {
     var selectedPlan: StoryPlan? { plans.first { $0.id == selectedPlanID } }
     var selectedChoice: DecisionChoice? { campaign?.pendingDecision?.choices.first { $0.id == selectedChoiceID } }
     var forecast: Forecast? { campaign.flatMap { try? engine.getForecast(state: $0) } }
+    var briefing: ScenarioBriefing? {
+        guard usesTeammateEngine, let state = campaign, let guidance = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guidance.getBriefing(state: state)
+    }
+    var choicePreview: DecisionPreview? {
+        guard usesTeammateEngine, let state = campaign, let id = selectedChoiceID,
+              let guidance = engine as? any PlayerGuidanceProviding else { return nil }
+        return try? guidance.previewChoice(state: state, choiceId: id).get()
+    }
     var seasonResult: SeasonResult? { campaign.flatMap { try? engine.getSeasonResult(state: $0).get() } }
     var lockedRoute: Bool { path.last.map { [.feedback, .review, .results].contains($0) } ?? false }
 

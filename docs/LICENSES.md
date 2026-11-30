@@ -61,3 +61,6 @@ The private repository includes the owner-supplied `vendor/rushhour-engine-v1.zi
 ## RushHour app icon
 
 `ios/RushHour/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` is a restaurant illustration generated for this project with the image-generation tool on November 29, 2026 and resized to the iOS icon dimensions. It is a new project image; it does not incorporate the Kenney model files. The project has not selected a public license for its original materials.
+
+
+The owner-supplied teammate engine 1.0.1 is retained in `vendor/rushhour-engine-v1.0.1.zip`; no explicit license was found in the supplied package. Confirm rights before public redistribution. The prior 1.0.0 bundle is also retained as a compatibility-test fixture.
