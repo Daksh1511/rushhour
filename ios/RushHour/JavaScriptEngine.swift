@@ -40,6 +40,7 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
         encoder.outputFormatting = [.sortedKeys]
     }
     func getCatalog() -> Catalog { catalog }
+    func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview> { result("guidance.previewPlan") { [try json(state), try json(plan)] } }
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing { try invoke("guidance.getBriefing", [json(state)]) }
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview> { result("guidance.previewChoice") { [try json(state), choiceId] } }
     private func json<T: Encodable>(_ object: T) throws -> Any {

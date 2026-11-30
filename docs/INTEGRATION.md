@@ -1,6 +1,10 @@
+# Interactive monthly planning
+
+The teammate engine planning screen edits a local `MonthlyPlan` draft and calls its read-only `guidance.previewPlan` for upfront costs, spendable cash, wages, stock, demand, capacity, warnings and assumptions. Confirmation is disabled when the engine rejects a plan or the preview is unavailable. Estimated demand bands are not guarantees. The draft is saved in the app envelope and is not committed to the engine until service starts. Legacy saves without drafts use their stored preset or a default when resuming planning. The original scripted engine retains its two authored plan choices. Historical integration notes below describe earlier milestones.
+
 # Player guidance update 1.0.1
 
-The active teammate engine is 1.0.1. It adds scenario briefings, readable decision context, option trade-offs and hints, read-only immediate previews, and observed decision receipts. The Swift adapter calls the additive guidance API without changing the frozen contract. The selected-choice preview resolves a copy and does not advance time or commit a choice. Existing 1.0.0 saves are accepted; earlier pending cards and generated reviews can retain old wording. New saves use engine version 1.0.1; downgrade to 1.0.0 is not a supported save migration. The optional plan-preview, expanded review guide, glossary and tutorial API are not connected yet. See `vendor/README.md` for archive provenance and reproducible checks.
+The active teammate engine is 1.0.1. It adds scenario briefings, readable decision context, option trade-offs and hints, read-only immediate previews, and observed decision receipts. The Swift adapter calls the additive guidance API without changing the frozen contract. The selected-choice preview resolves a copy and does not advance time or commit a choice. Existing 1.0.0 saves are accepted; earlier pending cards and generated reviews can retain old wording. New saves use engine version 1.0.1; downgrade to 1.0.0 is not a supported save migration. The optional expanded review guide, glossary and tutorial API are not connected yet. See `vendor/README.md` for archive provenance and reproducible checks.
 
 # Current teammate engine integration
 

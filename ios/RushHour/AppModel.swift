@@ -35,6 +35,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var preview: CampaignPreviewData?
     @Published var selectedSituationID = "sta_weekend"
     @Published private(set) var selectedPlanID: String?
+    @Published private(set) var draftPlan: MonthlyPlan?
     @Published private(set) var selectedChoiceID: String?
     @Published var restaurantMovement = true {
         didSet {
@@ -95,7 +96,7 @@ final class AppModel: ObservableObject {
             }
             // Completed seasons stay in History; an edited branch gets a new session identity.
             if state.phase == "complete" { sessionID = UUID().uuidString }
-            campaign = restored; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+            campaign = restored; selectedPlanID = nil; draftPlan = nil; selectedChoiceID = nil; checkpoints = [:]
             show(.scenario, reset: true); saveProgress()
         }
     }
@@ -104,6 +105,20 @@ final class AppModel: ObservableObject {
     var plans: [StoryPlan] {
         if usesTeammateEngine { return [StoryPlan(id: "steady_floor", title: "Standard staffing", detail: "Use standard purchasing and staffing, with no promotion or training."), StoryPlan(id: "support_pickup", title: "Add staff training", detail: "Use the standard plan and include staff training.")] }
         return SeasonStory.plans(month: campaign?.month ?? "oct")
+    }
+    var planPreview: EngineResult<PlanningPreview>? {
+        guard usesTeammateEngine, let state = campaign, let plan = draftPlan,
+              let guidance = engine as? any PlayerGuidanceProviding else { return nil }
+        return guidance.previewPlan(state: state, plan: plan)
+    }
+    var canSubmitPlan: Bool {
+        guard usesTeammateEngine else { return selectedPlan != nil }
+        guard let preview = planPreview else { return false }
+        if case .success = preview { return true }; return false
+    }
+    func updatePlan(_ change: (inout MonthlyPlan) -> Void) {
+        guard usesTeammateEngine, canEdit, path.last == .planning, campaign?.phase == "planning", var plan = draftPlan else { return }
+        change(&plan); draftPlan = plan; selectedPlanID = "steady_floor"; saveProgress()
     }
     var selectedPlan: StoryPlan? { plans.first { $0.id == selectedPlanID } }
     var selectedChoice: DecisionChoice? { campaign?.pendingDecision?.choices.first { $0.id == selectedChoiceID } }
@@ -163,7 +178,7 @@ final class AppModel: ObservableObject {
         accept(engine.createCampaign(setup: setup)) { state in
             archiveCompletedSeason()
             selectedSituationID = id; sessionID = UUID().uuidString
-            campaign = state; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+            campaign = state; selectedPlanID = nil; draftPlan = nil; selectedChoiceID = nil; checkpoints = [:]
             monthStarts = usesTeammateEngine ? [state.month: state] : [:]
             show(.scenario, reset: true)
             saveProgress()
@@ -172,7 +187,7 @@ final class AppModel: ObservableObject {
     func chooseAnotherSituation() {
         guard canEdit, campaign?.phase == "complete" else { return }
         archiveCompletedSeason()
-        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; selectedChoiceID = nil
+        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; draftPlan = nil; selectedChoiceID = nil
         restoring = true; path = []; restoring = false
         saveProgress()
     }
@@ -180,6 +195,7 @@ final class AppModel: ObservableObject {
         guard canEdit, path.last == .planning, campaign?.phase == "planning", ScriptedEngine.plan(for: id) != nil else { return }
         if selectedPlanID != id { selectedChoiceID = nil }
         selectedPlanID = id
+        if usesTeammateEngine { draftPlan = ScriptedEngine.plan(for: id) }
         saveProgress()
     }
     func selectChoice(_ id: String) {
@@ -207,9 +223,14 @@ final class AppModel: ObservableObject {
         switch (path.last, route) {
         case (.scenario, .forecast): show(route)
         case (.forecast, .planning):
-            accept(engine.beginPlanning(state: state)) { campaign = $0; show(route) }
+            accept(engine.beginPlanning(state: state)) {
+                campaign = $0
+                if usesTeammateEngine && draftPlan == nil { draftPlan = ScriptedEngine.floor; selectedPlanID = "steady_floor" }
+                show(route)
+            }
         case (.planning, .service):
-            guard let id = selectedPlanID, let plan = ScriptedEngine.plan(for: id) else { return }
+            guard let id = selectedPlanID, let plan = usesTeammateEngine ? draftPlan : ScriptedEngine.plan(for: id) else { return }
+            if usesTeammateEngine && !canSubmitPlan { return }
             accept(engine.submitMonthlyPlan(state: state, plan: plan)) { campaign = $0; show(route) }
         case (.service, .decision):
             accept(engine.advance(state: state, until: "next_stop")) {
@@ -227,7 +248,7 @@ final class AppModel: ObservableObject {
             }
         case (.review, .scenario):
             accept(engine.continueToNextMonth(state: state)) {
-                campaign = $0; selectedPlanID = nil; selectedChoiceID = nil; checkpoints = [:]
+                campaign = $0; selectedPlanID = nil; draftPlan = nil; selectedChoiceID = nil; checkpoints = [:]
                 if usesTeammateEngine { monthStarts[$0.month] = $0 }
                 show(route, reset: true)
             }
@@ -259,7 +280,8 @@ final class AppModel: ObservableObject {
                 path: path.map(\.rawValue), resumeRoute: resumeRoute.rawValue,
                 selectedPlanID: selectedPlanID, selectedChoiceID: selectedChoiceID,
                 checkpoints: try Dictionary(uniqueKeysWithValues: checkpoints.map { ($0.key.rawValue, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }),
-                monthStarts: usesTeammateEngine ? try Dictionary(uniqueKeysWithValues: monthStarts.map { ($0.key, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }) : nil)
+                monthStarts: usesTeammateEngine ? try Dictionary(uniqueKeysWithValues: monthStarts.map { ($0.key, try engine.serialize(state: $0.value, history: [], savedAtIso: date)) }) : nil,
+                draftPlan: usesTeammateEngine ? draftPlan : nil)
         }
         return LocalArchive(session: session, history: history, restaurantMovement: restaurantMovement)
     }
@@ -318,8 +340,11 @@ final class AppModel: ObservableObject {
         guard let json = session.checkpoints[route.rawValue], try state(from: json) == current,
               routePath.allSatisfy({ session.checkpoints[$0.rawValue] != nil }) else { throw SaveProblem.invalid }
         if let plan = session.selectedPlanID, ScriptedEngine.plan(for: plan) == nil { throw SaveProblem.invalid }
+        if let draft = session.draftPlan {
+            guard usesTeammateEngine, ["lean", "standard", "stock_up"].contains(draft.purchasing), (1...5).contains(draft.staffingHours), (-10...15).contains(draft.priceAdjustPct), ["none", "weekday_deal", "loyalty_stamp", "local_ads"].contains(draft.promotion), (0...2000).contains(draft.promotionBudget), (0...1000000000).contains(draft.cashReserve) else { throw SaveProblem.invalid }
+        }
         if [.service, .decision, .feedback, .review, .results].contains(route) {
-            guard let id = session.selectedPlanID, let submittedPlan = ScriptedEngine.plan(for: id), let currentPlan = current.plan else { throw SaveProblem.invalid }
+            guard let id = session.selectedPlanID, let submittedPlan = (usesTeammateEngine ? (session.draftPlan ?? ScriptedEngine.plan(for: id)) : ScriptedEngine.plan(for: id)), let currentPlan = current.plan else { throw SaveProblem.invalid }
             // The simulation may update the active plan after a decision. The service
             // checkpoint is immediately after submission, before any such changes.
             if !usesTeammateEngine || route == .service {
@@ -338,14 +363,17 @@ final class AppModel: ObservableObject {
     private func apply(_ archive: LocalArchive) throws {
         restoring = true; defer { restoring = false }
         restaurantMovement = archive.restaurantMovement; history = archive.history
-        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; selectedChoiceID = nil; path = []
+        campaign = nil; sessionID = nil; checkpoints = [:]; monthStarts = [:]; selectedPlanID = nil; draftPlan = nil; selectedChoiceID = nil; path = []
         if let session = archive.session {
             campaign = try state(from: session.engineSave); sessionID = session.id
             selectedSituationID = campaign?.setup.situationId ?? "sta_weekend"
             checkpoints = try Dictionary(uniqueKeysWithValues: session.checkpoints.map { (AppRoute(rawValue: $0.key)!, try state(from: $0.value)) })
             monthStarts = try Dictionary(uniqueKeysWithValues: (session.monthStarts ?? [:]).map { ($0.key, try state(from: $0.value)) })
             resumeRoute = AppRoute(rawValue: session.resumeRoute)!
-            selectedPlanID = session.selectedPlanID; selectedChoiceID = session.selectedChoiceID
+            selectedPlanID = session.selectedPlanID; draftPlan = session.draftPlan ?? (usesTeammateEngine ? session.selectedPlanID.flatMap { ScriptedEngine.plan(for: $0) } : nil); selectedChoiceID = session.selectedChoiceID
+            if usesTeammateEngine && campaign?.phase == "planning" && draftPlan == nil {
+                draftPlan = ScriptedEngine.floor; selectedPlanID = "steady_floor"
+            }
             path = session.path.compactMap(AppRoute.init(rawValue:))
         }
     }

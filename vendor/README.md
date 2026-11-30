@@ -4,7 +4,7 @@ The active app uses the owner-supplied `rushhour-engine-v1.0.1.zip` (package @ru
 
 The compiled `ios/RushHour/rushhour-engine.js` was generated with esbuild 0.25.12 using the same command below; its SHA-256 is `3ac88aedee6e8692a61b94b44f5b0484555140422c47d3dd16227b666f66ed5b`. The prior generated v1.0.0 bundle is retained as `tools/fixtures/teammate-engine-v1.js` solely for save-upgrade regression checks. The 1.0.1 engine accepts 1.0.0 saves; saved pending cards and already-generated reviews can retain their original text. New saves use 1.0.1 and should not be expected to open in the previous 1.0.0 engine. Do not discard or rewrite old saves as a workaround.
 
-The iPhone UI uses scenario briefings, decision context, details, hints, read-only choice previews and actual decision receipts. Other optional guidance APIs, including monthly plan previews and extended review guides, are not integrated yet.
+The iPhone UI uses scenario briefings, decision context, details, hints, read-only choice previews and actual decision receipts. The monthly plan preview is also connected. Other optional guidance APIs, including extended review guides, are not integrated yet.
 
 ## Previous package and build method
 

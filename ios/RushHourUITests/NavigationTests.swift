@@ -373,7 +373,7 @@ extension NavigationTests {
         XCTAssertTrue(app.buttons["Switch engine"].waitForExistence(timeout: 5)); app.buttons["Switch engine"].tap()
         XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app); tapPrimary(app)
-        let plan = app.buttons["plan-steady_floor"]; reveal(plan, app); plan.tap()
+        XCTAssertTrue(app.steppers["plan-staffing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)
         let choice = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice-'")).firstMatch
         reveal(choice, app); XCTAssertTrue(choice.waitForExistence(timeout: 15)); choice.tap()
@@ -399,7 +399,7 @@ extension NavigationTests {
         for _ in 0..<6 where !situation.exists { app.swipeUp() }
         XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
         tapPrimary(app); tapPrimary(app); tapPrimary(app)
-        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        let training = app.switches["plan-training"]; reveal(training, app); training.tap()
         tapPrimary(app); tapPrimary(app)
         let first = app.buttons["choice-choice_0"]; reveal(first, app); first.tap(); tapPrimary(app)
         title("Your decision", app); tapPrimary(app)
@@ -444,7 +444,7 @@ extension NavigationTests {
         XCTAssertTrue(situation.waitForExistence(timeout: 15)); situation.tap(); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["scenario-briefing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)
-        let plan=app.buttons["plan-steady_floor"]; reveal(plan,app); plan.tap()
+        XCTAssertTrue(app.steppers["plan-staffing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["decision-context"].waitForExistence(timeout: 15))
         let choice=app.buttons["choice-choice_0"]; reveal(choice,app)
@@ -456,5 +456,44 @@ extension NavigationTests {
         let receipt=app.descendants(matching: .any)["choice-response"]
         XCTAssertTrue(receipt.waitForExistence(timeout: 15))
         XCTAssertTrue(receipt.label.localizedCaseInsensitiveContains("cash"), receipt.label)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testMonthlyPlanningAdjustsEstimatesAndRestoresDraft() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--save-profile", UUID().uuidString, "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app); tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let staff = app.steppers["plan-staffing"]
+        XCTAssertTrue(staff.waitForExistence(timeout: 15))
+        let training = app.switches["plan-training"]; reveal(training, app); training.tap()
+        let extra = app.buttons["Extra"]; reveal(extra, app); extra.tap()
+        let preview = app.staticTexts["plan-upfront"]; reveal(preview, app)
+        XCTAssertTrue(preview.label.contains("300"), preview.label)
+        app.terminate(); app.launch()
+        if !app.staticTexts["Give your team a plan."].waitForExistence(timeout: 15) { ready(app); tapPrimary(app) }
+        let restoredTraining = app.switches["plan-training"]; reveal(restoredTraining, app)
+        XCTAssertEqual(restoredTraining.value as? String, "1")
+        let restoredPreview = app.staticTexts["plan-upfront"]; reveal(restoredPreview, app)
+        XCTAssertTrue(restoredPreview.label.contains("300"), restoredPreview.label)
+        tapPrimary(app); title("The team is on the floor.", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testMonthlyPlanAdvancedControlsUpdatePreview() {
+        let app=XCUIApplication();app.launchArguments=["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch();ready(app);tapPrimary(app);tapPrimary(app);tapPrimary(app)
+        let advanced=app.buttons["More options: pricing, promotion and reserve"];reveal(advanced,app);advanced.tap()
+        let price=app.steppers["plan-price"];reveal(price,app);price.buttons["plan-price-Increment"].tap()
+        let promotion=app.buttons["plan-promotion"];reveal(promotion,app);promotion.tap()
+        let ads=app.buttons["Local ads"];XCTAssertTrue(ads.waitForExistence(timeout: 10));ads.tap()
+        let budget=app.steppers["plan-promotion-budget"];reveal(budget,app);budget.buttons["plan-promotion-budget-Increment"].tap()
+        let reserve=app.steppers["plan-reserve"];reveal(reserve,app);reserve.buttons["plan-reserve-Increment"].tap()
+        let upfront=app.staticTexts["plan-upfront"];reveal(upfront,app);XCTAssertTrue(upfront.label.contains("100"),upfront.label)
+        tapPrimary(app);title("The team is on the floor.",app)
     }
 }

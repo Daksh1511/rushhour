@@ -17,6 +17,7 @@ struct AppShell: View {
     @State private var showSituations = false
     @State private var pendingSituationID: String?
     @State private var showNotices = false
+    @State private var showAdvancedPlan = false
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
 
@@ -275,18 +276,30 @@ struct AppShell: View {
                 }
         case .planning:
             ScreenLayout(eyebrow: "\(month) · Before service", title: "Give your team a plan.",
-                action: "Open for service", actionEnabled: model.selectedPlan != nil, perform: { model.open(.service) }) {
-                    ForEach(model.plans, id: \.id) { plan in
-                        OptionCard(title: plan.title, detail: plan.detail, selected: model.selectedPlanID == plan.id) { model.selectPlan(plan.id) }
-                            .accessibilityIdentifier("plan-\(plan.id)")
+                action: "Open for service", actionEnabled: model.canSubmitPlan, perform: { model.open(.service) }) {
+                    if model.usesTeammateEngine {
+                        monthlyPlanEditor
+                    } else {
+                        ForEach(model.plans, id: \.id) { plan in
+                            OptionCard(title: plan.title, detail: plan.detail, selected: model.selectedPlanID == plan.id) { model.selectPlan(plan.id) }
+                                .accessibilityIdentifier("plan-\(plan.id)")
+                        }
+                        Text("You can change your plan before confirming a reply to Sam.").font(.caption)
                     }
-                    Text(model.usesTeammateEngine ? "Confirm your plan to begin service." : "You can change your plan before confirming a reply to Sam.").font(.caption)
                 }
         case .service:
             ScreenLayout(eyebrow: "\(month) · Service", title: "The team is on the floor.",
                 action: model.usesTeammateEngine ? "Continue service" : "Hear Sam’s request", perform: { model.open(.decision) }) {
                     RestaurantCard(movement: model.restaurantMovement, serving: true)
-                    StoryCard { RushHourEyebrow(text: "Your focus"); Text(model.selectedPlan?.title ?? "").font(.headline); Text(model.selectedPlan?.detail ?? "") }
+                    StoryCard {
+                        RushHourEyebrow(text: "Your focus")
+                        if model.usesTeammateEngine, let plan = model.draftPlan {
+                            Text("Staffing level \(plan.staffingHours) of 5").font(.headline)
+                            Text("\(stockLabel(plan.purchasing)) inventory · \(promotionLabel(plan.promotion))")
+                        } else {
+                            Text(model.selectedPlan?.title ?? "").font(.headline); Text(model.selectedPlan?.detail ?? "")
+                        }
+                    }
                 }
         case .decision:
             ScreenLayout(eyebrow: "\(month) · Team decision", title: model.usesTeammateEngine ? (model.campaign?.pendingDecision?.title ?? "A decision") : "Your team needs you.",
@@ -356,6 +369,82 @@ struct AppShell: View {
                     }
             }
         case .history, .settings: EmptyView()
+        }
+    }
+
+    private func planBinding<T>(_ key: WritableKeyPath<MonthlyPlan, T>, default fallback: T) -> Binding<T> {
+        Binding(get: { model.draftPlan?[keyPath: key] ?? fallback }, set: { value in model.updatePlan { $0[keyPath: key] = value } })
+    }
+    private func stockLabel(_ value: String) -> String {
+        switch value { case "lean": "Lean"; case "stock_up": "Extra"; default: "Standard" }
+    }
+    private func promotionLabel(_ value: String) -> String {
+        switch value { case "weekday_deal": "Weekday deal"; case "loyalty_stamp": "Loyalty stamps"; case "local_ads": "Local ads"; default: "No promotion" }
+    }
+    private var monthlyPlanEditor: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if let plan = model.draftPlan {
+                StoryCard {
+                    Text("Staffing and training").font(.headline)
+                    Stepper(value: planBinding(\.staffingHours, default: 3), in: 1...5) {
+                        Text("Staffing level: \(plan.staffingHours) of 5").font(.subheadline.weight(.semibold))
+                    }.accessibilityIdentifier("plan-staffing")
+                    Text("Higher levels can serve more meals but increase weekly wages. Busy-day demand can still exceed capacity.").font(.caption)
+                    Toggle("Train the team", isOn: planBinding(\.training, default: false)).accessibilityIdentifier("plan-training")
+                    Text("Training costs $300 upfront. Its capacity and quality benefits begin after this month.").font(.caption)
+                }
+                StoryCard {
+                    Text("Inventory and suppliers").font(.headline)
+                    Picker("Inventory", selection: planBinding(\.purchasing, default: "standard")) {
+                        Text("Lean").tag("lean"); Text("Standard").tag("standard"); Text("Extra").tag("stock_up")
+                    }.pickerStyle(.segmented).accessibilityIdentifier("plan-inventory")
+                    Text(plan.purchasing == "lean" ? "Lean targets 85% of base weekly demand: less cash tied up, but more shortage risk." : plan.purchasing == "stock_up" ? "Extra targets 135% of base weekly demand: a larger buffer, but more cash tied up and greater spoilage risk." : "Standard targets 105% of base weekly demand: a small buffer, but a rush can still exhaust stock.").font(.caption)
+                    Toggle("Arrange backup supplier", isOn: planBinding(\.backupSupplier, default: false)).accessibilityIdentifier("plan-backup")
+                    Text("Backup reduces delivery-delay risk. It costs $250 per month and increases ingredient unit cost by 4%; once arranged, it stays active.").font(.caption)
+                }
+                DisclosureGroup("More options: pricing, promotion and reserve", isExpanded: $showAdvancedPlan) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Stepper(value: planBinding(\.priceAdjustPct, default: 0), in: -10...15) {
+                            Text("Menu price change: \(plan.priceAdjustPct)%")
+                        }.accessibilityIdentifier("plan-price")
+                        Text("Higher prices earn more per sale but may reduce demand and reviews. Lower prices earn less per meal.").font(.caption)
+                        Picker("Promotion", selection: planBinding(\.promotion, default: "none")) {
+                            Text("None").tag("none"); Text("Weekday deal").tag("weekday_deal"); Text("Loyalty stamps").tag("loyalty_stamp"); Text("Local ads").tag("local_ads")
+                        }.accessibilityIdentifier("plan-promotion")
+                        Text(plan.promotion == "weekday_deal" ? "A weekday deal can attract demand but discounts weekday orders by 10%." : plan.promotion == "loyalty_stamp" ? "Loyalty stamps can build demand gradually; make sure stock and staff can keep up." : plan.promotion == "local_ads" ? "Local ads can increase awareness and demand; make sure stock and staff can keep up." : "No paid promotion is selected.").font(.caption)
+                        if plan.promotion != "none" {
+                            Stepper(value: planBinding(\.promotionBudget, default: 0), in: 0...2000, step: 100) { Text("Promotion budget: $\(plan.promotionBudget)") }.accessibilityIdentifier("plan-promotion-budget")
+                            Text("This budget is spent upfront. Modeled demand lift reaches its maximum at $1,000; more spend does not increase it.").font(.caption)
+                        }
+                        Stepper(value: planBinding(\.cashReserve, default: 0), in: 0...max(0, model.campaign?.metrics.cash ?? 0), step: 100) { Text("Cash reserve: $\(plan.cashReserve)") }.accessibilityIdentifier("plan-reserve")
+                        Text("The reserve limits discretionary purchases. It is not a fee and does not prevent mandatory rent or wages.").font(.caption)
+                    }.padding(.top, 12)
+                }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
+                StoryCard {
+                    RushHourEyebrow(text: "Plan preview")
+                    switch model.planPreview {
+                    case .success(let preview):
+                        Text("Upfront cost: $\(preview.upfrontCost) · Cash afterward: $\(preview.cashAfterUpfront)").font(.headline).accessibilityIdentifier("plan-upfront")
+                        Text("Available after reserve: $\(preview.spendableCashAfterUpfront)")
+                        Text("Estimated monthly wages: $\(preview.estimatedMonthlyWages)").accessibilityIdentifier("plan-estimated-wages")
+                        Text("Monthly rent: $\(preview.monthlyRent) · Other fixed costs: $\(preview.otherFixedCosts)")
+                        Text("Menu price: $\(preview.menuPrice, specifier: "%.2f") · Delivery delay risk: \(preview.deliveryDelayRiskPct)%")
+                        Text("First-week stock: target \(preview.firstWeekStock.targetMeals) meals; affordable purchase \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated $\(preview.firstWeekStock.estimatedPurchaseCost).")
+                        ForEach(preview.weeks, id: \.week) { week in
+                            Text("Week \(week.week): expected \(week.expectedMeals) meals (range \(week.lowerDemand)–\(week.upperDemand)); capacity \(week.capacityMeals). Peak: \(week.peakDay), \(week.peakLoadPct)% of capacity.")
+                                .font(.subheadline)
+                        }
+                        ForEach(Array(preview.warnings.enumerated()), id: \.offset) { _, warning in Text(warning).font(.caption).foregroundStyle(RushHourTheme.tomato) }
+                        Text(preview.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
+                    case .failure(let error):
+                        Text(error.message).foregroundStyle(RushHourTheme.tomato)
+                        Text("Adjust your reserve, training, supplier or promotion budget, then review the preview again.").font(.caption)
+                    case nil:
+                        Text("The preview is unavailable. Try reopening this screen.").font(.subheadline)
+                    }
+                }
+                Text("These are estimates, not guaranteed outcomes. Your decisions and demand will change the actual result.").font(.caption)
+            }
         }
     }
 

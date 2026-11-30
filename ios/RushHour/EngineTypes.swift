@@ -322,7 +322,36 @@ struct DecisionPreview: Decodable {
     let summary: String
     let assumptions: String
 }
+struct PlanningWeek: Decodable {
+    let week: Int
+    let expectedMeals: Int
+    let lowerDemand: Int
+    let upperDemand: Int
+    let capacityMeals: Int
+    let peakDay: String
+    let peakLoadPct: Int
+}
+struct PlanningStock: Decodable {
+    let targetMeals: Int
+    let affordablePurchaseMeals: Int
+    let estimatedPurchaseCost: Int
+}
+struct PlanningPreview: Decodable {
+    let upfrontCost: Int
+    let cashAfterUpfront: Int
+    let spendableCashAfterUpfront: Int
+    let menuPrice: Double
+    let deliveryDelayRiskPct: Int
+    let estimatedMonthlyWages: Int
+    let monthlyRent: Int
+    let otherFixedCosts: Int
+    let firstWeekStock: PlanningStock
+    let weeks: [PlanningWeek]
+    let warnings: [String]
+    let assumptions: String
+}
 protocol PlayerGuidanceProviding {
+    func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview>
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview>
 }
