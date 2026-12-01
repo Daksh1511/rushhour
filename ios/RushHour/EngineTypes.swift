@@ -52,6 +52,8 @@ struct SituationInfo: Codable, Equatable, Sendable {
     var summary: String
     var keywords: [String]
     var startingHighlights: [String]
+    var objectiveTitle: String? = nil
+    var learningObjective: String? = nil
 }
 
 struct ScoringWeights: Codable, Equatable, Sendable {
@@ -321,8 +323,110 @@ struct ScenarioBriefing: Decodable {
 struct DecisionPreview: Decodable {
     let summary: String
     let assumptions: String
+    let immediate: [DecisionImpact]?
+}
+struct DecisionImpact: Decodable {
+    let label: String
+    let before: EngineJSON
+    let after: EngineJSON
+    let unit: String
+}
+struct PlanningWeek: Decodable {
+    let week: Int
+    let expectedMeals: Int
+    let lowerDemand: Int
+    let upperDemand: Int
+    let capacityMeals: Int
+    let peakDay: String
+    let peakLoadPct: Int
+}
+struct PlanningStock: Decodable {
+    let targetMeals: Int
+    let affordablePurchaseMeals: Int
+    let estimatedPurchaseCost: Int
+}
+struct PlanningPreview: Decodable {
+    let upfrontCost: Int
+    let cashAfterUpfront: Int
+    let spendableCashAfterUpfront: Int
+    let menuPrice: Double
+    let deliveryDelayRiskPct: Int
+    let estimatedMonthlyWages: Int
+    let estimatedAgreementFees: Int?
+    let monthlyRent: Int
+    let otherFixedCosts: Int
+    let firstWeekStock: PlanningStock
+    let weeks: [PlanningWeek]
+    let missionImplications: [String]?
+    let warnings: [String]
+    let assumptions: String
+}
+struct MissionCriterion: Decodable {
+    let id: String
+    let display: String
+    let meaning: String
+    let action: String
+    let met: Bool?
+}
+struct MissionProgress: Decodable {
+    let title: String
+    let summary: String
+    let targetNote: String?
+    let criteria: [MissionCriterion]
+    let daysCompleted: Int
+    let totalDays: Int
+}
+struct ScorePart: Decodable {
+    let id: String
+    let label: String
+    let points: Double
+    let maximumPoints: Double
+}
+struct AssessmentScore: Decodable {
+    let displayScore: Int
+    let parts: [ScorePart]
+    let capDeduction: Double
+    let cashCrisisCap: Bool
+}
+struct AssessmentFinancial: Decodable {
+    let cash: Int
+    let profit: Int
+    let cashVsProfit: String
+}
+struct AssessmentLesson: Decodable {
+    let topic: String
+    let observation: String
+    let implication: String
+    let nextSeason: String
+}
+struct ManagementProfile: Decodable {
+    let label: String
+    let evidence: [String]
+    let note: String?
+}
+struct SeasonAssessment: Decodable {
+    let headline: String
+    let summary: String
+    let missionLabel: String
+    let mission: MissionProgress
+    let financial: AssessmentFinancial
+    let score: AssessmentScore?
+    let strengths: [String]
+    let risks: [String]
+    let lessons: [AssessmentLesson]
+    let managementProfile: ManagementProfile?
+    let learningObjective: String?
+}
+protocol PreviousSeasonEvaluating {
+    func getPreviousSeasonResult(state: CampaignState) -> EngineResult<SeasonResult>
+}
+protocol LegacySeasonEvaluating {
+    func getLegacySeasonResult(state: CampaignState) -> EngineResult<SeasonResult>
 }
 protocol PlayerGuidanceProviding {
+    func getMissionProgress(state: CampaignState) throws -> MissionProgress
+    func getSeasonAssessment(state: CampaignState) -> EngineResult<SeasonAssessment>
+    func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview>
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview>
 }

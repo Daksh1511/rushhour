@@ -1,0 +1,12 @@
+{
+  "id":"2026-12-01-002", "date":"2026-12-01", "task":"Restore focused player guidance", "goal":"Make mission and forecast details accurate and present planning figures compactly.",
+  "summary":"Restore criterion explanations, separate event and risk details, place planning figures in a grid, correct capacity guidance and replace the unsupported range with the engine's immediate effect.",
+  "checks":[{"check":"iOS simulator build","result":"passed","notes":"Build completed; final capacity copy change only updated displayed text."}],
+  "attempts":[], "outcome":"Interface corrections implemented; random choice ranges and month-specific wait telemetry remain open engine work.", "next_action":"Design and test seeded outcome ranges and monthly wait metrics with save compatibility.",
+  "files":[
+    {"path":"ios/RushHour/AppShell.swift","change":"Restore mission criteria detail, separate forecast details, adjust plan grid and change format.","why":"Clarify player guidance.","goal":"Improve readability and accuracy.","verification":"Simulator build.","result":"passed"},
+    {"path":"ios/RushHour/ScreenComponents.swift","change":"Replace unsupported generic range with engine-provided effect.","why":"Avoid a misleading range.","goal":"Show accurate choice information.","verification":"Simulator build.","result":"passed"},
+    {"path":"ios/RushHourUITests/NavigationTests.swift","change":"Update preview assertion for engine text.","why":"Match the restored effect description.","goal":"Keep test relevant.","verification":"Build; UI test not rerun.","result":"not_run"},
+    {"path":"docs/changes/2026-12-01-002.json","change":"Record changes and remaining work.","why":"Maintain project history.","goal":"Trace changes.","verification":"Project checks.","result":"passed"}
+  ]
+}

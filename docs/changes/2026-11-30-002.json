@@ -1,0 +1,178 @@
+{
+  "id": "2026-11-30-002",
+  "date": "2026-11-30",
+  "task": "Add interactive monthly planning",
+  "goal": "Let players adjust the monthly plan and understand expected effects before confirming.",
+  "summary": "Connect the teammate engine plan preview to interactive controls, show descriptions and assumptions, save the draft, and preserve legacy saves and the scripted mode.",
+  "checks": [
+    {
+      "check": "Xcode simulator build",
+      "result": "passed",
+      "notes": "Built successfully for the iPhone simulator."
+    },
+    {
+      "check": "Engine and persistence",
+      "result": "passed",
+      "notes": "15 simulation campaigns, choice guidance, old saves without draft fields, completed history, restart, custom plan preview and submission, invalid plan recovery and draft reload passed. Preview did not mutate or spend from the campaign."
+    },
+    {
+      "check": "Scripted regression",
+      "result": "passed",
+      "notes": "365 persistence assertions and campaign-model checks passed."
+    },
+    {
+      "check": "iPhone simulator",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2: changed training and inventory, verified the preview, reopened the saved draft and started service; separately changed pricing, promotion budget and reserve, verified the updated preview and started service. The descriptive decision flow also passed."
+    },
+    {
+      "check": "Physical iPhone",
+      "result": "not_run",
+      "notes": "Not tested for this change."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial simulator preview check",
+      "result": "failed",
+      "reason": "A parent accessibility identifier hid individual preview identifiers.",
+      "resolution": "Removed the parent identifier and reran."
+    },
+    {
+      "attempt": "Simulator draft reopen check",
+      "result": "failed",
+      "reason": "The test expected the home screen after restart, while the app restored directly to the saved planning screen.",
+      "resolution": "Updated the test to accept direct restore and reran."
+    },
+    {
+      "attempt": "Initial legacy-engine regression",
+      "result": "failed",
+      "reason": "The 1.0.0 engine fixture does not have the newer read-only guidance API required by the new planner.",
+      "resolution": "Used the old simulation with the new read-only preview in the test, and verified older archives with the draft field removed."
+    }
+  ],
+  "outcome": "The teammate-engine planning screen exposes adjustable options and estimates, with saved drafts and backward compatibility.",
+  "next_action": "Run the updated Xcode project and explore monthly planning.",
+  "files": [
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Add typed planning-preview values and a guidance method without altering the frozen TypeScript contract.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/JavaScriptEngine.swift",
+      "change": "Connect the engine read-only monthly plan preview through JavaScriptCore.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/LocalArchive.swift",
+      "change": "Add an optional saved monthly plan draft compatible with older archives.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Edit, preview, validate, submit and restore custom teammate-engine plans while retaining scripted and legacy save behavior.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Add staffing, training, inventory, backup, pricing, promotion and reserve controls with descriptions, costs, estimates and warnings.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Update teammate UI checks for the new controls and verify a saved monthly draft.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/MonthlyPlanningChecks.swift",
+      "change": "Check preview purity, dynamic estimates, custom submission, reload, invalid plans and old-save fallback.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineUpgradeChecks.swift",
+      "change": "Check old engine saves without draft fields through every campaign phase.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_teammate_engine.sh",
+      "change": "Run the monthly-planning model and persistence regression.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "README.md",
+      "change": "Document interactive monthly planning and estimates.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the working branch and planning status.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Describe the draft, preview, save compatibility and confirmation boundary.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Explain the monthly planning controls and estimates.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/README.md",
+      "change": "Record that the teammate engine planning preview is integrated.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-30-002.json",
+      "change": "Record the planning changes and validation.",
+      "why": "The owner requested adjustable planning options with expected effects.",
+      "goal": "Help players understand costs and trade-offs before confirming.",
+      "verification": "See the build, engine, save and simulator checks.",
+      "result": "passed"
+    }
+  ]
+}

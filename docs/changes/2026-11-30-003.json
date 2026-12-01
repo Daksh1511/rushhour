@@ -1,0 +1,195 @@
+{
+  "id": "2026-11-30-003",
+  "date": "2026-11-30",
+  "task": "Integrate mission assessment and on-demand choice information",
+  "goal": "Explain how mission targets and scores are determined while revealing option details only when requested.",
+  "summary": "Integrate the owner-supplied 1.0.2 engine, show mission progress and results, preserve older history and add information controls.",
+  "checks": [
+    {
+      "check": "Teammate engine source tests",
+      "result": "passed",
+      "notes": "53 of 53 Node tests passed."
+    },
+    {
+      "check": "JavaScriptCore integration and saves",
+      "result": "passed",
+      "notes": "15 complete scenarios, 120 decisions, score reconciliation, planning, v1.0.0/v1.0.1 saves at 36 screens each, history and restart."
+    },
+    {
+      "check": "Scripted engine and persistence",
+      "result": "passed",
+      "notes": "19,354 scripted assertions, campaign lifecycle and 365 persistence assertions."
+    },
+    {
+      "check": "iPhone simulator build",
+      "result": "passed",
+      "notes": "Built for the iPhone simulator; screen-level test status is recorded separately."
+    },
+    {
+      "check": "iPhone simulator screen test",
+      "result": "passed",
+      "notes": "iPhone 17e, iOS 27.2: option details and immediate preview appeared only after info was tapped; opening info did not select the option; selection alone kept details closed."
+    },
+    {
+      "check": "Physical iPhone",
+      "result": "not_run",
+      "notes": "Deferred by owner."
+    }
+  ],
+  "outcome": "Mission assessment and on-demand explanations are implemented and the targeted simulator interaction passed.",
+  "next_action": "Open the updated Xcode project, run on an iPhone simulator, and review mission results.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Describe the active engine and information controls.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Update the engine and player guidance handoff.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Document assessments, information controls, and old-result validation.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Record the supplied engine and missing explicit license.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Update the engine status.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Load mission progress and assessment, preview individual choices, and validate old history with its original scoring.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Show mission targets and results, score breakdown and lessons; gate choice explanations and plan information behind info controls.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Decode the new mission and assessment outputs and expose legacy scoring.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/JavaScriptEngine.swift",
+      "change": "Connect 1.0.2 guidance and the isolated legacy evaluator.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/ScreenComponents.swift",
+      "change": "Add independent option selection and expandable information controls.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/rushhour-engine.js",
+      "change": "Bundle the 1.0.2 engine and the 1.0.1 historical-result evaluator.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Check that information appears only on request and does not select the answer.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_teammate_engine.sh",
+      "change": "Run upgrade checks for both previous engine releases.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/fixtures/teammate-engine-v101.js",
+      "change": "Retain the prior bundle for reproducible save upgrade checks.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineUpgradeChecks.swift",
+      "change": "Exercise old archives at each phase using a legacy engine and current guidance.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/JavaScriptEngineChecks.swift",
+      "change": "Check mission criteria and score reconciliation across fifteen complete campaigns.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/README.md",
+      "change": "Document package provenance, build hashes, compatibility and license status.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/rushhour-engine-v1.0.2.zip",
+      "change": "Archive the unchanged owner-supplied engine package.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-30-003.json",
+      "change": "Record each file, purpose and verification.",
+      "why": "Use updated engine guidance and make choices easier to understand.",
+      "goal": "Help players make informed choices and understand their results.",
+      "verification": "See checks above.",
+      "result": "passed"
+    }
+  ]
+}

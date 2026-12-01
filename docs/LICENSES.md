@@ -64,3 +64,7 @@ The private repository includes the owner-supplied `vendor/rushhour-engine-v1.zi
 
 
 The owner-supplied teammate engine 1.0.1 is retained in `vendor/rushhour-engine-v1.0.1.zip`; no explicit license was found in the supplied package. Confirm rights before public redistribution. The prior 1.0.0 bundle is also retained as a compatibility-test fixture.
+
+The owner-supplied teammate engine 1.0.2 is retained in `vendor/rushhour-engine-v1.0.2.zip`; no explicit license was found in the supplied package. Confirm rights with its author before public redistribution.
+
+The owner-supplied 1.0.3 engine archive is retained in `vendor/rushhour-engine-v1.0.3.zip`; no explicit license was found. Confirm rights with its author before public redistribution.

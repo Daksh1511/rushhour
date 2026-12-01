@@ -42,7 +42,7 @@ import Foundation
   for choiceID in ["choice_0", "choice_1"] {
    let testDir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("rushhour-plan-change-\(UUID().uuidString)")
    defer { try? FileManager.default.removeItem(at: testDir) }
-   func makeScenario() throws -> AppModel { AppModel(source: PreviewCampaignDataSource(), engine: try JavaScriptEngine(bundleURL: url), store: LocalSaveStore(directory: testDir), usesTeammateEngine: true) }
+   func makeScenario() throws -> AppModel { AppModel(source: PreviewCampaignDataSource(), engine: try JavaScriptEngine(bundleURL: url, scenarioFirst: false), store: LocalSaveStore(directory: testDir), usesTeammateEngine: true) }
    let scenario = try makeScenario(); await scenario.load(); scenario.selectedSituationID = "sup_unreliable"; scenario.startPreview(); await scenario.waitForSave()
    scenario.open(.forecast); await scenario.waitForSave(); scenario.open(.planning); await scenario.waitForSave()
    scenario.selectPlan("support_pickup"); await scenario.waitForSave(); scenario.open(.service); await scenario.waitForSave()

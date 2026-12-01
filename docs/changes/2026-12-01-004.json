@@ -1,0 +1,15 @@
+{
+  "id":"2026-12-01-004", "date":"2026-12-01", "task":"Add in-season progress and clearer decisions", "goal":"Make mission guidance, monthly results and decision effects accessible during play.",
+  "summary":"Add mission overview and inline criterion details, a four-month progress screen, and visual before/after decision effects from the engine.",
+  "checks":[{"check":"iOS simulator build","result":"passed","notes":"Generic simulator build succeeded; later change adjusted a status label."},{"check":"Mission, pending month and decision UI","result":"passed","notes":"Focused iPhone 18 Pro simulator test passed using fresh build."},{"check":"Full season and prior-month access","result":"passed","notes":"Scripted season completed on iPhone 18 Pro simulator and October results opened from November."}],
+  "attempts":[{"attempt":"Initial simulator UI test","result":"failed","reason":"The test launched a stale build lacking the new controls.","resolution":"Used a fresh derived-data folder and the focused test passed."}],
+  "outcome":"Season progress and decision visuals added. Numeric random choice ranges are not provided by the current engine.", "next_action":"Verify large text and coordinate engine-supported outcome ranges separately.",
+  "files":[
+    {"path":"ios/RushHour/AppShell.swift","change":"Add season progress navigation, month results and mission overview.","why":"Keep prior results accessible and clarify objectives.","goal":"Support in-season review.","verification":"See checks.","result":"passed"},
+    {"path":"ios/RushHour/ScreenComponents.swift","change":"Display inline mission descriptions and structured choice effects.","why":"Reduce dense text and tie explanations to individual items.","goal":"Make choices and objectives easier to understand.","verification":"See checks.","result":"passed"},
+    {"path":"ios/RushHour/EngineTypes.swift","change":"Decode optional read-only immediate effect data.","why":"Visualize the engine's actual preview.","goal":"Avoid invented numeric ranges.","verification":"Build and focused simulator test.","result":"passed"},
+    {"path":"ios/RushHourUITests/NavigationTests.swift","change":"Check mission, progress navigation, pending months and past results.","why":"Exercise the new controls.","goal":"Prevent navigation regressions.","verification":"See checks.","result":"passed"},
+    {"path":"docs/STATUS.md","change":"Summarize progress and remaining engine limitations.","why":"Keep handoff current.","goal":"Document capabilities accurately.","verification":"Project checks.","result":"passed"},
+    {"path":"docs/changes/2026-12-01-004.json","change":"Record work and testing.","why":"Maintain project history.","goal":"Trace changes.","verification":"Project checks.","result":"passed"}
+  ]
+}

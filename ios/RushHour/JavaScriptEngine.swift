@@ -2,18 +2,20 @@ import Foundation
 import JavaScriptCore
 
 /// Isolated JavaScriptCore adapter for the teammate's pure engine. It has no native/network callbacks.
-final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
+final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding, LegacySeasonEvaluating, PreviousSeasonEvaluating {
     let contractVersion = "1.0.0"
-    let engineVersion = "1.0.1"
+    let engineVersion = "1.0.3"
     private let context: JSContext
     private let catalog: Catalog
+    private let scenarioFirst: Bool
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
     private struct Wrapper<T: Decodable>: Decodable { let ok: Bool; let value: T?; let error: Failure? }
     private struct Failure: Decodable { let code: String; let message: String }
     private struct BridgeIssue: Error { let message: String }
 
-    init(bundleURL: URL) throws {
+    init(bundleURL: URL, scenarioFirst: Bool = true) throws {
+        self.scenarioFirst = scenarioFirst
         guard let context = JSContext() else { throw BridgeIssue(message: "JavaScript runtime unavailable.") }
         self.context = context
         let script = try String(contentsOf: bundleURL, encoding: .utf8)
@@ -23,9 +25,16 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
         function rushHourInvoke(name, encoded) {
           try {
             const guide = name.startsWith('guidance.');
-            const target = guide ? RushHourModule.guidance : RushHourModule.engine;
-            const method = guide ? name.slice('guidance.'.length) : name;
-            return JSON.stringify({ok:true,value:target[method](...JSON.parse(encoded))});
+            const legacy = name.startsWith('legacy.');
+            const previous = name.startsWith('previous.');
+            const strategic = name.startsWith('strategic.');
+            const target = guide ? RushHourModule.guidance : legacy ? RushHourLegacyModule.engine : previous ? RushHourPreviousModule.engine : strategic ? RushHourModule.strategic : RushHourModule.engine;
+            const method = guide ? name.slice('guidance.'.length) : legacy ? name.slice('legacy.'.length) : previous ? name.slice('previous.'.length) : strategic ? name.slice('strategic.'.length) : name;
+            const value = target[method](...JSON.parse(encoded));
+            if (name === 'getCatalog' && typeof RushHourModule.strategic?.getScenarioCatalog === 'function') {
+              return JSON.stringify({ok:true,value:{...value,situations:RushHourModule.strategic.getScenarioCatalog()}});
+            }
+            return JSON.stringify({ok:true,value});
           }
           catch (_) { return JSON.stringify({ok:false,error:{code:'BRIDGE_ERROR',message:'Game engine request failed.'}}); }
         }
@@ -40,6 +49,11 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
         encoder.outputFormatting = [.sortedKeys]
     }
     func getCatalog() -> Catalog { catalog }
+    func getMissionProgress(state: CampaignState) throws -> MissionProgress { try invoke("guidance.getMissionProgress", [json(state)]) }
+    func getSeasonAssessment(state: CampaignState) -> EngineResult<SeasonAssessment> { result("strategic.getSeasonAssessment") { [try json(state)] } }
+    func getLegacySeasonResult(state: CampaignState) -> EngineResult<SeasonResult> { result("legacy.getSeasonResult") { [try json(state)] } }
+    func getPreviousSeasonResult(state: CampaignState) -> EngineResult<SeasonResult> { result("previous.getSeasonResult") { [try json(state)] } }
+    func previewPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<PlanningPreview> { result("guidance.previewPlan") { [try json(state), try json(plan)] } }
     func getBriefing(state: CampaignState) throws -> ScenarioBriefing { try invoke("guidance.getBriefing", [json(state)]) }
     func previewChoice(state: CampaignState, choiceId: String) -> EngineResult<DecisionPreview> { result("guidance.previewChoice") { [try json(state), choiceId] } }
     private func json<T: Encodable>(_ object: T) throws -> Any {
@@ -62,7 +76,7 @@ final class JavaScriptEngine: RushHourEngine, PlayerGuidanceProviding {
                                           message: reply.error?.message ?? "Game engine request failed."))
         } catch { return .failure(EngineFailure(code: .bridgeError, message: "Game engine data could not be read.")) }
     }
-    func createCampaign(setup: ScenarioSetup) -> EngineResult<CampaignState> { result("createCampaign") { [try json(setup)] } }
+    func createCampaign(setup: ScenarioSetup) -> EngineResult<CampaignState> { result(scenarioFirst ? "strategic.createCampaign" : "createCampaign") { [try json(setup)] } }
     func getForecast(state: CampaignState) throws -> Forecast { try invoke("getForecast", [json(state)]) }
     func beginPlanning(state: CampaignState) -> EngineResult<CampaignState> { result("beginPlanning") { [try json(state)] } }
     func submitMonthlyPlan(state: CampaignState, plan: MonthlyPlan) -> EngineResult<CampaignState> { result("submitMonthlyPlan") { [try json(state), try json(plan)] } }

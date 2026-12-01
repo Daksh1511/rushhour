@@ -5,9 +5,27 @@ final class NavigationTests: XCTestCase {
 
     @MainActor
     func testJourneyBackAndSelections() {
-        let app = launch(); ready(app); tapPrimary(app)
+        let app = launch(); ready(app)
+        let seasonInfo = app.buttons["info-season-start"]; reveal(seasonInfo, app)
+        XCTAssertFalse(app.staticTexts["details-season-start-0"].exists)
+        seasonInfo.tap(); XCTAssertTrue(app.staticTexts["details-season-start-0"].waitForExistence(timeout: 5))
+        seasonInfo.tap(); XCTAssertFalse(app.staticTexts["details-season-start-0"].exists)
+        tapPrimary(app)
         for (index, month) in ["October", "November", "December", "January"].enumerated() {
             XCTAssertTrue(app.staticTexts["\(month.uppercased()) · YOUR RESTAURANT"].waitForExistence(timeout: 10))
+            if index == 1 {
+                app.buttons["season-progress-button"].tap()
+                let october = app.buttons["season-month-oct"]
+                XCTAssertTrue(october.waitForExistence(timeout: 10)); october.tap()
+                XCTAssertTrue(app.staticTexts["October results"].waitForExistence(timeout: 5))
+                let cash = app.buttons["info-history-cash"]
+                XCTAssertTrue(cash.waitForExistence(timeout: 5)); cash.tap()
+                XCTAssertTrue(app.staticTexts["details-history-cash-0"].waitForExistence(timeout: 5))
+                app.buttons["info-history-profit"].tap()
+                XCTAssertTrue(app.staticTexts["details-history-profit-0"].waitForExistence(timeout: 5))
+                XCTAssertFalse(app.staticTexts["details-history-cash-0"].exists)
+                app.buttons["Done"].tap()
+            }
             tapPrimary(app); tapPrimary(app)
             title("Give your team a plan.", app)
             XCTAssertFalse(app.buttons["primary-action"].isEnabled)
@@ -27,12 +45,23 @@ final class NavigationTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["choice-response"].exists)
             if index == 0 { capture("feedback", app) }
             tapPrimary(app); title("One month. A little wiser.", app)
+            if index == 0 {
+                let reviewInfo = app.buttons["info-monthly-review"]; reveal(reviewInfo, app)
+                XCTAssertFalse(app.staticTexts["details-monthly-review-0"].exists)
+                reviewInfo.tap(); XCTAssertTrue(app.staticTexts["details-monthly-review-0"].waitForExistence(timeout: 5))
+                reviewInfo.tap()
+            }
             capture("review-\(index)", app)
             tapPrimary(app)
         }
         title("A habit of helping", app)
         let cash = app.staticTexts["final-cash"]; reveal(cash, app)
         XCTAssertTrue(cash.label.replacingOccurrences(of: ",", with: "").contains("5480"))
+        let chartInfo = app.buttons["info-monthly-profit"]; reveal(chartInfo, app)
+        XCTAssertFalse(app.staticTexts["details-monthly-profit-0"].exists)
+        chartInfo.tap(); XCTAssertTrue(app.staticTexts["details-monthly-profit-0"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "profit")).firstMatch.exists)
+        chartInfo.tap(); XCTAssertFalse(app.staticTexts["details-monthly-profit-0"].exists)
         capture("results", app)
         tapPrimary(app)
         title("Opening weekend", app)
@@ -373,7 +402,7 @@ extension NavigationTests {
         XCTAssertTrue(app.buttons["Switch engine"].waitForExistence(timeout: 5)); app.buttons["Switch engine"].tap()
         XCTAssertTrue(app.staticTexts["A little place. A big first season."].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app); tapPrimary(app)
-        let plan = app.buttons["plan-steady_floor"]; reveal(plan, app); plan.tap()
+        XCTAssertTrue(app.steppers["plan-staffing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)
         let choice = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice-'")).firstMatch
         reveal(choice, app); XCTAssertTrue(choice.waitForExistence(timeout: 15)); choice.tap()
@@ -399,7 +428,7 @@ extension NavigationTests {
         for _ in 0..<6 where !situation.exists { app.swipeUp() }
         XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
         tapPrimary(app); tapPrimary(app); tapPrimary(app)
-        let plan = app.buttons["plan-support_pickup"]; reveal(plan, app); plan.tap()
+        let training = app.switches["plan-training"]; reveal(training, app); training.tap()
         tapPrimary(app); tapPrimary(app)
         let first = app.buttons["choice-choice_0"]; reveal(first, app); first.tap(); tapPrimary(app)
         title("Your decision", app); tapPrimary(app)
@@ -418,18 +447,25 @@ extension NavigationTests {
         let app = XCUIApplication()
         app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
         app.launch(); ready(app); tapPrimary(app); tapPrimary(app)
-        XCTAssertTrue(app.staticTexts["forecast-no-risks"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["forecast-event"].exists)
-        XCTAssertTrue(app.staticTexts["forecast-capacity"].exists)
+        let forecastInfo = app.buttons["info-forecast-watch"]
+        XCTAssertTrue(forecastInfo.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.staticTexts["details-forecast-watch-0"].exists)
+        forecastInfo.tap(); XCTAssertTrue(app.staticTexts["details-forecast-watch-0"].waitForExistence(timeout: 5))
+        let eventInfo = app.buttons["info-forecast-events"]
+        eventInfo.tap()
+        XCTAssertTrue(app.staticTexts["details-forecast-events-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["details-forecast-watch-0"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["forecast-capacity"].exists)
         app.terminate(); app.launch(); ready(app)
         let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
         let situation = app.buttons["situation-sup_unreliable"]
         for _ in 0..<6 where !situation.exists { app.swipeUp() }
         XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
         tapPrimary(app); tapPrimary(app)
-        let risk = app.staticTexts["forecast-risk"]
-        XCTAssertTrue(risk.waitForExistence(timeout: 15)); XCTAssertTrue(risk.label.localizedCaseInsensitiveContains("supplier"))
-        XCTAssertFalse(app.staticTexts["forecast-no-risks"].exists)
+        let riskInfo = app.buttons["info-forecast-watch"]
+        XCTAssertTrue(riskInfo.waitForExistence(timeout: 15)); riskInfo.tap()
+        let risk = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[cd] %@", "details-forecast-watch-", "supplier")).firstMatch
+        XCTAssertTrue(risk.waitForExistence(timeout: 15))
     }
 }
 
@@ -443,18 +479,98 @@ extension NavigationTests {
         let situation=app.buttons["situation-sup_unreliable"]
         XCTAssertTrue(situation.waitForExistence(timeout: 15)); situation.tap(); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["scenario-briefing"].waitForExistence(timeout: 15))
+        let overview = app.buttons["info-mission-overview"]; reveal(overview, app); overview.tap()
+        let criterion = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND identifier != %@", "info-mission-", "info-mission-overview")).firstMatch
+        reveal(criterion, app); criterion.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@", "details-mission-")).firstMatch.waitForExistence(timeout: 5))
+        let progress = app.buttons["season-progress-button"]; progress.tap()
+        XCTAssertTrue(app.buttons["season-month-oct"].waitForExistence(timeout: 10))
+        app.buttons["season-month-nov"].tap()
+        XCTAssertTrue(app.staticTexts["This month is pending."].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
         tapPrimary(app); tapPrimary(app)
-        let plan=app.buttons["plan-steady_floor"]; reveal(plan,app); plan.tap()
+        XCTAssertTrue(app.steppers["plan-staffing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["decision-context"].waitForExistence(timeout: 15))
         let choice=app.buttons["choice-choice_0"]; reveal(choice,app)
-        XCTAssertTrue(choice.label.localizedCaseInsensitiveContains("ingredients"), choice.label)
-        choice.tap()
-        let preview=app.staticTexts["decision-preview"]; reveal(preview,app)
-        XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("cash"), preview.label)
+        let detail=app.staticTexts["choice-detail-choice_0"]
+        let info=app.buttons["choice-info-choice_0"]
+        XCTAssertFalse(detail.exists)
+        reveal(info,app); info.tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        XCTAssertTrue(detail.label.localizedCaseInsensitiveContains("ingredients"), detail.label)
+        let preview=app.staticTexts["decision-preview-choice_0"]; reveal(preview,app)
+        XCTAssertFalse(preview.label.isEmpty)
+        XCTAssertFalse(app.buttons["primary-action"].isEnabled)
+        reveal(info,app); info.tap(); XCTAssertFalse(detail.exists)
+        reveal(choice,app); choice.tap(); XCTAssertFalse(detail.exists)
         tapPrimary(app)
         let receipt=app.descendants(matching: .any)["choice-response"]
         XCTAssertTrue(receipt.waitForExistence(timeout: 15))
         XCTAssertTrue(receipt.label.localizedCaseInsensitiveContains("cash"), receipt.label)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testMonthlyPlanningAdjustsEstimatesAndRestoresDraft() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--save-profile", UUID().uuidString, "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app); tapPrimary(app); tapPrimary(app); tapPrimary(app)
+        let staff = app.steppers["plan-staffing"]
+        XCTAssertTrue(staff.waitForExistence(timeout: 15))
+        let planInfo = app.buttons["info-plan-upfront"]; reveal(planInfo, app)
+        XCTAssertFalse(app.staticTexts["details-plan-upfront-0"].exists)
+        planInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-upfront-0"].waitForExistence(timeout: 5))
+        let cashInfo = app.buttons["info-plan-cash"]
+        cashInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-cash-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["details-plan-upfront-0"].exists)
+        cashInfo.tap()
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "These are estimates, not guaranteed outcomes")).firstMatch.exists)
+        let training = app.switches["plan-training"]; reveal(training, app); training.tap()
+        let extra = app.buttons["Extra"]; reveal(extra, app); extra.tap()
+        let preview = app.staticTexts["plan-upfront"]; reveal(preview, app)
+        XCTAssertTrue(preview.label.contains("300"), preview.label)
+        app.terminate(); app.launch()
+        if !app.staticTexts["Give your team a plan."].waitForExistence(timeout: 15) { ready(app); tapPrimary(app) }
+        let restoredTraining = app.switches["plan-training"]; reveal(restoredTraining, app)
+        XCTAssertEqual(restoredTraining.value as? String, "1")
+        let restoredPreview = app.staticTexts["plan-upfront"]; reveal(restoredPreview, app)
+        XCTAssertTrue(restoredPreview.label.contains("300"), restoredPreview.label)
+        tapPrimary(app); title("The team is on the floor.", app)
+        XCTAssertFalse(app.otherElements["save-recovery"].exists)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testMonthlyPlanAdvancedControlsUpdatePreview() {
+        let app=XCUIApplication();app.launchArguments=["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch();ready(app);tapPrimary(app);tapPrimary(app);tapPrimary(app)
+        let advanced=app.buttons["More options: pricing, promotion and reserve"];reveal(advanced,app);advanced.tap()
+        let price=app.steppers["plan-price"];reveal(price,app);price.buttons["plan-price-Increment"].tap()
+        let promotion=app.buttons["plan-promotion"];reveal(promotion,app);promotion.tap()
+        let ads=app.buttons["Local ads"];XCTAssertTrue(ads.waitForExistence(timeout: 10));ads.tap()
+        let budget=app.steppers["plan-promotion-budget"];reveal(budget,app);budget.buttons["plan-promotion-budget-Increment"].tap()
+        let reserve=app.steppers["plan-reserve"];reveal(reserve,app);reserve.buttons["plan-reserve-Increment"].tap()
+        let upfront=app.staticTexts["plan-upfront"];reveal(upfront,app);XCTAssertTrue(upfront.label.contains("100"),upfront.label)
+        tapPrimary(app);title("The team is on the floor.",app)
+    }
+}
+
+extension NavigationTests {
+    @MainActor
+    func testScenarioSpecificStartingMissionAndCash() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_spoilage"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap(); tapPrimary(app)
+        let mission = app.staticTexts["Make inventory productive"]
+        XCTAssertTrue(mission.waitForExistence(timeout: 15))
+        let cash = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "9,500")).firstMatch
+        XCTAssertTrue(cash.waitForExistence(timeout: 10))
     }
 }
