@@ -434,10 +434,10 @@ extension NavigationTests {
         let app = XCUIApplication()
         app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
         app.launch(); ready(app); tapPrimary(app); tapPrimary(app)
-        let forecastInfo = app.buttons["info-forecast"]
+        let forecastInfo = app.buttons["info-forecast-watch"]
         XCTAssertTrue(forecastInfo.waitForExistence(timeout: 15))
-        XCTAssertFalse(app.staticTexts["details-forecast-0"].exists)
-        forecastInfo.tap(); XCTAssertTrue(app.staticTexts["details-forecast-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["details-forecast-watch-0"].exists)
+        forecastInfo.tap(); XCTAssertTrue(app.staticTexts["details-forecast-watch-0"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["forecast-capacity"].exists)
         app.terminate(); app.launch(); ready(app)
         let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
@@ -445,9 +445,9 @@ extension NavigationTests {
         for _ in 0..<6 where !situation.exists { app.swipeUp() }
         XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap()
         tapPrimary(app); tapPrimary(app)
-        let riskInfo = app.buttons["info-forecast"]
+        let riskInfo = app.buttons["info-forecast-watch"]
         XCTAssertTrue(riskInfo.waitForExistence(timeout: 15)); riskInfo.tap()
-        let risk = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[cd] %@", "details-forecast-", "supplier")).firstMatch
+        let risk = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[cd] %@", "details-forecast-watch-", "supplier")).firstMatch
         XCTAssertTrue(risk.waitForExistence(timeout: 15))
     }
 }
@@ -474,7 +474,7 @@ extension NavigationTests {
         XCTAssertTrue(detail.waitForExistence(timeout: 10))
         XCTAssertTrue(detail.label.localizedCaseInsensitiveContains("ingredients"), detail.label)
         let preview=app.staticTexts["decision-preview-choice_0"]; reveal(preview,app)
-        XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("cash"), preview.label)
+        XCTAssertTrue(preview.label.localizedCaseInsensitiveContains("final impact"), preview.label)
         XCTAssertFalse(app.buttons["primary-action"].isEnabled)
         reveal(info,app); info.tap(); XCTAssertFalse(detail.exists)
         reveal(choice,app); choice.tap(); XCTAssertFalse(detail.exists)
@@ -493,9 +493,9 @@ extension NavigationTests {
         app.launch(); ready(app); tapPrimary(app); tapPrimary(app); tapPrimary(app)
         let staff = app.steppers["plan-staffing"]
         XCTAssertTrue(staff.waitForExistence(timeout: 15))
-        let planInfo = app.buttons["info-plan-preview"]; reveal(planInfo, app)
-        XCTAssertFalse(app.staticTexts["details-plan-preview-0"].exists)
-        planInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-preview-0"].waitForExistence(timeout: 5))
+        let planInfo = app.buttons["info-plan-upfront"]; reveal(planInfo, app)
+        XCTAssertFalse(app.staticTexts["details-plan-upfront-0"].exists)
+        planInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-upfront-0"].waitForExistence(timeout: 5))
         planInfo.tap()
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "These are estimates, not guaranteed outcomes")).firstMatch.exists)
         let training = app.switches["plan-training"]; reveal(training, app); training.tap()

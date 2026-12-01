@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-01-001",
+  "date": "2026-12-01",
+  "task": "Clarify planning and monthly results",
+  "goal": "Make mission, forecasts, planning trade-offs and previous results easier to understand.",
+  "summary": "Separate explanations, add visual status and month comparisons, and provide completed-month history. The engine's deterministic choice effects remain unchanged.",
+  "checks": [{"check":"Simulator build and forecast UI test","result":"passed","notes":"The final forecast UI test passed after restoring its identifier. Other focused tests passed in the preceding run."}],
+  "attempts": [{"attempt":"Forecast UI test","result":"failed","reason":"Forecast capacity identifier was removed during card split.","resolution":"Restored the identifier and reran successfully."}],
+  "outcome": "UI guidance and history added; numeric choice ranges and random outcome mechanics require further engine work.",
+  "next_action": "Verify final simulator tests and design choice-specific outcome ranges with the engine.",
+  "files": [
+    {"path":"ios/RushHour/AppShell.swift","change":"Separate mission, forecast, plan and result explanations; add status, comparisons and history.","why":"Show relevant context on demand.","goal":"Improve planning and review.","verification":"See checks above.","result":"passed"},
+    {"path":"ios/RushHour/ScreenComponents.swift","change":"Add colored metrics and uncertainty presentation.","why":"Make trade-offs easier to scan.","goal":"Improve decision guidance.","verification":"See checks above.","result":"passed"},
+    {"path":"ios/RushHourUITests/NavigationTests.swift","change":"Update selectors for separated cards and choice guidance.","why":"Keep UI tests aligned with the interface.","goal":"Verify guidance.","verification":"See checks above.","result":"passed"},
+    {"path":"docs/changes/2026-12-01-001.json","change":"Record changes and verification.","why":"Maintain project history.","goal":"Make work traceable.","verification":"Project checks.","result":"passed"}
+  ]
+}

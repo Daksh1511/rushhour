@@ -18,6 +18,7 @@ struct AppShell: View {
     @State private var pendingSituationID: String?
     @State private var showNotices = false
     @State private var showAdvancedPlan = false
+    @State private var showPreviousMonthReviews = false
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
 
@@ -159,6 +160,14 @@ struct AppShell: View {
                 }
             }
             .sheet(item: $selectedHistory) { entry in historyDetail(entry) }
+            .sheet(isPresented: $showPreviousMonthReviews) {
+                NavigationStack {
+                    monthlyReviewHistory
+                        .navigationTitle("Monthly results")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showPreviousMonthReviews = false } } }
+                }
+            }
             .sheet(isPresented: $showDesignPreview) {
                 NavigationStack {
                     RestaurantPreview().toolbar {
@@ -260,14 +269,19 @@ struct AppShell: View {
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
                     if let forecast = model.forecast {
-                        VisualInfoCard(title: "What to watch", symbol: "binoculars.fill", details: Array(forecast.knownEvents.dropFirst()) + (forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks) + forecast.commitmentsDue.map { "Due this month: " + $0.title }, identifier: "forecast") {
+                        VisualInfoCard(title: "Items to watch", symbol: "binoculars.fill", details: Array(forecast.knownEvents.dropFirst()) + (forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks), identifier: "forecast-watch") {
                             HStack {
-                                MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye")
-                                MetricTile(title: "Due this month", value: "\(forecast.commitmentsDue.count)", symbol: "calendar")
+                                MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye", tone: forecast.risks.isEmpty ? .good : .caution)
+                                MetricTile(title: "Known events", value: "\(forecast.knownEvents.count)", symbol: "sparkles")
                             }
-                            MetricBar(title: "Expected demand / capacity", value: "\(forecast.expectedLoadPct)%", fraction: Double(forecast.expectedLoadPct) / 100, negative: forecast.expectedLoadPct > 100)
+                        }
+                        VisualInfoCard(title: "Due this month", symbol: "calendar", details: forecast.commitmentsDue.isEmpty ? ["Nothing is currently due this month."] : forecast.commitmentsDue.map { "\($0.title): due in \($0.dueMonth.uppercased()) week \($0.dueWeek)." }, identifier: "forecast-due") {
+                            MetricTile(title: "Commitments", value: "\(forecast.commitmentsDue.count)", symbol: "calendar.badge.clock", tone: forecast.commitmentsDue.isEmpty ? .good : .caution)
+                        }
+                        VisualInfoCard(title: "Capacity forecast", symbol: "gauge.with.dots.needle.67percent", details: ["This compares expected customer meal demand with the meals the kitchen can make under the current staffing plan. It is not sales or profit.", "At 100%, expected demand matches capacity. Above 100%, some busy periods may create queues or missed orders. Below 100%, there is room to serve more customers.", "Your previous months carry forward: cash, stock, popularity, rating, staff fatigue, training, active supplier agreements and unresolved commitments all affect the next forecast.", "This is a planning estimate. Daily demand, stock availability, fatigue and later decisions can change actual waits."], identifier: "forecast-capacity") {
+                            MetricBar(title: "Expected demand / capacity", value: "\(forecast.expectedLoadPct)%", fraction: Double(forecast.expectedLoadPct) / 100, negative: forecast.expectedLoadPct > 100, tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
                                 .accessibilityIdentifier("forecast-capacity")
-                            InfoTip(title: "forecast capacity", detail: "Expected demand is compared with the team's current capacity. Above 100% means demand may exceed what the team can serve.")
+                            StatusChip(label: forecast.expectedLoadPct > 100 ? "Likely overload" : forecast.expectedLoadPct > 85 ? "Busy but manageable" : "Capacity buffer", tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
                         }
                     } else {
                         StoryCard { Text("Forecast details are unavailable. You can still make a plan.").accessibilityIdentifier("forecast-unavailable") }
@@ -307,8 +321,11 @@ struct AppShell: View {
                 action: "Confirm reply", actionEnabled: model.selectedChoice != nil, perform: { model.open(.feedback) }) {
                     RestaurantCard(movement: model.restaurantMovement, paused: true, speaker: !model.usesTeammateEngine)
                     DialogueCard(text: model.campaign?.pendingDecision?.body ?? "", movement: model.restaurantMovement)
-                    if model.usesTeammateEngine, let why = model.campaign?.pendingDecision?.whyNow, !why.isEmpty {
-                        StoryCard { RushHourEyebrow(text: "Why this matters"); Text(why).font(.subheadline) }
+                    if model.usesTeammateEngine, let card = model.campaign?.pendingDecision, !card.whyNow.isEmpty {
+                        VisualInfoCard(title: "Why this matters", symbol: "exclamationmark.triangle.fill", details: [card.whyNow, "Choice effects are immediate and known to the engine, but later demand, events and future decisions still create uncertainty."], identifier: "decision-context") {
+                            StatusChip(label: decisionUrgencyLabel(card.urgency), tone: decisionUrgencyTone(card.urgency))
+                            Text(decisionUrgencySummary(card.urgency)).font(.subheadline)
+                        }
                             .accessibilityIdentifier("decision-context")
                     }
                     ForEach(model.campaign?.pendingDecision?.choices ?? [], id: \.id) { choice in
@@ -332,13 +349,20 @@ struct AppShell: View {
                 perform: { model.open(model.campaign?.phase == "complete" || (model.usesTeammateEngine && model.campaign?.month == "jan") ? .results : .scenario) }) {
                     missionTracker
                     if let review = model.campaign?.monthReviews.last {
-                        VisualInfoCard(title: "Month at a glance", symbol: "chart.bar.fill", details: review.explanations.map(\.summary) + ["Cash is money available at the end of the month; profit compares revenue and recognized costs."], identifier: "monthly-review") {
+                        let prior = model.campaign?.monthReviews.dropLast().last
+                        VisualInfoCard(title: "Month at a glance", symbol: "chart.bar.fill", details: review.explanations.map(\.summary) + ["Cash is money available at the end of the month; profit compares revenue and recognized costs.", "Season-average wait includes every completed operating day. A staffing change can improve this month while the season average moves slowly."], identifier: "monthly-review") {
                             HStack {
-                                MetricTile(title: "Cash", value: money(review.cashEnd), symbol: "banknote", identifier: "review-cash")
-                                MetricTile(title: "Month profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis")
+                                MetricTile(title: "Cash", value: money(review.cashEnd), symbol: "banknote", identifier: "review-cash", tone: review.cashEnd < 0 ? .risk : .good)
+                                MetricTile(title: "Month profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", tone: review.profit < 0 ? .risk : review.profit == 0 ? .caution : .good)
                             }
-                            MetricBar(title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), fraction: review.reviewsEnd / 5)
+                            HStack(spacing: 12) {
+                                changeChip(title: "Cash", current: Double(review.cashEnd), prior: prior.map { Double($0.cashEnd) }, currency: true)
+                                changeChip(title: "Profit", current: Double(review.profit), prior: prior.map { Double($0.profit) }, currency: true)
+                                changeChip(title: "Rating", current: review.reviewsEnd, prior: prior?.reviewsEnd, currency: false)
+                            }
+                            MetricBar(title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), fraction: review.reviewsEnd / 5, tone: review.reviewsEnd >= review.reviewsStart ? .good : .risk)
                         }
+                        if (model.campaign?.monthReviews.count ?? 0) > 1 { Button("View previous month results") { showPreviousMonthReviews = true }.frame(minHeight: 44) }
                     }
                 }
         case .results:
@@ -375,12 +399,16 @@ struct AppShell: View {
                                     Text(profile.label).font(.headline)
                                 }
                             }
-                            VisualInfoCard(title: "What to learn", symbol: "lightbulb.fill", details: report.strengths + report.risks + report.lessons.flatMap { [$0.observation, $0.implication, "Next season: " + $0.nextSeason] }, identifier: "lessons") {
-                                HStack {
-                                    MetricTile(title: "Strengths", value: "\(report.strengths.count)", symbol: "hand.thumbsup")
-                                    MetricTile(title: "Areas to watch", value: "\(report.risks.count)", symbol: "eye")
-                                    MetricTile(title: "Lessons", value: "\(report.lessons.count)", symbol: "lightbulb")
+                            VStack(spacing: 12) {
+                                VisualInfoCard(title: "Strengths", symbol: "hand.thumbsup.fill", details: report.strengths, identifier: "strengths") {
+                                    MetricTile(title: "Good results", value: "\(report.strengths.count)", symbol: "hand.thumbsup", tone: .good)
                                 }
+                                VisualInfoCard(title: "Areas to watch", symbol: "eye.fill", details: report.risks, identifier: "risks") {
+                                    MetricTile(title: "Needs attention", value: "\(report.risks.count)", symbol: "eye", tone: report.risks.isEmpty ? .good : .caution)
+                                }
+                            }
+                            VisualInfoCard(title: "Lessons", symbol: "lightbulb.fill", details: report.lessons.flatMap { [$0.observation, $0.implication, "Next season: " + $0.nextSeason] }, identifier: "lessons") {
+                                MetricTile(title: "Next actions", value: "\(report.lessons.count)", symbol: "lightbulb", tone: .neutral)
                             }
                         } else {
                             VisualInfoCard(title: "Mission result", symbol: "flag.checkered", details: result.goalOutcome.details, identifier: "mission-result") {
@@ -411,13 +439,13 @@ struct AppShell: View {
 
     @ViewBuilder private var missionTracker: some View {
         if let mission = model.missionProgress {
-            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []) + mission.criteria.flatMap { [$0.meaning, $0.action] }, identifier: "mission-progress") {
+            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []), identifier: "mission-progress") {
                 Text(mission.title).font(.headline)
                 MetricBar(title: "Season progress", value: "\(mission.daysCompleted) / \(mission.totalDays) days", fraction: mission.totalDays > 0 ? Double(mission.daysCompleted) / Double(mission.totalDays) : 0)
                 ForEach(mission.criteria, id: \.id) { item in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: item.met == true ? "checkmark.circle" : item.met == false ? "circle" : "circle.dashed")
-                            .foregroundStyle(item.met == true ? RushHourTheme.sage : RushHourTheme.muted)
+                            .foregroundStyle(item.met == true ? RushHourTheme.sage : item.met == false ? RushHourTheme.tomato : RushHourTheme.muted)
                         Text(item.display).font(.subheadline)
                     }
                 }
@@ -427,6 +455,70 @@ struct AppShell: View {
 
     private func money(_ value: Int) -> String {
         value < 0 ? "−$\(value.magnitude.formatted())" : "$\(value.formatted())"
+    }
+
+    private func decisionUrgencyTone(_ urgency: String) -> MetricTone {
+        switch urgency.lowercased() {
+        case "high", "urgent", "critical": .risk
+        case "medium", "soon": .caution
+        default: .good
+        }
+    }
+
+    private func decisionUrgencyLabel(_ urgency: String) -> String {
+        switch decisionUrgencyTone(urgency) {
+        case .risk: "High impact"
+        case .caution: "Watch closely"
+        case .good: "Room to plan"
+        case .neutral: "Information"
+        }
+    }
+
+    private func decisionUrgencySummary(_ urgency: String) -> String {
+        switch decisionUrgencyTone(urgency) {
+        case .risk: "This could quickly affect cash, service, stock or customer experience."
+        case .caution: "This is worth addressing, but you still have a trade-off to weigh."
+        case .good, .neutral: "Use the option details to compare the immediate trade-offs."
+        }
+    }
+
+    @ViewBuilder private func changeChip(title: String, current: Double, prior: Double?, currency: Bool) -> some View {
+        let change = prior.map { current - $0 }
+        let tone: MetricTone = change == nil ? .neutral : change! > 0 ? .good : change! < 0 ? .risk : .caution
+        let value = change.map { delta in
+            guard let prior, prior != 0 else { return currency ? money(Int(delta.rounded())) : String(format: "%+.1f", delta) }
+            let percentage = (delta / abs(prior)) * 100
+            let amount = currency ? money(Int(delta.rounded())) : String(format: "%+.1f", delta)
+            return "\(amount) · \(String(format: "%+.0f%%", percentage))"
+        } ?? "First month"
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.caption).foregroundStyle(RushHourTheme.muted)
+            Label(value, systemImage: change == nil ? "minus" : change! > 0 ? "arrow.up.right" : change! < 0 ? "arrow.down.right" : "arrow.right")
+                .font(.caption.weight(.semibold)).foregroundStyle(tone.color)
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var monthlyReviewHistory: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Compare completed months. Changes use the previous completed month as the baseline.")
+                    .font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                ForEach(model.campaign?.monthReviews ?? [], id: \.month) { review in
+                    let prior = (model.campaign?.monthReviews ?? []).prefix { $0.month != review.month }.last
+                    VisualInfoCard(title: review.month.uppercased(), symbol: "calendar", details: review.explanations.map(\.summary), identifier: "previous-\(review.month)") {
+                        HStack {
+                            MetricTile(title: "Cash", value: money(review.cashEnd), symbol: "banknote", tone: review.cashEnd < 0 ? .risk : .good)
+                            MetricTile(title: "Profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", tone: review.profit < 0 ? .risk : .good)
+                        }
+                        HStack(spacing: 12) {
+                            changeChip(title: "Cash", current: Double(review.cashEnd), prior: prior.map { Double($0.cashEnd) }, currency: true)
+                            changeChip(title: "Profit", current: Double(review.profit), prior: prior.map { Double($0.profit) }, currency: true)
+                            changeChip(title: "Rating", current: review.reviewsEnd, prior: prior?.reviewsEnd, currency: false)
+                        }
+                    }
+                }
+            }.padding(22)
+        }.background(RushHourTheme.cream.ignoresSafeArea())
     }
 
     private func planBinding<T>(_ key: WritableKeyPath<MonthlyPlan, T>, default fallback: T) -> Binding<T> {
@@ -479,15 +571,21 @@ struct AppShell: View {
                 }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
                 switch model.planPreview {
                 case .success(let preview):
-                    VisualInfoCard(title: "Plan preview", symbol: "chart.bar.xaxis", details: ["Available after reserve: \(money(preview.spendableCashAfterUpfront)).", "Monthly rent: \(money(preview.monthlyRent)); other fixed costs: \(money(preview.otherFixedCosts)).", String(format: "Menu price: $%.2f; delivery delay risk: %d%%.", preview.menuPrice, preview.deliveryDelayRiskPct), "First-week stock target: \(preview.firstWeekStock.targetMeals) meals; affordable purchase: \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated \(money(preview.firstWeekStock.estimatedPurchaseCost))."] + preview.weeks.map { "Week \($0.week): expected \($0.expectedMeals) meals (range \($0.lowerDemand)–\($0.upperDemand)); capacity \($0.capacityMeals). Peak: \($0.peakDay), \($0.peakLoadPct)% of capacity." } + (preview.missionImplications ?? []) + preview.warnings + [preview.assumptions], identifier: "plan-preview") {
-                        HStack {
-                            MetricTile(title: "Upfront cost", value: money(preview.upfrontCost), symbol: "cart", identifier: "plan-upfront")
-                            MetricTile(title: "Cash afterward", value: money(preview.cashAfterUpfront), symbol: "banknote")
+                    VStack(spacing: 12) {
+                        VisualInfoCard(title: "Upfront cost", symbol: "cart", details: ["Money spent immediately to prepare this month, including the selected stock and any training, promotion or setup charges.", "Lowering this may preserve cash, but it can also reduce stock coverage or capacity."], identifier: "plan-upfront") {
+                            MetricTile(title: "Spent before service", value: money(preview.upfrontCost), symbol: "cart", identifier: "plan-upfront", tone: preview.upfrontCost > preview.cashAfterUpfront / 2 ? .caution : .neutral)
                         }
-                        HStack {
-                            MetricTile(title: "Monthly wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", identifier: "plan-estimated-wages")
-                            MetricTile(title: "Delivery risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox")
+                        VisualInfoCard(title: "Cash afterward", symbol: "banknote", details: ["Cash remaining after upfront spending, before the month's sales, rent and wages.", "A reserve protects discretionary purchases only; it does not stop rent or payroll."], identifier: "plan-cash") {
+                            MetricTile(title: "Cash after setup", value: money(preview.cashAfterUpfront), symbol: "banknote", tone: preview.cashAfterUpfront < 0 ? .risk : preview.cashAfterUpfront < preview.monthlyRent ? .caution : .good)
                         }
+                        VisualInfoCard(title: "Monthly wages", symbol: "person.2", details: ["Estimated total team wages for this plan. More staffing raises capacity but also increases this monthly cost.", "Training costs now and begins helping in a later month."], identifier: "plan-wages") {
+                            MetricTile(title: "Estimated wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", identifier: "plan-estimated-wages", tone: .neutral)
+                        }
+                        VisualInfoCard(title: "Delivery risk", symbol: "shippingbox", details: ["Chance that a modeled delivery delay disrupts expected ingredients. Backup supply and extra stock can reduce the impact, but each has a cost.", "This is a risk signal, not a guarantee that a delay will happen."], identifier: "plan-delivery") {
+                            MetricTile(title: "Delay risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox", tone: preview.deliveryDelayRiskPct >= 15 ? .risk : preview.deliveryDelayRiskPct >= 8 ? .caution : .good)
+                        }
+                    }
+                    VisualInfoCard(title: "Weekly demand and stock", symbol: "chart.line.uptrend.xyaxis", details: ["Available after reserve: \(money(preview.spendableCashAfterUpfront)).", "Monthly rent: \(money(preview.monthlyRent)); other fixed costs: \(money(preview.otherFixedCosts)).", String(format: "Menu price: $%.2f; delivery delay risk: %d%%.", preview.menuPrice, preview.deliveryDelayRiskPct), "First-week stock target: \(preview.firstWeekStock.targetMeals) meals; affordable purchase: \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated \(money(preview.firstWeekStock.estimatedPurchaseCost))."] + preview.weeks.map { "Week \($0.week): expected \($0.expectedMeals) meals (range \($0.lowerDemand)–\($0.upperDemand)); capacity \($0.capacityMeals). Peak: \($0.peakDay), \($0.peakLoadPct)% of capacity." } + (preview.missionImplications ?? []) + preview.warnings + [preview.assumptions], identifier: "plan-detail") {
                         if let fees = preview.estimatedAgreementFees, fees > 0 {
                             Label("Estimated agreement fees: \(money(fees))", systemImage: "doc.text").font(.subheadline.weight(.semibold))
                         }

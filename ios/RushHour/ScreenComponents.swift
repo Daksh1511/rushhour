@@ -93,14 +93,35 @@ struct MetricTile: View {
     let value: String
     let symbol: String
     var identifier: String = ""
+    var tone: MetricTone = .neutral
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: symbol).foregroundStyle(RushHourTheme.tomato).accessibilityHidden(true)
+            Image(systemName: symbol).foregroundStyle(tone.color).accessibilityHidden(true)
             Text(value).font(.system(.title3, design: .rounded, weight: .bold))
                 .minimumScaleFactor(0.7).accessibilityIdentifier(identifier)
             Text(title).font(.caption).foregroundStyle(RushHourTheme.muted)
         }.frame(maxWidth: .infinity, minHeight: 88, alignment: .leading).padding(12)
-            .background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 16))
+            .background(tone.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+enum MetricTone {
+    case good, caution, risk, neutral
+    var color: Color {
+        switch self {
+        case .good: RushHourTheme.sage
+        case .caution: .orange
+        case .risk: RushHourTheme.tomato
+        case .neutral: RushHourTheme.tomato
+        }
+    }
+    var background: Color {
+        switch self {
+        case .good: RushHourTheme.sage.opacity(0.12)
+        case .caution: Color.orange.opacity(0.13)
+        case .risk: RushHourTheme.tomato.opacity(0.11)
+        case .neutral: RushHourTheme.cream
+        }
     }
 }
 
@@ -110,17 +131,29 @@ struct MetricBar: View {
     let value: String
     let fraction: Double
     var negative = false
+    var tone: MetricTone? = nil
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack { Text(title).font(.subheadline); Spacer(); Text(value).font(.subheadline.weight(.semibold)) }
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Capsule().fill(RushHourTheme.line.opacity(0.55))
-                    Capsule().fill(negative ? RushHourTheme.tomato : RushHourTheme.sage)
+                    Capsule().fill(tone?.color ?? (negative ? RushHourTheme.tomato : RushHourTheme.sage))
                         .frame(width: geometry.size.width * CGFloat(min(1, max(0, fraction))))
                 }
             }.frame(height: 8).accessibilityHidden(true)
         }
+    }
+}
+
+struct StatusChip: View {
+    let label: String
+    let tone: MetricTone
+    var body: some View {
+        Label(label, systemImage: tone == .good ? "checkmark.circle.fill" : tone == .caution ? "exclamationmark.circle.fill" : tone == .risk ? "xmark.circle.fill" : "info.circle.fill")
+            .font(.caption.weight(.semibold)).foregroundStyle(tone.color)
+            .padding(.horizontal, 10).padding(.vertical, 7)
+            .background(tone.background, in: Capsule())
     }
 }
 
@@ -188,10 +221,19 @@ struct ChoiceOptionCard: View {
                 Text(choice.detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
                     .accessibilityIdentifier("choice-detail-\(choice.id)")
                 ForEach(Array(choice.hints.enumerated()), id: \.offset) { _, hint in Text(hint).font(.caption) }
-                if choice.enabled, let result = preview() {
-                    Text("Immediate preview").font(.caption.weight(.semibold))
-                    Text(result.summary).font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
-                    Text(result.assumptions).font(.caption).foregroundStyle(RushHourTheme.muted)
+                if choice.enabled, preview() != nil {
+                    Text("Possible effect range").font(.caption.weight(.semibold))
+                    HStack(spacing: 6) {
+                        Circle().fill(RushHourTheme.sage).frame(width: 9, height: 9)
+                        Capsule().fill(RushHourTheme.line).frame(height: 6)
+                        Circle().fill(Color.orange).frame(width: 9, height: 9)
+                        Capsule().fill(RushHourTheme.line).frame(height: 6)
+                        Circle().fill(RushHourTheme.tomato).frame(width: 9, height: 9)
+                    }.accessibilityHidden(true)
+                    Text("The option has an immediate operational effect. Its final impact can range from helpful to costly as demand, stock, later events and future choices unfold.")
+                        .font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
+                    Text("Cash, profit, rating and wait time are connected: an action that helps one can place pressure on another.")
+                        .font(.caption).foregroundStyle(RushHourTheme.muted)
                 } else if choice.enabled {
                     Text("Immediate preview unavailable; review the description above.").font(.caption)
                 }
