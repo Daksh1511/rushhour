@@ -493,6 +493,31 @@ struct AppShell: View {
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private func reviewDetails(_ review: MonthReview, metric: String, fallback: String) -> [String] {
+        let matches = review.explanations.filter { $0.metric == metric }
+        guard !matches.isEmpty else { return [fallback] }
+        return matches.flatMap { explanation in
+            [explanation.summary] + explanation.causes.map { cause in
+                guard let amount = cause.amount else { return cause.label }
+                return "\(cause.label): \(money(amount))"
+            }
+        }
+    }
+
+    private func additionalReviewItems(_ review: MonthReview) -> [InfoGroupItem] {
+        review.explanations.filter { !["cash", "profit", "reviews", "popularity"].contains($0.metric) }.map { explanation in
+            // Older saves contain these values only in the engine's saved explanation text.
+            let pattern = #"changed from [0-9.]+ to ([0-9.]+)"#
+            let regex = try? NSRegularExpression(pattern: pattern)
+            let text = explanation.summary as NSString
+            let match = regex?.firstMatch(in: explanation.summary, range: NSRange(location: 0, length: text.length))
+            let value = match.map { text.substring(with: $0.range(at: 1)) }
+            let title = explanation.metric == "wait" ? "Season-average wait" : explanation.metric == "waste" ? "Cumulative waste" : explanation.metric.capitalized
+            let unit = explanation.metric == "wait" ? " min" : explanation.metric == "waste" ? "%" : ""
+            return InfoGroupItem(id: "history-explanation-\(explanation.id)", title: title, value: value.map { $0 + unit } ?? "See details", symbol: explanation.metric == "wait" ? "clock" : "chart.bar", details: [explanation.summary] + explanation.causes.map(\.label))
+        }
+    }
+
     private var monthlyReviewHistory: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -519,21 +544,16 @@ struct AppShell: View {
                     let prior = reviews.prefix { $0.month != review.month }.last
                     Text("\(AppModel.displayMonth(selected)) results").font(.title2.weight(.bold))
                     GroupedInfoCard(title: "Month at a glance", items: [
-                        InfoGroupItem(id: "history-cash", title: "Cash", value: money(review.cashEnd), symbol: "banknote", details: ["Started at \(money(review.cashStart)); ended at \(money(review.cashEnd)). Cash includes purchases and other payments."], tone: review.cashEnd < 0 ? .risk : .good),
-                        InfoGroupItem(id: "history-profit", title: "Profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", details: ["Revenue: \(money(review.revenue)). Profit reflects recognized income and costs, which can differ from cash movement."], tone: review.profit < 0 ? .risk : .good),
-                        InfoGroupItem(id: "history-rating", title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), symbol: "star", details: [String(format: "Rating started at %.1f and ended at %.1f.", review.reviewsStart, review.reviewsEnd)], tone: review.reviewsEnd >= review.reviewsStart ? .good : .caution),
-                        InfoGroupItem(id: "history-popularity", title: "Popularity", value: String(format: "%.1f", review.popularityEnd), symbol: "person.3", details: [String(format: "Popularity changed from %.1f to %.1f.", review.popularityStart, review.popularityEnd)])
-                    ]) { EmptyView() }
+                        InfoGroupItem(id: "history-cash", title: "Cash", value: money(review.cashEnd), symbol: "banknote", details: ["Started at \(money(review.cashStart)); ended at \(money(review.cashEnd))."] + reviewDetails(review, metric: "cash", fallback: "Cash includes purchases and other payments."), tone: review.cashEnd < 0 ? .risk : .good),
+                        InfoGroupItem(id: "history-profit", title: "Profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", details: ["Revenue: \(money(review.revenue)). Profit reflects recognized income and costs."] + reviewDetails(review, metric: "profit", fallback: "Profit can differ from cash movement."), tone: review.profit < 0 ? .risk : .good),
+                        InfoGroupItem(id: "history-rating", title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), symbol: "star", details: [String(format: "Rating started at %.1f and ended at %.1f.", review.reviewsStart, review.reviewsEnd)] + reviewDetails(review, metric: "reviews", fallback: "This is the guest rating at month-end."), tone: review.reviewsEnd >= review.reviewsStart ? .good : .caution),
+                        InfoGroupItem(id: "history-popularity", title: "Popularity", value: String(format: "%.1f", review.popularityEnd), symbol: "person.3", details: [String(format: "Popularity changed from %.1f to %.1f.", review.popularityStart, review.popularityEnd)] + reviewDetails(review, metric: "popularity", fallback: "Popularity reflects restaurant awareness.") )
+                    ] + additionalReviewItems(review)) { EmptyView() }
                     HStack(spacing: 12) {
                         changeChip(title: "Cash", current: Double(review.cashEnd), prior: prior.map { Double($0.cashEnd) }, currency: true)
                         changeChip(title: "Profit", current: Double(review.profit), prior: prior.map { Double($0.profit) }, currency: true)
                         changeChip(title: "Rating", current: review.reviewsEnd, prior: prior?.reviewsEnd, currency: false)
                     }.padding(.horizontal, 8)
-                    ForEach(review.explanations, id: \.id) { explanation in
-                        VisualInfoCard(title: explanation.metric.capitalized, symbol: "chart.bar", details: [explanation.summary] + explanation.causes.map(\.label), identifier: "history-explanation-\(explanation.id)") {
-                            Text("Tap ⓘ for the details behind this result.").font(.caption).foregroundStyle(RushHourTheme.muted)
-                        }
-                    }
                     let decisions = (model.campaign?.decisionHistory ?? []).filter { $0.month == selected }
                     if !decisions.isEmpty {
                         VisualInfoCard(title: "Decisions", symbol: "person.2", details: decisions.map { "Week \($0.week): \($0.choiceLabel). \($0.resultSummary)" }, identifier: "history-decisions") {

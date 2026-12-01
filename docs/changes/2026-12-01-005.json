@@ -1,0 +1,11 @@
+{
+  "id":"2026-12-01-005", "date":"2026-12-01", "task":"Show monthly result values in grouped blocks", "goal":"Make monthly results easier to scan and explain each value on demand.",
+  "summary":"Replace repeated explanation-only cards with values and per-metric explanations in the existing results grid. Show wait or waste where the saved report supplies a value.",
+  "checks":[{"check":"iOS simulator build","result":"passed","notes":"Generic simulator build succeeded."},{"check":"Monthly results simulator interaction","result":"passed","notes":"iPhone 18 Pro simulator journey verified selecting cash and profit explanations and completed the season."}],
+  "attempts":[], "outcome":"Monthly metrics and explanations grouped; saved wait values remain season averages.", "next_action":"Review on a physical device and at large text sizes.",
+  "files":[
+    {"path":"ios/RushHour/AppShell.swift","change":"Combine metric values with matching saved explanations and causes; show available wait and waste in the grid.","why":"Replace large repeated placeholder cards with useful information.","goal":"Make the monthly review compact and informative.","verification":"See checks.","result":"passed"},
+    {"path":"ios/RushHourUITests/NavigationTests.swift","change":"Check that selecting cash and profit shows only the corresponding details.","why":"Verify result explanation switching.","goal":"Protect monthly-results interaction.","verification":"See checks.","result":"passed"},
+    {"path":"docs/changes/2026-12-01-005.json","change":"Record update and verification.","why":"Maintain project history.","goal":"Trace changes.","verification":"Project checks.","result":"passed"}
+  ]
+}

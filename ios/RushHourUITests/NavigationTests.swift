@@ -18,6 +18,12 @@ final class NavigationTests: XCTestCase {
                 let october = app.buttons["season-month-oct"]
                 XCTAssertTrue(october.waitForExistence(timeout: 10)); october.tap()
                 XCTAssertTrue(app.staticTexts["October results"].waitForExistence(timeout: 5))
+                let cash = app.buttons["info-history-cash"]
+                XCTAssertTrue(cash.waitForExistence(timeout: 5)); cash.tap()
+                XCTAssertTrue(app.staticTexts["details-history-cash-0"].waitForExistence(timeout: 5))
+                app.buttons["info-history-profit"].tap()
+                XCTAssertTrue(app.staticTexts["details-history-profit-0"].waitForExistence(timeout: 5))
+                XCTAssertFalse(app.staticTexts["details-history-cash-0"].exists)
                 app.buttons["Done"].tap()
             }
             tapPrimary(app); tapPrimary(app)
