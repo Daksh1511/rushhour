@@ -64,11 +64,15 @@ struct GroupedInfoCard<Header: View>: View {
     let title: String
     let items: [InfoGroupItem]
     var grid = true
+    var overview: [String] = []
+    var inlineDetails = false
     @ViewBuilder var header: () -> Header
     @State private var selectedID: String?
+    @State private var showingOverview = false
 
     private func itemView(_ item: InfoGroupItem) -> some View {
-        HStack(alignment: .top, spacing: 4) {
+        VStack(alignment: .leading, spacing: 8) {
+          HStack(alignment: .top, spacing: 4) {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: item.symbol).foregroundStyle(item.tone.color).accessibilityHidden(true)
                 if !item.value.isEmpty { Text(item.value).font(.headline).accessibilityIdentifier(item.id == "plan-wages" ? "plan-estimated-wages" : item.id) }
@@ -80,13 +84,36 @@ struct GroupedInfoCard<Header: View>: View {
             }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
                 .accessibilityLabel("\(selectedID == item.id ? "Hide" : "Show") details for \(item.title)")
                 .accessibilityIdentifier("info-\(item.id)")
+          }
+          if inlineDetails && selectedID == item.id { detailPanel(item) }
         }.padding(12).frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
             .background(item.tone.background, in: RoundedRectangle(cornerRadius: 16))
     }
 
+    private func detailPanel(_ item: InfoGroupItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(item.details.enumerated()), id: \.offset) { index, detail in
+                Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("details-\(item.id)-\(index)")
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     var body: some View {
         StoryCard {
-            Text(title).font(.headline)
+            HStack {
+                Text(title).font(.headline)
+                Spacer()
+                if !overview.isEmpty {
+                    Button { showingOverview.toggle() } label: {
+                        Image(systemName: showingOverview ? "info.circle.fill" : "info.circle").frame(width: 44, height: 44)
+                    }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
+                        .accessibilityLabel("\(showingOverview ? "Hide" : "Show") details for \(title)")
+                        .accessibilityIdentifier("info-mission-overview")
+                }
+            }
+            if showingOverview { ForEach(Array(overview.enumerated()), id: \.offset) { _, text in Text(text).font(.subheadline).foregroundStyle(RushHourTheme.muted) } }
             header()
             if grid {
                 Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 10) {
@@ -100,14 +127,10 @@ struct GroupedInfoCard<Header: View>: View {
             } else {
                 VStack(spacing: 8) { ForEach(items) { itemView($0) } }
             }
-            if let item = items.first(where: { $0.id == selectedID }) {
+            if !inlineDetails, let item = items.first(where: { $0.id == selectedID }) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(item.title).font(.subheadline.weight(.semibold))
-                    ForEach(Array(item.details.enumerated()), id: \.offset) { index, detail in
-                        Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("details-\(item.id)-\(index)")
-                    }
+                    detailPanel(item)
                 }.frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12).background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 14))
             }
@@ -261,6 +284,16 @@ struct ChoiceOptionCard: View {
     let action: () -> Void
     @State private var expanded = false
 
+    private func impactValue(_ value: EngineJSON, unit: String) -> String {
+        switch value {
+        case .number(let number):
+            let formatted = number.formatted(.number.precision(.fractionLength(0...2)))
+            return unit == "$" ? "$\(formatted)" : "\(formatted)\(unit)"
+        case .string(let text): return text.replacingOccurrences(of: "_", with: " ")
+        default: return "—"
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 8) {
@@ -288,10 +321,24 @@ struct ChoiceOptionCard: View {
                 ForEach(Array(choice.hints.enumerated()), id: \.offset) { _, hint in Text(hint).font(.caption) }
                 if choice.enabled, let result = preview() {
                     Text("Immediate effect").font(.caption.weight(.semibold))
-                    Text(result.summary)
-                        .font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
-                    Text(result.assumptions)
-                        .font(.caption).foregroundStyle(RushHourTheme.muted)
+                    if let impacts = result.immediate, !impacts.isEmpty {
+                        ForEach(Array(impacts.enumerated()), id: \.offset) { _, impact in
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(impact.label).font(.caption.weight(.semibold))
+                                    .accessibilityIdentifier(impact.label == impacts.first?.label ? "decision-preview-\(choice.id)" : "impact-\(choice.id)-\(impact.label)")
+                                HStack {
+                                    Text(impactValue(impact.before, unit: impact.unit))
+                                    Image(systemName: "arrow.right").accessibilityLabel("changes to")
+                                    Text(impactValue(impact.after, unit: impact.unit)).fontWeight(.semibold)
+                                }.font(.subheadline)
+                            }.frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                                .background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                        Text("These are immediate changes. Later sales, ratings and waits depend on what happens during service.").font(.caption).foregroundStyle(RushHourTheme.muted)
+                    } else {
+                        Text(result.summary).font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
+                    }
+                    InfoTip(title: "how this preview works", detail: result.assumptions)
                 } else if choice.enabled {
                     Text("Immediate preview unavailable; review the description above.").font(.caption)
                 }

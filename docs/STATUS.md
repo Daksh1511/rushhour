@@ -1,6 +1,6 @@
 # RushHour current status
 
-Updated November 30, 2026, America/Chicago.
+Updated December 1, 2026, America/Chicago.
 
 Fifteen original situations are selectable. The original engine shares a scripted season across them; the teammate engine supplies simulated scenarios and decisions. The teammate engine 1.0.3 is the default, including once for existing installs; a later engine choice is kept. Choose either engine in Settings. Each engine has separate local saves and History. Settings lets players change situations and confirms before replacing an active season; it also offers earlier-month restart, preserving completed History. Guest/local saves remain on this device. The owner confirmed email-link sign-in in the simulator; session restoration and sign-out also passed by owner report, with local progress retained; Apple and Google are disabled until configured. Guest play is available. The Supabase project exists and the app redirect is allowlisted; a local publishable-key configuration is present, but Apple and Google provider setup and broader account testing remain open. See [account setup](ACCOUNT_SETUP.md) and [expanded scope](EXPANDED_SCOPE.md).
 
@@ -9,5 +9,7 @@ Scripted engine and persistence tests pass, including situation replay, restart 
 Working branch: `feature/monthly-planning`. Open `ios/RushHour.xcodeproj`, select RushHour and an iPhone simulator, and Run. Xcode resolves pinned Swift packages on first build; guest play requires no Supabase project. T11 handoff is complete on the working branch. The teammate JavaScript engine 1.0.3 is connected through JavaScriptCore with interactive staffing, purchasing, training, supplier, pricing, promotion and reserve settings, read-only plan estimates, scenario briefings, descriptive decisions, hints, immediate previews and receipts; optional extended review guidance remains unconnected; a save validation fix allows decisions to change the active plan while retaining the original choice; simulation balancing and full device testing remain open. See [integration notes](INTEGRATION.md).
 
 The season overview, mission progress, forecasts, planning preview, monthly review, results and saved-season details use compact metrics and expandable information. Score components and monthly profit use labeled bars; negative monthly profit is highlighted. Plan warnings remain visible. The repeated simulated-values and standalone estimate footer lines were removed at the owner’s request.
+
+An in-season progress button opens a four-month overview and read-only completed-month results. Mission criteria expand in place; decision previews visualize engine-provided immediate changes. Choice outcome ranges and month-only wait metrics are not supplied by the current engine.
 
 New teammate-engine seasons use each situation’s 1.0.3 mission and scoring; old sandbox saves stay in their existing mode. Starting metrics vary for some situations, while others share values. Situation objectives, management profile and agreement fees are connected. Full strategic results UI and physical iPhone checks are still open.

@@ -19,6 +19,7 @@ struct AppShell: View {
     @State private var showNotices = false
     @State private var showAdvancedPlan = false
     @State private var showPreviousMonthReviews = false
+    @State private var selectedReviewMonth: String?
     @Environment(\.scenePhase) private var phase
     @State private var backgroundSave: UIBackgroundTaskIdentifier = .invalid
 
@@ -36,7 +37,13 @@ struct AppShell: View {
                     destination(route).navigationTitle(route.title).navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             if route != .settings {
-                                ToolbarItem(placement: .topBarTrailing) {
+                                ToolbarItemGroup(placement: .topBarTrailing) {
+                                    if model.campaign != nil && route != .history {
+                                        Button("Season progress", systemImage: "chart.bar.xaxis") {
+                                            selectedReviewMonth = model.campaign?.month
+                                            showPreviousMonthReviews = true
+                                        }.accessibilityIdentifier("season-progress-button")
+                                    }
                                     settingsButton
                                 }
                             }
@@ -433,7 +440,7 @@ struct AppShell: View {
         if let mission = model.missionProgress {
             GroupedInfoCard(title: "Your mission", items: mission.criteria.map { item in
                 InfoGroupItem(id: "mission-\(item.id)", title: item.display, value: "", symbol: item.met == true ? "checkmark.circle" : "circle", details: [item.meaning, item.action], tone: item.met == true ? .good : item.met == false ? .risk : .neutral)
-            }, grid: false) {
+            }, grid: false, overview: [mission.summary] + (mission.targetNote.map { [$0] } ?? []), inlineDetails: true) {
                 Text(mission.title).font(.headline)
                 MetricBar(title: "Season progress", value: "\(mission.daysCompleted) / \(mission.totalDays) days", fraction: mission.totalDays > 0 ? Double(mission.daysCompleted) / Double(mission.totalDays) : 0)
                 Text(mission.summary).font(.caption).foregroundStyle(RushHourTheme.muted)
@@ -489,21 +496,52 @@ struct AppShell: View {
     private var monthlyReviewHistory: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Compare completed months. Changes use the previous completed month as the baseline.")
-                    .font(.subheadline).foregroundStyle(RushHourTheme.muted)
-                ForEach(model.campaign?.monthReviews ?? [], id: \.month) { review in
-                    let prior = (model.campaign?.monthReviews ?? []).prefix { $0.month != review.month }.last
-                    VisualInfoCard(title: review.month.uppercased(), symbol: "calendar", details: review.explanations.map(\.summary), identifier: "previous-\(review.month)") {
-                        HStack {
-                            MetricTile(title: "Cash", value: money(review.cashEnd), symbol: "banknote", tone: review.cashEnd < 0 ? .risk : .good)
-                            MetricTile(title: "Profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", tone: review.profit < 0 ? .risk : .good)
-                        }
-                        HStack(spacing: 12) {
-                            changeChip(title: "Cash", current: Double(review.cashEnd), prior: prior.map { Double($0.cashEnd) }, currency: true)
-                            changeChip(title: "Profit", current: Double(review.profit), prior: prior.map { Double($0.profit) }, currency: true)
-                            changeChip(title: "Rating", current: review.reviewsEnd, prior: prior?.reviewsEnd, currency: false)
+                let months = ["oct", "nov", "dec", "jan"]
+                let reviews = model.campaign?.monthReviews ?? []
+                let current = model.campaign?.month
+                let selected = selectedReviewMonth ?? current ?? "oct"
+                Text("Select a month to explore your progress and completed results.").font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                    ForEach(months, id: \.self) { month in
+                        let completed = reviews.contains { $0.month == month }
+                        Button { selectedReviewMonth = month } label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(AppModel.displayMonth(month)).font(.headline)
+                                Label(completed && month == current ? "Completed · current" : completed ? "Completed" : month == current ? "Current" : "Pending", systemImage: completed ? "checkmark.circle.fill" : month == current ? "clock.fill" : "lock")
+                                    .font(.caption).foregroundStyle(completed ? RushHourTheme.sage : RushHourTheme.muted)
+                            }.frame(maxWidth: .infinity, minHeight: 76, alignment: .leading).padding(12)
+                                .background(selected == month ? RushHourTheme.cream : RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 16))
+                                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(selected == month ? RushHourTheme.tomato : RushHourTheme.line, lineWidth: selected == month ? 2 : 1))
+                        }.buttonStyle(.plain).accessibilityIdentifier("season-month-\(month)")
+                    }
+                }
+                if let review = reviews.first(where: { $0.month == selected }) {
+                    let prior = reviews.prefix { $0.month != review.month }.last
+                    Text("\(AppModel.displayMonth(selected)) results").font(.title2.weight(.bold))
+                    GroupedInfoCard(title: "Month at a glance", items: [
+                        InfoGroupItem(id: "history-cash", title: "Cash", value: money(review.cashEnd), symbol: "banknote", details: ["Started at \(money(review.cashStart)); ended at \(money(review.cashEnd)). Cash includes purchases and other payments."], tone: review.cashEnd < 0 ? .risk : .good),
+                        InfoGroupItem(id: "history-profit", title: "Profit", value: money(review.profit), symbol: "chart.line.uptrend.xyaxis", details: ["Revenue: \(money(review.revenue)). Profit reflects recognized income and costs, which can differ from cash movement."], tone: review.profit < 0 ? .risk : .good),
+                        InfoGroupItem(id: "history-rating", title: "Guest rating", value: String(format: "%.1f / 5", review.reviewsEnd), symbol: "star", details: [String(format: "Rating started at %.1f and ended at %.1f.", review.reviewsStart, review.reviewsEnd)], tone: review.reviewsEnd >= review.reviewsStart ? .good : .caution),
+                        InfoGroupItem(id: "history-popularity", title: "Popularity", value: String(format: "%.1f", review.popularityEnd), symbol: "person.3", details: [String(format: "Popularity changed from %.1f to %.1f.", review.popularityStart, review.popularityEnd)])
+                    ]) { EmptyView() }
+                    HStack(spacing: 12) {
+                        changeChip(title: "Cash", current: Double(review.cashEnd), prior: prior.map { Double($0.cashEnd) }, currency: true)
+                        changeChip(title: "Profit", current: Double(review.profit), prior: prior.map { Double($0.profit) }, currency: true)
+                        changeChip(title: "Rating", current: review.reviewsEnd, prior: prior?.reviewsEnd, currency: false)
+                    }.padding(.horizontal, 8)
+                    ForEach(review.explanations, id: \.id) { explanation in
+                        VisualInfoCard(title: explanation.metric.capitalized, symbol: "chart.bar", details: [explanation.summary] + explanation.causes.map(\.label), identifier: "history-explanation-\(explanation.id)") {
+                            Text("Tap ⓘ for the details behind this result.").font(.caption).foregroundStyle(RushHourTheme.muted)
                         }
                     }
+                    let decisions = (model.campaign?.decisionHistory ?? []).filter { $0.month == selected }
+                    if !decisions.isEmpty {
+                        VisualInfoCard(title: "Decisions", symbol: "person.2", details: decisions.map { "Week \($0.week): \($0.choiceLabel). \($0.resultSummary)" }, identifier: "history-decisions") {
+                            MetricTile(title: "Recorded choices", value: "\(decisions.count)", symbol: "checkmark.bubble")
+                        }
+                    }
+                } else {
+                    StoryCard { Text(selected == current ? "This month is in progress." : "This month is pending.").font(.headline); Text("Results will appear here after the month is completed.").font(.subheadline).foregroundStyle(RushHourTheme.muted) }
                 }
             }.padding(22)
         }.background(RushHourTheme.cream.ignoresSafeArea())

@@ -13,6 +13,13 @@ final class NavigationTests: XCTestCase {
         tapPrimary(app)
         for (index, month) in ["October", "November", "December", "January"].enumerated() {
             XCTAssertTrue(app.staticTexts["\(month.uppercased()) · YOUR RESTAURANT"].waitForExistence(timeout: 10))
+            if index == 1 {
+                app.buttons["season-progress-button"].tap()
+                let october = app.buttons["season-month-oct"]
+                XCTAssertTrue(october.waitForExistence(timeout: 10)); october.tap()
+                XCTAssertTrue(app.staticTexts["October results"].waitForExistence(timeout: 5))
+                app.buttons["Done"].tap()
+            }
             tapPrimary(app); tapPrimary(app)
             title("Give your team a plan.", app)
             XCTAssertFalse(app.buttons["primary-action"].isEnabled)
@@ -466,6 +473,15 @@ extension NavigationTests {
         let situation=app.buttons["situation-sup_unreliable"]
         XCTAssertTrue(situation.waitForExistence(timeout: 15)); situation.tap(); tapPrimary(app)
         XCTAssertTrue(app.descendants(matching: .any)["scenario-briefing"].waitForExistence(timeout: 15))
+        let overview = app.buttons["info-mission-overview"]; reveal(overview, app); overview.tap()
+        let criterion = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND identifier != %@", "info-mission-", "info-mission-overview")).firstMatch
+        reveal(criterion, app); criterion.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@", "details-mission-")).firstMatch.waitForExistence(timeout: 5))
+        let progress = app.buttons["season-progress-button"]; progress.tap()
+        XCTAssertTrue(app.buttons["season-month-oct"].waitForExistence(timeout: 10))
+        app.buttons["season-month-nov"].tap()
+        XCTAssertTrue(app.staticTexts["This month is pending."].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
         tapPrimary(app); tapPrimary(app)
         XCTAssertTrue(app.steppers["plan-staffing"].waitForExistence(timeout: 15))
         tapPrimary(app); tapPrimary(app)

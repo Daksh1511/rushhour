@@ -323,6 +323,13 @@ struct ScenarioBriefing: Decodable {
 struct DecisionPreview: Decodable {
     let summary: String
     let assumptions: String
+    let immediate: [DecisionImpact]?
+}
+struct DecisionImpact: Decodable {
+    let label: String
+    let before: EngineJSON
+    let after: EngineJSON
+    let unit: String
 }
 struct PlanningWeek: Decodable {
     let week: Int
