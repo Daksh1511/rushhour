@@ -269,16 +269,16 @@ struct AppShell: View {
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
                     if let forecast = model.forecast {
-                        VisualInfoCard(title: "Items to watch", symbol: "binoculars.fill", details: Array(forecast.knownEvents.dropFirst()) + (forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks), identifier: "forecast-watch") {
-                            HStack {
-                                MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye", tone: forecast.risks.isEmpty ? .good : .caution)
-                                MetricTile(title: "Known events", value: "\(forecast.knownEvents.count)", symbol: "sparkles")
-                            }
+                        VisualInfoCard(title: "Items to watch", symbol: "binoculars.fill", details: forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks, identifier: "forecast-watch") {
+                            MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye", tone: forecast.risks.isEmpty ? .good : .caution)
+                        }
+                        VisualInfoCard(title: "Known events", symbol: "sparkles", details: forecast.knownEvents.isEmpty ? ["No known events this month."] : forecast.knownEvents, identifier: "forecast-events") {
+                            MetricTile(title: "Known events", value: "\(forecast.knownEvents.count)", symbol: "sparkles")
                         }
                         VisualInfoCard(title: "Due this month", symbol: "calendar", details: forecast.commitmentsDue.isEmpty ? ["Nothing is currently due this month."] : forecast.commitmentsDue.map { "\($0.title): due in \($0.dueMonth.uppercased()) week \($0.dueWeek)." }, identifier: "forecast-due") {
                             MetricTile(title: "Commitments", value: "\(forecast.commitmentsDue.count)", symbol: "calendar.badge.clock", tone: forecast.commitmentsDue.isEmpty ? .good : .caution)
                         }
-                        VisualInfoCard(title: "Capacity forecast", symbol: "gauge.with.dots.needle.67percent", details: ["This compares expected customer meal demand with the meals the kitchen can make under the current staffing plan. It is not sales or profit.", "At 100%, expected demand matches capacity. Above 100%, some busy periods may create queues or missed orders. Below 100%, there is room to serve more customers.", "Your previous months carry forward: cash, stock, popularity, rating, staff fatigue, training, active supplier agreements and unresolved commitments all affect the next forecast.", "This is a planning estimate. Daily demand, stock availability, fatigue and later decisions can change actual waits."], identifier: "forecast-capacity") {
+                        VisualInfoCard(title: "Capacity forecast", symbol: "gauge.with.dots.needle.67percent", details: ["This compares estimated customer demand with baseline kitchen capacity, adjusted for the situation and active training. It does not yet include this month's staffing choice.", "At 100%, expected demand matches estimated capacity. Above 100%, some busy periods may create queues or missed orders. Below 100%, there is room to serve more customers.", "Previous months carry forward cash, stock, popularity, rating, fatigue, training, agreements and commitments. Different factors influence different parts of the game.", "Daily demand, staffing, stock availability, fatigue and later decisions can change actual waits."], identifier: "forecast-capacity") {
                             MetricBar(title: "Expected demand / capacity", value: "\(forecast.expectedLoadPct)%", fraction: Double(forecast.expectedLoadPct) / 100, negative: forecast.expectedLoadPct > 100, tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
                                 .accessibilityIdentifier("forecast-capacity")
                             StatusChip(label: forecast.expectedLoadPct > 100 ? "Likely overload" : forecast.expectedLoadPct > 85 ? "Busy but manageable" : "Capacity buffer", tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
@@ -439,7 +439,7 @@ struct AppShell: View {
 
     @ViewBuilder private var missionTracker: some View {
         if let mission = model.missionProgress {
-            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []), identifier: "mission-progress") {
+            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []) + mission.criteria.flatMap { [$0.display, $0.meaning, $0.action] }, identifier: "mission-progress") {
                 Text(mission.title).font(.headline)
                 MetricBar(title: "Season progress", value: "\(mission.daysCompleted) / \(mission.totalDays) days", fraction: mission.totalDays > 0 ? Double(mission.daysCompleted) / Double(mission.totalDays) : 0)
                 ForEach(mission.criteria, id: \.id) { item in
@@ -489,7 +489,7 @@ struct AppShell: View {
             guard let prior, prior != 0 else { return currency ? money(Int(delta.rounded())) : String(format: "%+.1f", delta) }
             let percentage = (delta / abs(prior)) * 100
             let amount = currency ? money(Int(delta.rounded())) : String(format: "%+.1f", delta)
-            return "\(amount) · \(String(format: "%+.0f%%", percentage))"
+            return "\(amount) (\(String(format: "%+.0f%%", percentage)))"
         } ?? "First month"
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.caption).foregroundStyle(RushHourTheme.muted)
@@ -571,7 +571,7 @@ struct AppShell: View {
                 }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
                 switch model.planPreview {
                 case .success(let preview):
-                    VStack(spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                         VisualInfoCard(title: "Upfront cost", symbol: "cart", details: ["Money spent immediately to prepare this month, including the selected stock and any training, promotion or setup charges.", "Lowering this may preserve cash, but it can also reduce stock coverage or capacity."], identifier: "plan-upfront") {
                             MetricTile(title: "Spent before service", value: money(preview.upfrontCost), symbol: "cart", identifier: "plan-upfront", tone: preview.upfrontCost > preview.cashAfterUpfront / 2 ? .caution : .neutral)
                         }

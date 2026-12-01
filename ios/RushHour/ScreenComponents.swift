@@ -221,18 +221,11 @@ struct ChoiceOptionCard: View {
                 Text(choice.detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
                     .accessibilityIdentifier("choice-detail-\(choice.id)")
                 ForEach(Array(choice.hints.enumerated()), id: \.offset) { _, hint in Text(hint).font(.caption) }
-                if choice.enabled, preview() != nil {
-                    Text("Possible effect range").font(.caption.weight(.semibold))
-                    HStack(spacing: 6) {
-                        Circle().fill(RushHourTheme.sage).frame(width: 9, height: 9)
-                        Capsule().fill(RushHourTheme.line).frame(height: 6)
-                        Circle().fill(Color.orange).frame(width: 9, height: 9)
-                        Capsule().fill(RushHourTheme.line).frame(height: 6)
-                        Circle().fill(RushHourTheme.tomato).frame(width: 9, height: 9)
-                    }.accessibilityHidden(true)
-                    Text("The option has an immediate operational effect. Its final impact can range from helpful to costly as demand, stock, later events and future choices unfold.")
+                if choice.enabled, let result = preview() {
+                    Text("Immediate effect").font(.caption.weight(.semibold))
+                    Text(result.summary)
                         .font(.subheadline).accessibilityIdentifier("decision-preview-\(choice.id)")
-                    Text("Cash, profit, rating and wait time are connected: an action that helps one can place pressure on another.")
+                    Text(result.assumptions)
                         .font(.caption).foregroundStyle(RushHourTheme.muted)
                 } else if choice.enabled {
                     Text("Immediate preview unavailable; review the description above.").font(.caption)
