@@ -269,20 +269,12 @@ struct AppShell: View {
             ScreenLayout(eyebrow: "\(month) · Look ahead", title: model.forecast?.knownEvents.first ?? "Look ahead",
                 action: "Make a plan", perform: { model.open(.planning) }) {
                     if let forecast = model.forecast {
-                        VisualInfoCard(title: "Items to watch", symbol: "binoculars.fill", details: forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks, identifier: "forecast-watch") {
-                            MetricTile(title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye", tone: forecast.risks.isEmpty ? .good : .caution)
-                        }
-                        VisualInfoCard(title: "Known events", symbol: "sparkles", details: forecast.knownEvents.isEmpty ? ["No known events this month."] : forecast.knownEvents, identifier: "forecast-events") {
-                            MetricTile(title: "Known events", value: "\(forecast.knownEvents.count)", symbol: "sparkles")
-                        }
-                        VisualInfoCard(title: "Due this month", symbol: "calendar", details: forecast.commitmentsDue.isEmpty ? ["Nothing is currently due this month."] : forecast.commitmentsDue.map { "\($0.title): due in \($0.dueMonth.uppercased()) week \($0.dueWeek)." }, identifier: "forecast-due") {
-                            MetricTile(title: "Commitments", value: "\(forecast.commitmentsDue.count)", symbol: "calendar.badge.clock", tone: forecast.commitmentsDue.isEmpty ? .good : .caution)
-                        }
-                        VisualInfoCard(title: "Capacity forecast", symbol: "gauge.with.dots.needle.67percent", details: ["This compares estimated customer demand with baseline kitchen capacity, adjusted for the situation and active training. It does not yet include this month's staffing choice.", "At 100%, expected demand matches estimated capacity. Above 100%, some busy periods may create queues or missed orders. Below 100%, there is room to serve more customers.", "Previous months carry forward cash, stock, popularity, rating, fatigue, training, agreements and commitments. Different factors influence different parts of the game.", "Daily demand, staffing, stock availability, fatigue and later decisions can change actual waits."], identifier: "forecast-capacity") {
-                            MetricBar(title: "Expected demand / capacity", value: "\(forecast.expectedLoadPct)%", fraction: Double(forecast.expectedLoadPct) / 100, negative: forecast.expectedLoadPct > 100, tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
-                                .accessibilityIdentifier("forecast-capacity")
-                            StatusChip(label: forecast.expectedLoadPct > 100 ? "Likely overload" : forecast.expectedLoadPct > 85 ? "Busy but manageable" : "Capacity buffer", tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
-                        }
+                        GroupedInfoCard(title: "Monthly forecast", items: [
+                            InfoGroupItem(id: "forecast-watch", title: "Items to watch", value: "\(forecast.risks.count)", symbol: "eye", details: forecast.risks.isEmpty ? ["No specific risks flagged in this forecast."] : forecast.risks, tone: forecast.risks.isEmpty ? .good : .caution),
+                            InfoGroupItem(id: "forecast-events", title: "Known events", value: "\(forecast.knownEvents.count)", symbol: "sparkles", details: forecast.knownEvents.isEmpty ? ["No known events this month."] : forecast.knownEvents),
+                            InfoGroupItem(id: "forecast-due", title: "Due this month", value: "\(forecast.commitmentsDue.count)", symbol: "calendar.badge.clock", details: forecast.commitmentsDue.isEmpty ? ["Nothing is currently due this month."] : forecast.commitmentsDue.map { "\($0.title): due in \($0.dueMonth.uppercased()) week \($0.dueWeek)." }, tone: forecast.commitmentsDue.isEmpty ? .good : .caution),
+                            InfoGroupItem(id: "forecast-capacity", title: "Demand / capacity", value: "\(forecast.expectedLoadPct)%", symbol: "gauge.with.dots.needle.67percent", details: ["Expected demand compared with baseline kitchen capacity, adjusted for the situation and active training. This month's staffing choice is not included yet.", "At 100%, demand matches estimated capacity. Above 100%, queues or missed orders are possible.", "Earlier months carry forward cash, stock, popularity, rating, fatigue, training, agreements and commitments."], tone: forecast.expectedLoadPct > 100 ? .risk : forecast.expectedLoadPct > 85 ? .caution : .good)
+                        ]) { EmptyView() }
                     } else {
                         StoryCard { Text("Forecast details are unavailable. You can still make a plan.").accessibilityIdentifier("forecast-unavailable") }
                     }
@@ -439,17 +431,13 @@ struct AppShell: View {
 
     @ViewBuilder private var missionTracker: some View {
         if let mission = model.missionProgress {
-            VisualInfoCard(title: "Your mission", symbol: "flag.fill", details: [mission.summary] + (mission.targetNote.map { [$0] } ?? []) + mission.criteria.flatMap { [$0.display, $0.meaning, $0.action] }, identifier: "mission-progress") {
+            GroupedInfoCard(title: "Your mission", items: mission.criteria.map { item in
+                InfoGroupItem(id: "mission-\(item.id)", title: item.display, value: "", symbol: item.met == true ? "checkmark.circle" : "circle", details: [item.meaning, item.action], tone: item.met == true ? .good : item.met == false ? .risk : .neutral)
+            }, grid: false) {
                 Text(mission.title).font(.headline)
                 MetricBar(title: "Season progress", value: "\(mission.daysCompleted) / \(mission.totalDays) days", fraction: mission.totalDays > 0 ? Double(mission.daysCompleted) / Double(mission.totalDays) : 0)
-                ForEach(mission.criteria, id: \.id) { item in
-                    HStack(alignment: .top, spacing: 8) {
-                        Image(systemName: item.met == true ? "checkmark.circle" : item.met == false ? "circle" : "circle.dashed")
-                            .foregroundStyle(item.met == true ? RushHourTheme.sage : item.met == false ? RushHourTheme.tomato : RushHourTheme.muted)
-                        Text(item.display).font(.subheadline)
-                    }
-                }
-            }.accessibilityIdentifier("mission-tracker")
+                Text(mission.summary).font(.caption).foregroundStyle(RushHourTheme.muted)
+            }.accessibilityElement(children: .contain).accessibilityIdentifier("mission-tracker")
         }
     }
 
@@ -571,20 +559,12 @@ struct AppShell: View {
                 }.padding(20).background(RushHourTheme.paper, in: RoundedRectangle(cornerRadius: 22))
                 switch model.planPreview {
                 case .success(let preview):
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                        VisualInfoCard(title: "Upfront cost", symbol: "cart", details: ["Money spent immediately to prepare this month, including the selected stock and any training, promotion or setup charges.", "Lowering this may preserve cash, but it can also reduce stock coverage or capacity."], identifier: "plan-upfront") {
-                            MetricTile(title: "Spent before service", value: money(preview.upfrontCost), symbol: "cart", identifier: "plan-upfront", tone: preview.upfrontCost > preview.cashAfterUpfront / 2 ? .caution : .neutral)
-                        }
-                        VisualInfoCard(title: "Cash afterward", symbol: "banknote", details: ["Cash remaining after upfront spending, before the month's sales, rent and wages.", "A reserve protects discretionary purchases only; it does not stop rent or payroll."], identifier: "plan-cash") {
-                            MetricTile(title: "Cash after setup", value: money(preview.cashAfterUpfront), symbol: "banknote", tone: preview.cashAfterUpfront < 0 ? .risk : preview.cashAfterUpfront < preview.monthlyRent ? .caution : .good)
-                        }
-                        VisualInfoCard(title: "Monthly wages", symbol: "person.2", details: ["Estimated total team wages for this plan. More staffing raises capacity but also increases this monthly cost.", "Training costs now and begins helping in a later month."], identifier: "plan-wages") {
-                            MetricTile(title: "Estimated wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", identifier: "plan-estimated-wages", tone: .neutral)
-                        }
-                        VisualInfoCard(title: "Delivery risk", symbol: "shippingbox", details: ["Chance that a modeled delivery delay disrupts expected ingredients. Backup supply and extra stock can reduce the impact, but each has a cost.", "This is a risk signal, not a guarantee that a delay will happen."], identifier: "plan-delivery") {
-                            MetricTile(title: "Delay risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox", tone: preview.deliveryDelayRiskPct >= 15 ? .risk : preview.deliveryDelayRiskPct >= 8 ? .caution : .good)
-                        }
-                    }
+                    GroupedInfoCard(title: "Plan preview", items: [
+                        InfoGroupItem(id: "plan-upfront", title: "Upfront cost", value: money(preview.upfrontCost), symbol: "cart", details: ["Money spent immediately for stock, training, promotion and setup.", "Lower spending preserves cash but can reduce stock coverage or capacity."], tone: preview.upfrontCost > preview.cashAfterUpfront / 2 ? .caution : .neutral),
+                        InfoGroupItem(id: "plan-cash", title: "Cash afterward", value: money(preview.cashAfterUpfront), symbol: "banknote", details: ["Cash after setup, before sales, rent and wages.", "A reserve protects discretionary purchases; it does not prevent rent or payroll."], tone: preview.cashAfterUpfront < 0 ? .risk : preview.cashAfterUpfront < preview.monthlyRent ? .caution : .good),
+                        InfoGroupItem(id: "plan-wages", title: "Monthly wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", details: ["Estimated team wages. More staffing raises capacity and wage costs.", "Training costs now and begins helping in a later month."]),
+                        InfoGroupItem(id: "plan-delivery", title: "Delivery risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox", details: ["Chance of a modeled delivery delay. Backup supply or extra stock can reduce its impact at a cost.", "A delay is not guaranteed."], tone: preview.deliveryDelayRiskPct >= 15 ? .risk : preview.deliveryDelayRiskPct >= 8 ? .caution : .good)
+                    ]) { EmptyView() }
                     VisualInfoCard(title: "Weekly demand and stock", symbol: "chart.line.uptrend.xyaxis", details: ["Available after reserve: \(money(preview.spendableCashAfterUpfront)).", "Monthly rent: \(money(preview.monthlyRent)); other fixed costs: \(money(preview.otherFixedCosts)).", String(format: "Menu price: $%.2f; delivery delay risk: %d%%.", preview.menuPrice, preview.deliveryDelayRiskPct), "First-week stock target: \(preview.firstWeekStock.targetMeals) meals; affordable purchase: \(preview.firstWeekStock.affordablePurchaseMeals) meals, estimated \(money(preview.firstWeekStock.estimatedPurchaseCost))."] + preview.weeks.map { "Week \($0.week): expected \($0.expectedMeals) meals (range \($0.lowerDemand)–\($0.upperDemand)); capacity \($0.capacityMeals). Peak: \($0.peakDay), \($0.peakLoadPct)% of capacity." } + (preview.missionImplications ?? []) + preview.warnings + [preview.assumptions], identifier: "plan-detail") {
                         if let fees = preview.estimatedAgreementFees, fees > 0 {
                             Label("Estimated agreement fees: \(money(fees))", systemImage: "doc.text").font(.subheadline.weight(.semibold))

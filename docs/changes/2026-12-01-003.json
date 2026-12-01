@@ -1,0 +1,12 @@
+{
+  "id":"2026-12-01-003", "date":"2026-12-01", "task":"Group metric explanations", "goal":"Show only the explanation selected by the player in a shared panel.",
+  "summary":"Group mission criteria, forecast figures and plan preview metrics into cards with individual info buttons and a shared explanation area.",
+  "checks":[{"check":"iOS simulator build","result":"passed","notes":"Generic simulator build succeeded."},{"check":"Focused UI tests","result":"passed","notes":"Forecast selection passed; planning selection and draft restore passed after grid fix on iPhone 18 Pro simulator."}],
+  "attempts":[{"attempt":"Initial planning UI test","result":"failed","reason":"Lazy grid items were not discoverable before scrolling.","resolution":"Used an eagerly populated grid and reran successfully."}], "outcome":"Grouped, item-specific explanations implemented.", "next_action":"Review grouped layout at large text sizes.",
+  "files":[
+    {"path":"ios/RushHour/ScreenComponents.swift","change":"Add grouped info card and shared selection panel.","why":"Avoid separate oversized cards and show one explanation at a time.","goal":"Make metric guidance easier to use.","verification":"Simulator build.","result":"passed"},
+    {"path":"ios/RushHour/AppShell.swift","change":"Apply grouped cards to mission criteria, forecast and plan preview.","why":"Match the requested layout.","goal":"Connect each info button to its own text.","verification":"Simulator build.","result":"passed"},
+    {"path":"ios/RushHourUITests/NavigationTests.swift","change":"Check selection switches forecast and plan explanations.","why":"Verify only the selected item is shown.","goal":"Protect interaction behavior.","verification":"Focused UI tests.","result":"passed"},
+    {"path":"docs/changes/2026-12-01-003.json","change":"Record changes and verification.","why":"Maintain project history.","goal":"Trace changes.","verification":"Project checks.","result":"passed"}
+  ]
+}

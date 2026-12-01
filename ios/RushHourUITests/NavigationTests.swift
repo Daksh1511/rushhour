@@ -438,6 +438,10 @@ extension NavigationTests {
         XCTAssertTrue(forecastInfo.waitForExistence(timeout: 15))
         XCTAssertFalse(app.staticTexts["details-forecast-watch-0"].exists)
         forecastInfo.tap(); XCTAssertTrue(app.staticTexts["details-forecast-watch-0"].waitForExistence(timeout: 5))
+        let eventInfo = app.buttons["info-forecast-events"]
+        eventInfo.tap()
+        XCTAssertTrue(app.staticTexts["details-forecast-events-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["details-forecast-watch-0"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["forecast-capacity"].exists)
         app.terminate(); app.launch(); ready(app)
         let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
@@ -496,7 +500,10 @@ extension NavigationTests {
         let planInfo = app.buttons["info-plan-upfront"]; reveal(planInfo, app)
         XCTAssertFalse(app.staticTexts["details-plan-upfront-0"].exists)
         planInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-upfront-0"].waitForExistence(timeout: 5))
-        planInfo.tap()
+        let cashInfo = app.buttons["info-plan-cash"]
+        cashInfo.tap(); XCTAssertTrue(app.staticTexts["details-plan-cash-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["details-plan-upfront-0"].exists)
+        cashInfo.tap()
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "These are estimates, not guaranteed outcomes")).firstMatch.exists)
         let training = app.switches["plan-training"]; reveal(training, app); training.tap()
         let extra = app.buttons["Extra"]; reveal(extra, app); extra.tap()

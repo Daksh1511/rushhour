@@ -50,6 +50,71 @@ struct StoryCard<Content: View>: View {
     }
 }
 
+struct InfoGroupItem: Identifiable {
+    let id: String
+    let title: String
+    let value: String
+    let symbol: String
+    let details: [String]
+    var tone: MetricTone = .neutral
+}
+
+/// One explanation panel shared by the selected item in a group.
+struct GroupedInfoCard<Header: View>: View {
+    let title: String
+    let items: [InfoGroupItem]
+    var grid = true
+    @ViewBuilder var header: () -> Header
+    @State private var selectedID: String?
+
+    private func itemView(_ item: InfoGroupItem) -> some View {
+        HStack(alignment: .top, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
+                Image(systemName: item.symbol).foregroundStyle(item.tone.color).accessibilityHidden(true)
+                if !item.value.isEmpty { Text(item.value).font(.headline).accessibilityIdentifier(item.id == "plan-wages" ? "plan-estimated-wages" : item.id) }
+                Text(item.title).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }.frame(maxWidth: .infinity, alignment: .leading)
+            Button { selectedID = selectedID == item.id ? nil : item.id } label: {
+                Image(systemName: selectedID == item.id ? "info.circle.fill" : "info.circle")
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).foregroundStyle(RushHourTheme.tomato)
+                .accessibilityLabel("\(selectedID == item.id ? "Hide" : "Show") details for \(item.title)")
+                .accessibilityIdentifier("info-\(item.id)")
+        }.padding(12).frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
+            .background(item.tone.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    var body: some View {
+        StoryCard {
+            Text(title).font(.headline)
+            header()
+            if grid {
+                Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 10) {
+                    ForEach(Array(stride(from: 0, to: items.count, by: 2)), id: \.self) { index in
+                        GridRow {
+                            itemView(items[index])
+                            if index + 1 < items.count { itemView(items[index + 1]) }
+                        }
+                    }
+                }
+            } else {
+                VStack(spacing: 8) { ForEach(items) { itemView($0) } }
+            }
+            if let item = items.first(where: { $0.id == selectedID }) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(item.title).font(.subheadline.weight(.semibold))
+                    ForEach(Array(item.details.enumerated()), id: \.offset) { index, detail in
+                        Text(detail).font(.subheadline).foregroundStyle(RushHourTheme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("details-\(item.id)-\(index)")
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12).background(RushHourTheme.cream, in: RoundedRectangle(cornerRadius: 14))
+            }
+        }
+    }
+}
+
 /// A compact, tappable explanation that leaves the important number or status visible.
 struct VisualInfoCard<Content: View>: View {
     let title: String
