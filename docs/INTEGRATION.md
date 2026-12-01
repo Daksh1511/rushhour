@@ -1,3 +1,7 @@
+# Strategic scenario update 1.0.3
+
+New teammate-engine seasons use the scenario-first initializer and show each situation's own mission, criteria and scoring. Starting metrics come directly from the engine; some situations share starting values. Existing sandbox seasons keep their mode. Saved historical results are validated with their original 1.0.0/1.0.1 or 1.0.2 scoring evaluator, without rewriting history. The situation picker shows scenario objectives; mission progress and season results use current guidance, and management profile evidence and estimated agreement fees are displayed when present. Other optional comparison/replay APIs remain unconnected.
+
 # Interactive monthly planning
 
 The teammate engine planning screen edits a local `MonthlyPlan` draft and calls its read-only `guidance.previewPlan` for upfront costs, spendable cash, wages, stock, demand, capacity, warnings and assumptions. Confirmation is disabled when the engine rejects a plan or the preview is unavailable. Estimated demand bands are not guarantees. The draft is saved in the app envelope and is not committed to the engine until service starts. Legacy saves without drafts use their stored preset or a default when resuming planning. The original scripted engine retains its two authored plan choices. Historical integration notes below describe earlier milestones.

@@ -528,3 +528,20 @@ extension NavigationTests {
         tapPrimary(app);title("The team is on the floor.",app)
     }
 }
+
+extension NavigationTests {
+    @MainActor
+    func testScenarioSpecificStartingMissionAndCash() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--memory-only", "-rushhour.game.brain", "teammate"]
+        app.launch(); ready(app)
+        let picker = app.buttons["situation-picker"]; reveal(picker, app); picker.tap()
+        let situation = app.buttons["situation-sup_spoilage"]
+        for _ in 0..<6 where !situation.exists { app.swipeUp() }
+        XCTAssertTrue(situation.waitForExistence(timeout: 10)); situation.tap(); tapPrimary(app)
+        let mission = app.staticTexts["Make inventory productive"]
+        XCTAssertTrue(mission.waitForExistence(timeout: 15))
+        let cash = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "9,500")).firstMatch
+        XCTAssertTrue(cash.waitForExistence(timeout: 10))
+    }
+}

@@ -52,6 +52,8 @@ struct SituationInfo: Codable, Equatable, Sendable {
     var summary: String
     var keywords: [String]
     var startingHighlights: [String]
+    var objectiveTitle: String? = nil
+    var learningObjective: String? = nil
 }
 
 struct ScoringWeights: Codable, Equatable, Sendable {
@@ -343,6 +345,7 @@ struct PlanningPreview: Decodable {
     let menuPrice: Double
     let deliveryDelayRiskPct: Int
     let estimatedMonthlyWages: Int
+    let estimatedAgreementFees: Int?
     let monthlyRent: Int
     let otherFixedCosts: Int
     let firstWeekStock: PlanningStock
@@ -389,6 +392,11 @@ struct AssessmentLesson: Decodable {
     let implication: String
     let nextSeason: String
 }
+struct ManagementProfile: Decodable {
+    let label: String
+    let evidence: [String]
+    let note: String?
+}
 struct SeasonAssessment: Decodable {
     let headline: String
     let summary: String
@@ -399,6 +407,11 @@ struct SeasonAssessment: Decodable {
     let strengths: [String]
     let risks: [String]
     let lessons: [AssessmentLesson]
+    let managementProfile: ManagementProfile?
+    let learningObjective: String?
+}
+protocol PreviousSeasonEvaluating {
+    func getPreviousSeasonResult(state: CampaignState) -> EngineResult<SeasonResult>
 }
 protocol LegacySeasonEvaluating {
     func getLegacySeasonResult(state: CampaignState) -> EngineResult<SeasonResult>

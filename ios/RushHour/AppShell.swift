@@ -130,7 +130,13 @@ struct AppShell: View {
                                             model.selectedSituationID = situation.id; showSituations = false
                                         }
                                     } label: {
-                                        HStack { Text(situation.title); Spacer(); if model.selectedSituationID == situation.id { Image(systemName: "checkmark") } }
+                                        HStack {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Text(situation.title)
+                                                if model.usesTeammateEngine, let objective = situation.objectiveTitle { Text(objective).font(.caption).foregroundStyle(RushHourTheme.muted) }
+                                            }
+                                            Spacer(); if model.selectedSituationID == situation.id { Image(systemName: "checkmark") }
+                                        }
                                     }.accessibilityIdentifier("situation-\(situation.id)")
                                 }
                             }
@@ -364,6 +370,11 @@ struct AppShell: View {
                                     if score.cashCrisisCap { Text(String(format: "Cash-crisis cap: −%.1f points", score.capDeduction)).font(.caption.weight(.semibold)).foregroundStyle(RushHourTheme.tomato) }
                                 }.accessibilityIdentifier("score-breakdown")
                             }
+                            if let profile = report.managementProfile {
+                                VisualInfoCard(title: "Your planning style", symbol: "list.clipboard", details: profile.evidence + (profile.note.map { [$0] } ?? []) + (report.learningObjective.map { [$0] } ?? []), identifier: "management-profile") {
+                                    Text(profile.label).font(.headline)
+                                }
+                            }
                             VisualInfoCard(title: "What to learn", symbol: "lightbulb.fill", details: report.strengths + report.risks + report.lessons.flatMap { [$0.observation, $0.implication, "Next season: " + $0.nextSeason] }, identifier: "lessons") {
                                 HStack {
                                     MetricTile(title: "Strengths", value: "\(report.strengths.count)", symbol: "hand.thumbsup")
@@ -476,6 +487,9 @@ struct AppShell: View {
                         HStack {
                             MetricTile(title: "Monthly wages", value: money(preview.estimatedMonthlyWages), symbol: "person.2", identifier: "plan-estimated-wages")
                             MetricTile(title: "Delivery risk", value: "\(preview.deliveryDelayRiskPct)%", symbol: "shippingbox")
+                        }
+                        if let fees = preview.estimatedAgreementFees, fees > 0 {
+                            Label("Estimated agreement fees: \(money(fees))", systemImage: "doc.text").font(.subheadline.weight(.semibold))
                         }
                         if !preview.warnings.isEmpty {
                             ForEach(Array(preview.warnings.enumerated()), id: \.offset) { _, warning in

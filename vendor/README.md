@@ -1,3 +1,9 @@
+# Engine 1.0.3 strategic scenarios
+
+The active engine is the owner-supplied `rushhour-engine-v1.0.3.zip` (@rushhour/engine 1.0.3; contract 1.0.0). Its 189 files matched the supplied `rushhour-engine 4` folder. Archive SHA-256: `1199e5ab1e5cf83393d3d6966e9f3b1b814f9ed40d3599c7da981f8aa7a5db0f`. No explicit license was found; confirm redistribution rights with the author. The supplied folder remains untouched.
+
+Build the 1.0.3 IIFE with the esbuild command below. Its SHA-256 is `c725b00e41e06b0cf024b654923d271e952bcdf645b227677a6cae2d9e39b176`. Concatenate `tools/fixtures/teammate-engine-v102.js`, a newline, `var RushHourPreviousModule = RushHourModule;`, a newline, and the new IIFE. The resulting app bundle SHA-256 is `25efa10a50cebc63f070fe21975961bf35afe7b40bf4ecda587e8978664034e1`. The embedded older modules validate historical results; all current play uses 1.0.3. Existing sandbox saves retain their mode and new seasons use scenario mode.
+
 # Engine 1.0.2 mission assessment
 
 The active owner-supplied package is `rushhour-engine-v1.0.2.zip`, @rushhour/engine 1.0.2, contract 1.0.0. Its 168 files match the provided `rushhour-engine 3` folder. Archive SHA-256: `fadf0ff6cb58afcae80ef1f15425a432179d29b59c8452a3bb12321b44931e6c`. No explicit license was found; confirm public redistribution rights with the author. The original folder and archive are untouched.

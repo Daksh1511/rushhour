@@ -1,0 +1,198 @@
+{
+  "id": "2026-11-30-005",
+  "date": "2026-11-30",
+  "task": "Integrate strategic scenario engine 1.0.3",
+  "goal": "Use the supplied scenario-specific missions, starting conditions and scoring while preserving previous saves.",
+  "summary": "Initialize new seasons in scenario mode, render objective and management data, and preserve earlier results using the matching engine.",
+  "checks": [
+    {
+      "check": "Engine source tests",
+      "result": "passed",
+      "notes": "63 tests passed on supplied 1.0.3 engine."
+    },
+    {
+      "check": "JavaScriptCore and save compatibility",
+      "result": "passed",
+      "notes": "15 complete scenario campaigns and scores; distinct missions and multiple initial cash/rating values; old 1.0.0, 1.0.1, 1.0.2 saves at 36 screens each, history and restart; plan and persistence checks."
+    },
+    {
+      "check": "Xcode simulator build",
+      "result": "passed",
+      "notes": "Final integrated project built for iPhone simulator."
+    },
+    {
+      "check": "Situation UI",
+      "result": "passed",
+      "notes": "iPhone 17e iOS 27.2: selected inventory situation and observed its own objective and $9,500 starting cash. This test ran before the final management-profile-only UI addition."
+    },
+    {
+      "check": "Full scenario results UI and physical iPhone",
+      "result": "not_run",
+      "notes": "Not checked in this change; engine results were exercised through JavaScriptCore."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "Initial scenario integration regression",
+      "result": "failed",
+      "reason": "An old regression assumed a fixed sandbox event sequence.",
+      "resolution": "Preserved the original regression in sandbox mode and separately verified the scenario-mode campaign and all old save versions."
+    }
+  ],
+  "outcome": "New seasons use scenario mode; old saves remain in their original mode.",
+  "next_action": "Run the updated app and start a new season or change situation to see the new mission.",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/FIRST_PLAYABLE_HANDOFF.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppModel.swift",
+      "change": "Validate archived 1.0.2 results against their original evaluator.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/AppShell.swift",
+      "change": "Show scenario objectives, agreement fees and management profile.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/EngineTypes.swift",
+      "change": "Decode scenario catalog, planning fees and strategic assessment.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/JavaScriptEngine.swift",
+      "change": "Route new campaigns through scenario mode and expose old scoring evaluators.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHour/rushhour-engine.js",
+      "change": "Bundle the 1.0.3 engine with earlier evaluators.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "ios/RushHourUITests/NavigationTests.swift",
+      "change": "Check situation-specific mission and starting cash on simulator.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/check_teammate_engine.sh",
+      "change": "Test upgrades from each previous engine version.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/EngineUpgradeChecks.swift",
+      "change": "Generate older mode saves for compatibility checks.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/JavaScriptEngineChecks.swift",
+      "change": "Verify scenario objectives and varied starting values across 15 campaigns.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/tests/TeammateCampaignChecks.swift",
+      "change": "Retain old-mode plan-changing regression and test new-mode lifecycle.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/README.md",
+      "change": "Document the 1.0.3 engine, provenance and integration.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "tools/fixtures/teammate-engine-v102.js",
+      "change": "Keep the prior bundle for upgrade verification.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "vendor/rushhour-engine-v1.0.3.zip",
+      "change": "Archive the supplied engine package unchanged.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-11-30-005.json",
+      "change": "Record all changed files and checks.",
+      "why": "Use the updated teammate engine and preserve prior progress.",
+      "goal": "Provide situation-specific gameplay and reliable saved seasons.",
+      "verification": "See checks above.",
+      "result": "passed"
+    }
+  ]
+}

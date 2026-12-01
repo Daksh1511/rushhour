@@ -313,6 +313,10 @@ final class AppModel: ObservableObject {
             guard let legacy = engine as? any LegacySeasonEvaluating else { return false }
             return (try? legacy.getLegacySeasonResult(state: state).get()) == item.result
         }
+        if usesTeammateEngine && header.engineVersion == "1.0.2" {
+            guard let previous = engine as? any PreviousSeasonEvaluating else { return false }
+            return (try? previous.getPreviousSeasonResult(state: state).get()) == item.result
+        }
         return (try? engine.getSeasonResult(state: state).get()) == item.result
     }
     private func validate(_ data: Data) throws -> LocalArchive {

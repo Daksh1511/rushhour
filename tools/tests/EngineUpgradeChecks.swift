@@ -8,7 +8,7 @@ import Foundation
   let oldURL=dir.appendingPathComponent("legacy-engine.js")
   // Use the old simulation for generated v1.0.0 saves and the new read-only
   // guidance for previews required by the current UI.
-  let legacy = try String(contentsOf: sourceOldURL, encoding: .utf8) + "\nvar LegacyEngineModule = RushHourModule;\n" + String(contentsOf: newURL, encoding: .utf8) + "\nRushHourModule = Object.assign({}, LegacyEngineModule, {guidance: RushHourModule.guidance});\n"
+  let legacy = try String(contentsOf: sourceOldURL, encoding: .utf8) + "\nvar LegacyEngineModule = RushHourModule;\n" + String(contentsOf: newURL, encoding: .utf8) + "\nRushHourModule = Object.assign({}, LegacyEngineModule, {guidance: RushHourModule.guidance, strategic: {createCampaign: LegacyEngineModule.engine.createCampaign}});\n"
   try legacy.write(to: oldURL, atomically: true, encoding: .utf8)
   func make(_ url:URL, folder:URL? = nil) throws -> AppModel { AppModel(source:PreviewCampaignDataSource(),engine:try JavaScriptEngine(bundleURL:url),store:LocalSaveStore(directory:folder ?? dir),usesTeammateEngine:true) }
   let old=try make(oldURL);await old.load();old.selectedSituationID="sup_unreliable";old.startPreview();await old.waitForSave()
