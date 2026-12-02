@@ -1,0 +1,79 @@
+{
+  "id": "2026-12-02-002",
+  "date": "2026-12-02",
+  "task": "Explain the game on the project guide",
+  "goal": "Help visitors understand the app before opening detailed documents.",
+  "summary": "Add a gameplay overview, feature summary and four actual app screens.",
+  "checks": [
+    {
+      "check": "Responsive browser and report reader",
+      "result": "passed",
+      "notes": "320, 390 and 1280 pixel viewport checks, no horizontal overflow, reader opens."
+    },
+    {
+      "check": "Live deployment",
+      "result": "not_run",
+      "notes": "Awaiting owner merge."
+    }
+  ],
+  "outcome": "Overview ready for review.",
+  "next_action": "Owner merges the pull request and publishes the Pages workflow.",
+  "files": [
+    {
+      "path": "project-guide/index.html",
+      "change": "Explain the game, season, features and screenshots before the document library.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/style.css",
+      "change": "Style the new sections for phone and desktop.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/situations.png",
+      "change": "Add a real simulator screenshot from the existing presentation screenshot library.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/forecast.png",
+      "change": "Add a real simulator screenshot from the existing presentation screenshot library.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/planning.png",
+      "change": "Add a real simulator screenshot from the existing presentation screenshot library.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/decisions.png",
+      "change": "Add a real simulator screenshot from the existing presentation screenshot library.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Responsive browser check.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-12-02-002.json",
+      "change": "Record the website changes and checks.",
+      "why": "Make the app easier to understand.",
+      "goal": "Explain the game with real screenshots.",
+      "verification": "Staged project validation.",
+      "result": "passed"
+    }
+  ]
+}
