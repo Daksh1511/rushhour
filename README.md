@@ -6,6 +6,10 @@ RushHour is a portrait iPhone restaurant game. The first version follows one res
 
 [Watch the earlier scripted first-playable demo](artifacts/demo/t11/RushHour-first-playable.mp4) · [First-playable handoff](docs/FIRST_PLAYABLE_HANDOFF.md) · [Recording notes](docs/DEMO_VIDEO.md)
 
+## Project guide
+
+Browse the [two presentations and both report editions](project-guide/documents/). To preview the single-page website locally, open [the guide](project-guide/index.html) from a downloaded checkout. See the [GitHub Pages launch instructions](docs/PROJECT_GUIDE.md).
+
 ## Open and run in Xcode
 
 1. Open [ios/RushHour.xcodeproj](ios/RushHour.xcodeproj).

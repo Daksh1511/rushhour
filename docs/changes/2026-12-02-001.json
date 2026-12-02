@@ -1,0 +1,164 @@
+{
+  "id": "2026-12-02-001",
+  "date": "2026-12-02",
+  "task": "Prepare the RushHour project guide",
+  "goal": "Host a single-page document library in the app repository when the owner chooses to publish.",
+  "summary": "Bring the existing guide, supplied documents, slide previews and app art into project-guide and document a manual GitHub Pages launch.",
+  "checks": [
+    {
+      "check": "Document files and links",
+      "result": "passed",
+      "notes": "All four originals match the supplied files byte for byte. All local HTML anchors and files resolve."
+    },
+    {
+      "check": "Responsive reading",
+      "result": "passed",
+      "notes": "The Markdown reader opens in Chrome at widths of 320, 390 and 1280 pixels without page overflow."
+    },
+    {
+      "check": "Live deployment",
+      "result": "not_run",
+      "notes": "Owner requested a future launch."
+    }
+  ],
+  "outcome": "Guide ready for review.",
+  "next_action": "Owner merges the PR and launches Pages when ready.",
+  "files": [
+    {
+      "path": "project-guide/assets/business.png",
+      "change": "Illustrate the guide using the existing app and document art.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Illustrate the guide using the existing app and document art.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/engineering.png",
+      "change": "Illustrate the guide using the existing app and document art.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Illustrate the guide using the existing app and document art.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/icon.png",
+      "change": "Illustrate the guide using the existing app and document art.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Illustrate the guide using the existing app and document art.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/report.png",
+      "change": "Illustrate the guide using the existing app and document art.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Illustrate the guide using the existing app and document art.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/assets/restaurant.png",
+      "change": "Illustrate the guide using the existing app and document art.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Illustrate the guide using the existing app and document art.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/documents/RushHour_Business_Presentation.pptx",
+      "change": "Preserve the supplied original for visitors.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Preserve the supplied original for visitors.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/documents/RushHour_Technical_Presentation.pptx",
+      "change": "Preserve the supplied original for visitors.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Preserve the supplied original for visitors.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/documents/RushHour_Technical_Report.md",
+      "change": "Preserve the supplied original for visitors.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Preserve the supplied original for visitors.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/documents/RushHour_Technical_Report.pdf",
+      "change": "Preserve the supplied original for visitors.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Preserve the supplied original for visitors.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/index.html",
+      "change": "Present four reading choices and the inline Markdown report.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Present four reading choices and the inline Markdown report.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/previews/RushHour_Business_Presentation.pdf",
+      "change": "Provide a browser-readable copy of the slides.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Provide a browser-readable copy of the slides.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/previews/RushHour_Technical_Presentation.pdf",
+      "change": "Provide a browser-readable copy of the slides.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Provide a browser-readable copy of the slides.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/style.css",
+      "change": "Adapt the document library to phone and desktop widths.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Adapt the document library to phone and desktop widths.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": ".github/workflows/project-guide.yml",
+      "change": "Allow a manual Pages deployment from public main.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Allow a manual Pages deployment from public main.",
+      "verification": "Manual public-main publishing trigger reviewed. Live deployment deferred.",
+      "result": "not_run"
+    },
+    {
+      "path": "README.md",
+      "change": "Point repository visitors to the documents and guide.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Point repository visitors to the documents and guide.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/PROJECT_GUIDE.md",
+      "change": "Explain launch steps and credit the image sources.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Explain launch steps and credit the image sources.",
+      "verification": "See checks above.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-12-02-001.json",
+      "change": "Record the scope and verification.",
+      "why": "Support the project guide in the app repository.",
+      "goal": "Record the scope and verification.",
+      "verification": "See checks above.",
+      "result": "passed"
+    }
+  ]
+}
