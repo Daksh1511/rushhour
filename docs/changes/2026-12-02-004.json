@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-02-004",
+  "date": "2026-12-02",
+  "task": "Add gameplay flow and screen gallery",
+  "goal": "Show the gameplay sequence visually and reduce screenshot size.",
+  "summary": "Replace the steps with a visual flow and add a swipeable screenshot gallery with arrow controls.",
+  "checks": [
+    {
+      "check": "Responsive layout and report reader",
+      "result": "passed",
+      "notes": "320, 390 and 1280 pixel viewports without page overflow."
+    },
+    {
+      "check": "Screenshot gallery",
+      "result": "passed",
+      "notes": "Previous and next controls and one phone / three desktop cards verified in Chrome."
+    },
+    {
+      "check": "Public deployment",
+      "result": "not_run",
+      "notes": "Awaiting owner merge."
+    }
+  ],
+  "outcome": "Flow and gallery ready for review.",
+  "next_action": "Owner merges the PR and publishes the guide.",
+  "files": [
+    {
+      "path": "project-guide/index.html",
+      "change": "Add flow and screenshot gallery.",
+      "why": "Improve visual explanation and reduce screenshot size.",
+      "goal": "Make the page easier to explore.",
+      "verification": "Browser checks and staged project validation.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/style.css",
+      "change": "Style responsive flow and gallery.",
+      "why": "Improve visual explanation and reduce screenshot size.",
+      "goal": "Make the page easier to explore.",
+      "verification": "Browser checks and staged project validation.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-12-02-004.json",
+      "change": "Record change and verification.",
+      "why": "Improve visual explanation and reduce screenshot size.",
+      "goal": "Make the page easier to explore.",
+      "verification": "Browser checks and staged project validation.",
+      "result": "passed"
+    }
+  ]
+}
