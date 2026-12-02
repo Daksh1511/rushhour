@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-02-003",
+  "date": "2026-12-02",
+  "task": "Refresh project website visual design",
+  "goal": "Make the public project guide more appealing and easier to navigate.",
+  "summary": "Improve typography, hero, links, section hierarchy and screenshot presentation while preserving the document reader.",
+  "checks": [
+    {
+      "check": "Responsive browser and reader",
+      "result": "passed",
+      "notes": "320, 390 and 1280 pixel viewport checks passed without page overflow; reader opens."
+    },
+    {
+      "check": "Public deployment",
+      "result": "not_run",
+      "notes": "Awaiting user merge and publication."
+    }
+  ],
+  "outcome": "Website redesign ready for review.",
+  "next_action": "Owner merges the pull request and publishes the Pages workflow.",
+  "files": [
+    {
+      "path": "project-guide/index.html",
+      "change": "Refresh site content and calls to action.",
+      "why": "Improve presentation and navigation.",
+      "goal": "Present the game attractively.",
+      "verification": "Responsive browser checks and staged project validation.",
+      "result": "passed"
+    },
+    {
+      "path": "project-guide/style.css",
+      "change": "Improve visual hierarchy and responsive presentation.",
+      "why": "Improve presentation and navigation.",
+      "goal": "Present the game attractively.",
+      "verification": "Responsive browser checks and staged project validation.",
+      "result": "passed"
+    },
+    {
+      "path": "docs/changes/2026-12-02-003.json",
+      "change": "Record changes and checks.",
+      "why": "Improve presentation and navigation.",
+      "goal": "Present the game attractively.",
+      "verification": "Responsive browser checks and staged project validation.",
+      "result": "passed"
+    }
+  ]
+}
